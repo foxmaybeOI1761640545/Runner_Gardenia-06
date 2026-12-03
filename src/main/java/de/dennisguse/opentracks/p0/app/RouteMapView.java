@@ -20,6 +20,10 @@ public final class RouteMapView extends FrameLayout {
     private final OfflineMapView map;
     private final TextView status;
     private final Button routes;
+    private final de.dennisguse.opentracks.p0.routes.ui.RouteFollowController follow;
+    private de.dennisguse.opentracks.p0.routes.ui.RouteFollowController.Phase lastFollowPhase;
+    private CharSequence baseStatus;
+    private final androidx.lifecycle.Observer<de.dennisguse.opentracks.p0.routes.ui.RouteFollowController.State> followObserver=this::renderFollow;
     private final Handler main=new Handler(Looper.getMainLooper());
     private final OfflineMapRepository repository;
     private ExecutorService worker;
@@ -41,9 +45,10 @@ public final class RouteMapView extends FrameLayout {
 
     public RouteMapView(Context context,AttributeSet attributes){
         super(context,attributes);
+        follow=de.dennisguse.opentracks.p0.routes.ui.RouteFollowController.get(context);
         repository=new OfflineMapRepository(context);
         map=new OfflineMapView(context);addView(map,new LayoutParams(-1,-1));
-        status=new TextView(context);status.setText(R.string.p06_map_empty);
+        status=new TextView(context);baseStatus=context.getString(R.string.p06_map_empty);status.setText(baseStatus);
         status.setTextColor(0xff202020);status.setBackgroundColor(0xeef5f5f5);
         status.setTextSize(11);status.setPadding(8,2,8,2);
         var statusLayout=new LayoutParams(-1,-2,Gravity.TOP);statusLayout.setMarginEnd((int)(80*getResources().getDisplayMetrics().density));addView(status,statusLayout);
@@ -62,11 +67,19 @@ public final class RouteMapView extends FrameLayout {
         if(map.isFollowing())map.centerPosition();
         scheduleCoverage();
     }
+    private void setStatus(int resource){baseStatus=getContext().getString(resource);updateStatus();}
+    private void updateStatus(){var value=follow.snapshot();status.setText(baseStatus+(value.geometry()!=null?"\n"+de.dennisguse.opentracks.p0.routes.ui.RouteFollowFormat.compact(getContext(),value):""));}
+    private void renderFollow(de.dennisguse.opentracks.p0.routes.ui.RouteFollowController.State value){
+        map.bindPlanned(value.geometry());
+        if(value.phase()==de.dennisguse.opentracks.p0.routes.ui.RouteFollowController.Phase.PAUSED)map.setFollowing(false);
+        else if(value.phase()==de.dennisguse.opentracks.p0.routes.ui.RouteFollowController.Phase.FOLLOWING&&lastFollowPhase==de.dennisguse.opentracks.p0.routes.ui.RouteFollowController.Phase.PAUSED)map.setFollowing(true);
+        lastFollowPhase=value.phase();updateStatus();
+    }
     public int recordedPointCount(){return points.size();}
     public OfflineMapView offlineMap(){return map;}
     public CharSequence mapStatus(){return status.getText();}
     public void start(){
-        if(active)return;routes.setEnabled(true);active=true;long token=++generation;
+        if(active)return;routes.setEnabled(true);active=true;follow.state().observeForever(followObserver);long token=++generation;
         worker=Executors.newSingleThreadExecutor();
         worker.execute(()->{
             org.mapsforge.map.reader.MapFile file=null;String id=null;boolean failed=false;
@@ -86,14 +99,14 @@ public final class RouteMapView extends FrameLayout {
                 map.mapView().getMapScaleBar().setVisible(false);
                 if(viewport==null||!viewport.containsKey("zoom"))map.mapView().setZoomLevel((byte)15);
                 map.bind(points,current);if(map.isFollowing())map.centerPosition();
-                status.setText(error?R.string.p06_map_failed:selected==null?R.string.p07_no_map:R.string.p07_map_checking);
+                setStatus(error?R.string.p06_map_failed:selected==null?R.string.p07_no_map:R.string.p07_map_checking);
                 scheduleCoverage();
             });
         });
     }
     public void stop(){
         if(active)viewport=saveViewport();
-        active=false;++generation;main.removeCallbacks(coverage);
+        active=false;follow.state().removeObserver(followObserver);++generation;main.removeCallbacks(coverage);
         if(worker!=null)worker.shutdownNow();worker=null;checking=false;coverageScheduled=false;map.clear();
     }
     private void scheduleCoverage(){
@@ -126,7 +139,7 @@ public final class RouteMapView extends FrameLayout {
             }catch(Exception unavailable){/* Missing/corrupt files never imply geographic coverage. */}
             boolean available=features;
             main.post(()->{if(!active||token!=generation)return;checking=false;
-                status.setText(available?R.string.p07_map_ready:R.string.p07_no_features);
+                setStatus(available?R.string.p07_map_ready:R.string.p07_no_features);
                 if(!center.equals(map.mapView().getModel().mapViewPosition.getCenter())||zoom!=map.mapView().getModel().mapViewPosition.getZoomLevel())scheduleCoverage();
             });
         });

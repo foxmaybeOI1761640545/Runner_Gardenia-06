@@ -19,6 +19,7 @@ import java.util.*;
 public final class RouteLibraryActivity extends AbstractActivity {
     private P08RouteLibraryBinding binding;
     private RouteLibraryViewModel model;
+    private RouteFollowController follow;
     private final Rows rows = new Rows();
     private boolean opening, restorePending, loadRequested;
     private int restoredPosition, restoredTop;
@@ -29,7 +30,7 @@ public final class RouteLibraryActivity extends AbstractActivity {
         restorePending=saved!=null; if(saved!=null){restoredPosition=saved.getInt("listPosition");restoredTop=saved.getInt("listTop");}
         setSupportActionBar(binding.p08LibraryToolbar);
         if (getSupportActionBar() != null) { getSupportActionBar().setTitle(R.string.p08_library_title); getSupportActionBar().setDisplayHomeAsUpEnabled(true); }
-        model = new ViewModelProvider(this).get(RouteLibraryViewModel.class); binding.p08RouteList.setAdapter(rows);
+        model = new ViewModelProvider(this).get(RouteLibraryViewModel.class);follow=RouteFollowController.get(this); binding.p08RouteList.setAdapter(rows);
         binding.p08RouteList.setOnItemClickListener((parent, view, position, id) -> open(rows.getItem(position), 0));
         binding.p08LibraryImport.setOnClickListener(v -> { if (opening) return; opening = true; startActivity(new Intent(this, RouteImportActivity.class).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP)); });
         model.state().observe(this, this::render);

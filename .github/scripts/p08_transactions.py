@@ -30,7 +30,7 @@ def run():
     time.sleep(2)
    else:raise TimeoutError('Emulator boot timed out')
    device('install','-r','-t','-g',str(app),timeout=120);device('install','-r','-t','-g',str(tests),timeout=120)
-   component='com.fox.runner.debug.test/de.dennisguse.opentracks.p0.routes.P08RouteTransactionRunner';registered=device('shell','pm','list','instrumentation').stdout;(report/'instrumentation.txt').write_text(registered)
+   component='com.fox.runner.debug.test/'+os.environ.get('P08_TRANSACTION_RUNNER','de.dennisguse.opentracks.p0.routes.P08RouteTransactionRunner');registered=device('shell','pm','list','instrumentation').stdout;(report/'instrumentation.txt').write_text(registered)
    if component not in registered:raise ValueError('Dedicated transaction runner not registered')
    source=os.environ['GITHUB_SHA'];cases={}
    for name,checkpoint in CASES.items():
@@ -60,6 +60,9 @@ def run():
     if proof['producerPid']!=ready['producerPid'] or proof['oldRouteSha256']!=ready['oldRouteSha256']:raise ValueError('Verifier does not correspond to killed producer')
     proof['forceStopped']=True;proof['producerOutcome']='INTENTIONALLY_INTERRUPTED_NOT_A_PASSED_JUNIT_TEST';cases[name]=proof
     device('shell','am','force-stop','com.fox.runner.debug');print('Recovered actual terminated transaction: '+name,flush=True)
+   if os.environ.get('P08_FOLLOW_PROBE')=='true':
+    from p08_follow_restart import execute
+    execute(device,adb,serial,component,source,report)
    timezone=device('shell','getprop','persist.sys.timezone').stdout.strip()
    if timezone!='Asia/Singapore':raise ValueError('Wrong device timezone')
    result={'passed':True,'source':source,'api':35,'timezone':timezone,'cases':cases,'scope':'Eight externally force-stopped transactions in real private persistent route files. Separate from JUnit counts; no workout database cross-process claim.'}

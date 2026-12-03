@@ -56,10 +56,12 @@ def gate():
    if plan['phase'] in 'DEF':
     shutil.copy2('src/androidTest/java/de/dennisguse/opentracks/p0/routes/P08RouteLibraryUiTest.java',subset/'P08RouteLibraryUiTest.java')
     shutil.copy2('src/androidTest/java/de/dennisguse/opentracks/p0/P071NavigationTest.java',subset/'P071NavigationTest.java')
+   if plan['phase'] in 'EF':
+    for name in ('P08RouteMapUiTest','P08RouteFollowUiTest'):shutil.copy2('src/androidTest/java/de/dennisguse/opentracks/p0/routes/'+name+'.java',subset/(name+'.java'))
    result['androidFocused']=inspect(Path('build/outputs/androidTest-results'),subset,False)
   assert result['helpers']['passed'] and result['helpers']['source']==plan['commit'] and result['helpers']['tests']>=165 and not result['helpers']['skipped']
-  assert result['jvm']['passed'] and result['jvm']['tests']>=(210 if plan['phase']=='A' else 265) and not result['jvm']['skipped']
-  assert result['androidFocused']['passed'] and result['androidFocused']['tests']==({'A':8,'B':14,'C':24}.get(plan['phase'],56)) and not result['androidFocused']['skipped']
+  assert result['jvm']['passed'] and result['jvm']['tests']>=(210 if plan['phase']=='A' else 308 if plan['phase'] in 'EF' else 265) and not result['jvm']['skipped']
+  assert result['androidFocused']['passed'] and result['androidFocused']['tests']==({'A':8,'B':14,'C':24,'D':56,'E':73}.get(plan['phase'],73)) and not result['androidFocused']['skipped']
   import xml.etree.ElementTree as ET
   parser=[]
   for file in Path('build/test-results/testReproducibleDebugUnitTest').glob('TEST-*.xml'):
@@ -101,6 +103,19 @@ def gate():
    for file in Path('build/outputs/androidTest-results').rglob('TEST-*.xml'):cases.extend(c.get('name') for c in ET.parse(file).getroot().iter('testcase') if c.get('classname')=='de.dennisguse.opentracks.p0.P071NavigationTest')
    expected=set(re.findall(r'@Test\s+public void (\w+)\(',Path('src/androidTest/java/de/dennisguse/opentracks/p0/P071NavigationTest.java').read_text()))
    assert len(cases)==18 and set(cases)==expected;result['retainedP071NavigationMethods']=cases
+  if plan['phase'] in 'EF':
+   from p08_follow_restart import validate
+   follow=json.loads(Path('build/reports/p08-transactions/follow-result.json').read_text());validate(follow,plan['commit'])
+   assert follow['forceStopped'] and follow['noClearOrReinstallBetweenProcesses'] and follow['producerOutcome']=='INTENTIONALLY_INTERRUPTED_NOT_A_PASSED_JUNIT_TEST';result['actualFollowProcessDeath']=follow
+   for folder,kinds,count in [('p08-map',('map',),8),('p08-follow',('follow-home','follow-detail'),16)]:
+    folders=list(Path('build/outputs').glob('**/'+folder));assert len(folders)==1
+    shots=json.loads((folders[0]/'screenshots.json').read_text());assert shots['source']==plan['commit'] and shots['api']==35 and shots['visualReview']=='PENDING_ACTUAL_REVIEW'
+    rows=shots['captures'];assert len(rows)==count
+    expected={('p08-'+kind+'-'+theme+('-dark' if mode==2 else '-light')+'.png',theme,mode) for kind in kinds for theme in ('precision','quiet','explorer','neon') for mode in (1,2)}
+    assert {(row['file'],row['theme'],row['mode']) for row in rows}==expected
+    for row in rows:
+     image=folders[0].parent/'p0-ui'/row['file'];assert row['native'] and image.is_file() and image.read_bytes().startswith(b'\x89PNG\r\n\x1a\n') and hashlib.sha256(image.read_bytes()).hexdigest()==row['sha256']
+    result['native'+('Map' if folder=='p08-map' else 'Follow')+'Screenshots']=shots
   result['scope']='Independent GPX/private route repository and phase-specific SAF/library/detail UI with P071 navigation18: complete JVM/Python and focused actual API35; complete legacy API/UI/signed upgrade/publication still required in phaseF'
   result['passed']=True
  except Exception as error:result['error']=repr(error)

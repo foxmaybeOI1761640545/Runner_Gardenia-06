@@ -64,6 +64,8 @@ public final class OfflineMapView extends FrameLayout {
                 map.getModel().frameBufferModel.getOverdrawFactor(),renderedTiles.get());
     }
     private final List<Layer> overlays=new ArrayList<>();
+    private de.dennisguse.opentracks.p0.routes.follow.RouteMapGeometry planned;
+    private PlannedRouteLayer plannedLayer;
     private List<RouteGeometry.Point> route=List.of();
     private Position position;
     private int segmentCount;
@@ -97,13 +99,27 @@ public final class OfflineMapView extends FrameLayout {
             @Override public synchronized void put(org.mapsforge.map.layer.queue.Job job,org.mapsforge.core.graphics.TileBitmap bitmap){super.put(job,bitmap);renderedTiles.incrementAndGet();}
         };
         tileCache=cache;
-        if(file==null){map.setCenter(new LatLong(0,0));map.setZoomLevel((byte)15);drawOverlays();return;}
+        if(file==null){map.setCenter(new LatLong(0,0));map.setZoomLevel((byte)15);drawPlanned();drawOverlays();return;}
         renderer=new DiagnosticRenderer(cache,file,map.getModel().mapViewPosition);
         renderer.setXmlRenderTheme(MapsforgeThemes.DEFAULT);map.getLayerManager().getLayers().add(renderer);
         map.setCenter(file.startPosition());map.setZoomLevel(file.startZoomLevel());
-        drawOverlays();
+        drawPlanned();drawOverlays();
     }
     public void bind(List<RouteGeometry.Point> points,Position current){route=List.copyOf(points);position=current;drawOverlays();}
+    public void bindPlanned(de.dennisguse.opentracks.p0.routes.follow.RouteMapGeometry geometry){if(planned==geometry)return;planned=geometry;drawPlanned();}
+    private void drawPlanned(){
+        if(map==null)return;var layers=map.getLayerManager().getLayers();synchronized(layers){
+            if(plannedLayer!=null)layers.remove(plannedLayer,false);plannedLayer=null;
+            if(planned!=null){plannedLayer=new PlannedRouteLayer(planned,getResources().getDisplayMetrics().density);layers.add(renderer==null?0:1,plannedLayer,false);}
+        }map.getLayerManager().redrawLayers();
+    }
+    public int plannedSegmentCount(){return planned==null?0:planned.drawableSegments();}
+    public int plannedPointCount(){return planned==null?0:planned.pointCount();}
+    public void fitPlanned(){
+        if(map==null||planned==null||planned.pointCount()==0)return;java.util.ArrayList<RouteGeometry.Point> points=new java.util.ArrayList<>();
+        for(var segment:planned.segments()){boolean first=true;for(var point:segment){points.add(new RouteGeometry.Point(point.latitude(),point.longitude(),first));first=false;}}
+        var v=MapViewport.fit(points,getWidth(),getHeight(),map.getModel().displayModel.getTileSize());map.setCenter(new LatLong(v.latitude(),v.longitude()));map.setZoomLevel(v.zoom());
+    }
     private void drawOverlays(){
         if(map==null)return;var layers=map.getLayerManager().getLayers();
         // LayerManager draws under this same monitor. Publish one complete overlay
@@ -139,5 +155,5 @@ public final class OfflineMapView extends FrameLayout {
     public int segmentCount(){return segmentCount;}
     public int renderedTileCount(){return renderedTiles.get();}
     public MapView mapView(){return map;}
-    public void clear(){touching=false;if(map!=null){map.destroyAll();if(renderer==null&&tileCache!=null)tileCache.destroy();removeView(map);map=null;}overlays.clear();renderer=null;tileCache=null;segmentCount=0;}
+    public void clear(){touching=false;if(map!=null){map.destroyAll();if(renderer==null&&tileCache!=null)tileCache.destroy();removeView(map);map=null;}overlays.clear();plannedLayer=null;renderer=null;tileCache=null;segmentCount=0;}
 }
