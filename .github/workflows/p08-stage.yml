@@ -57,7 +57,9 @@ jobs:
         run: |
           set -o pipefail
           mkdir -p work/p08-logs
-          ./gradlew --no-daemon --no-configuration-cache --stacktrace clean assembleReproducibleDebug lintReproducibleDebug testReproducibleDebugUnitTest compileReproducibleDebugAndroidTestJavaWithJavac processReproducibleReleaseManifest 2>&1 | tee work/p08-logs/build.log
+          ./gradlew --no-daemon --no-configuration-cache --stacktrace clean assembleReproducibleDebug lintReproducibleDebug testReproducibleDebugUnitTest compileReproducibleDebugAndroidTestJavaWithJavac assembleReproducibleRelease lintReproducibleRelease 2>&1 | tee work/p08-logs/build.log
+      - name: Verify actual unsigned Release identity and strict offline manifest
+        run: python3 .github/scripts/p08_apk_check.py
       - name: Execute every original and new Python helper regression
         run: |
           set -o pipefail

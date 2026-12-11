@@ -104,6 +104,7 @@ def gate():
    expected=set(re.findall(r'@Test\s+public void (\w+)\(',Path('src/androidTest/java/de/dennisguse/opentracks/p0/P071NavigationTest.java').read_text()))
    assert len(cases)==18 and set(cases)==expected;result['retainedP071NavigationMethods']=cases
   if plan['phase'] in 'EF':
+   release=json.loads(Path('build/reports/p08-unsigned-release/result.json').read_text());assert release['passed'] and release['source']==plan['commit'] and release['signed'] is False and release['publishable'] is False and release['applicationId']=='com.fox.runner' and release['versionName']==plan['versionName'] and release['versionCode']==plan['versionCode'];result['unsignedRelease']=release
    from p08_real_evidence import collect as real_evidence
    result['nativeOriginalMapScreenshots']=real_evidence(plan['commit'])
    fixture=json.loads(Path('build/reports/p08-fixture/download.json').read_text());assert fixture['source']==plan['commit'] and fixture['mapBytes']==105834033 and fixture['mapSha256']=='5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e' and fixture['allPinnedFilesVerified'];result['persistentMapFixture']=fixture
