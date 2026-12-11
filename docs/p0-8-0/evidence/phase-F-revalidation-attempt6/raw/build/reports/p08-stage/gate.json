@@ -1,0 +1,260 @@
+{
+  "passed": false,
+  "plan": {
+    "predecessor": {
+      "phase": "E",
+      "source": "874d5c2c0225671069ec06903cd7e148d6b23e5a",
+      "runId": 48739436997,
+      "artifactId": 16499820314,
+      "artifactSha256": "75e220c3c1164a764ca0e02693928f7d50f85a5a37b0c1e99ffda3615dc89f89",
+      "historicalRawGateRerun": true
+    },
+    "commit": "6d6a9752eeba4fd3e793577fe277b56d1009a9b2",
+    "stage": 4,
+    "phase": "F",
+    "milestone": "P0.8.0 independent GPX routes and foreground route following",
+    "baselineProductSource": "857c744321825a2656d77f45d57c6e43b4334962",
+    "baselineDeliveryHead": "f2d57b7440dca0350813313ad9e7ef4a12e55fa6",
+    "fullRegression": true,
+    "signed": false,
+    "publishing": false,
+    "branch": "feature/p0-8-0-gpx-route-follow",
+    "runId": "48827265840",
+    "versionName": "v0.1.0-p0.8.0",
+    "versionCode": 6782
+  },
+  "helpers": {
+    "source": "6d6a9752eeba4fd3e793577fe277b56d1009a9b2",
+    "runId": "48827265840",
+    "tests": 225,
+    "executed": 225,
+    "passed": true,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "jvm": {
+    "tests": 308,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "total": 308,
+    "executed": 308,
+    "missingClasses": [],
+    "missingRequiredTests": [],
+    "suites": [
+      {
+        "name": "de.dennisguse.opentracks.TimezoneEnvironmentUnitTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.chart.HeartRatePlotTest",
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.ForegroundModeTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.GpsMotionFilterTest",
+        "tests": 25,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.GpsReadinessTest",
+        "tests": 20,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.HeartRateSummaryTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.MapRenderBudgetTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.MapViewportTest",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.MotionFormatTest",
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.OfflineMapFixtureTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.P0PermissionPolicyTest",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.RealMapFileTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.RecordingSessionTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.app.DashboardMetricLayoutTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.app.RouteGeometryTest",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.export.HeartRateTimeMatcherTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.routes.GpxRouteImporterTest",
+        "tests": 43,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.routes.RouteCodecTest",
+        "tests": 21,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.routes.RouteRepositoryTest",
+        "tests": 34,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.routes.follow.RouteMapGeometryTest",
+        "tests": 14,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.routes.follow.RouteMatcherTest",
+        "tests": 29,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.sensors.driver.BleConnectionSessionTest",
+        "tests": 23,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.sensors.driver.BleScanSessionTest",
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.sensors.driver.HeartRateMeasurementTest",
+        "tests": 17,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.ui.GardeniaThemeFamilyTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    ],
+    "failureDetails": [],
+    "passed": true
+  },
+  "androidFocused": {
+    "tests": 18,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0,
+    "total": 18,
+    "executed": 18,
+    "missingClasses": [
+      "de.dennisguse.opentracks.p0.routes.P08CaptureEnvironmentTest",
+      "de.dennisguse.opentracks.p0.routes.P08GpxParserPlatformTest",
+      "de.dennisguse.opentracks.p0.routes.P08RealMapUiTest",
+      "de.dennisguse.opentracks.p0.routes.P08RouteFollowUiTest",
+      "de.dennisguse.opentracks.p0.routes.P08RouteImportUiTest",
+      "de.dennisguse.opentracks.p0.routes.P08RouteLibraryUiTest",
+      "de.dennisguse.opentracks.p0.routes.P08RouteMapUiTest",
+      "de.dennisguse.opentracks.p0.routes.P08RouteRepositoryPlatformTest",
+      "de.dennisguse.opentracks.p0.routes.follow.P08RouteMatcherPlatformTest"
+    ],
+    "missingRequiredTests": [],
+    "suites": [
+      {
+        "name": "P08 subset of unchanged full raw XML",
+        "tests": 18,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      }
+    ],
+    "failureDetails": [
+      "de.dennisguse.opentracks.p0.P071NavigationTest.T16_recordingContinuesAcrossTabsAndRootBack\n\nandroidx.test.espresso.PerformException: Error performing 'single click' on view 'view.getId() is <2131296984/com.fox.runner.debug:id/p0_pause>'.\n\tat androidx.test.espresso.PerformException$Builder.build(PerformException.java:86)\n\tat androidx.test.espresso.base.PerformExceptionHandler.handleSafely(PerformExceptionHandler.java:56)\n\tat androidx.test.espresso.base.PerformExceptionHandler.handleSafely(PerformExceptionHandler.java:31)\n\tat androidx.test.espresso.base.DefaultFailureHandler$TypedFailureHandler.handle(DefaultFailureHandler.java:158)\n\tat androidx.test.espresso.base.DefaultFailureHandler.handle(DefaultFailureHandler.java:120)\n\tat androidx.test.espresso.ViewInteraction.waitForAndHandleInteractionResults(ViewInteraction.java:385)\n\tat androidx.test.espresso.ViewInteraction.desugaredPerform(ViewInteraction.java:212)\n\tat androidx.test.espresso.ViewInteraction.perform(ViewInteraction.java:140)\n\tat de.dennisguse.opentracks.p0.P071NavigationTest.T16_recordingContinuesAcrossTabsAndRootBack(P071NavigationTest.java:184)\n\t... 8 trimmed\nCaused by: java.lang.RuntimeException: Action will not be performed because the target view does not match one or more of the following constraints:\n(view has effective visibility <VISIBLE> and view.getGlobalVisibleRect() covers at least <90> percent of the view's area)\nTarget view: \"MaterialButton{id=2131296984, res-name=p0_pause, visibility=VISIBLE, width=1432, height=147, has-focus=false, has-focusable=true, has-window-focus=true, is-clickable=true, is-enabled=true, is-focused=false, is-focusable=true, is-layout-requested=false, is-selected=false, layout-params=android.widget.LinearLayout$LayoutParams@YYYYYY, tag=null, root-is-layout-requested=false, has-input-connection=false, x=5.0, y=11.0, text=Pause, input-type=0, ime-target=false, has-links=false, is-checked=false}\"\n\tat androidx.test.espresso.ViewInteraction.doPerform(ViewInteraction.java:287)\n\tat androidx.test.espresso.ViewInteraction.-$$Nest$mdoPerform(Unknown Source:0)\n\tat androidx.test.espresso.ViewInteraction$1.call(ViewInteraction.java:193)\n\tat androidx.test.espresso.ViewInteraction$1.call(ViewInteraction.java:182)\n\tat java.util.concurrent.FutureTask.run(FutureTask.java:264)\n\tat android.os.Handler.handleCallback(Handler.java:959)\n\tat android.os.Handler.dispatchMessage(Handler.java:100)\n\tat android.os.Looper.loopOnce(Looper.java:232)\n\tat android.os.Looper.loop(Looper.java:317)\n\tat android.app.ActivityThread.main(ActivityThread.java:8705)\n\tat java.lang.reflect.Method.invoke(Native Method)\n\tat com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:580)\n\tat com.android.internal.os.ZygoteInit.main(ZygoteInit.java:886)\n"
+    ],
+    "passed": false,
+    "scope": "Derived subset of the same full raw XML; not another execution or additive coverage"
+  },
+  "error": "AssertionError()"
+}

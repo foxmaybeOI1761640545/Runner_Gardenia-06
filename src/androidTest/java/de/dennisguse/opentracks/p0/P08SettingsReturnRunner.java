@@ -1,6 +1,8 @@
 package de.dennisguse.opentracks.p0;
 
 import android.app.Activity;
+import android.app.UiAutomation;
+import android.provider.Settings;
 import android.os.Bundle;
 import android.os.SystemClock;
 import android.content.res.Configuration;
@@ -22,10 +24,12 @@ import org.junit.runner.notification.RunListener;
 /** Test-only native return synchronization and per-case navigation display isolation. */
 public class P08SettingsReturnRunner extends TestRunner {
     private static volatile boolean settingsReturnTest;
+    private static volatile String navigationMethod;
     public static class SettingsReturnListener extends RunListener {
         private String rotation,accelerometer;
         @Override public void testStarted(Description description)throws Exception{
             settingsReturnTest=(description.getClassName().equals("de.dennisguse.opentracks.p0.P05SettingsHubTest")&&description.getMethodName().equals("sixCategoriesRestoreAndReturnToHubWithRealDeviceAndHistoryDestinations")) || description.getClassName().equals("de.dennisguse.opentracks.p0.P08SettingsReturnLifecycleTest");
+            navigationMethod=description.getClassName().equals("de.dennisguse.opentracks.p0.P071NavigationTest")?description.getMethodName():null;
             if(description.getClassName().equals("de.dennisguse.opentracks.p0.P071NavigationTest")){
                 rotation=SystemThemeTestUtils.shell("settings get system user_rotation");
                 accelerometer=SystemThemeTestUtils.shell("settings get system accelerometer_rotation");
@@ -50,10 +54,22 @@ public class P08SettingsReturnRunner extends TestRunner {
                     restore("user_rotation",rotation);restore("accelerometer_rotation",accelerometer);
                     rotation=null;accelerometer=null;
                 }
-            }finally{settingsReturnTest=false;}
+            }finally{settingsReturnTest=false;navigationMethod=null;}
         }
         private void restore(String key,String value)throws Exception{SystemThemeTestUtils.shell("settings "+(value.equals("null")?"delete system "+key:"put system "+key+" "+value));}
     }
+    private void traceRotation(String when,Activity activity){
+        if(!"T16_recordingContinuesAcrossTabsAndRootBack".equals(navigationMethod))return;
+        var context=getTargetContext();var resolver=context.getContentResolver();
+        System.out.println("P08 T16 ROTATION "+when+" user="+Settings.System.getInt(resolver,"user_rotation",-1)+" auto="+Settings.System.getInt(resolver,"accelerometer_rotation",-1)+" display="+context.getSystemService(WindowManager.class).getDefaultDisplay().getRotation()+" context="+context.getResources().getConfiguration().orientation+(activity==null?"":" activity="+activity.getClass().getSimpleName()+" requested="+activity.getRequestedOrientation()+" actual="+activity.getResources().getConfiguration().orientation));
+    }
+    @Override public UiAutomation getUiAutomation(int flags){
+        traceRotation("automation-before flags="+flags,null);
+        UiAutomation result=super.getUiAutomation(flags);
+        traceRotation("automation-after flags="+flags,null);return result;
+    }
+    @Override public void callActivityOnCreate(Activity activity,Bundle state){super.callActivityOnCreate(activity,state);traceRotation("created",activity);}
+    @Override public void callActivityOnResume(Activity activity){super.callActivityOnResume(activity);traceRotation("resumed",activity);}
     @Override public void onCreate(Bundle arguments){
         String listeners=arguments.getString("listener","");
         arguments.putString("listener",(listeners.isEmpty()?"":listeners+",")+SettingsReturnListener.class.getName());
