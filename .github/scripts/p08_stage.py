@@ -58,10 +58,11 @@ def gate():
     shutil.copy2('src/androidTest/java/de/dennisguse/opentracks/p0/P071NavigationTest.java',subset/'P071NavigationTest.java')
    if plan['phase'] in 'EF':
     for name in ('P08RouteMapUiTest','P08RouteFollowUiTest','P08RealMapUiTest'):shutil.copy2('src/androidTest/java/de/dennisguse/opentracks/p0/routes/'+name+'.java',subset/(name+'.java'))
+   if plan['phase'] in 'EF':shutil.copy2('src/androidTest/java/de/dennisguse/opentracks/p0/routes/follow/P08RouteMatcherPlatformTest.java',subset/'P08RouteMatcherPlatformTest.java')
    result['androidFocused']=inspect(Path('build/outputs/androidTest-results'),subset,False)
   assert result['helpers']['passed'] and result['helpers']['source']==plan['commit'] and result['helpers']['tests']>=165 and not result['helpers']['skipped']
   assert result['jvm']['passed'] and result['jvm']['tests']>=(210 if plan['phase']=='A' else 308 if plan['phase'] in 'EF' else 265) and not result['jvm']['skipped']
-  assert result['androidFocused']['passed'] and result['androidFocused']['tests']==({'A':8,'B':14,'C':24,'D':56,'E':86}.get(plan['phase'],86)) and not result['androidFocused']['skipped']
+  assert result['androidFocused']['passed'] and result['androidFocused']['tests']==({'A':8,'B':14,'C':24,'D':56,'E':115}.get(plan['phase'],115)) and not result['androidFocused']['skipped']
   import xml.etree.ElementTree as ET
   parser=[]
   for file in Path('build/test-results/testReproducibleDebugUnitTest').glob('TEST-*.xml'):
@@ -104,6 +105,7 @@ def gate():
    expected=set(re.findall(r'@Test\s+public void (\w+)\(',Path('src/androidTest/java/de/dennisguse/opentracks/p0/P071NavigationTest.java').read_text()))
    assert len(cases)==18 and set(cases)==expected;result['retainedP071NavigationMethods']=cases
   if plan['phase'] in 'EF':
+   jvm=Path('src/test/java/de/dennisguse/opentracks/p0/routes/follow/RouteMatcherTest.java').read_text();native=Path('src/androidTest/java/de/dennisguse/opentracks/p0/routes/follow/P08RouteMatcherPlatformTest.java').read_text();assert native[native.index('    private static final long BASE'):]==jvm[jvm.index('    private static final long BASE'):];result['nativeMatcherAssertionsEqualJvm']=True
    release=json.loads(Path('build/reports/p08-unsigned-release/result.json').read_text());assert release['passed'] and release['source']==plan['commit'] and release['signed'] is False and release['publishable'] is False and release['applicationId']=='com.fox.runner' and release['versionName']==plan['versionName'] and release['versionCode']==plan['versionCode'];result['unsignedRelease']=release
    from p08_real_evidence import collect as real_evidence
    result['nativeOriginalMapScreenshots']=real_evidence(plan['commit'])
