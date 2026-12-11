@@ -32,7 +32,7 @@ E的117项是完整原生回归的派生子集，不累计。导航T01～T18、G
 
 唯一清单来自原gate.delivery.screenshots。633文件逐路径/摘要验证，627种不同像素。78张分类联系表全部实际打开，由Codex查看PNG像素；另打开6张原图。6个重复内容共用像素检查，但每个文件路径独立登记。不是只统计文件、自动颜色检测或声称真人/硬件通过。
 
-[逐项审查](evidence/phase-F/review/index.json)包括633行file/sha256/reviewed/contactSheet、78组发现、6张原图复查和非阻断观察；[审批清单](../../../.github/p08/visual-approval.json)与原633行集合完全一致。联系表头review pending是生成辅助图时的状态，最终结果以带时间index为准；原PNG未修改。
+[逐项审查](evidence/phase-F/review/index.json)包括633行file/sha256/reviewed/contactSheet、78组发现、6张原图复查和非阻断观察；[审批清单](../../.github/p08/visual-approval.json)与原633行集合完全一致。联系表头review pending是生成辅助图时的状态，最终结果以带时间index为准；原PNG未修改。
 
 | 分组 | 像素审查结果 |
 |---|---|

@@ -1,6 +1,6 @@
 # P0.8.0 阶段 F 发布门禁状态（2026-12-11）
 
-**F_AUTOMATION_AND_SOURCE_VISUAL_ACCEPTED / FIXED_SIGNING_PENDING**。产品尚未交付。旧版此文件原文保存在 [13-status-before-final-review.md](evidence/phase-F/13-status-before-final-review.md)，10、12号原始阻断报告保持原样。
+**F_REVALIDATION_REQUIRED_AFTER_SIGNED_OBSERVER_FIX**。产品尚未交付。旧版此文件原文保存在 [13-status-before-final-review.md](evidence/phase-F/13-status-before-final-review.md)，10、12号原始阻断报告保持原样。
 
 | 门禁 | 当前事实 |
 |---|---|
@@ -19,3 +19,7 @@
 实际产品源码为44f6b9d，不是后续审批或报告提交；src/main树为 `6440869fc6790135b6218a92e323c2bbb3798ae5`。版本v0.1.0-p0.8.0 /6782，Application ID com.fox.runner。原Environment android-release及固定证书要求不变。只有签名、真实无损覆盖升级、124张签名像素审查和独立匿名公开验证全部成功后才能宣称交付。
 
 完整收据和逐图登记见 [17号F验收报告](17-phase-F-evidence-and-visual-acceptance.md)。原分支和PR #7 Open/Draft保持，不合并。真实GNSS、BLE射频、OEM后台/返回手势及真实微信接收保持NEEDS_DEVICE_VALIDATION。
+
+## 签名运行后的当前门禁更新
+
+48784798984已实际固定签名并完成两轮升级取证，原图和原始数据保留收据通过，但两次整体原生验收分别失败于GPX临时文件观察竞态和ElementTree叶节点真值错误。已进行最小观察器修复，src/main未改。旧44f6b9d接受记录保留，当前visual-approval撤回，必须对新源码重新执行完整F并重审新Artifact/截图后再签名。25项P08签名场景、124图审批、发布均未完成；见19号报告。上表是首次签名前的历史门禁事实，不能当作修复后源码已通过。

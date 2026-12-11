@@ -30,6 +30,17 @@ def digest(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
+def wait(predicate, message, seconds=30):
+    until = time.monotonic() + seconds
+    while time.monotonic() < until:
+        value = predicate()
+        # Existing leaf nodes have false ElementTree truthiness; absence is None.
+        if isinstance(value, ET.Element) or value:
+            return value
+        time.sleep(.25)
+    raise ValueError('Signed P08 native acceptance timed out: ' + message)
+
+
 def capture(device, dump, screenshot, tap, start, output):
     info = json.loads(Path('dist/build-info.json').read_text()); rows = []
     base = '/data/user/0/' + PACKAGE
@@ -52,15 +63,6 @@ def capture(device, dump, screenshot, tap, start, output):
     def click(node):
         left, top, right, bottom = bounds(node)
         device('shell', 'input', 'tap', str((left + right) // 2), str((top + bottom) // 2)); time.sleep(.25)
-
-    def wait(predicate, message, seconds=30):
-        until = time.monotonic() + seconds
-        while time.monotonic() < until:
-            value = predicate()
-            if value:
-                return value
-            time.sleep(.25)
-        raise ValueError('Signed P08 native acceptance timed out: ' + message)
 
     def page(activity, identity):
         def ready():
