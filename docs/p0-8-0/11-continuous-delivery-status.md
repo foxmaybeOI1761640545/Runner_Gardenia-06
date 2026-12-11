@@ -1,12 +1,18 @@
-# P0.7.1 → P0.8.0 连续任务交付状态（2026-12-11）
+# P0.7.1 → P0.8.0 连续任务交付状态（2026-12-11，恢复进行中）
 
-## 本轮恢复核查：仍阻断，尚未进入 F
+## 当前结论：原地图已恢复并持久化，阶段 E 最终候选实际验收中，尚未进入 F
 
-2026-12-11 重新从 GitHub 核查：原 P08 HEAD `9bbd0d0773444a7cf526a3a42f980c4283647fdb`、PR #7 Open/Draft 与正确 base 均未变；P071 产品/交付身份、42 个保护 ref、13 个历史 Release/121 资产均保持。两个本次上传的 manifest/署名附件已原样读取并记录摘要，但 105834033 bytes 的地图附件被执行器以 `file exceeds the executor transfer limit of 32 MiB` 拒绝传入工作区，不能计算其实际 SHA-256。附件中的预期摘要不是本轮文件校验通过证据。
+四个本次原始二进制附件已逐片校验、按原工具依序重组，系统 sha256sum 独立确认 **105834033 bytes / 5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e**。原 manifest 和 attribution 字节保留。原地图恢复的门禁已解除，不能再将此前32MiB附件限制描述为当前状态。之前资源缺失/过期的失败记录保留在10、12、13号历史报告。
 
-因此遵守“任何测试前先验证真实原文件”的用户要求，本轮不执行产品测试、Android 编译/截图/签名/覆盖升级或发布。原 E 候选代码保留；初查发现静态页尚缺当前位置重新居中入口，现有新增地图测试使用合成文件，真实地图及必要状态截图覆盖尚须补齐。详见 [本轮恢复与阻断报告](12-phase-E-recovery-blocked.md)、[阶段 F 门禁状态](13-phase-F-gate-status.md) 和 [原始恢复证据](evidence/recovery-2026-12-11/)。没有重开发 A–D/P071、没有弱化旧测试，也没有改写原 10 号失败报告。
+长期测试资源为独立[Mapsforge 测试数据 Pre-release](https://github.com/foxmaybeOI1761640545/Runner_Gardenia-06/releases/tag/test-data-mapsforge-5412067262da)，非 Latest、没有 Android 版本号、不是产品P08发布。原始地图/manifest/署名/ODbL/说明/摘要六项资产已从公开API匿名下载并逐项核验，Actions也已实际取得。固定版本、URL、长度和摘要写入 .github/p08/map-fixture.json；每次下载与测试结束后重验，不依赖短期Artifact或缓存，不入普通Git或产品APK。详见[原始地图恢复](14-original-map-restored.md)、[持久化资源报告](15-persistent-map-fixture.md)。
 
-用户说明无法提供下载地址/工作区路径后，已进一步实际下载两份大型历史备份并检查嵌套 APK/ZIP，均无原地图，Actions 缓存为空。还准备了保持原字节的 [4片附件传输工具](tools/map-transfer.py)，每片30MiB以下，重组时仍严格比对原始完整摘要；未以假文件测试或宣称已经恢复。原文件实际大小/摘要核验与持久化资源流程成功后继续 E，E 全部通过即自动进入 F，不再要求阶段确认。当前不是 P08 成功交付。
+最新E候选源码 **8349a648c862498465e20705d3d18913a38d17a4**；[运行48727625096](https://github.com/foxmaybeOI1761640545/Runner_Gardenia-06/actions/runs/48727625096) 当前执行115项API35专项。该工作流的Debug/无签名优化Release构建、Debug/Release Lint、实际Release包名/版本/严格离线组件检查已完成；完整原始结果与本轮114张PNG仍须下载、核对并实际审查，不能提前标为阶段E通过。
+
+已经恢复共享现有GPS预览的静态地图重新居中、过期/覆盖范围外状态，以及真实原地图读取/渲染、缩放拖动、断段/起终点/途经点、日期变更线/投影边界、八配色、偏离/歧义/三点重确认场景。共享控制器仍只bindService flags0、不新增GPS owner或服务，不改TrackRecordingService/BLE/数据库schema43。发现并修复了独立Release Manifest漏列四个私有路线页面的实际发布缺陷。无签名检查模式不选用签名配置、拒绝签名输入且产物不可发布；默认正式构建仍要求原固定密钥。
+
+原始结果已核验的前一轮8fce052运行48724067539：JVM308/308、Python199/199、API35 Tests86/Executed86/Passed86、Failures0/Errors0/Skipped0；8项事务终止及FOLLOWING新进程恢复PAUSED通过，114张原生PNG已生成。但Gradle clean删除地图下载收据使总门禁失败，一般场景还发现继承明暗模式导致元数据不准，因此**没有接受该轮E**，没有将原生成功转写成总门禁成功。后续修正clean顺序与配色元数据，并将既有29项匹配边界断言在API35复跑；这些与JVM场景重叠，不累计为新增功能覆盖。原始XML、日志、ZIP和失败解释见 evidence/stage-E-attempt5～8；尚未执行/取消的运行不计通过。
+
+没有 P08 固定签名APK、覆盖升级、产品Tag或产品Release。阶段E全部原始结果/独立像素审查通过并提交验收收据后，自动进入F，继续全部旧业务API35回归、权限/持久化/GPX1.1、固定签名P071→P08覆盖升级及独立公开下载验证，不再要求阶段确认。
 
 ## 已交付的 P0.7.1
 
@@ -18,12 +24,14 @@
 
 覆盖升级由正式 P070 APK安装-r至P071，无卸载/清数据，schema43、旧GPS点/原始心率、主题/GPS偏好、设备配置和105834033字节地图摘要保留。合成运动39个GPS点/2段，正式记录不因一级页面切换而中断。真实 GNSS/BLE硬件、OEM返回手势/后台行为仍为 NEEDS_DEVICE_VALIDATION，没有以模拟器代替真机。
 
-## P0.8.0 已推进到阶段 E，当前受阻
+## P0.8.0 A～D 与开发身份
 
-独立分支 `feature/p0-8-0-gpx-route-follow` 从上述 P071 最终交付 HEAD 创建；[Draft PR #7](https://github.com/foxmaybeOI1761640545/Runner_Gardenia-06/pull/7)。预留 `v0.1.0-p0.8.0 /6782`，未发布。A解析、B独立RouteRepository、C SAF多路线预览导入、D路线库/详情/别名/删除均完成对应源码绑定测试、实际截图审查（适用阶段）和独立报告推送。D已验收产品源码 `dae9de23dfbeaf4e324c4222b70182668830eb2c`；D交付 HEAD `71791e6165b76ffcf532b34d43404d3c2e4555c9`。
+继续原分支 feature/p0-8-0-gpx-route-follow；[PR #7](https://github.com/foxmaybeOI1761640545/Runner_Gardenia-06/pull/7)仍Open/Draft，base为fix/p0-7-1-navigation-backstack，未合并、没有新增Review。原恢复报告c3b441c43d654768cb4f856b7c1be1aabc6aac3a及全部后续提交均保留，没有reset/rebase/强推或重建分支。
 
-E新增静态离线地图和前台 GPS 跟随/进度/偏离候选源码 `274b3b4cedf9955a7c8e5c1892f406fa2e6a53b9`。本地纯 Java141/Python188通过，但首次 Actions 47131625836 在编译前因旧真实地图 Artifact 已不可用而失败。当前没有阶段 E Android通过证据/实际新截图审查，没有阶段 F或P08签名、覆盖升级、Tag、APK、Release。必须取回相同SHA-256原始地图后继续，见[具体阻断报告](10-phase-E-blocked.md)。这份状态报告不是P08完成报告。
+A解析、B独立RouteRepository、C SAF多路线预览导入、D路线库/详情/别名/删除保持已有实现和验收；D产品源码dae9de23dfbeaf4e324c4222b70182668830eb2c、交付HEAD71791e6165b76ffcf532b34d43404d3c2e4555c9。当前完整JVM/原生专项同时回归这些场景，未重新设计数据结构或削弱原测试。预留v0.1.0-p0.8.0 /6782，经远程分支/Tag/Release台账重新核查尚无其他版本占用；签名前仍须再核查。
 
-## 保留与后续边界
+## 历史保护与后续边界
 
-P071成功交付和全部13个既有Release/121资产均保留；没有修改 main、移动Tag、强推、改写历史、合并PR5或把两个版本合成一个APK。没有BRouter、.rd5、道路寻路、重新规划、语音/转向或后台导航；这些仍是后续独立工作。完成本轮仍需解除地图夹具阻断，执行 E 实际验收与F全量回归、三种尺寸/主题/字体的像素审查、真实持久化数据隔离、固定签名P071→P08覆盖升级及不可变APK独立Pre-release公开下载验证。
+13个历史产品Release/121资产与42个保护ref在数据Release创建后再次比对保持不变。P071 Tag仍解引用到857c744321825a2656d77f45d57c6e43b4334962；本轮再次匿名下载其真实APK确认3238755 bytes及既有SHA-256。没有修改main、移动Tag、覆盖历史APK/资产、删除分支或合并PR4/5/6/7。
+
+P08仍是GPX路线跟随；BRouter、.rd5、道路寻路/自动重规划、语音/逐路口导航和完整POI搜索不在本轮范围。所有当前GPS/BLE测试使用模拟器及合成输入；真实手机GNSS、BLE射频和OEM后台/返回手势明确为NEEDS_DEVICE_VALIDATION。
