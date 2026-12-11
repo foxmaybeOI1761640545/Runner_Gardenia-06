@@ -35,13 +35,13 @@ def gate():
     c,_=load();a=c['approval'];plan=json.loads(Path('gate/release-plan.json').read_text());g=json.loads(Path('gate/build/reports/p08-stage/gate.json').read_text())
     if plan!=json.loads(Path('release-plan.json').read_text()) or g.get('plan')!=plan or g.get('passed') is not True or plan.get('stage')!=4 or plan.get('phase')!='F' or plan.get('commit')!=a['source'] or not plan.get('fullRegression') or plan.get('signed') is not False or plan.get('publishing') is not False or str(plan['runId'])!=str(a['testRunId']):raise ValueError('Missing exact-source full P0.8 phase F gate')
     from check_test_results import inspect
-    for key,path,src,minimum,skips in [('android','build/outputs/androidTest-results','src/androidTest/java',588,1),('jvm','build/test-results/testReproducibleDebugUnitTest','src/test/java',308,0)]:
+    for key,path,src,minimum,skips in [('android','build/outputs/androidTest-results','src/androidTest/java',590,1),('jvm','build/test-results/testReproducibleDebugUnitTest','src/test/java',308,0)]:
         actual=inspect(Path('gate')/path,Path(src),key=='android')
         if not actual['passed'] or actual['tests']<minimum or actual['skipped']!=skips or any(actual[k]!=g[key][k] for k in ('tests','executed','failures','errors','skipped')):raise ValueError('Raw execution differs: '+key)
     historical=[(t.get('classname'),t.get('name')) for p in Path('gate/build/outputs/androidTest-results').rglob('TEST-*.xml') for t in ET.parse(p).getroot().iter('testcase') if t.find('skipped') is not None]
     if historical!=[('de.dennisguse.opentracks.services.TrackRecordingServiceStateMachineTest','recording_stopGPS_noop')]:raise ValueError('Additional/changed Skip')
     h=g['helpers']
-    if not h['passed'] or h['tests']<207 or h['tests']!=h['executed'] or h['source']!=a['source'] or any(h[k] for k in ('failures','errors','skipped')):raise ValueError('Helper execution missing')
+    if not h['passed'] or h['tests']<221 or h['tests']!=h['executed'] or h['source']!=a['source'] or any(h[k] for k in ('failures','errors','skipped')):raise ValueError('Helper execution missing')
     if plan.get('versionName')!=VERSION or plan.get('versionCode')!=check(a['source']):raise ValueError('Wrong reservation')
     from p08_delivery import gate as delivery
     d=delivery(a['source'],Path('gate'))

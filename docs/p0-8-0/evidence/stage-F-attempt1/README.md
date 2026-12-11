@@ -1,0 +1,3 @@
+# F attempt 1 — superseded partial run
+
+Source `61158b106f293edbb1b38c8ea9a4c52e053beeda`, [run 48746968107](https://github.com/foxmaybeOI1761640545/Runner_Gardenia-06/actions/runs/48746968107). Debug/unsigned Release, dual Lint, JVM308/Python215, focused navigation18 and GPS/BLE47 executed successfully. The run was explicitly cancelled to add required cold-state and lifecycle coverage before full acceptance. Full Android XML contains zero executed cases; the always-run gate correctly rejected it. These focused runs are not a full F pass and are not added to later totals. The raw artifact and complete original job log are preserved unchanged; partial native captures were not accepted as a final visual review. No signing, upgrade or product publication occurred.

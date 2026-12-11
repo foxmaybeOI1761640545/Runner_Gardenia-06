@@ -64,7 +64,7 @@ def full_gate(plan, root=Path('.')):
     full = inspect(root / 'build/outputs/androidTest-results', Path('src/androidTest/java'))
     skips = [(c.get('classname'), c.get('name')) for p in (root / 'build/outputs/androidTest-results').rglob('TEST-*.xml')
              for c in ET.parse(p).getroot().iter('testcase') if c.find('skipped') is not None]
-    if not full['passed'] or full['tests'] != 588 or full['executed'] != 587 or full['skipped'] != 1 or skips != [
+    if not full['passed'] or full['tests'] != 590 or full['executed'] != 589 or full['skipped'] != 1 or skips != [
         ('de.dennisguse.opentracks.services.TrackRecordingServiceStateMachineTest', 'recording_stopGPS_noop')]:
         raise ValueError('Complete original and new Android methods or single historical Skip differ')
     gps = json.loads((reports / 'p08-gps-focused/focused.json').read_text())
@@ -81,9 +81,11 @@ def full_gate(plan, root=Path('.')):
     home = json.loads((reports / 'p071-focused/focused.json').read_text())
     if home['source'] != source or not home['tests']['passed'] or home['tests']['executed'] != 2 or home['tests']['skipped']:
         raise ValueError('Original focused home2 missing')
+    from p08_follow_edges import collect as cold_edges
+    edges = cold_edges(source, root)
     from p08_delivery import gate
     delivery = gate(source, root)
-    return {'android': full, 'historicalSkip': skips, 'gpsFocused': gps, 'permissions': permissions,
+    return {'android': full, 'coldFollowRecovery': edges, 'historicalSkip': skips, 'gpsFocused': gps, 'permissions': permissions,
             'navigationFocused': navigation, 'homeFocused': home, 'delivery': delivery}
 
 

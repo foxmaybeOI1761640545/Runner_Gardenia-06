@@ -67,7 +67,9 @@ android {
         // Only the dedicated debug storage probe swaps its test APK runner.
         // Production APKs and the normal regression runner are unchanged.
         testInstrumentationRunner(
-                providers.gradleProperty('p08FollowRunner').getOrElse('false') == 'true'
+                providers.gradleProperty('p08FollowEdgeRunner').getOrElse('false') == 'true'
+                        ? 'de.dennisguse.opentracks.p0.routes.P08FollowRecoveryEdgeRunner'
+                        : providers.gradleProperty('p08FollowRunner').getOrElse('false') == 'true'
                         ? 'de.dennisguse.opentracks.p0.routes.P08RouteFollowStateRunner'
                         : providers.gradleProperty('p08TransactionRunner').getOrElse('false') == 'true'
                         ? 'de.dennisguse.opentracks.p0.routes.P08RouteTransactionRunner'
