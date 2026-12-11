@@ -64,7 +64,8 @@ def full_gate(plan, root=Path('.')):
     full = inspect(root / 'build/outputs/androidTest-results', Path('src/androidTest/java'))
     skips = [(c.get('classname'), c.get('name')) for p in (root / 'build/outputs/androidTest-results').rglob('TEST-*.xml')
              for c in ET.parse(p).getroot().iter('testcase') if c.find('skipped') is not None]
-    if not full['passed'] or full['tests'] != 590 or full['executed'] != 589 or full['skipped'] != 1 or skips != [
+    # Preserve all 590 original cases and require the added repeated-return case.
+    if not full['passed'] or full['tests'] != 591 or full['executed'] != 590 or full['skipped'] != 1 or skips != [
         ('de.dennisguse.opentracks.services.TrackRecordingServiceStateMachineTest', 'recording_stopGPS_noop')]:
         raise ValueError('Complete original and new Android methods or single historical Skip differ')
     gps = json.loads((reports / 'p08-gps-focused/focused.json').read_text())
