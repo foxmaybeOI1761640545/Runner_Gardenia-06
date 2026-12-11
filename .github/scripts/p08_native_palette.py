@@ -16,9 +16,9 @@ def validate(raw, row, palettes):
     return {'file': row['file'], 'sample': [2, height // 10], 'actual': actual, 'expected': expected}
 
 
-def collect(gate):
+def collect(gate, root=Path('.')):
     palettes = {r['id']: r for r in json.loads(Path('src/main/assets/gardenia-theme-tokens.json').read_text())['themes']}
-    roots = list(Path('build/outputs').glob('**/p0-ui'))
+    roots = list((root / 'build/outputs').glob('**/p0-ui'))
     if len(roots) != 1:
         raise ValueError('Native output is ambiguous')
     rows = [validate((roots[0] / r['file']).read_bytes(), r, palettes)
@@ -26,7 +26,7 @@ def collect(gate):
             for r in value['captures']]
     if len(rows) != 91:
         raise ValueError('Every P08 native image must be checked')
-    folders = list(Path('build/outputs').glob('**/p08-capture'))
+    folders = list((root / 'build/outputs').glob('**/p08-capture'))
     if len(folders) != 1:
         raise ValueError('Actual capture environment receipt missing')
     environment = json.loads((folders[0] / 'environment.json').read_text())

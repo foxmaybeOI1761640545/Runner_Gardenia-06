@@ -42,7 +42,7 @@ def verify(phase):
     safe_path(item.filename)
     if (item.external_attr>>16)&0o170000==0o120000:raise ValueError('Evidence archive symlink rejected')
    archive.extractall(root)
-  source=subprocess.check_output(['git','archive',receipt['source'],'--','src/test','src/androidTest','.github/scripts','.github/p08'])
+  source=subprocess.check_output(['git','archive',receipt['source'],'--','src/main/assets','src/test','src/androidTest','.github/scripts','.github/p08'])
   with tarfile.open(fileobj=io.BytesIO(source)) as archive:
    for item in archive.getmembers():
     safe_path(item.name)

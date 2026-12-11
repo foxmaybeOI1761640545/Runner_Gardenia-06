@@ -59,7 +59,10 @@ def gate():
    if plan['phase'] in 'EF':
     for name in ('P08RouteMapUiTest','P08RouteFollowUiTest','P08RealMapUiTest','P08CaptureEnvironmentTest'):shutil.copy2('src/androidTest/java/de/dennisguse/opentracks/p0/routes/'+name+'.java',subset/(name+'.java'))
    if plan['phase'] in 'EF':shutil.copy2('src/androidTest/java/de/dennisguse/opentracks/p0/routes/follow/P08RouteMatcherPlatformTest.java',subset/'P08RouteMatcherPlatformTest.java')
-   result['androidFocused']=inspect(Path('build/outputs/androidTest-results'),subset,False)
+   if plan['phase']=='F':
+    from p08_full import focused_from_full
+    result['androidFocused']=focused_from_full(Path('build/outputs/androidTest-results'),subset)
+   else:result['androidFocused']=inspect(Path('build/outputs/androidTest-results'),subset,False)
   assert result['helpers']['passed'] and result['helpers']['source']==plan['commit'] and result['helpers']['tests']>=165 and not result['helpers']['skipped']
   assert result['jvm']['passed'] and result['jvm']['tests']>=(210 if plan['phase']=='A' else 308 if plan['phase'] in 'EF' else 265) and not result['jvm']['skipped']
   assert result['androidFocused']['passed'] and result['androidFocused']['tests']==({'A':8,'B':14,'C':24,'D':56,'E':117}.get(plan['phase'],117)) and not result['androidFocused']['skipped']
@@ -125,7 +128,11 @@ def gate():
   if plan['phase'] in 'EF':
    from p08_native_palette import collect as palette_evidence
    result['nativePaletteSafeguard']=palette_evidence(result)
+  if plan['phase']=='F':
+   from p08_full import full_gate
+   result.update(full_gate(plan))
   result['scope']='Independent GPX/private route repository and phase-specific SAF/library/detail UI with P071 navigation18: complete JVM/Python and focused actual API35; complete legacy API/UI/signed upgrade/publication still required in phaseF'
+  if plan['phase']=='F':result['scope']='Complete exact-source P08 full regression; focused subsets overlap the full Android run and are never summed'
   result['passed']=True
  except Exception as error:result['error']=repr(error)
  save('gate.json',result);print(json.dumps(result,indent=2))
