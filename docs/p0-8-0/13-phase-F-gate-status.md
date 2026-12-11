@@ -1,25 +1,20 @@
-# P0.8.0 阶段 F 发布门禁状态（2026-12-11）
+# P0.8.0 阶段 F 当前门禁状态（2026-12-11）
 
-**F_REVALIDATION_REQUIRED_AFTER_SIGNED_OBSERVER_FIX**。产品尚未交付。旧版此文件原文保存在 [13-status-before-final-review.md](evidence/phase-F/13-status-before-final-review.md)，10、12号原始阻断报告保持原样。
+**F_REVALIDATION_REQUIRED_AFTER_SETTINGS_RETURN_FIX — 尚未交付。** 原始10、12号阻断报告、旧13号快照、17号历史F成功和18/19号签名失败记录均保留。
 
-| 门禁 | 当前事实 |
+| 门禁 | 当前真实状态 |
 |---|---|
-| 阶段 E | 已验收，见16号报告；新增生命周期及8种冷启动恢复在完整F中执行通过 |
-| 原始地图 | 105834033 bytes，SHA-256 `5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e`，本次再次独立核验 |
-| 来源及持久化获取 | 原manifest/attribution保留；独立test-data Release固定资产、长度与摘要，Actions已实际下载验证 |
-| F 完整自动化 | 源码 `44f6b9d52cc21166731b7ad9822321556ac248cd`；运行48749734701成功；API35 590 Tests/589 Executed/589 Passed/0 Failures/0 Errors/1历史Skip；JVM308/308、Python221/221 |
-| 原始证据 | Artifact16510853272，255552510 bytes，ZIP SHA-256 `d88a878227a13c9f042e1a0148bb378c201657ac0d856c86e4a13901086c029d`；CRC及原始XML/完整日志/源码绑定复核通过；按原源码重跑证据门禁成功，没有重跑590项Android |
-| 源码视觉审查 | 633路径及摘要、627种像素、78张分类联系表全部实际查看；另查6张原PNG；无产品视觉阻断。F-V01旧合成地图截图证据局限保留，未作为GPS居中证明 |
-| 固定签名 | visual-approval据实际审查填写；提交精确标记后由既有p08-release.yml激活，当前尚未开始 |
-| APK身份/证书/优化/alignment | 正式签名APK尚未生成，等待独立验证 |
-| P071→P08 install-r / 数据保留 | 尚未执行，禁止卸载/清数据替代升级 |
-| 124张签名APK截图 | 尚未生成、尚未审查；源码截图审批不能替代 |
-| 产品Tag / Pre-release / 匿名复验 | 尚未创建/执行，publication-approval保持未批准 |
+| 阶段 E | 已验收，见16号报告；A～D保持已有成果 |
+| 原地图/来源/长期获取 | 105834033 bytes，SHA-256 5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e；原manifest/署名不变，独立测试数据Release固定资产获取和测试后摘要通过 |
+| 历史F源码44f6b9d | 运行48749734701成功；590/589原生、308 JVM、221 Python；633路径/627像素/78联系表及关键原图实际审查通过，作为历史成功保留 |
+| 709abc3重新F | 运行48792977175失败；原生590 Tests/589 Executed/588 Passed/1 Failure/0 Errors/1指定历史Skip；JVM308/308、Python225/225通过 |
+| 新出现的失败 | 原设置P05SettingsHubTest第67行子页返回分类Back失败；完整原ZIP/XML/logcat/日志已保存，见20号报告 |
+| 当前修复 | 设置Activity在每次onPostResume确保内部Back优先级；共享P0Navigation/原测试/业务实现未改；新增重复返回原生回归，完整F待验证 |
+| 固定签名历史 | 48784798984确实使用原固定证书签名，两轮实际install-r数据保留取证通过；整体验收分别失败于两个已修复观察器，未生成可接受正式交付Artifact |
+| 当前签名审批 | 未批准；新源码完整F/新原始证据/633图实际审查通过后才可重新激活 |
+| 签名124图/发布审批 | 未完成/未批准，旧99图预查不替代最终124图 |
+| 产品Tag/Pre-release/匿名验证 | 未创建/未执行；没有公开P08 APK交付 |
 
-实际产品源码为44f6b9d，不是后续审批或报告提交；src/main树为 `6440869fc6790135b6218a92e323c2bbb3798ae5`。版本v0.1.0-p0.8.0 /6782，Application ID com.fox.runner。原Environment android-release及固定证书要求不变。只有签名、真实无损覆盖升级、124张签名像素审查和独立匿名公开验证全部成功后才能宣称交付。
+版本仍v0.1.0-p0.8.0 /6782，Application ID com.fox.runner。固定证书仍E3E7D46BFCB869F5A521A7FBA6FD1BA5790D7DBCAF37F722DDC69D7BB1439A22；只使用既有android-release和既有工作流，禁止手工Tag/上传/发布。新原生预期591 Tests/590 Executed/1历史Skip，原590项及新增1项必须全部实际执行并通过允许的门禁。
 
-完整收据和逐图登记见 [17号F验收报告](17-phase-F-evidence-and-visual-acceptance.md)。原分支和PR #7 Open/Draft保持，不合并。真实GNSS、BLE射频、OEM后台/返回手势及真实微信接收保持NEEDS_DEVICE_VALIDATION。
-
-## 签名运行后的当前门禁更新
-
-48784798984已实际固定签名并完成两轮升级取证，原图和原始数据保留收据通过，但两次整体原生验收分别失败于GPX临时文件观察竞态和ElementTree叶节点真值错误。已进行最小观察器修复，src/main未改。旧44f6b9d接受记录保留，当前visual-approval撤回，必须对新源码重新执行完整F并重审新Artifact/截图后再签名。25项P08签名场景、124图审批、发布均未完成；见19号报告。上表是首次签名前的历史门禁事实，不能当作修复后源码已通过。
+42历史ref及13历史产品Release/121资产重新比对不变；PR #7 Open/Draft/base正确，不合并。真实手机GNSS、BLE射频、OEM后台及真实微信仍NEEDS_DEVICE_VALIDATION。

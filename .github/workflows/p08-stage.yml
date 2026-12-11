@@ -66,6 +66,13 @@ jobs:
         run: |
           set -o pipefail
           python3 .github/scripts/p08_stage.py helpers 2>&1 | tee work/p08-logs/python.log
+      - name: F original settings and repeated child-return regression
+        if: steps.plan.outputs.phase == 'F'
+        run: |
+          set -o pipefail
+          timeout --signal=INT --kill-after=30s 10m ./gradlew --no-daemon --no-configuration-cache --no-build-cache --info --stacktrace mediumPhoneReproducibleDebugAndroidTest -Pandroid.testoptions.manageddevices.emulator.gpu=swiftshader_indirect -Pandroid.testInstrumentationRunnerArguments.timezone=Asia/Singapore "-Pandroid.testInstrumentationRunnerArguments.buildCommit=$GITHUB_SHA" -Pandroid.testInstrumentationRunnerArguments.class=de.dennisguse.opentracks.p0.P05SettingsHubTest,de.dennisguse.opentracks.p0.P08SettingsReturnLifecycleTest -Pandroid.testInstrumentationRunnerArguments.timeout_msec=600000 2>&1 | tee work/p08-logs/focused-settings.log
+          mkdir -p build/reports/p08-focused-settings
+          cp -R build/outputs/androidTest-results/. build/reports/p08-focused-settings/
       - name: E supplement actual route-selection and background lifecycle pair
         if: steps.plan.outputs.phase == 'F'
         run: |
