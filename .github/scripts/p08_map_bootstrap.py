@@ -15,6 +15,20 @@ import zipfile
 from p08_map_fixture import lock, validate_release, verify_local, fetch_file
 from publish_release import GitHub, SafeRedirect
 import urllib.request
+from html.parser import HTMLParser
+
+
+def transport_link(html):
+    class Links(HTMLParser):
+        def __init__(self):super().__init__();self.urls=[]
+        def handle_starttag(self,tag,attrs):
+            attrs=dict(attrs)
+            if tag=='a' and 'download' in attrs.get('class','').split():self.urls.append(attrs.get('href',''))
+    links=Links();links.feed(html)
+    if len(links.urls)!=1:raise ValueError('Missing unambiguous temporary download link')
+    url=urllib.parse.urlsplit(links.urls[0])
+    if url.scheme!='https' or url.netloc!='tmpfiles.org' or not url.path.startswith('/dl/') or url.query or url.fragment:raise ValueError('Unexpected temporary download destination')
+    return links.urls[0]
 
 
 def extract_verified(package, directory):
@@ -41,15 +55,19 @@ def run():
     if not release['draft']:
         (out/'result.json').write_text(json.dumps({'publishedFixtureAlreadyPresent':True,'releaseId':release['id'],'tag':spec['tag']},indent=2)+'\n');return
     transport=json.loads(Path('.github/p08/map-bootstrap.json').read_text())
-    url=urllib.parse.urlsplit(transport['url'])
-    if transport.get('transportOnly') is not True or url.scheme!='https' or url.netloc!='tmpfiles.org' or not url.path.startswith('/dl/') or url.query or url.fragment:
+    url=urllib.parse.urlsplit(transport['pageUrl'])
+    if transport.get('transportOnly') is not True or url.scheme!='https' or url.netloc!='tmpfiles.org' or url.path.startswith('/dl/') or url.query or url.fragment:
         raise ValueError('Unexpected temporary transport destination')
     with tempfile.TemporaryDirectory(prefix='p08-data-',dir=os.environ.get('RUNNER_TEMP')) as temp:
         root=Path(temp);package=root/'transport.zip'
         # Normal curl client, inherited proxy/TLS trust. No credentials are sent here.
-        subprocess.run(['curl','--fail','--silent','--show-error','--location','--max-time','180',transport['url'],'-o',str(package)],check=True)
+        page=root/'transport-page.html'
+        subprocess.run(['curl','--fail','--silent','--show-error','--location','--proto','=https','--proto-redir','=https','--max-time','30',transport['pageUrl'],'-o',str(page)],check=True)
+        if page.stat().st_size>100000:raise ValueError('Unexpected transport page size')
+        direct=transport_link(page.read_text())
+        subprocess.run(['curl','--fail','--silent','--show-error','--location','--proto','=https','--proto-redir','=https','--max-time','180',direct,'-o',str(package)],check=True)
         with package.open('rb') as source:actual=hashlib.file_digest(source,'sha256').hexdigest()
-        if package.stat().st_size!=transport['bytes'] or actual!=transport['sha256']:raise ValueError('Temporary package size/SHA-256 differs')
+        if package.stat().st_size!=transport['bytes'] or actual!=transport['sha256']:raise ValueError('Temporary package size/SHA-256 differs: bytes='+str(package.stat().st_size)+' sha256='+actual)
         data=root/'data';data.mkdir();proof=extract_verified(package,data)
         uploaded=[]
         for row in spec['files']:
