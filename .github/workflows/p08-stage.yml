@@ -2,7 +2,7 @@ name: P0.8 independent phase4 data and route gates
 on:
   push:
     branches: [feature/p0-8-0-gpx-route-follow]
-    paths-ignore: ['docs/**', 'AGENTS.md', '.github/p08/visual-approval.json', '.github/p08/publication-approval.json']
+    paths-ignore: ['docs/**', 'AGENTS.md', '.github/p08/visual-approval.json', '.github/p08/publication-approval.json', '.github/workflows/p08-map-bootstrap.yml', '.github/scripts/p08_map_bootstrap.py', '.github/p08/map-bootstrap.json']
 permissions:
   contents: read
   actions: read
@@ -48,6 +48,11 @@ jobs:
       - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a
         with:
           cache-read-only: true
+      - name: Download pinned original map from independent persistent test-data Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/p08_map_fixture.py download work/real-map
+      - run: python3 .github/scripts/p061_real_map.py fixture
       - name: Compile native Android, Lint, complete original and new JVM regressions
         run: |
           set -o pipefail
@@ -57,11 +62,6 @@ jobs:
         run: |
           set -o pipefail
           python3 .github/scripts/p08_stage.py helpers 2>&1 | tee work/p08-logs/python.log
-      - name: Download pinned original map from independent persistent test-data Release
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python3 .github/scripts/p08_map_fixture.py download work/real-map
-      - run: python3 .github/scripts/p061_real_map.py fixture
       - name: Actual API35 routes, SAF/library/details, static map/following, preserved navigation18 and native theme screenshots
         run: |
           set -o pipefail
