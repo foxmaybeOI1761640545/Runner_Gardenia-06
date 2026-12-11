@@ -47,9 +47,9 @@ jobs:
           sudo chmod a+rw /dev/kvm
       - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a
         with:
-          cache-read-only: true
+          cache-read-only: false
       - name: Clean generated outputs before source-bound fixture download and receipt
-        run: ./gradlew --no-daemon --no-configuration-cache clean
+        run: ./gradlew --no-daemon --no-configuration-cache --no-build-cache clean
       - name: Download pinned original map from independent persistent test-data Release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -59,7 +59,7 @@ jobs:
         run: |
           set -o pipefail
           mkdir -p work/p08-logs
-          ./gradlew --no-daemon --no-configuration-cache --stacktrace -Pp08UnsignedCheck=true assembleReproducibleDebug lintReproducibleDebug testReproducibleDebugUnitTest compileReproducibleDebugAndroidTestJavaWithJavac assembleReproducibleRelease lintReproducibleRelease 2>&1 | tee work/p08-logs/build.log
+          ./gradlew --no-daemon --no-configuration-cache --no-build-cache --stacktrace -Pp08UnsignedCheck=true assembleReproducibleDebug lintReproducibleDebug testReproducibleDebugUnitTest compileReproducibleDebugAndroidTestJavaWithJavac assembleReproducibleRelease lintReproducibleRelease 2>&1 | tee work/p08-logs/build.log
       - name: Verify actual unsigned Release identity and strict offline manifest
         run: python3 .github/scripts/p08_apk_check.py
       - name: Execute every original and new Python helper regression
@@ -69,9 +69,9 @@ jobs:
       - name: Actual API35 routes, SAF/library/details, static map/following, preserved navigation18 and native theme screenshots
         run: |
           set -o pipefail
-          timeout --signal=INT --kill-after=30s 30m ./gradlew --no-daemon --no-configuration-cache --info --stacktrace mediumPhoneReproducibleDebugAndroidTest -Pandroid.testoptions.manageddevices.emulator.gpu=swiftshader_indirect -Pandroid.testInstrumentationRunnerArguments.timezone=Asia/Singapore "-Pandroid.testInstrumentationRunnerArguments.buildCommit=$GITHUB_SHA" -Pandroid.testInstrumentationRunnerArguments.class=de.dennisguse.opentracks.p0.routes.P08GpxParserPlatformTest,de.dennisguse.opentracks.p0.routes.P08RouteRepositoryPlatformTest,de.dennisguse.opentracks.p0.routes.P08RouteImportUiTest,de.dennisguse.opentracks.p0.routes.P08RouteLibraryUiTest,de.dennisguse.opentracks.p0.P071NavigationTest,de.dennisguse.opentracks.p0.routes.P08RouteMapUiTest,de.dennisguse.opentracks.p0.routes.P08RouteFollowUiTest,de.dennisguse.opentracks.p0.routes.P08RealMapUiTest,de.dennisguse.opentracks.p0.routes.follow.P08RouteMatcherPlatformTest -Pandroid.testInstrumentationRunnerArguments.timeout_msec=1800000 2>&1 | tee work/p08-logs/native.log
+          timeout --signal=INT --kill-after=30s 30m ./gradlew --no-daemon --no-configuration-cache --no-build-cache --info --stacktrace mediumPhoneReproducibleDebugAndroidTest -Pandroid.testoptions.manageddevices.emulator.gpu=swiftshader_indirect -Pandroid.testInstrumentationRunnerArguments.timezone=Asia/Singapore "-Pandroid.testInstrumentationRunnerArguments.buildCommit=$GITHUB_SHA" -Pandroid.testInstrumentationRunnerArguments.class=de.dennisguse.opentracks.p0.routes.P08GpxParserPlatformTest,de.dennisguse.opentracks.p0.routes.P08RouteRepositoryPlatformTest,de.dennisguse.opentracks.p0.routes.P08RouteImportUiTest,de.dennisguse.opentracks.p0.routes.P08RouteLibraryUiTest,de.dennisguse.opentracks.p0.P071NavigationTest,de.dennisguse.opentracks.p0.routes.P08RouteMapUiTest,de.dennisguse.opentracks.p0.routes.P08RouteFollowUiTest,de.dennisguse.opentracks.p0.routes.P08RealMapUiTest,de.dennisguse.opentracks.p0.routes.follow.P08RouteMatcherPlatformTest -Pandroid.testInstrumentationRunnerArguments.timeout_msec=1800000 2>&1 | tee work/p08-logs/native.log
       - name: Compile dedicated transaction probe runner (test APK only)
-        run: ./gradlew --no-daemon --no-configuration-cache -Pp08FollowRunner=true assembleReproducibleDebugAndroidTest
+        run: ./gradlew --no-daemon --no-configuration-cache --no-build-cache -Pp08FollowRunner=true assembleReproducibleDebugAndroidTest
       - name: Externally kill eight transactions and one FOLLOWING session, verify new API35 processes
         env:
           P08_TRANSACTION_RUNNER: de.dennisguse.opentracks.p0.routes.P08RouteFollowStateRunner
