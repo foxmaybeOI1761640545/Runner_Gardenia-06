@@ -19,3 +19,11 @@
 完整F在新的候选源码执行。先运行原设置3项及新增重复返回1项，再执行全部原有阶段门禁和完整原生回归；新增1项使完整原生预期591 Tests/590 Executed/唯一历史Skip1，必须以新原始XML为准。新增专项是全量的重叠子集，不额外累计。仍须重新下载新原始Artifact、重跑原始证据门禁、实际查看633图并重新填写source/mainTree绑定审批，之后才能再次固定签名。当前只完成本地Python225/225，不能宣称Android修复通过。
 
 原44f6b9d的633图成功、签名两次失败和99图预查继续作为历史证据。99图预查没有发现阻断，但25项P08签名场景未执行，因此不构成124图批准。visual-approval与publication-approval继续保持未批准，没有产品Tag/Release/APK公开交付。真实GNSS、BLE射频、OEM后台/返回手势及真实微信接收保持NEEDS_DEVICE_VALIDATION。
+
+## 首次回调调整仍失败，继续诊断（后续事实）
+
+e40a20119d8b95158bc1bcaf1f34714dd1a95a58的[48803956935](https://github.com/foxmaybeOI1761640545/Runner_Gardenia-06/actions/runs/48803956935)在新增前置专项失败：4 Tests/4 Executed/2 Passed/2 Failures/0 Errors/0 Skipped。原P05设置第67行和新增重复返回断言都失败，新增用例在Back前确认保留分类栈为1；onPostResume重新登记并未解决本次问题，不能称为有效修复或继续签名。全量591项没有执行。
+
+原Artifact16535025367，2760778 bytes，SHA-256 `32eeae4476a07448fcc6a3d3290d3faae0a531d781baccbf5c9ddb2c2f939af5`，大小/摘要/CRC独立复核，完整ZIP/XML/logcat/工作日志归档phase-F-revalidation-attempt2。首次“回调优先级”判断仍需调用时证据确认；子页结束后的waitForIdleSync也不保证Activity已恢复到RESUMED，需区分无窗口焦点/生命周期尚未恢复的测试观察时机与真正回调竞争。
+
+新增用例补充只读调用前后生命周期、焦点、分类栈和Dispatcher队列日志，保留原有断言；Actions同时输出实际解析的androidx.activity依赖。先取证再决定进一步最小修复，不通过增加Ignore、删除原测试、把失败说成抖动或盲目重跑制造通过。

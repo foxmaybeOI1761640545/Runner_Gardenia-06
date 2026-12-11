@@ -26,6 +26,18 @@ import de.dennisguse.opentracks.p0.app.*;
 public class P08SettingsReturnLifecycleTest {
     @Rule public final GrantPermissionRule permissions=TestUtil.createScanPermissionRule();
     private void main(Runnable action){InstrumentationRegistry.getInstrumentation().runOnMainSync(action);}
+    private void trace(P0SettingsActivity activity,String when){
+        System.out.println("P08 SETTINGS BACK "+when+" lifecycle="+activity.getLifecycle().getCurrentState()+" focus="+activity.hasWindowFocus()+" stack="+activity.getSupportFragmentManager().getBackStackEntryCount()+" page="+activity.getSupportFragmentManager().findFragmentById(R.id.gardenia_settings_container));
+        Object dispatcher=activity.getOnBackPressedDispatcher();
+        for(var field:dispatcher.getClass().getDeclaredFields()){
+            try{
+                field.setAccessible(true);Object value=field.get(dispatcher);
+                if(value instanceof Iterable<?> callbacks){
+                    for(Object callback:callbacks)System.out.println("P08 SETTINGS CALLBACK "+field.getName()+" "+callback+" enabled="+(callback instanceof androidx.activity.OnBackPressedCallback back?back.isEnabled():"unknown"));
+                }else System.out.println("P08 SETTINGS DISPATCHER "+field.getName()+"="+value);
+            }catch(ReflectiveOperationException error){throw new AssertionError("Native Back diagnostics unavailable",error);}
+        }
+    }
     @Test public void repeatedChildReturnsAndRecreationKeepCategoryBackAheadOfTaskRoot(){
         try(var scenario=ActivityScenario.launch(P0SettingsActivity.class)){
             for(int round=0;round<3;round++){
@@ -50,8 +62,10 @@ public class P08SettingsReturnLifecycleTest {
                     main(()->child.get().finish());
                     InstrumentationRegistry.getInstrumentation().waitForIdleSync();
                     scenario.onActivity(activity->{
+                        trace(activity,"before category="+category);
                         assertEquals("Retained category stack before Back",1,activity.getSupportFragmentManager().getBackStackEntryCount());
                         activity.getOnBackPressedDispatcher().onBackPressed();
+                        trace(activity,"after");
                         assertTrue("Category Back must return to settings hub",activity.getSupportFragmentManager().findFragmentById(R.id.gardenia_settings_container) instanceof P05SettingsHubFragment);
                         assertEquals(0,activity.getSupportFragmentManager().getBackStackEntryCount());
                     });
