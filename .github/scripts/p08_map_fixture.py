@@ -2,6 +2,7 @@
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 import tempfile
 import urllib.request
@@ -26,6 +27,8 @@ def validate_release(release, assets, allow_draft=False):
     expected = lock()
     if (release.get('id'), release.get('tag_name'), release.get('target_commitish'), release.get('prerelease')) != (expected['releaseId'], expected['tag'], expected['targetCommit'], True):
         raise ValueError('Test-data release identity/type differs')
+    if type(release.get('draft')) is not bool:
+        raise ValueError('Missing fixture publication state')
     if release.get('draft') and not allow_draft:
         raise ValueError('Original-map fixture is still a Draft; no verified persistent download is available')
     wanted = {row['name']: row for row in expected['files']}
@@ -36,7 +39,11 @@ def validate_release(release, assets, allow_draft=False):
         raise ValueError('Published fixture is incomplete')
     for name, asset in observed.items():
         row = wanted[name]
-        if (asset.get('size'), asset.get('digest'), asset.get('browser_download_url')) != (row['bytes'], 'sha256:' + row['sha256'], row['url']):
+        url=asset.get('browser_download_url','')
+        # GitHub assigns an untagged URL while this exact release remains a Draft.
+        # It is never accepted by download(), and published assets still need the pinned URL.
+        draft_url=allow_draft and release['draft'] and re.fullmatch('https://github\\.com/'+re.escape(expected['repository'])+'/releases/download/untagged-[0-9a-f]+/'+re.escape(name),url)
+        if (asset.get('size'), asset.get('digest')) != (row['bytes'], 'sha256:' + row['sha256']) or not (url==row['url'] or draft_url):
             raise ValueError('Fixture asset metadata differs: ' + name)
     return expected
 

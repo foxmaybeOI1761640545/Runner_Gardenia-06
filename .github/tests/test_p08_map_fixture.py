@@ -51,6 +51,14 @@ class P08MapFixtureTests(unittest.TestCase):
             with self.assertRaises(ValueError): fixture.validate_release(release, wrong)
         with self.assertRaises(ValueError): fixture.validate_release(release, assets + assets[:1])
         with self.assertRaises(ValueError): fixture.validate_release(release, assets + [{'name': 'app.apk'}])
+    def test_untagged_urls_only_allowed_on_exact_unpublished_draft(self):
+        release,assets=self.release();release['draft']=True
+        assets[0]['browser_download_url']='https://github.com/foxmaybeOI1761640545/Runner_Gardenia-06/releases/download/untagged-da009bd3158d6543f6ac/'+assets[0]['name']
+        fixture.validate_release(release,assets,allow_draft=True)
+        with self.assertRaises(ValueError):fixture.validate_release({**release,'draft':False},assets,allow_draft=True)
+        with self.assertRaises(ValueError):fixture.validate_release({**release,'id':1},assets,allow_draft=True)
+        assets[0]['browser_download_url']=assets[0]['browser_download_url'].replace('Runner_Gardenia-06','other-repo')
+        with self.assertRaises(ValueError):fixture.validate_release(release,assets,allow_draft=True)
     def test_transport_publishes_only_exact_verified_bytes(self):
         # Tiny transport unit input; deliberately not represented as a map-reader test.
         data = b'transport checksum contract'

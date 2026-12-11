@@ -61,7 +61,8 @@ def run():
             validate_release(release,assets,allow_draft=True)
             uploaded.append({'name':row['name'],'assetId':existing['id'],'bytes':row['bytes'],'sha256':row['sha256']})
         # Before publication, independently download every uploaded Draft asset.
-        validate_release({**release,'draft':False},assets)
+        validate_release(release,assets,allow_draft=True)
+        if len(assets)!=len(spec['files']) or {a['name'] for a in assets}!={r['name'] for r in spec['files']}:raise ValueError('Complete data assets required before publication')
         downloaded=root/'redownload';downloaded.mkdir();opener=urllib.request.build_opener(SafeRedirect())
         headers={'Authorization':'Bearer '+api.token,'User-Agent':'Runner-Gardenia-data-verification','Accept':'application/octet-stream'}
         for row in spec['files']:
@@ -77,4 +78,9 @@ def run():
         (out/'result.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result,indent=2))
 
 
-if __name__=='__main__':run()
+if __name__=='__main__':
+    try:run()
+    except BaseException as error:
+        out=Path('build/reports/p08-fixture-bootstrap');out.mkdir(parents=True,exist_ok=True)
+        (out/'failure.json').write_text(json.dumps({'source':os.environ.get('GITHUB_SHA'),'passed':False,'error':str(error)},indent=2)+'\n')
+        raise
