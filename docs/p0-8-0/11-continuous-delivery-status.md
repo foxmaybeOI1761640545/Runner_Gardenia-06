@@ -1,12 +1,12 @@
 # P0.7.1 → P0.8.0 连续任务交付状态（2026-12-11，恢复进行中）
 
-## 当前结论：原地图已恢复并持久化，阶段 E 最终候选实际验收中，尚未进入 F
+## 当前结论：原地图已恢复并持久化，阶段 E 已通过，自动进入 F
 
 四个本次原始二进制附件已逐片校验、按原工具依序重组，系统 sha256sum 独立确认 **105834033 bytes / 5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e**。原 manifest 和 attribution 字节保留。原地图恢复的门禁已解除，不能再将此前32MiB附件限制描述为当前状态。之前资源缺失/过期的失败记录保留在10、12、13号历史报告。
 
 长期测试资源为独立[Mapsforge 测试数据 Pre-release](https://github.com/foxmaybeOI1761640545/Runner_Gardenia-06/releases/tag/test-data-mapsforge-5412067262da)，非 Latest、没有 Android 版本号、不是产品P08发布。原始地图/manifest/署名/ODbL/说明/摘要六项资产已从公开API匿名下载并逐项核验，Actions也已实际取得。固定版本、URL、长度和摘要写入 .github/p08/map-fixture.json；每次下载与测试结束后重验，不依赖短期Artifact或缓存，不入普通Git或产品APK。详见[原始地图恢复](14-original-map-restored.md)、[持久化资源报告](15-persistent-map-fixture.md)。
 
-最新 E 候选源码 **874d5c2c0225671069ec06903cd7e148d6b23e5a**；[运行48739436997](https://github.com/foxmaybeOI1761640545/Runner_Gardenia-06/actions/runs/48739436997) 正在重新执行完整 Debug/无签名优化 Release、两种 Lint、JVM、Python、117项API35和8+1进程探针。117项包含新增1项测试设备动画比例断言；116张PNG的数量不变。新增4项真实失败截图反例后，本地完整Python207/207通过；这不能冒充该源码Actions最终结果。仍未接受阶段E、未进入F。
+阶段 E 已接受实际源码 **874d5c2c0225671069ec06903cd7e148d6b23e5a**；[运行48739436997](https://github.com/foxmaybeOI1761640545/Runner_Gardenia-06/actions/runs/48739436997) 完整Debug/无签名优化Release、两种Lint、JVM308/308、Python207/207、API35 Tests117/Executed117/Passed117全部通过，Failures0/Errors0/Skipped0；8+1外部进程验证、下载/测试后原图SHA和实际3种动画比例0/91张P08图配色门禁通过。已独立核验原始ZIP大小/SHA、逐名检查原始XML并按历史源码重新运行原始门禁成功。已实际打开全部116张新原生PNG（13联系表/113种不同摘要）并补查六张关键原图，前轮两张启动/过渡窗口问题已修复，无新视觉阻断。[16号阶段E验收报告](16-phase-E-recovery-acceptance.md)与evidence/phase-E/acceptance.json绑定源码/运行/原始Artifact/全部逐图摘要。自动进入F，不再等待阶段确认。
 
 上一候选 **159bc8b436737725a57e6b4dd21431f879c54663** [运行48735712815](https://github.com/foxmaybeOI1761640545/Runner_Gardenia-06/actions/runs/48735712815) 自动化全部通过：Python203、JVM308、API35 Tests116/Executed116/Passed116、Failures0/Errors0/Skipped0；8+1外部进程恢复和原地图测试后摘要通过。原始ZIP大小/SHA独立核验并按历史源码重跑原始XML门禁成功。实际查看全部116张PNG（13联系表、113种不同摘要）发现两张路线库截到空白启动窗口或过渡叠层，**视觉门禁拒绝接受**。错误地图文案和可见Mapsforge/OSM署名修复已在像素中确认。attempt12保留原ZIP、完整日志、原始XML和逐图审查，后续修复只关闭测试设备动画、断言实际比例为0并检查每张P08图根背景色；没有修改P071/A-D原测试，也没有以机器色值替代实际逐图审查。
 
@@ -16,7 +16,7 @@
 
 原始结果已核验的前一轮8fce052运行48724067539：JVM308/308、Python199/199、API35 Tests86/Executed86/Passed86、Failures0/Errors0/Skipped0；8项事务终止及FOLLOWING新进程恢复PAUSED通过，114张原生PNG已生成。但Gradle clean删除地图下载收据使总门禁失败，一般场景还发现继承明暗模式导致元数据不准，因此**没有接受该轮E**，没有将原生成功转写成总门禁成功。后续修正clean顺序与配色元数据，并将既有29项匹配边界断言在API35复跑；这些与JVM场景重叠，不累计为新增功能覆盖。原始XML、日志、ZIP和失败解释见 evidence/stage-E-attempt5～12；尚未执行/取消的运行不计通过。
 
-没有 P08 固定签名APK、覆盖升级、产品Tag或产品Release。阶段E全部原始结果/独立像素审查通过并提交验收收据后，自动进入F，继续全部旧业务API35回归、权限/持久化/GPX1.1、固定签名P071→P08覆盖升级及独立公开下载验证，不再要求阶段确认。
+阶段E已通过且仅交付不可发布的无签名检查APK。当前尚无P08固定签名APK、覆盖升级、产品Tag或产品Release。阶段F继续全部旧业务API35回归、权限/持久化/GPX1.1、固定签名P071→P08覆盖升级及独立公开下载验证。所有F门禁实际通过前不宣称P08全部完成。
 
 ## 已交付的 P0.7.1
 

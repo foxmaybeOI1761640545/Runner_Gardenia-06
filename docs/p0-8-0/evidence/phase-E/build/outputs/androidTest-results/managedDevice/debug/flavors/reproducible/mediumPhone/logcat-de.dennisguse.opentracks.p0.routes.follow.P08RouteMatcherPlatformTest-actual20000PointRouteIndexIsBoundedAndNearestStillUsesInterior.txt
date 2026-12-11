@@ -1,0 +1,637 @@
+12-11 16:04:03.914  2302  2327 I TestRunner: started: actual20000PointRouteIndexIsBoundedAndNearestStillUsesInterior(de.dennisguse.opentracks.p0.routes.follow.P08RouteMatcherPlatformTest)
+12-11 16:04:03.915   535   767 D WifiCountryCode: evaluateAllCmmStateAndApplyIfAllReady: {ConcreteClientModeManager{id=633800 iface=wlan0 role=ROLE_CLIENT_PRIMARY}=true}
+12-11 16:04:03.915   535   767 D WifiCountryCode: updateCountryCode to US
+12-11 16:04:03.915   535   767 D WifiCountryCode: setCountryCodeNative: US, isClientModeOnly: true mDriverCountryCode: null
+12-11 16:04:03.915   535   767 D WifiNative: onSetCountryCodeSucceeded: US
+12-11 16:04:03.915   535   767 I WifiCountryCode: Receive onSetCountryCodeSucceeded US
+12-11 16:04:03.915   535   767 I WifiNl80211Manager: Receive country code change to US
+12-11 16:04:03.915   535   767 D WifiScanRequestProxy: Sending scan available broadcast: true
+12-11 16:04:03.915   535   767 I WifiScanRequestProxy: Scanning is enabled
+12-11 16:04:03.915   535   767 I WifiScanRequestProxy: Scanning for hidden networks is enabled
+12-11 16:04:03.915   535   767 D WifiConnectivityHelper: Firmware supported feature set: 19d81c8b8000019
+12-11 16:04:03.915   535   767 D WifiConnectivityHelper: Firmware roaming is not supported
+12-11 16:04:03.917   535   767 D WakeupController: onWifiEnabled()
+12-11 16:04:03.918   535   767 D WifiClientModeImpl[634087:wlan0]: entering ConnectableState: ifaceName = wlan0
+12-11 16:04:03.918   535   771 I WifiScanningService: Received a request to enable scanning, UID = 1000
+12-11 16:04:03.919   535   771 I WifiScanningService: scanner impls already exists
+12-11 16:04:03.919   535   771 E WifiScanningService: wifi driver loaded received while already loaded
+12-11 16:04:03.920  1015  1015 V SimultaneousCallingTracker: Device is not simultaneous calling capable
+12-11 16:04:03.921  1015  1015 D Telephony: isEmergencyPreferredAccount: subId=1, activeData=1
+12-11 16:04:03.921  1015  1015 D Telephony: isEmergencyPreferredAccount: Device does not require preference.
+12-11 16:04:03.921  1015  1015 I Telephony: isRttCurrentlySupported -- regular acct, hasVoiceAvailability: false
+12-11 16:04:03.921  1015  1015 I Telephony:  isRttSupported: false
+12-11 16:04:03.921  1015  1015 I Telephony:  alwaysAllowWhileRoaming: false
+12-11 16:04:03.921  1015  1015 I Telephony:  isRoaming: false
+12-11 16:04:03.921  1015  1015 I Telephony:  isOnWfc: false
+12-11 16:04:03.922  8535  8535 D nativeloader: Load libbluetooth_jni.so using ns clns-shared-7 from class loader (caller=/apex/com.android.btservices/app/Bluetooth@AE3A.240806.019/Bluetooth.apk): ok
+12-11 16:04:03.923   342   342 I netd    : interfaceSetEnableIPv6(wlan0, false) <0.05ms>
+12-11 16:04:03.924   535   767 I WifiClientModeImpl[634087:wlan0]: disconnectedstate enter
+12-11 16:04:03.924   535   767 E WifiScoringParams: Invalid frequency(-1), using 5G as default rssi array
+12-11 16:04:03.924   535   767 D WifiClientModeImpl[634087:wlan0]: setupClientMode() ifacename = wlan0
+12-11 16:04:03.925   342   342 I netd    : interfaceClearAddrs(wlan0) <0.59ms>
+12-11 16:04:03.926   342   342 I netd    : setProcSysNet(6, 1, wlan0, accept_ra, 2) <0.03ms>
+12-11 16:04:03.926   535   767 I WifiVendorHal: Driver: 1.0 Firmware: 1.0
+12-11 16:04:03.927   535   767 D WifiDiags: startLogging() iface list is {wlan0} after adding wlan0
+12-11 16:04:03.928   342   342 I netd    : setProcSysNet(6, 1, wlan0, accept_ra_defrtr, 1) <0.06ms>
+12-11 16:04:03.928  8535  8535 I BluetoothServiceJni: android/app/jni/com_android_bluetooth_btservice_AdapterService.cpp:2291 JNI_OnLoad: Set stack default log level to 'INFO'
+12-11 16:04:03.929   342   342 I netd    : setProcSysNet(6, 1, wlan0, accept_ra_min_lft, 0) <0.02ms>
+12-11 16:04:03.933   535   767 D WifiConnectivityHelper: Firmware supported feature set: 19d81c8b8000019
+12-11 16:04:03.933   535   767 D WifiConnectivityHelper: Firmware roaming is not supported
+12-11 16:04:03.934  8535  8535 I AdapterServiceConfig: init: profile=A2DP, enabled=true
+12-11 16:04:03.934  8535  8535 I AdapterServiceConfig: init: profile=A2DP_SINK, enabled=false
+12-11 16:04:03.934  8535  8535 I AdapterServiceConfig: init: profile=AVRCP, enabled=true
+12-11 16:04:03.934  8535  8535 I AdapterServiceConfig: init: profile=AVRCP_CONTROLLER, enabled=false
+12-11 16:04:03.935  8535  8535 I AdapterServiceConfig: init: profile=LE_AUDIO_BROADCAST_ASSISTANT, enabled=false
+12-11 16:04:03.935  8535  8535 I AdapterServiceConfig: init: profile=BATTERY, enabled=false
+12-11 16:04:03.935  8535  8535 I AdapterServiceConfig: init: profile=CSIP_SET_COORDINATOR, enabled=false
+12-11 16:04:03.935  8535  8535 I AdapterServiceConfig: init: profile=HAP_CLIENT, enabled=false
+12-11 16:04:03.935  8535  8535 I AdapterServiceConfig: init: profile=HEADSET, enabled=true
+12-11 16:04:03.935  8535  8535 I AdapterServiceConfig: init: profile=HEADSET_CLIENT, enabled=false
+12-11 16:04:03.935  8535  8535 I AdapterServiceConfig: init: profile=HEARING_AID, enabled=true
+12-11 16:04:03.935  8535  8535 I AdapterServiceConfig: init: profile=HID_DEVICE, enabled=true
+12-11 16:04:03.935  8535  8535 I AdapterServiceConfig: init: profile=HID_HOST, enabled=true
+12-11 16:04:03.935  8535  8535 I AdapterServiceConfig: init: profile=GATT, enabled=true
+12-11 16:04:03.935  8535  8535 I AdapterServiceConfig: init: profile=LE_AUDIO, enabled=false
+12-11 16:04:03.935  8535  8535 I AdapterServiceConfig: init: profile=LE_AUDIO_BROADCAST, enabled=false
+12-11 16:04:03.935  8535  8535 I AdapterServiceConfig: init: profile=LE_CALL_CONTROL, enabled=false
+12-11 16:04:03.935  8535  8535 I AdapterServiceConfig: init: profile=MAP, enabled=true
+12-11 16:04:03.935  8535  8535 I AdapterServiceConfig: init: profile=MAP_CLIENT, enabled=false
+12-11 16:04:03.935  8535  8535 I AdapterServiceConfig: init: profile=MCP_SERVER, enabled=true
+12-11 16:04:03.935  8535  8535 I AdapterServiceConfig: init: profile=OPP, enabled=true
+12-11 16:04:03.935  8535  8535 I AdapterServiceConfig: init: profile=PAN, enabled=true
+12-11 16:04:03.935  8535  8535 I AdapterServiceConfig: init: profile=PBAP, enabled=true
+12-11 16:04:03.935  8535  8535 I AdapterServiceConfig: init: profile=PBAP_CLIENT, enabled=false
+12-11 16:04:03.935  8535  8535 I AdapterServiceConfig: init: profile=SAP, enabled=false
+12-11 16:04:03.935  8535  8535 I AdapterServiceConfig: init: profile=VOLUME_CONTROL, enabled=false
+12-11 16:04:03.935  8535  8535 I BluetoothMetricsLogger: setCounterMetricsAlarm()
+12-11 16:04:03.936   535   767 D WifiService: Country code changed to :us
+12-11 16:04:03.936   535   767 D WifiCountryCode: Set telephony country code to: us
+12-11 16:04:03.936   535   767 D WifiCountryCode: updateCountryCode to US
+12-11 16:04:03.936   535   767 D WifiCountryCode: setCountryCodeNative: US, isClientModeOnly: false mDriverCountryCode: US
+12-11 16:04:03.937   535   767 D WifiNative: onSetCountryCodeSucceeded: US
+12-11 16:04:03.937   535   767 I WifiCountryCode: Receive onSetCountryCodeSucceeded US
+12-11 16:04:03.938   535   767 I WifiNl80211Manager: Receive country code change to US
+12-11 16:04:03.938   535   767 D WifiScanRequestProxy: Sending scan available broadcast: true
+12-11 16:04:03.938   535   767 I WifiScanRequestProxy: Scanning is enabled
+12-11 16:04:03.938   535   767 I WifiScanRequestProxy: Scanning for hidden networks is enabled
+12-11 16:04:03.938   535   767 I WifiService: Receive onDriverCountryCodeChanged to US, update available channel list
+12-11 16:04:03.943   535   767 E WifiChipAidlImpl: getUsableChannels failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+12-11 16:04:03.944   535   771 I WifiScanningService: Received a request to enable scanning, UID = 1000
+12-11 16:04:03.944   535   771 I WifiScanningService: scanner impls already exists
+12-11 16:04:03.944   535   771 E WifiScanningService: wifi driver loaded received while already loaded
+12-11 16:04:03.944   535   767 D WifiP2pService: Wifi enabled=true, P2P disallowed by admin=false, D2D allowed when infra sta is disabled=false
+12-11 16:04:03.949   342   342 I netd    : interfaceGetCfg(wlan0) -> {InterfaceConfigurationParcel{ifName: wlan0, hwAddr: 02:15:b2:00:00:00, ipv4Addr: 0.0.0.0, prefixLength: 0, flags: [up, broadcast, multicast]}} <0.10ms>
+12-11 16:04:03.949   535   767 I WifiService: Receive onDriverCountryCodeChanged to US, update available channel list
+12-11 16:04:03.953   535   767 E WifiChipAidlImpl: getUsableChannels failed with service-specific exception: android.os.ServiceSpecificException:  (code 4)
+12-11 16:04:03.959  8535  8535 I BluetoothKeystoreService: ComputeDataThread: create, doEncrypt: true
+12-11 16:04:03.959  8535  8535 I BluetoothKeystoreService: ComputeDataThread: create, doEncrypt: false
+12-11 16:04:03.959  8535  8585 I BluetoothKeystoreService: ComputeDataThread: run, doEncrypt: true
+12-11 16:04:03.960  8535  8586 I BluetoothKeystoreService: ComputeDataThread: run, doEncrypt: false
+12-11 16:04:03.961  8535  8585 I BluetoothKeystoreService: Interrupted while operating.
+12-11 16:04:03.961  8535  8585 I BluetoothKeystoreService: ComputeDataThread: Stop, doEncrypt: true
+12-11 16:04:03.962  8535  8586 I BluetoothKeystoreService: Interrupted while operating.
+12-11 16:04:03.962  8535  8586 I BluetoothKeystoreService: ComputeDataThread: Stop, doEncrypt: false
+12-11 16:04:03.965  8535  8535 I bt_btif : system/btif/src/bluetooth.cc:420 init: start restricted = false ; common criteria mode = false, config compare result = 0
+12-11 16:04:03.966  8535  8589 I bluetooth: system/common/message_loop_thread.cc:189 Run: message loop starting for thread bt_stack_manager_thread
+12-11 16:04:03.966  8535  8589 I bt_stack_manager: system/btif/src/stack_manager.cc:257 event_init_stack: is initializing the stack
+12-11 16:04:03.967  8535  8590 I bluetooth: system/common/message_loop_thread.cc:189 Run: message loop starting for thread bt_main_thread
+12-11 16:04:03.967  8535  8589 I device_iot_config: system/device/src/device_iot_config_int.cc:63 device_iot_config_module_init: 
+12-11 16:04:03.967  8535  8589 E bluetooth: system/osi/src/config.cc:104 config_new: unable to open file '/data/misc/bluedroid/bt_remote_dev_info.conf': No such file or directory
+12-11 16:04:03.967  8535  8589 W device_iot_config: system/device/src/device_iot_config_int.cc:77 device_iot_config_module_init: Unable to load config file: /data/misc/bluedroid/bt_remote_dev_info.conf; using backup.
+12-11 16:04:03.967  8535  8589 E bluetooth: system/osi/src/config.cc:104 config_new: unable to open file '/data/misc/bluedroid/bt_remote_dev_info.bak': No such file or directory
+12-11 16:04:03.967  8535  8589 E device_iot_config: system/device/src/device_iot_config_int.cc:84 device_iot_config_module_init: Unable to load bak file; creating empty config.
+12-11 16:04:03.967  8535  8589 I device_iot_config: system/device/src/device_iot_config_int.cc:125 device_iot_config_module_init: Devices loaded 0
+12-11 16:04:03.968  8535  8593 I bt_osi_thread: system/osi/src/thread.cc:211 run_thread: thread id 8593, thread name alarm_default_ca started
+12-11 16:04:03.969  8535  8594 I bt_osi_thread: system/osi/src/thread.cc:211 run_thread: thread id 8594, thread name alarm_dispatcher started
+12-11 16:04:03.969  8535  8589 I bt_core_module: system/btcore/src/module.cc:88 module_start_up: Starting module "gd_shim_module"
+12-11 16:04:03.969  8535  8589 I bt_gd_shim: system/main/shim/stack.cc:77 StartEverything: Starting Gd stack
+12-11 16:04:03.969  8535  8589 I bt_gd_shim: system/main/shim/stack.cc:139 Start: Starting Gd stack
+12-11 16:04:03.969  8535  8589 I BtGdWakelockNative: system/gd/os/android/wakelock_native.cc:80 Initialize: Initializing native wake locks
+12-11 16:04:03.971  8535  8589 W droid.bluetooth: AIBinder_linkToDeath is being called with a non-null cookie and no onUnlink callback set. This might not be intended. AIBinder_DeathRecipient_setOnUnlinked should be called first.
+12-11 16:04:03.972  8535  8596 I BtGdModule: system/gd/module.cc:89 Start: Constructing next module
+12-11 16:04:03.972  8535  8596 I BtGdModule: system/gd/module.cc:93 Start: Starting dependencies of BluetoothCounterMetrics
+12-11 16:04:03.972  8535  8596 I BtGdModule: system/gd/module.cc:97 Start: Finished starting dependencies and calling Start() of BluetoothCounterMetrics
+12-11 16:04:03.973  8535  8596 I BluetoothCounterMetrics: system/gd/metrics/counter_metrics.cc:41 Start: Counter metrics initialized
+12-11 16:04:03.973  8535  8596 I BtGdModule: system/gd/module.cc:103 Start: Started BluetoothCounterMetrics
+12-11 16:04:03.973  8535  8596 I BtGdModule: system/gd/module.cc:89 Start: Constructing next module
+12-11 16:04:03.973  8535  8596 I BtGdModule: system/gd/module.cc:93 Start: Starting dependencies of HciHal
+12-11 16:04:03.973  8535  8596 I BtGdModule: system/gd/module.cc:89 Start: Constructing next module
+12-11 16:04:03.973  8535  8596 I BtGdModule: system/gd/module.cc:93 Start: Starting dependencies of LinkClocker
+12-11 16:04:03.974  8535  8596 I BtGdModule: system/gd/module.cc:97 Start: Finished starting dependencies and calling Start() of LinkClocker
+12-11 16:04:03.974  8535  8596 I BtGdModule: system/gd/module.cc:103 Start: Started LinkClocker
+12-11 16:04:03.974  8535  8596 I BtGdModule: system/gd/module.cc:89 Start: Constructing next module
+12-11 16:04:03.974  8535  8596 I bluetooth: system/gd/hal/snoop_logger.cc:1432 GetBtSnoopMode: btsnoop_mode_empty: true
+12-11 16:04:03.974  8535  8596 I bluetooth: system/gd/hal/snoop_logger.cc:514 SnoopLogger: Snoop Logs disabled
+12-11 16:04:03.974  8535  8596 I bluetooth: system/gd/hal/snoop_logger.cc:333 delete_btsnoop_files: Deleting logs if they exist
+12-11 16:04:03.974  8535  8596 I bluetooth: system/gd/hal/snoop_logger.cc:339 delete_btsnoop_files: Main log file does not exist at "/data/misc/bluetooth/logs/btsnoop_hci.log.filtered"
+12-11 16:04:03.974  8535  8596 I bluetooth: system/gd/hal/snoop_logger.cc:347 delete_btsnoop_files: Last log file does not exist at "/data/misc/bluetooth/logs/btsnoop_hci.log.filtered"
+12-11 16:04:03.974  8535  8596 I bluetooth: system/gd/hal/snoop_logger.cc:333 delete_btsnoop_files: Deleting logs if they exist
+12-11 16:04:03.974  8535  8596 I bluetooth: system/gd/hal/snoop_logger.cc:339 delete_btsnoop_files: Main log file does not exist at "/data/misc/bluetooth/logs/btsnoop_hci.log"
+12-11 16:04:03.974  8535  8596 I bluetooth: system/gd/hal/snoop_logger.cc:347 delete_btsnoop_files: Last log file does not exist at "/data/misc/bluetooth/logs/btsnoop_hci.log"
+12-11 16:04:03.974  8535  8596 I BtGdModule: system/gd/module.cc:93 Start: Starting dependencies of SnoopLogger
+12-11 16:04:03.974  8535  8596 I BtGdModule: system/gd/module.cc:97 Start: Finished starting dependencies and calling Start() of SnoopLogger
+12-11 16:04:03.974  8535  8596 I BtGdModule: system/gd/module.cc:103 Start: Started SnoopLogger
+12-11 16:04:03.974  8535  8596 I BtGdModule: system/gd/module.cc:97 Start: Finished starting dependencies and calling Start() of HciHal
+12-11 16:04:03.977  1015  1015 I Telephony: TelecomAccountRegistry$AccountEntry: registerPstnPhoneAccount: Registering account=[[ ] PhoneAccount: ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, 1, UserHandle{0} Capabilities: CallProvider MultiUser PlaceEmerg SimSub  Audio Routes: BESW Schemes: tel voicemail  Extras: Bundle[{android.telecom.extra.SUPPORTS_VIDEO_CALLING_FALLBACK=true}] GroupId: *** SC Restrictions: [ ]] with Telecom. subId=1
+12-11 16:04:03.979  8535  8596 W droid.bluetooth: AIBinder_linkToDeath is being called with a non-null cookie and no onUnlink callback set. This might not be intended. AIBinder_DeathRecipient_setOnUnlinked should be called first.
+12-11 16:04:03.979   381   381 I android.hardware.bluetooth.service.default: initialize
+12-11 16:04:03.979   381   381 I android.hardware.bluetooth.service.default: opening hci interface 0
+12-11 16:04:03.979   381   381 E android.hardware.bluetooth.service.default: unable to open /dev/rfkill: Permission denied
+12-11 16:04:03.979   381   381 E android.hardware.bluetooth.service.default: rfkill unavailable
+12-11 16:04:03.979   381   381 I android.hardware.bluetooth.service.default: waiting for hci interface 0
+12-11 16:04:03.979   381   381 I android.hardware.bluetooth.service.default: hci interface 0 found
+12-11 16:04:03.979   381   381 I android.hardware.bluetooth.service.default: hci interface 0 ready
+12-11 16:04:03.979   381   381 W android.hardware.bluetooth-service.default: AIBinder_linkToDeath is being called with a non-null cookie and no onUnlink callback set. This might not be intended. AIBinder_DeathRecipient_setOnUnlinked should be called first.
+12-11 16:04:03.980  1015  1015 I PhoneInterfaceManager: setVoiceServiceStateOverride: subId=1, phone=Handler (com.android.internal.telephony.GsmCdmaPhone) {3299ff9}, hasService=false, callingPackage=com.android.server.telecom
+12-11 16:04:03.980  1015  1015 I Telephony: TelecomAccountRegistry$AccountEntry: Registered phoneAccount: [[ ] PhoneAccount: ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, 1, UserHandle{0} Capabilities: CallProvider MultiUser PlaceEmerg SimSub  Audio Routes: BESW Schemes: tel voicemail  Extras: Bundle[{android.telecom.extra.SUPPORTS_VIDEO_CALLING_FALLBACK=true}] GroupId: *** SC Restrictions: [ ]] with handle: ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, 1, UserHandle{0}
+12-11 16:04:03.980  1015  1015 I Telephony: PstnIncomingCallNotifier: Registering: [0]
+12-11 16:04:03.980  1015  1015 D Telephony: Registering: Handler (com.android.internal.telephony.GsmCdmaPhone) {3299ff9}
+12-11 16:04:03.980  1015  1015 W Telephony: registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+12-11 16:04:03.980  1015  1015 W Telephony: registerImsRegistrationCallback: registration failed, no ImsService available. Exception: code: 1
+12-11 16:04:03.980  1015  1015 D Telephony: Finished registering mSimultaneousCallingTrackerListener for phoneId = 0; subId = 1
+12-11 16:04:03.981   381   381 I android.hardware.bluetooth.service.default: HCI Reset successful
+12-11 16:04:03.981   381   381 I android.hardware.bluetooth.service.default: initialization complete
+12-11 16:04:03.982  8535  8596 I BtGdModule: system/gd/module.cc:103 Start: Started HciHal
+12-11 16:04:03.982  8535  8596 I BtGdModule: system/gd/module.cc:89 Start: Constructing next module
+12-11 16:04:03.982  8535  8596 I BtGdModule: system/gd/module.cc:93 Start: Starting dependencies of Hci Layer
+12-11 16:04:03.982  8535  8596 I BtGdModule: system/gd/module.cc:89 Start: Constructing next module
+12-11 16:04:03.982  8535  8596 I BtGdModule: system/gd/module.cc:93 Start: Starting dependencies of Storage Module
+12-11 16:04:03.982  8535  8596 I BtGdModule: system/gd/module.cc:97 Start: Finished starting dependencies and calling Start() of Storage Module
+12-11 16:04:03.982  8535  8596 I bluetooth: system/btif/src/btif_keystore.cc:61 ConvertEncryptOrDecryptKeyIfNeeded: callback isn't ready.
+12-11 16:04:03.982  8535  8596 I BtGdModule: system/gd/module.cc:103 Start: Started Storage Module
+12-11 16:04:03.982  8535  8596 I BtGdModule: system/gd/module.cc:97 Start: Finished starting dependencies and calling Start() of Hci Layer
+12-11 16:04:03.982  8535  8596 I BtGdModule: system/gd/module.cc:103 Start: Started Hci Layer
+12-11 16:04:03.982  8535  8596 I BtGdModule: system/gd/module.cc:89 Start: Constructing next module
+12-11 16:04:03.982  8535  8595 I bluetooth: system/gd/hci/hci_layer.cc:333 register_event: Registering test for CONNECTION_REQUEST, since there's no ACL
+12-11 16:04:03.983  8535  8596 I BtGdModule: system/gd/module.cc:93 Start: Starting dependencies of shim::Dumpsys
+12-11 16:04:03.983  8535  8596 I BtGdModule: system/gd/module.cc:97 Start: Finished starting dependencies and calling Start() of shim::Dumpsys
+12-11 16:04:03.983  8535  8596 I BtGdModule: system/gd/module.cc:103 Start: Started shim::Dumpsys
+12-11 16:04:03.983  8535  8596 I BtGdModule: system/gd/module.cc:89 Start: Constructing next module
+12-11 16:04:03.983  8535  8596 I BtGdModule: system/gd/module.cc:93 Start: Starting dependencies of Controller
+12-11 16:04:03.983  8535  8596 I BtGdModule: system/gd/module.cc:97 Start: Finished starting dependencies and calling Start() of Controller
+12-11 16:04:03.984  1015  1015 D Telephony: isEmergencyPreferredAccount: subId=1, activeData=1
+12-11 16:04:03.984  1015  1015 D Telephony: isEmergencyPreferredAccount: Device does not require preference.
+12-11 16:04:04.062  8535  8596 I BtGdModule: system/gd/module.cc:103 Start: Started Controller
+12-11 16:04:04.062  8535  8596 I BtGdModule: system/gd/module.cc:89 Start: Constructing next module
+12-11 16:04:04.062  8535  8596 I BtGdModule: system/gd/module.cc:93 Start: Starting dependencies of AclSchedulerModule
+12-11 16:04:04.062  8535  8596 I BtGdModule: system/gd/module.cc:97 Start: Finished starting dependencies and calling Start() of AclSchedulerModule
+12-11 16:04:04.062  8535  8596 I BtGdModule: system/gd/module.cc:103 Start: Started AclSchedulerModule
+12-11 16:04:04.062  8535  8596 I BtGdModule: system/gd/module.cc:89 Start: Constructing next module
+12-11 16:04:04.062  8535  8596 I BtGdModule: system/gd/module.cc:93 Start: Starting dependencies of Acl Manager
+12-11 16:04:04.062  8535  8596 I BtGdModule: system/gd/module.cc:89 Start: Constructing next module
+12-11 16:04:04.062  8535  8596 I BtGdModule: system/gd/module.cc:93 Start: Starting dependencies of RemoteNameRequestModule
+12-11 16:04:04.062  8535  8596 I BtGdModule: system/gd/module.cc:97 Start: Finished starting dependencies and calling Start() of RemoteNameRequestModule
+12-11 16:04:04.062  8535  8596 I droid.bluetooth: system/gd/hci/remote_name_request.cc:34 Start: Starting RemoteNameRequestModule
+12-11 16:04:04.062  8535  8596 I BtGdModule: system/gd/module.cc:103 Start: Started RemoteNameRequestModule
+12-11 16:04:04.062  8535  8596 I BtGdModule: system/gd/module.cc:97 Start: Finished starting dependencies and calling Start() of Acl Manager
+12-11 16:04:04.063  8535  8596 I BtGdModule: system/gd/module.cc:103 Start: Started Acl Manager
+12-11 16:04:04.063  8535  8596 I BtGdModule: system/gd/module.cc:89 Start: Constructing next module
+12-11 16:04:04.063  8535  8596 I BtGdModule: system/gd/module.cc:93 Start: Starting dependencies of Le Advertising Manager
+12-11 16:04:04.063  8535  8596 I BtGdModule: system/gd/module.cc:97 Start: Finished starting dependencies and calling Start() of Le Advertising Manager
+12-11 16:04:04.063  8535  8596 I bluetooth: system/gd/hci/le_advertising_manager.cc:207 get_tx_path_loss_compensation: Tx path loss compensation: 0
+12-11 16:04:04.063  8535  8596 I BtGdModule: system/gd/module.cc:103 Start: Started Le Advertising Manager
+12-11 16:04:04.063  8535  8596 I BtGdModule: system/gd/module.cc:89 Start: Constructing next module
+12-11 16:04:04.072  1015  1015 D MultiSimSettingController: onSubscriptionsChanged
+12-11 16:04:04.072  1015  1015 D MultiSimSettingController: isReadyToReevaluate: subInfoInitialized=true, carrierConfigsLoaded=true, satelliteEnabledOrBeingEnabled=false
+12-11 16:04:04.072  1015  1015 D MultiSimSettingController: updateDefaults
+12-11 16:04:04.072  1015  1015 D MultiSimSettingController: isReadyToReevaluate: subInfoInitialized=true, carrierConfigsLoaded=true, satelliteEnabledOrBeingEnabled=false
+12-11 16:04:04.073  1015  1015 D MultiSimSettingController: updateDefaultValues: change: 0
+12-11 16:04:04.073  1015  1015 D MultiSimSettingController: isReadyToReevaluate: subInfoInitialized=true, carrierConfigsLoaded=true, satelliteEnabledOrBeingEnabled=false
+12-11 16:04:04.076  1015  1015 D CallNotifier: updatePhoneStateListeners: update CF notifications.
+12-11 16:04:04.076  8535  8596 I BtGdModule: system/gd/module.cc:93 Start: Starting dependencies of Le Scanning Manager
+12-11 16:04:04.076  8535  8596 I BtGdModule: system/gd/module.cc:97 Start: Finished starting dependencies and calling Start() of Le Scanning Manager
+12-11 16:04:04.077  1015  1015 I NotificationMgr: updateCfi: subId= 1, visible=N
+12-11 16:04:04.077  8535  8596 I bluetooth: system/gd/hci/le_scanning_manager.cc:324 get_rx_path_loss_compensation: Rx path loss compensation: 0
+12-11 16:04:04.077  8535  8596 I BtGdModule: system/gd/module.cc:103 Start: Started Le Scanning Manager
+12-11 16:04:04.077  8535  8596 I BtGdModule: system/gd/module.cc:89 Start: Constructing next module
+12-11 16:04:04.077  8535  8596 I BtGdModule: system/gd/module.cc:93 Start: Starting dependencies of Distance Measurement Manager
+12-11 16:04:04.078  8535  8596 I BtGdModule: system/gd/module.cc:89 Start: Constructing next module
+12-11 16:04:04.078  8535  8596 I BtGdModule: system/gd/module.cc:93 Start: Starting dependencies of RangingHalAndroid
+12-11 16:04:04.078  8535  8596 I BtGdModule: system/gd/module.cc:97 Start: Finished starting dependencies and calling Start() of RangingHalAndroid
+12-11 16:04:04.085  8535  8595 I bluetooth: system/gd/hci/le_scanning_manager.cc:1555 on_apcf_read_extended_features_complete: set is_ad_type_filter_supported_ to true & is_transport_discovery_data_filter_supported_ to false
+12-11 16:04:04.085  1015  1015 I NotificationMgr: updateMwi(): subId 1 update to false
+12-11 16:04:04.088  8535  8596 I bluetooth: system/gd/hal/ranging_hal_android.cc:248 Start: AServiceManager_isDeclared false
+12-11 16:04:04.094  1015  1015 I Telephony: TelecomAccountRegistry: onSubscriptionsChanged - update accounts
+12-11 16:04:04.094  1015  1015 I Telephony: PstnIncomingCallNotifier: Unregistering: [0]
+12-11 16:04:04.094  1015  1015 D Telephony: Unregistering: Handler (com.android.internal.telephony.GsmCdmaPhone) {3299ff9}
+12-11 16:04:04.094  1015  1015 I PhoneInterfaceManager: unregisterMmTelCapabilityCallback: 1 is inactive, ignoring unregister.
+12-11 16:04:04.094  1015  1015 I PhoneInterfaceManager: unregisterImsRegistrationCallback: 1is inactive, ignoring unregister.
+12-11 16:04:04.097  1015  1015 I Telephony: TelecomAccountRegistry: setupAccounts: Found 1 phones.  Attempting to register.
+12-11 16:04:04.097  1015  1015 I Telephony: TelecomAccountRegistry: setupAccounts: Phone with subscription id 1
+12-11 16:04:04.097  1015  1015 V SimultaneousCallingTracker: Device is not simultaneous calling capable
+12-11 16:04:04.099  8535  8596 I BtGdModule: system/gd/module.cc:103 Start: Started RangingHalAndroid
+12-11 16:04:04.099  8535  8596 I BtGdModule: system/gd/module.cc:97 Start: Finished starting dependencies and calling Start() of Distance Measurement Manager
+12-11 16:04:04.099  8535  8596 I bluetooth: system/gd/hci/distance_measurement_manager.cc:215 start: IS_FLAG_ENABLED channel_sounding_in_stack: false
+12-11 16:04:04.099  8535  8596 I BtGdModule: system/gd/module.cc:103 Start: Started Distance Measurement Manager
+12-11 16:04:04.099  1015  1015 D Telephony: isEmergencyPreferredAccount: subId=1, activeData=1
+12-11 16:04:04.099  1015  1015 D Telephony: isEmergencyPreferredAccount: Device does not require preference.
+12-11 16:04:04.099  1015  1015 I Telephony: isRttCurrentlySupported -- regular acct, hasVoiceAvailability: false
+12-11 16:04:04.099  1015  1015 I Telephony:  isRttSupported: false
+12-11 16:04:04.099  1015  1015 I Telephony:  alwaysAllowWhileRoaming: false
+12-11 16:04:04.099  1015  1015 I Telephony:  isRoaming: false
+12-11 16:04:04.099  1015  1015 I Telephony:  isOnWfc: false
+12-11 16:04:04.100  8535  8589 I bluetooth: system/gd/stack_manager.cc:55 StartUp: init_status == 0
+12-11 16:04:04.100  8535  8589 I bluetooth: system/gd/stack_manager.cc:62 StartUp: init complete
+12-11 16:04:04.100  8535  8589 I bt_gd_shim: system/main/shim/stack.cc:147 Start: Successfully toggled Gd stack
+12-11 16:04:04.101  8535  8589 I bt_shim_scanner: system/main/shim/le_scanning_manager.cc:153 Init: init BleScannerInterfaceImpl
+12-11 16:04:04.101  8535  8589 I bt_core_module: system/btcore/src/module.cc:93 module_start_up: Started module "gd_shim_module"
+12-11 16:04:04.101  8535  8589 I bt_btif_core: system/btif/src/btif_core.cc:160 btif_init_bluetooth: entered
+12-11 16:04:04.101  8535  8599 I bluetooth: system/common/message_loop_thread.cc:189 Run: message loop starting for thread bt_jni_thread
+12-11 16:04:04.102  8535  8589 I bt_btif_core: system/btif/src/btif_core.cc:164 btif_init_bluetooth: finished
+12-11 16:04:04.103  8535  8589 I bt_stack_config: system/main/stack_config.cc:73 init: attempt to load stack conf from /apex/com.android.btservices/etc/bluetooth/bt_stack.conf
+12-11 16:04:04.108  8535  8589 I bt_stack_manager: system/btif/src/stack_manager.cc:265 event_init_stack: finished
+12-11 16:04:04.109  8535  8535 I bt_osi_wakelock: system/osi/src/wakelock.cc:94 wakelock_set_os_callouts: set to non-native
+12-11 16:04:04.109  8535  8535 I bt_btif : system/btif/src/bluetooth.cc:869 get_profile_interface: id = socket
+12-11 16:04:04.109  8535  8590 I bt_btif_storage: system/btif/src/btif_storage.cc:607 btif_storage_get_adapter_property: Controller ready!
+12-11 16:04:04.109  8535  8535 I BluetoothKeystoreService: ComputeDataThread: create, doEncrypt: true
+12-11 16:04:04.109  8535  8535 I BluetoothKeystoreService: ComputeDataThread: create, doEncrypt: false
+12-11 16:04:04.110  8535  8535 I bt_btif : system/btif/src/bluetooth.cc:869 get_profile_interface: id = bluetooth_keystore
+12-11 16:04:04.110  8535  8535 I bt_btif : system/btif/src/bluetooth.cc:869 get_profile_interface: id = bqr
+12-11 16:04:04.110  8535  8535 I bluetooth: system/btif/src/btif_bqr.cc:879 init: BluetoothQualityReportInterfaceImpl
+12-11 16:04:04.111  8535  8535 I bt_btif : system/btif/src/bluetooth.cc:869 get_profile_interface: id = sdp
+12-11 16:04:04.113  8535  8599 I AdapterProperties: adapterPropertyChangedCallback with type:2 len:6
+12-11 16:04:04.113  8535  8600 I BluetoothKeystoreService: ComputeDataThread: run, doEncrypt: true
+12-11 16:04:04.114  8535  8601 I BluetoothKeystoreService: ComputeDataThread: run, doEncrypt: false
+12-11 16:04:04.115  8535  8599 I AdapterProperties: adapterPropertyChangedCallback with type:1 len:28
+12-11 16:04:04.120  8535  8535 I BluetoothAdapterService: Phone policy enabled
+12-11 16:04:04.121  8535  8599 I bluetooth: system/gd/storage/config_cache.cc:291 ConvertEncryptOrDecryptKeyIfNeeded: 
+12-11 16:04:04.121   535   641 D BluetoothSystemServer: BluetoothManagerService: Local address changed to …XX:XX:XX:XX:BB:BB
+12-11 16:04:04.121   535   641 D BluetoothSystemServer: BluetoothManagerService: storeNameAndAddress(null, XX:XX:XX:XX:BB:BB): Completed successfully
+12-11 16:04:04.121   535   641 D BluetoothSystemServer: BluetoothManagerService: Bluetooth Adapter name changed to Android SDK built for x86_64
+12-11 16:04:04.121   535   641 D BluetoothSystemServer: BluetoothManagerService: storeNameAndAddress(Android SDK built for x86_64, [address is null]): Completed successfully
+12-11 16:04:04.127  1015  1020 I m.android.phone: Background concurrent mark compact GC freed 4681KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 3989KB/7979KB, paused 172us,981us total 106.620ms
+12-11 16:04:04.127  8535  8602 I BluetoothDatabase: cacheMetadata
+12-11 16:04:04.128  8535  8602 I BluetoothDatabase: cacheMetadata: Database is ready
+12-11 16:04:04.131  8535  8535 I AdapterState: OFF : entered 
+12-11 16:04:04.133   535   535 D BluetoothSystemServer: BluetoothManagerService: ServiceConnection.onServiceConnected(com.android.bluetooth.btservice.AdapterService, android.os.BinderProxy@3d91c5d)
+12-11 16:04:04.134   535   641 D BluetoothSystemServer: BluetoothManagerService: MESSAGE_BLUETOOTH_SERVICE_CONNECTED: service=android.os.BinderProxy@3d91c5d
+12-11 16:04:04.134   535   641 D BluetoothSystemServer: BluetoothManagerService: sendBluetoothServiceUpCallback(): to 4 receivers
+12-11 16:04:04.134   535   641 D BluetoothAdapter: onBluetoothServiceUp: android.os.BinderProxy@3d91c5d
+12-11 16:04:04.135  1015  1308 D BluetoothAdapter: onBluetoothServiceUp: android.os.BinderProxy@c4b57d5
+12-11 16:04:04.135   853  2468 D BluetoothAdapter: onBluetoothServiceUp: android.os.BinderProxy@fadcf3f
+12-11 16:04:04.136  8535  8553 I BluetoothAdapterService: enable() - Enable called with quiet mode status =  false
+12-11 16:04:04.144  8535  8535 I AdapterState: BLE_TURNING_ON : entered 
+12-11 16:04:04.145   535   641 D BluetoothSystemServer: BluetoothManagerService: MESSAGE_BLUETOOTH_STATE_CHANGE: prevState=OFF newState=BLE_TURNING_ON
+12-11 16:04:04.146   535   641 D BluetoothSystemServer: BluetoothManagerService: broadcastIntentStateChange: action=BLE_STATE_CHANGED prevState=OFF newState=BLE_TURNING_ON
+12-11 16:04:04.146  8535  8535 I AdapterProperties: init(), maxConnectedAudioDevices, default=5, propertyOverlayed=5, finalValue=5
+12-11 16:04:04.147  2302  2307 I ox.runner.debug: Background concurrent mark compact GC freed 5845KB AllocSpace bytes, 10(3924KB) LOS objects, 49% free, 12MB/24MB, paused 162us,8.267ms total 105.654ms
+12-11 16:04:04.151  8535  8607 I BluetoothBondStateMachine: StableState(): Entering Off State
+12-11 16:04:04.152   535   535 E Binder  : Outgoing transactions from this process must be FLAG_ONEWAY
+12-11 16:04:04.152   535   535 E Binder  : java.lang.Throwable
+12-11 16:04:04.152   535   535 E Binder  : 	at android.os.BinderProxy.transact(BinderProxy.java:543)
+12-11 16:04:04.152   535   535 E Binder  : 	at android.bluetooth.IBluetooth$Stub$Proxy.getState(IBluetooth.java:2270)
+12-11 16:04:04.152   535   535 E Binder  : 	at android.bluetooth.BluetoothAdapter$2.apply(BluetoothAdapter.java:1418)
+12-11 16:04:04.152   535   535 E Binder  : 	at android.bluetooth.BluetoothAdapter$2.apply(BluetoothAdapter.java:1412)
+12-11 16:04:04.152   535   535 E Binder  : 	at android.app.PropertyInvalidatedCache.recompute(PropertyInvalidatedCache.java:775)
+12-11 16:04:04.152   535   535 E Binder  : 	at android.app.PropertyInvalidatedCache.query(PropertyInvalidatedCache.java:999)
+12-11 16:04:04.152   535   535 E Binder  : 	at android.os.IpcDataCache.query(IpcDataCache.java:360)
+12-11 16:04:04.152   535   535 E Binder  : 	at android.bluetooth.BluetoothAdapter.getStateInternal(BluetoothAdapter.java:1446)
+12-11 16:04:04.152   535   535 E Binder  : 	at android.bluetooth.BluetoothAdapter.getLeState(BluetoothAdapter.java:1511)
+12-11 16:04:04.152   535   535 E Binder  : 	at android.bluetooth.BluetoothAdapter.isLeEnabled(BluetoothAdapter.java:1300)
+12-11 16:04:04.152   535   535 E Binder  : 	at com.android.server.companion.devicepresence.BleDeviceProcessor.checkBleState(BleDeviceProcessor.java:125)
+12-11 16:04:04.152   535   535 E Binder  : 	at com.android.server.companion.devicepresence.BleDeviceProcessor.-$$Nest$mcheckBleState(BleDeviceProcessor.java:0)
+12-11 16:04:04.152   535   535 E Binder  : 	at com.android.server.companion.devicepresence.BleDeviceProcessor$1.lambda$onReceive$0(BleDeviceProcessor.java:245)
+12-11 16:04:04.152   535   535 E Binder  : 	at com.android.server.companion.devicepresence.BleDeviceProcessor$1.$r8$lambda$GG5h9OK5k90dQ3r6u26HI7ldv-E(BleDeviceProcessor.java:0)
+12-11 16:04:04.152   535   535 E Binder  : 	at com.android.server.companion.devicepresence.BleDeviceProcessor$1$$ExternalSyntheticLambda0.run(R8$$SyntheticClass:0)
+12-11 16:04:04.152   535   535 E Binder  : 	at android.os.Handler.handleCallback(Handler.java:959)
+12-11 16:04:04.152   535   535 E Binder  : 	at android.os.Handler.dispatchMessage(Handler.java:100)
+12-11 16:04:04.152   535   535 E Binder  : 	at android.os.Looper.loopOnce(Looper.java:232)
+12-11 16:04:04.152   535   535 E Binder  : 	at android.os.Looper.loop(Looper.java:317)
+12-11 16:04:04.152   535   535 E Binder  : 	at com.android.server.SystemServer.run(SystemServer.java:973)
+12-11 16:04:04.152   535   535 E Binder  : 	at com.android.server.SystemServer.main(SystemServer.java:657)
+12-11 16:04:04.152   535   535 E Binder  : 	at java.lang.reflect.Method.invoke(Native Method)
+12-11 16:04:04.152   535   535 E Binder  : 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:580)
+12-11 16:04:04.152   535   535 E Binder  : 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:864)
+12-11 16:04:04.154  8535  8535 I bt_btif : system/btif/src/bluetooth.cc:869 get_profile_interface: id = gatt
+12-11 16:04:04.154  8535  8535 I bluetooth: system/bta/gatt/bta_gatts_api.cc:383 BTA_GATTS_InitBonded: 
+12-11 16:04:04.154  8535  8590 I bt_bta_sys_main: system/bta/sys/bta_sys_main.cc:83 bta_sys_event: Ignoring receipt of unregistered event id:BTA_ID_GATTS[32]
+12-11 16:04:04.154   535   535 D BluetoothAdapter: isLeEnabled(): BLE_TURNING_ON
+12-11 16:04:04.155  8535  8535 I bt_shim_scanner: system/main/shim/le_scanning_manager.cc:498 RegisterCallbacks: in shim layer
+12-11 16:04:04.155  1015  1015 I Telephony: TelecomAccountRegistry$AccountEntry: registerPstnPhoneAccount: Registering account=[[ ] PhoneAccount: ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, 1, UserHandle{0} Capabilities: CallProvider MultiUser PlaceEmerg SimSub  Audio Routes: BESW Schemes: tel voicemail  Extras: Bundle[{android.telecom.extra.SUPPORTS_VIDEO_CALLING_FALLBACK=true}] GroupId: *** SC Restrictions: [ ]] with Telecom. subId=1
+12-11 16:04:04.158  8535  8589 I bt_stack_manager: system/btif/src/stack_manager.cc:290 event_start_up_stack: is bringing up the stack
+12-11 16:04:04.158  8535  8589 I bt_stack_manager: system/btif/src/stack_manager.cc:294 event_start_up_stack: Gd shim module enabled
+12-11 16:04:04.158  8535  8589 I bt_core_module: system/btcore/src/module.cc:88 module_start_up: Starting module "btif_config_module"
+12-11 16:04:04.158  8535  8589 I bt_core_module: system/btcore/src/module.cc:93 module_start_up: Started module "btif_config_module"
+12-11 16:04:04.158  8535  8589 I bt_l2cap: system/stack/l2cap/l2c_api.cc:169 L2CA_Register: L2CAP Registered service classic PSM: 0x0001
+12-11 16:04:04.158  8535  8589 I bt_l2cap: system/stack/l2cap/l2c_api.cc:169 L2CA_Register: L2CAP Registered service classic PSM: 0x001f
+12-11 16:04:04.158  8535  8589 I gatt_api: system/stack/gatt/gatt_api.cc:1251 GATT_Register: Allocated name:GattProfileDb uuid:81818181-8181-8181-8181-818181818181 gatt_if:1 eatt_support:false
+12-11 16:04:04.158  8535  8589 I gatt_api: system/stack/gatt/gatt_api.cc:178 GATTS_AddService: 
+12-11 16:04:04.158  8535  8589 I gatt_api: system/stack/gatt/gatt_api.cc:291 GATTS_AddService: service parsed correctly, now starting
+12-11 16:04:04.158  8535  8589 I bluetooth: system/stack/gatt/gatt_sr_hash.cc:129 gatts_calculate_database_hash: hash=80AEB10BC70DCCEFA207489DCED98FED
+12-11 16:04:04.158  8535  8589 I bt_l2cap: system/stack/l2cap/l2c_api.cc:448 L2CA_RegisterLECoc: Registered service LE COC PSM: 0x0027
+12-11 16:04:04.159  8535  8589 I bt_l2cap: system/stack/l2cap/l2c_api.cc:169 L2CA_Register: L2CAP Registered service classic PSM: 0x0003
+12-11 16:04:04.159  8535  8589 I gatt_api: system/stack/gatt/gatt_api.cc:1251 GATT_Register: Allocated name:Gap uuid:82828282-8282-8282-8282-828282828282 gatt_if:2 eatt_support:false
+12-11 16:04:04.159  8535  8589 I gatt_api: system/stack/gatt/gatt_api.cc:178 GATTS_AddService: 
+12-11 16:04:04.159  8535  8589 I gatt_api: system/stack/gatt/gatt_api.cc:291 GATTS_AddService: service parsed correctly, now starting
+12-11 16:04:04.159  8535  8589 I bluetooth: system/stack/gatt/gatt_sr_hash.cc:129 gatts_calculate_database_hash: hash=8991C462EBE9D90B9EA0DA3E16D0F513
+12-11 16:04:04.159  8535  8589 W bluetooth: system/stack/btm/btm_inq.cc:1143 btm_clr_inq_result_flt: Memory being reset multiple times
+12-11 16:04:04.159  8535  8589 I bt_btm_pm: system/stack/acl/btm_pm.cc:379 btm_pm_reset: reset pm
+12-11 16:04:04.159  8535  8589 I btm_acl : system/stack/acl/btm_acl.cc:713 check_link_policy: park not supported (settings: 0x0007)
+12-11 16:04:04.159  1015  1015 I PhoneInterfaceManager: setVoiceServiceStateOverride: subId=1, phone=Handler (com.android.internal.telephony.GsmCdmaPhone) {3299ff9}, hasService=false, callingPackage=com.android.server.telecom
+12-11 16:04:04.159  8535  8589 I bt_bta_dm: system/bta/dm/bta_dm_act.cc:243 BTA_dm_on_hw_on: Read default class of device [0x5a, 0x2, 0xc]
+12-11 16:04:04.159  8535  8589 I bt_btm_sec: system/stack/btm/btm_sec.cc:395 BTM_SecRegister: p_cb_info->p_le_callback == 0x0x749729ebcd50
+12-11 16:04:04.159  8535  8589 I bt_btm_sec: system/stack/btm/btm_sec.cc:410 BTM_SecRegister: btm_sec_cb.api.p_le_callback = 0x0x749729ebcd50
+12-11 16:04:04.160  1015  1015 I Telephony: TelecomAccountRegistry$AccountEntry: Registered phoneAccount: [[ ] PhoneAccount: ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, 1, UserHandle{0} Capabilities: CallProvider MultiUser PlaceEmerg SimSub  Audio Routes: BESW Schemes: tel voicemail  Extras: Bundle[{android.telecom.extra.SUPPORTS_VIDEO_CALLING_FALLBACK=true}] GroupId: *** SC Restrictions: [ ]] with handle: ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, 1, UserHandle{0}
+12-11 16:04:04.160  1015  1015 I Telephony: PstnIncomingCallNotifier: Registering: [0]
+12-11 16:04:04.160  8535  8589 I bluetooth: system/stack/btm/ble_scanner_hci_interface.cc:309 Initialize: Advertiser list in controller can be used
+12-11 16:04:04.160  8535  8589 I bluetooth: system/stack/btm/ble_scanner_hci_interface.cc:310 Initialize: Periodic Adv Sync Transfer Sender role is supported
+12-11 16:04:04.160  1015  1015 D Telephony: Registering: Handler (com.android.internal.telephony.GsmCdmaPhone) {3299ff9}
+12-11 16:04:04.160  1015  1015 W Telephony: registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+12-11 16:04:04.161  1015  1015 W Telephony: registerImsRegistrationCallback: registration failed, no ImsService available. Exception: code: 1
+12-11 16:04:04.161  1015  1015 D Telephony: Finished registering mSimultaneousCallingTrackerListener for phoneId = 0; subId = 1
+12-11 16:04:04.161  8535  8590 I gatt_api: system/stack/gatt/gatt_api.cc:1251 GATT_Register: Allocated name:GattClient uuid:486cfeae-c74b-432e-7bb8-2b43d3d82788 gatt_if:3 eatt_support:false
+12-11 16:04:04.161  8535  8590 I bt_bta_dm: system/bta/dm/bta_dm_disc.cc:527 operator(): Registered device discovery search gatt client tGATT_IF:3
+12-11 16:04:04.161  8535  8599 I AdapterProperties: adapterPropertyChangedCallback with type:13 len:32
+12-11 16:04:04.163  8535  8590 I bt_btif_dm: system/btif/src/btif_dm.cc:2150 BTIF_dm_enable: Local BLE Privacy enabled:true
+12-11 16:04:04.163  8535  8590 W bt_btm_ble: system/stack/btm/btm_ble_gap.cc:788 BTM_BleConfigPrivacy: 1
+12-11 16:04:04.163  8535  8590 I bt_btif_storage: system/btif/src/btif_storage.cc:607 btif_storage_get_adapter_property: Controller ready!
+12-11 16:04:04.163  8535  8595 I bluetooth: system/gd/hci/le_address_manager.cc:109 SetPrivacyPolicyForInitiatorAddress: New policy: LeAddressManager::AddressPolicy::USE_RESOLVABLE_ADDRESS(0x4)
+12-11 16:04:04.163  8535  8590 I bt_btif_storage: system/btif/src/btif_storage.cc:634 btif_storage_get_adapter_property: Service_mask=0x20000000
+12-11 16:04:04.163  8535  8590 I bluetooth: system/btif/src/btif_bqr.cc:348 EnableBtQualityReport: is_enable: true
+12-11 16:04:04.163  8535  8590 W bluetooth: system/btif/src/btif_bqr.cc:365 EnableBtQualityReport: Bluetooth Quality Report is disabled. bqr_prop_evtmask: , bqr_prop_interval_ms: 
+12-11 16:04:04.163  8535  8612 I bt_osi_thread: system/osi/src/thread.cc:211 run_thread: thread id 8612, thread name btif_sock started
+12-11 16:04:04.163  8535  8590 I bt_bta_dm: system/bta/dm/bta_dm_act.cc:1402 bta_dm_eir_update_uuid: EIR Adding UUID=0x1200 into extended inquiry response
+12-11 16:04:04.163  8535  8590 I bt_bta_dm: system/bta/dm/bta_dm_act.cc:1132 bta_dm_set_eir: Generating extended inquiry response packet EIR
+12-11 16:04:04.163  8535  8590 I bt_btif_core: system/btif/src/btif_core.cc:243 btif_enable_bluetooth_evt: Bluetooth enable event completed
+12-11 16:04:04.163  8535  8590 I bt_bta_dm: system/bta/dm/bta_dm_act.cc:1132 bta_dm_set_eir: Generating extended inquiry response packet EIR
+12-11 16:04:04.163  8535  8590 I bt_btif_sock_rfcomm: system/btif/src/btif_sock_rfc.cc:750 jv_dm_cback: handling event:BTA_JV_ENABLE_EVT, id:0
+12-11 16:04:04.164  8535  8589 I bt_core_module: system/btcore/src/module.cc:88 module_start_up: Starting module "rust_module"
+12-11 16:04:04.164  1015  1015 I Telephony: Locale change; re-registering phone accounts.
+12-11 16:04:04.164  1015  1015 I Telephony: PstnIncomingCallNotifier: Unregistering: [0]
+12-11 16:04:04.164  1015  1015 D Telephony: Unregistering: Handler (com.android.internal.telephony.GsmCdmaPhone) {3299ff9}
+12-11 16:04:04.165  1015  1015 I PhoneInterfaceManager: unregisterMmTelCapabilityCallback: 1 is inactive, ignoring unregister.
+12-11 16:04:04.165  1015  1015 I PhoneInterfaceManager: unregisterImsRegistrationCallback: 1is inactive, ignoring unregister.
+12-11 16:04:04.165  1015  1015 I Telephony: TelecomAccountRegistry: setupAccounts: Found 1 phones.  Attempting to register.
+12-11 16:04:04.166  1015  1015 I Telephony: TelecomAccountRegistry: setupAccounts: Phone with subscription id 1
+12-11 16:04:04.166  8535  8599 I AdapterProperties: adapterPropertyChangedCallback with type:8 len:0
+12-11 16:04:04.166  8535  8599 I AdapterProperties: adapterPropertyChangedCallback with type:2 len:6
+12-11 16:04:04.166  8535  8595 I bluetooth: system/gd/hci/le_address_manager.cc:659 OnCommandComplete: Received command complete with op_code LE_SET_RANDOM_ADDRESS(0x2005)
+12-11 16:04:04.166  8535  8595 I bluetooth: system/gd/hci/le_address_manager.cc:680 OnCommandComplete: update random address : xx:xx:xx:xx:7b:89
+12-11 16:04:04.166  8535  8595 I bluetooth: system/gd/hci/le_address_manager.cc:347 resume_registered_clients: Resuming registered clients
+12-11 16:04:04.167  1015  1015 V SimultaneousCallingTracker: Device is not simultaneous calling capable
+12-11 16:04:04.167  1015  1015 D Telephony: isEmergencyPreferredAccount: subId=1, activeData=1
+12-11 16:04:04.167  1015  1015 D Telephony: isEmergencyPreferredAccount: Device does not require preference.
+12-11 16:04:04.168  8535  8613 I bluetooth: system/stack/arbiter/acl_arbiter.cc:137 StoreCallbacksFromRust: Received callbacks from Rust, registering in Arbiter
+12-11 16:04:04.168  8535  8589 I bt_core_module: system/btcore/src/module.cc:93 module_start_up: Started module "rust_module"
+12-11 16:04:04.168  8535  8589 I bt_stack_manager: system/btif/src/stack_manager.cc:334 event_start_up_stack: finished
+12-11 16:04:04.168  1015  1015 I Telephony: isRttCurrentlySupported -- regular acct, hasVoiceAvailability: false
+12-11 16:04:04.168  1015  1015 I Telephony:  isRttSupported: false
+12-11 16:04:04.168  1015  1015 I Telephony:  alwaysAllowWhileRoaming: false
+12-11 16:04:04.168  1015  1015 I Telephony:  isRoaming: false
+12-11 16:04:04.168  1015  1015 I Telephony:  isOnWfc: false
+12-11 16:04:04.168   535   641 D BluetoothSystemServer: BluetoothManagerService: Local address changed to …XX:XX:XX:XX:BB:BB
+12-11 16:04:04.169   535   641 D BluetoothSystemServer: BluetoothManagerService: storeNameAndAddress(null, XX:XX:XX:XX:BB:BB): Completed successfully
+12-11 16:04:04.169  8535  8599 I AdapterProperties: adapterPropertyChangedCallback with type:1 len:28
+12-11 16:04:04.170  8535  8599 I AdapterProperties: adapterPropertyChangedCallback with type:7 len:4
+12-11 16:04:04.171   535   641 D BluetoothSystemServer: BluetoothManagerService: Bluetooth Adapter name changed to Android SDK built for x86_64
+12-11 16:04:04.171  8535  8599 I AdapterProperties: adapterPropertyChangedCallback with type:9 len:4
+12-11 16:04:04.171  8535  8599 I AdapterProperties: adapterPropertyChangedCallback with type:8 len:0
+12-11 16:04:04.172  8535  8599 I AdapterProperties: adapterPropertyChangedCallback with type:3 len:0
+12-11 16:04:04.172   535   641 D BluetoothSystemServer: BluetoothManagerService: storeNameAndAddress(Android SDK built for x86_64, [address is null]): Completed successfully
+12-11 16:04:04.173  8535  8535 I AdapterState: BLE_ON : entered 
+12-11 16:04:04.173   535   641 D BluetoothSystemServer: BluetoothManagerService: MESSAGE_BLUETOOTH_STATE_CHANGE: prevState=BLE_TURNING_ON newState=BLE_ON
+12-11 16:04:04.174   535   641 D BluetoothSystemServer: BluetoothManagerService: isBluetoothPersistedStateOnBluetooth: 1
+12-11 16:04:04.174   535   641 I BluetoothSystemServer: BluetoothManagerService: continueFromBleOnState: Starting br edr
+12-11 16:04:04.174   535   641 I BluetoothSystemServer: BluetoothServerProxy: setBluetoothPersistedState(1)
+12-11 16:04:04.174   535   641 D BluetoothSystemServer: BluetoothManagerService: broadcastIntentStateChange: action=BLE_STATE_CHANGED prevState=BLE_TURNING_ON newState=BLE_ON
+12-11 16:04:04.175   535   535 D BluetoothAdapter: isLeEnabled(): BLE_ON
+12-11 16:04:04.175  8535  8535 I AdapterState: TURNING_ON : entered 
+12-11 16:04:04.179  8535  8535 I A2dpService: start()
+12-11 16:04:04.179  8535  8535 I A2dpService: Max connected audio devices set to 5
+12-11 16:04:04.180   535   641 D BluetoothSystemServer: BluetoothManagerService: MESSAGE_BLUETOOTH_STATE_CHANGE: prevState=BLE_ON newState=TURNING_ON
+12-11 16:04:04.180   535   641 D BluetoothSystemServer: BluetoothManagerService: broadcastIntentStateChange: action=BLE_STATE_CHANGED prevState=BLE_ON newState=TURNING_ON
+12-11 16:04:04.180   535   641 D BluetoothSystemServer: BluetoothManagerService: broadcastIntentStateChange: action=STATE_CHANGED prevState=OFF newState=TURNING_ON
+12-11 16:04:04.181   535   535 D BluetoothAdapter: isLeEnabled(): TURNING_ON
+12-11 16:04:04.181  8535  8535 I bt_btif : system/btif/src/bluetooth.cc:869 get_profile_interface: id = a2dp
+12-11 16:04:04.181  8535  8535 I bluetooth-a2dp: system/btif/src/btif_av.cc:3503 init_src: 
+12-11 16:04:04.181  8535  8535 I bluetooth-a2dp: system/btif/src/btif_av.cc:1181 Init: max_connected_audio_devices=5
+12-11 16:04:04.181  8535  8535 I bluetooth-a2dp: system/btif/src/btif_av.cc:1375 CleanupAllPeers: 
+12-11 16:04:04.181  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:606 init: 
+12-11 16:04:04.181  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: SBC
+12-11 16:04:04.181  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:645 init: updated SBC codec priority to 1001
+12-11 16:04:04.181  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: AAC
+12-11 16:04:04.181  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:645 init: updated AAC codec priority to 2001
+12-11 16:04:04.181  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: aptX
+12-11 16:04:04.181  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:645 init: updated aptX codec priority to 3001
+12-11 16:04:04.181  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: aptX-HD
+12-11 16:04:04.181  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:645 init: updated aptX-HD codec priority to 4001
+12-11 16:04:04.181  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: LDAC
+12-11 16:04:04.181  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:645 init: updated LDAC codec priority to 5001
+12-11 16:04:04.181  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: LC3 not implemented
+12-11 16:04:04.181  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:637 init: OPUS codec disabled, updated priority to -1
+12-11 16:04:04.181  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: Opus
+12-11 16:04:04.181  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:645 init: updated Opus codec priority to -1
+12-11 16:04:04.181  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: UNKNOWN CODEC INDEX
+12-11 16:04:04.181  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: UNKNOWN CODEC INDEX
+12-11 16:04:04.181  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: UNKNOWN CODEC INDEX
+12-11 16:04:04.181  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: UNKNOWN CODEC INDEX
+12-11 16:04:04.181  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: SBC SINK
+12-11 16:04:04.181  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: AAC SINK
+12-11 16:04:04.181  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: LDAC SINK
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_vendor_ldac_decoder.cc:128 A2DP_VendorLoadDecoderLdac: cannot open LDAC decoder library libldacBT_bco.so: dlopen failed: library "libldacBT_bco.so" not found
+12-11 16:04:04.182  8535  8535 E bluetooth-a2dp: system/stack/a2dp/a2dp_vendor_ldac.cc:1416 init: cannot load the decoder
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: Opus SINK
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: UNKNOWN CODEC INDEX
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: UNKNOWN CODEC INDEX
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: UNKNOWN CODEC INDEX
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: UNKNOWN CODEC INDEX
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:670 init: initialized Source codec LDAC, idx 4
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:670 init: initialized Source codec aptX-HD, idx 3
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:670 init: initialized Source codec aptX, idx 2
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:670 init: initialized Source codec AAC, idx 1
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:670 init: initialized Source codec SBC, idx 0
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:678 init: initialized Sink codec Opus SINK, idx 14
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:678 init: initialized Sink codec AAC SINK, idx 12
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:678 init: initialized Sink codec SBC SINK, idx 11
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:606 init: 
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: SBC
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:645 init: updated SBC codec priority to 1001
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: AAC
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:645 init: updated AAC codec priority to 2001
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: aptX
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:645 init: updated aptX codec priority to 3001
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: aptX-HD
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:645 init: updated aptX-HD codec priority to 4001
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: LDAC
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:645 init: updated LDAC codec priority to 5001
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: LC3 not implemented
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:637 init: OPUS codec disabled, updated priority to -1
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: Opus
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:645 init: updated Opus codec priority to -1
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: UNKNOWN CODEC INDEX
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: UNKNOWN CODEC INDEX
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: UNKNOWN CODEC INDEX
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: UNKNOWN CODEC INDEX
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: SBC SINK
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: AAC SINK
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: LDAC SINK
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_vendor_ldac_decoder.cc:128 A2DP_VendorLoadDecoderLdac: cannot open LDAC decoder library libldacBT_bco.so: dlopen failed: library "libldacBT_bco.so" not found
+12-11 16:04:04.182  8535  8535 E bluetooth-a2dp: system/stack/a2dp/a2dp_vendor_ldac.cc:1416 init: cannot load the decoder
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: Opus SINK
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: UNKNOWN CODEC INDEX
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: UNKNOWN CODEC INDEX
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: UNKNOWN CODEC INDEX
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: UNKNOWN CODEC INDEX
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:670 init: initialized Source codec LDAC, idx 4
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:670 init: initialized Source codec aptX-HD, idx 3
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:670 init: initialized Source codec aptX, idx 2
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:670 init: initialized Source codec AAC, idx 1
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:670 init: initialized Source codec SBC, idx 0
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:678 init: initialized Sink codec Opus SINK, idx 14
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:678 init: initialized Sink codec AAC SINK, idx 12
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:678 init: initialized Sink codec SBC SINK, idx 11
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:606 init: 
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: SBC
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:645 init: updated SBC codec priority to 1001
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: AAC
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:645 init: updated AAC codec priority to 2001
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: aptX
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:645 init: updated aptX codec priority to 3001
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: aptX-HD
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:645 init: updated aptX-HD codec priority to 4001
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: LDAC
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:645 init: updated LDAC codec priority to 5001
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: LC3 not implemented
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:637 init: OPUS codec disabled, updated priority to -1
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: Opus
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:645 init: updated Opus codec priority to -1
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: UNKNOWN CODEC INDEX
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: UNKNOWN CODEC INDEX
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: UNKNOWN CODEC INDEX
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: UNKNOWN CODEC INDEX
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: SBC SINK
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: AAC SINK
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: LDAC SINK
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_vendor_ldac_decoder.cc:128 A2DP_VendorLoadDecoderLdac: cannot open LDAC decoder library libldacBT_bco.so: dlopen failed: library "libldacBT_bco.so" not found
+12-11 16:04:04.182  8535  8535 E bluetooth-a2dp: system/stack/a2dp/a2dp_vendor_ldac.cc:1416 init: cannot load the decoder
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: Opus SINK
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: UNKNOWN CODEC INDEX
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: UNKNOWN CODEC INDEX
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: UNKNOWN CODEC INDEX
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: UNKNOWN CODEC INDEX
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:670 init: initialized Source codec LDAC, idx 4
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:670 init: initialized Source codec aptX-HD, idx 3
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:670 init: initialized Source codec aptX, idx 2
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:670 init: initialized Source codec AAC, idx 1
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:670 init: initialized Source codec SBC, idx 0
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:678 init: initialized Sink codec Opus SINK, idx 14
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:678 init: initialized Sink codec AAC SINK, idx 12
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:678 init: initialized Sink codec SBC SINK, idx 11
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:606 init: 
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: SBC
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:645 init: updated SBC codec priority to 1001
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: AAC
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:645 init: updated AAC codec priority to 2001
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: aptX
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:645 init: updated aptX codec priority to 3001
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: aptX-HD
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:645 init: updated aptX-HD codec priority to 4001
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: LDAC
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:645 init: updated LDAC codec priority to 5001
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: LC3 not implemented
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:637 init: OPUS codec disabled, updated priority to -1
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: Opus
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:645 init: updated Opus codec priority to -1
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: UNKNOWN CODEC INDEX
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: UNKNOWN CODEC INDEX
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: UNKNOWN CODEC INDEX
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: UNKNOWN CODEC INDEX
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: SBC SINK
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: AAC SINK
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: LDAC SINK
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_vendor_ldac_decoder.cc:128 A2DP_VendorLoadDecoderLdac: cannot open LDAC decoder library libldacBT_bco.so: dlopen failed: library "libldacBT_bco.so" not found
+12-11 16:04:04.182  8535  8535 E bluetooth-a2dp: system/stack/a2dp/a2dp_vendor_ldac.cc:1416 init: cannot load the decoder
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: Opus SINK
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: UNKNOWN CODEC INDEX
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: UNKNOWN CODEC INDEX
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: UNKNOWN CODEC INDEX
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: UNKNOWN CODEC INDEX
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:670 init: initialized Source codec LDAC, idx 4
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:670 init: initialized Source codec aptX-HD, idx 3
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:670 init: initialized Source codec aptX, idx 2
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:670 init: initialized Source codec AAC, idx 1
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:670 init: initialized Source codec SBC, idx 0
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:678 init: initialized Sink codec Opus SINK, idx 14
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:678 init: initialized Sink codec AAC SINK, idx 12
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:678 init: initialized Sink codec SBC SINK, idx 11
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:606 init: 
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: SBC
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:645 init: updated SBC codec priority to 1001
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: AAC
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:645 init: updated AAC codec priority to 2001
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: aptX
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:645 init: updated aptX codec priority to 3001
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: aptX-HD
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:645 init: updated aptX-HD codec priority to 4001
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: LDAC
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:645 init: updated LDAC codec priority to 5001
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: LC3 not implemented
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:637 init: OPUS codec disabled, updated priority to -1
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: Opus
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:645 init: updated Opus codec priority to -1
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: UNKNOWN CODEC INDEX
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: UNKNOWN CODEC INDEX
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: UNKNOWN CODEC INDEX
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: UNKNOWN CODEC INDEX
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: SBC SINK
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: AAC SINK
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: LDAC SINK
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_vendor_ldac_decoder.cc:128 A2DP_VendorLoadDecoderLdac: cannot open LDAC decoder library libldacBT_bco.so: dlopen failed: library "libldacBT_bco.so" not found
+12-11 16:04:04.182  8535  8535 E bluetooth-a2dp: system/stack/a2dp/a2dp_vendor_ldac.cc:1416 init: cannot load the decoder
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: Opus SINK
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: UNKNOWN CODEC INDEX
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: UNKNOWN CODEC INDEX
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: UNKNOWN CODEC INDEX
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: UNKNOWN CODEC INDEX
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:670 init: initialized Source codec LDAC, idx 4
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:670 init: initialized Source codec aptX-HD, idx 3
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:670 init: initialized Source codec aptX, idx 2
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:670 init: initialized Source codec AAC, idx 1
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:670 init: initialized Source codec SBC, idx 0
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:678 init: initialized Sink codec Opus SINK, idx 14
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:678 init: initialized Sink codec AAC SINK, idx 12
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:678 init: initialized Sink codec SBC SINK, idx 11
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:606 init: 
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: SBC
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:645 init: updated SBC codec priority to 1001
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: AAC
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:645 init: updated AAC codec priority to 2001
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: aptX
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:645 init: updated aptX codec priority to 3001
+12-11 16:04:04.182  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: aptX-HD
+12-11 16:04:04.183  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:645 init: updated aptX-HD codec priority to 4001
+12-11 16:04:04.183  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: LDAC
+12-11 16:04:04.183  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:645 init: updated LDAC codec priority to 5001
+12-11 16:04:04.183  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: LC3 not implemented
+12-11 16:04:04.183  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:637 init: OPUS codec disabled, updated priority to -1
+12-11 16:04:04.183  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: Opus
+12-11 16:04:04.183  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:645 init: updated Opus codec priority to -1
+12-11 16:04:04.183  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: UNKNOWN CODEC INDEX
+12-11 16:04:04.183  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: UNKNOWN CODEC INDEX
+12-11 16:04:04.183  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: UNKNOWN CODEC INDEX
+12-11 16:04:04.183  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: UNKNOWN CODEC INDEX
+12-11 16:04:04.183  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: SBC SINK
+12-11 16:04:04.183  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: AAC SINK
+12-11 16:04:04.183  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: LDAC SINK
+12-11 16:04:04.183  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_vendor_ldac_decoder.cc:128 A2DP_VendorLoadDecoderLdac: cannot open LDAC decoder library libldacBT_bco.so: dlopen failed: library "libldacBT_bco.so" not found
+12-11 16:04:04.183  8535  8535 E bluetooth-a2dp: system/stack/a2dp/a2dp_vendor_ldac.cc:1416 init: cannot load the decoder
+12-11 16:04:04.183  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: Opus SINK
+12-11 16:04:04.183  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: UNKNOWN CODEC INDEX
+12-11 16:04:04.183  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: UNKNOWN CODEC INDEX
+12-11 16:04:04.183  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: UNKNOWN CODEC INDEX
+12-11 16:04:04.183  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:116 createCodec: UNKNOWN CODEC INDEX
+12-11 16:04:04.183  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:670 init: initialized Source codec LDAC, idx 4
+12-11 16:04:04.183  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:670 init: initialized Source codec aptX-HD, idx 3
+12-11 16:04:04.183  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:670 init: initialized Source codec aptX, idx 2
+12-11 16:04:04.183  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:670 init: initialized Source codec AAC, idx 1
+12-11 16:04:04.183  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:670 init: initialized Source codec SBC, idx 0
+12-11 16:04:04.183  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:678 init: initialized Sink codec Opus SINK, idx 14
+12-11 16:04:04.183  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:678 init: initialized Sink codec AAC SINK, idx 12
+12-11 16:04:04.183  8535  8535 I bluetooth-a2dp: system/stack/a2dp/a2dp_codec_config.cc:678 init: initialized Sink codec SBC SINK, idx 11
+12-11 16:04:04.183  8535  8535 I bluetooth-a2dp: system/btif/src/btif_a2dp_source.cc:332 btif_a2dp_source_init: 
+12-11 16:04:04.183   535   535 D BluetoothAdapter: isLeEnabled(): TURNING_ON
+12-11 16:04:04.186  8535  8615 I bluetooth: system/common/message_loop_thread.cc:189 Run: message loop starting for thread bt_a2dp_source_worker_thread
+12-11 16:04:04.186  8535  8535 I bluetooth-a2dp: system/btif/src/btif_av.cc:3952 btif_av_source_execute_service: enable=true
+12-11 16:04:04.186  8535  8615 I bluetooth-a2dp: system/btif/src/btif_a2dp_source.cc:342 btif_a2dp_source_init_delayed: 
+12-11 16:04:04.186  8535  8615 I BTAudioA2dpAIDL: system/audio_hal_interface/aidl/a2dp_encoding_aidl.cc:448 init: 
+12-11 16:04:04.190  2302  2327 I TestRunner: finished: actual20000PointRouteIndexIsBoundedAndNearestStillUsesInterior(de.dennisguse.opentracks.p0.routes.follow.P08RouteMatcherPlatformTest)

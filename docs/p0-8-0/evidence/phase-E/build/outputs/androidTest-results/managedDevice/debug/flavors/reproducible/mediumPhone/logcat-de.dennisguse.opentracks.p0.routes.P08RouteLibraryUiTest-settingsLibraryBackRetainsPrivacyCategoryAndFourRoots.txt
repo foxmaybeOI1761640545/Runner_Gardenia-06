@@ -1,0 +1,215 @@
+12-11 15:55:41.211  2302  2327 I TestRunner: started: settingsLibraryBackRetainsPrivacyCategoryAndFourRoots(de.dennisguse.opentracks.p0.routes.P08RouteLibraryUiTest)
+12-11 15:55:41.214  2302  2327 W CustomContentProvider: Deleting from table tracks
+12-11 15:55:41.215  2302  2327 I CustomContentProvider: Deleted 0 rows of table tracks
+12-11 15:55:41.216  2302  2327 I CustomContentProvider: Deleted 0 total rows from database
+12-11 15:55:41.219  2302  2799 W Settings: Setting always_finish_activities has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+12-11 15:55:41.221   535   600 V GrammaticalInflectionUtils: AttributionSource: AttributionSource { uid = 10148, packageName = null, attributionTag = null, token = android.os.Binder@3224a19, deviceId = 0, next = null } does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+12-11 15:55:41.226  1246  1246 W SplitSelectStateCtor: Missing session instanceIds
+12-11 15:55:41.226  1246  1246 D StatsLog: LAUNCHER_SPLIT_SELECTION_EXIT_INTERRUPTED
+12-11 15:55:41.229   853   980 D SplashScreenView: Build android.window.SplashScreenView{6a9e348 V.E...... ......ID 0,0-0,0}
+12-11 15:55:41.229   853   980 D SplashScreenView: Icon: view: null drawable: null size: 0
+12-11 15:55:41.229   853   980 D SplashScreenView: Branding: view: android.view.View{b45e5e1 G.ED..... ......I. 0,0-0,0 #1020503 android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+12-11 15:55:41.233  1246  1246 I TopTaskTracker: onTaskMovedToFront: (moved taskInfo to front) taskId=62, baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 cmp=com.fox.runner.debug/de.dennisguse.opentracks.p0.app.P0SettingsActivity }
+12-11 15:55:41.235  2302  2302 D LifecycleMonitor: Lifecycle status change: de.dennisguse.opentracks.p0.app.P0SettingsActivity@ca4aabc in: PRE_ON_CREATE
+12-11 15:55:41.235  2302  2302 V ActivityScenario: Activity lifecycle changed event received but ignored because the reported transition was not ON_CREATE while the last known transition was PRE_ON_CREATE
+12-11 15:55:41.238   412   412 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-11 15:55:41.256   342   365 I netd    : tetherGetStats() -> {[]} <0.31ms>
+12-11 15:55:41.306  1246  1450 D EGL_emulation: app_time_stats: avg=325.91ms min=44.19ms max=820.12ms count=4
+12-11 15:55:41.356  2302  2302 D LifecycleMonitor: Lifecycle status change: de.dennisguse.opentracks.p0.app.P0SettingsActivity@ca4aabc in: CREATED
+12-11 15:55:41.356  2302  2302 V ActivityScenario: Update currentActivityStage to CREATED, currentActivity=de.dennisguse.opentracks.p0.app.P0SettingsActivity@ca4aabc
+12-11 15:55:41.366  2302  2302 D LifecycleMonitor: Lifecycle status change: de.dennisguse.opentracks.p0.app.P0SettingsActivity@ca4aabc in: STARTED
+12-11 15:55:41.366  2302  2302 V ActivityScenario: Update currentActivityStage to STARTED, currentActivity=de.dennisguse.opentracks.p0.app.P0SettingsActivity@ca4aabc
+12-11 15:55:41.367  2302  2302 D LifecycleMonitor: Lifecycle status change: de.dennisguse.opentracks.p0.app.P0SettingsActivity@ca4aabc in: RESUMED
+12-11 15:55:41.367  2302  2302 V ActivityScenario: Update currentActivityStage to RESUMED, currentActivity=de.dennisguse.opentracks.p0.app.P0SettingsActivity@ca4aabc
+12-11 15:55:41.371  2302  2302 D StrictMode: StrictMode policy violation; ~duration=20 ms: android.os.strictmode.DiskReadViolation
+12-11 15:55:41.371  2302  2302 D StrictMode: 	at android.os.StrictMode$AndroidBlockGuardPolicy.onReadFromDisk(StrictMode.java:1683)
+12-11 15:55:41.371  2302  2302 D StrictMode: 	at libcore.io.BlockGuardOs.access(BlockGuardOs.java:74)
+12-11 15:55:41.371  2302  2302 D StrictMode: 	at libcore.io.ForwardingOs.access(ForwardingOs.java:128)
+12-11 15:55:41.371  2302  2302 D StrictMode: 	at android.app.ActivityThread$AndroidOs.access(ActivityThread.java:8582)
+12-11 15:55:41.371  2302  2302 D StrictMode: 	at java.io.UnixFileSystem.checkAccess(UnixFileSystem.java:332)
+12-11 15:55:41.371  2302  2302 D StrictMode: 	at java.io.File.exists(File.java:829)
+12-11 15:55:41.371  2302  2302 D StrictMode: 	at android.app.ContextImpl.getDataDir(ContextImpl.java:3271)
+12-11 15:55:41.371  2302  2302 D StrictMode: 	at android.app.ContextImpl.getPreferencesDir(ContextImpl.java:764)
+12-11 15:55:41.371  2302  2302 D StrictMode: 	at android.app.ContextImpl.getSharedPreferencesPath(ContextImpl.java:991)
+12-11 15:55:41.371  2302  2302 D StrictMode: 	at android.app.ContextImpl.getSharedPreferences(ContextImpl.java:606)
+12-11 15:55:41.371  2302  2302 D StrictMode: 	at android.content.ContextWrapper.getSharedPreferences(ContextWrapper.java:223)
+12-11 15:55:41.371  2302  2302 D StrictMode: 	at android.content.ContextWrapper.getSharedPreferences(ContextWrapper.java:223)
+12-11 15:55:41.371  2302  2302 D StrictMode: 	at androidx.preference.PreferenceManager.getSharedPreferences(PreferenceManager.java:409)
+12-11 15:55:41.371  2302  2302 D StrictMode: 	at androidx.preference.Preference.getSharedPreferences(Preference.java:1250)
+12-11 15:55:41.371  2302  2302 D StrictMode: 	at androidx.preference.Preference.dispatchSetInitialValue(Preference.java:1602)
+12-11 15:55:41.371  2302  2302 D StrictMode: 	at androidx.preference.Preference.onAttachedToHierarchy(Preference.java:1330)
+12-11 15:55:41.371  2302  2302 D StrictMode: 	at androidx.preference.Preference.onAttachedToHierarchy(Preference.java:1345)
+12-11 15:55:41.371  2302  2302 D StrictMode: 	at androidx.preference.PreferenceGroup.addPreference(PreferenceGroup.java:253)
+12-11 15:55:41.371  2302  2302 D StrictMode: 	at de.dennisguse.opentracks.p0.app.P05SettingsHubFragment.onCreatePreferences(P05SettingsHubFragment.java:29)
+12-11 15:55:41.371  2302  2302 D StrictMode: 	at androidx.preference.PreferenceFragmentCompat.onCreate(PreferenceFragmentCompat.java:161)
+12-11 15:55:41.371  2302  2302 D StrictMode: 	at androidx.fragment.app.Fragment.performCreate(Fragment.java:3090)
+12-11 15:55:41.371  2302  2302 D StrictMode: 	at androidx.fragment.app.FragmentStateManager.create(FragmentStateManager.java:475)
+12-11 15:55:41.371  2302  2302 D StrictMode: 	at androidx.fragment.app.FragmentStateManager.moveToExpectedState(FragmentStateManager.java:257)
+12-11 15:55:41.371  2302  2302 D StrictMode: 	at androidx.fragment.app.FragmentManager.executeOpsTogether(FragmentManager.java:1899)
+12-11 15:55:41.371  2302  2302 D StrictMode: 	at androidx.fragment.app.FragmentManager.removeRedundantOperationsAndExecute(FragmentManager.java:1817)
+12-11 15:55:41.371  2302  2302 D StrictMode: 	at androidx.fragment.app.FragmentManager.execSingleAction(FragmentManager.java:1729)
+12-11 15:55:41.371  2302  2302 D StrictMode: 	at androidx.fragment.app.BackStackRecord.commitNow(BackStackRecord.java:317)
+12-11 15:55:41.371  2302  2302 D StrictMode: 	at de.dennisguse.opentracks.p0.app.P0SettingsActivity.onCreate(P0SettingsActivity.java:19)
+12-11 15:55:41.371  2302  2302 D StrictMode: 	at android.app.Activity.performCreate(Activity.java:9002)
+12-11 15:55:41.371  2302  2302 D StrictMode: 	at android.app.Activity.performCreate(Activity.java:8980)
+12-11 15:55:41.371  2302  2302 D StrictMode: 	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1526)
+12-11 15:55:41.371  2302  2302 D StrictMode: 	at androidx.test.runner.MonitoringInstrumentation.callActivityOnCreate(MonitoringInstrumentation.java:766)
+12-11 15:55:41.371  2302  2302 D StrictMode: 	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4030)
+12-11 15:55:41.371  2302  2302 D StrictMode: 	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:4235)
+12-11 15:55:41.371  2302  2302 D StrictMode: 	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:112)
+12-11 15:55:41.371  2302  2302 D StrictMode: 	at android.app.servertransaction.TransactionExecutor.executeNonLifecycleItem(TransactionExecutor.java:174)
+12-11 15:55:41.371  2302  2302 D StrictMode: 	at android.app.servertransaction.TransactionExecutor.executeTransactionItems(TransactionExecutor.java:109)
+12-11 15:55:41.371  2302  2302 D StrictMode: 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:81)
+12-11 15:55:41.371  2302  2302 D StrictMode: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2636)
+12-11 15:55:41.371  2302  2302 D StrictMode: 	at android.os.Handler.dispatchMessage(Handler.java:107)
+12-11 15:55:41.371  2302  2302 D StrictMode: 	at android.os.Looper.loopOnce(Looper.java:232)
+12-11 15:55:41.371  2302  2302 D StrictMode: 	at android.os.Looper.loop(Looper.java:317)
+12-11 15:55:41.371  2302  2302 D StrictMode: 	at android.app.ActivityThread.main(ActivityThread.java:8705)
+12-11 15:55:41.371  2302  2302 D StrictMode: 	at java.lang.reflect.Method.invoke(Native Method)
+12-11 15:55:41.371  2302  2302 D StrictMode: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:580)
+12-11 15:55:41.371  2302  2302 D StrictMode: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:886)
+12-11 15:55:41.372  2302  2302 D StrictMode: StrictMode policy violation; ~duration=20 ms: android.os.strictmode.DiskReadViolation
+12-11 15:55:41.372  2302  2302 D StrictMode: 	at android.os.StrictMode$AndroidBlockGuardPolicy.onReadFromDisk(StrictMode.java:1683)
+12-11 15:55:41.372  2302  2302 D StrictMode: 	at libcore.io.BlockGuardOs.access(BlockGuardOs.java:74)
+12-11 15:55:41.372  2302  2302 D StrictMode: 	at libcore.io.ForwardingOs.access(ForwardingOs.java:128)
+12-11 15:55:41.372  2302  2302 D StrictMode: 	at android.app.ActivityThread$AndroidOs.access(ActivityThread.java:8582)
+12-11 15:55:41.372  2302  2302 D StrictMode: 	at java.io.UnixFileSystem.checkAccess(UnixFileSystem.java:332)
+12-11 15:55:41.372  2302  2302 D StrictMode: 	at java.io.File.exists(File.java:829)
+12-11 15:55:41.372  2302  2302 D StrictMode: 	at android.app.ContextImpl.ensurePrivateDirExists(ContextImpl.java:819)
+12-11 15:55:41.372  2302  2302 D StrictMode: 	at android.app.ContextImpl.ensurePrivateDirExists(ContextImpl.java:810)
+12-11 15:55:41.372  2302  2302 D StrictMode: 	at android.app.ContextImpl.getPreferencesDir(ContextImpl.java:766)
+12-11 15:55:41.372  2302  2302 D StrictMode: 	at android.app.ContextImpl.getSharedPreferencesPath(ContextImpl.java:991)
+12-11 15:55:41.372  2302  2302 D StrictMode: 	at android.app.ContextImpl.getSharedPreferences(ContextImpl.java:606)
+12-11 15:55:41.372  2302  2302 D StrictMode: 	at android.content.ContextWrapper.getSharedPreferences(ContextWrapper.java:223)
+12-11 15:55:41.372  2302  2302 D StrictMode: 	at android.content.ContextWrapper.getSharedPreferences(ContextWrapper.java:223)
+12-11 15:55:41.372  2302  2302 D StrictMode: 	at androidx.preference.PreferenceManager.getSharedPreferences(PreferenceManager.java:409)
+12-11 15:55:41.372  2302  2302 D StrictMode: 	at androidx.preference.Preference.getSharedPreferences(Preference.java:1250)
+12-11 15:55:41.372  2302  2302 D StrictMode: 	at androidx.preference.Preference.dispatchSetInitialValue(Preference.java:1602)
+12-11 15:55:41.372  2302  2302 D StrictMode: 	at androidx.preference.Preference.onAttachedToHierarchy(Preference.java:1330)
+12-11 15:55:41.372  2302  2302 D StrictMode: 	at androidx.preference.Preference.onAttachedToHierarchy(Preference.java:1345)
+12-11 15:55:41.372  2302  2302 D StrictMode: 	at androidx.preference.PreferenceGroup.addPreference(PreferenceGroup.java:253)
+12-11 15:55:41.372  2302  2302 D StrictMode: 	at de.dennisguse.opentracks.p0.app.P05SettingsHubFragment.onCreatePreferences(P05SettingsHubFragment.java:29)
+12-11 15:55:41.372  2302  2302 D StrictMode: 	at androidx.preference.PreferenceFragmentCompat.onCreate(PreferenceFragmentCompat.java:161)
+12-11 15:55:41.372  2302  2302 D StrictMode: 	at androidx.fragment.app.Fragment.performCreate(Fragment.java:3090)
+12-11 15:55:41.372  2302  2302 D StrictMode: 	at androidx.fragment.app.FragmentStateManager.create(FragmentStateManager.java:475)
+12-11 15:55:41.372  2302  2302 D StrictMode: 	at androidx.fragment.app.FragmentStateManager.moveToExpectedState(FragmentStateManager.java:257)
+12-11 15:55:41.372  2302  2302 D StrictMode: 	at androidx.fragment.app.FragmentManager.executeOpsTogether(FragmentManager.java:1899)
+12-11 15:55:41.372  2302  2302 D StrictMode: 	at androidx.fragment.app.FragmentManager.removeRedundantOperationsAndExecute(FragmentManager.java:1817)
+12-11 15:55:41.372  2302  2302 D StrictMode: 	at androidx.fragment.app.FragmentManager.execSingleAction(FragmentManager.java:1729)
+12-11 15:55:41.372  2302  2302 D StrictMode: 	at androidx.fragment.app.BackStackRecord.commitNow(BackStackRecord.java:317)
+12-11 15:55:41.372  2302  2302 D StrictMode: 	at de.dennisguse.opentracks.p0.app.P0SettingsActivity.onCreate(P0SettingsActivity.java:19)
+12-11 15:55:41.372  2302  2302 D StrictMode: 	at android.app.Activity.performCreate(Activity.java:9002)
+12-11 15:55:41.372  2302  2302 D StrictMode: 	at android.app.Activity.performCreate(Activity.java:8980)
+12-11 15:55:41.372  2302  2302 D StrictMode: 	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1526)
+12-11 15:55:41.372  2302  2302 D StrictMode: 	at androidx.test.runner.MonitoringInstrumentation.callActivityOnCreate(MonitoringInstrumentation.java:766)
+12-11 15:55:41.372  2302  2302 D StrictMode: 	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4030)
+12-11 15:55:41.372  2302  2302 D StrictMode: 	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:4235)
+12-11 15:55:41.372  2302  2302 D StrictMode: 	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:112)
+12-11 15:55:41.372  2302  2302 D StrictMode: 	at android.app.servertransaction.TransactionExecutor.executeNonLifecycleItem(TransactionExecutor.java:174)
+12-11 15:55:41.372  2302  2302 D StrictMode: 	at android.app.servertransaction.TransactionExecutor.executeTransactionItems(TransactionExecutor.java:109)
+12-11 15:55:41.372  2302  2302 D StrictMode: 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:81)
+12-11 15:55:41.372  2302  2302 D StrictMode: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2636)
+12-11 15:55:41.372  2302  2302 D StrictMode: 	at android.os.Handler.dispatchMessage(Handler.java:107)
+12-11 15:55:41.372  2302  2302 D StrictMode: 	at android.os.Looper.loopOnce(Looper.java:232)
+12-11 15:55:41.372  2302  2302 D StrictMode: 	at android.os.Looper.loop(Looper.java:317)
+12-11 15:55:41.372  2302  2302 D StrictMode: 	at android.app.ActivityThread.main(ActivityThread.java:8705)
+12-11 15:55:41.372  2302  2302 D StrictMode: 	at java.lang.reflect.Method.invoke(Native Method)
+12-11 15:55:41.372  2302  2302 D StrictMode: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:580)
+12-11 15:55:41.372  2302  2302 D StrictMode: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:886)
+12-11 15:55:41.424  1246  1450 D EGL_emulation: app_time_stats: avg=685.29ms min=143.23ms max=1227.36ms count=2
+12-11 15:55:41.487  1246  1246 D VRI[QuickstepLauncher]: visibilityChanged oldVisibility=true newVisibility=false
+12-11 15:55:41.596   853  1040 D EGL_emulation: app_time_stats: avg=704.13ms min=38.52ms max=1369.73ms count=2
+12-11 15:55:41.627  1246  1246 W FrameTracker: Missed App frame:UNKNOWN: 10, 34073, 51330366, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME_FALLBACK>
+12-11 15:55:41.627  1246  1246 W FrameTracker: Missed SF frame:UNKNOWN: 10, 34073, 51330366, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME_FALLBACK>
+12-11 15:55:41.627  1246  1246 W FrameTracker: Missed App frame:UNKNOWN: 10, 34222, 16912643, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME_FALLBACK>
+12-11 15:55:41.627  1246  1246 W FrameTracker: Missed SF frame:UNKNOWN: 10, 34222, 16912643, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME_FALLBACK>
+12-11 15:55:41.627  1246  1246 W FrameTracker: Missed App frame:UNKNOWN: 10, 34275, 52456720, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME_FALLBACK>
+12-11 15:55:41.627  1246  1246 W FrameTracker: Missed SF frame:UNKNOWN: 10, 34275, 52456720, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME_FALLBACK>
+12-11 15:55:41.627  1246  1259 V PerfettoTrigger: Not triggering com.android.telemetry.interaction-jank-monitor-78 - not enough time since last trigger
+12-11 15:55:41.676   535   555 W ziparchive: Unable to open '/data/app/~~gbZ3fWhku5FrlzEC4K5wqg==/com.fox.runner.debug-27FzH261fdUFKp_SOAogmA==/base.dm': No such file or directory
+12-11 15:55:41.677   535   555 I ActivityTaskManager: Displayed com.fox.runner.debug/de.dennisguse.opentracks.p0.app.P0SettingsActivity for user 0: +454ms
+12-11 15:55:41.702  1246  1246 D BaseDepthController: setSurface:
+12-11 15:55:41.702  1246  1246 D BaseDepthController: 	mWaitingOnSurfaceValidity: false
+12-11 15:55:41.702  1246  1246 D BaseDepthController: 	mSurface: null
+12-11 15:55:41.702  1246  1246 D BaseDepthController: mSurface is null and mCurrentBlur is: 0
+12-11 15:55:41.702  1246  1246 D StateManager: goToState - fromState: Normal, toState: Normal, partial trace:
+12-11 15:55:41.702  1246  1246 D StateManager: 	at com.android.launcher3.statemanager.StateManager.moveToRestState(StateManager.java:453)
+12-11 15:55:41.702  1246  1246 D StateManager: 	at com.android.launcher3.statemanager.StateManager.moveToRestState(StateManager.java:444)
+12-11 15:55:41.702  1246  1246 D StateManager: 	at com.android.launcher3.statemanager.StatefulActivity.onStop(StatefulActivity.java:119)
+12-11 15:55:41.702  1246  1246 D StatsLog: LAUNCHER_ONSTOP
+12-11 15:55:41.741   535   600 W InputManager-JNI: Input channel object 'df07166 Splash Screen com.fox.runner.debug (client)' was disposed without first being removed with the input manager!
+12-11 15:55:41.757   535   644 I ImeTracker: com.fox.runner.debug:8ffeeaa1: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+12-11 15:55:41.757   535   644 I ImeTracker: com.fox.runner.debug:8ffeeaa1: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-11 15:55:41.869  2302  2302 I ImeTracker: com.fox.runner.debug:61adfcf3: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT_CLOSE_CURRENT_SESSION fromUser false
+12-11 15:55:41.870   535   644 I ImeTracker: com.fox.runner.debug:61adfcf3: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-11 15:55:41.896  2302  2302 I ViewInteraction: Performing 'single click' action on view an instance of android.widget.TextView and view.getText() equals string from resource id: <2131821290> [p08_library_title] value: Route library
+12-11 15:55:41.921  2302  2302 D AutofillManager: Fill dialog is enabled:false, hints=[]
+12-11 15:55:41.959   535  1790 V GrammaticalInflectionUtils: AttributionSource: AttributionSource { uid = 10148, packageName = null, attributionTag = null, token = android.os.Binder@3224a19, deviceId = 0, next = null } does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+12-11 15:55:41.961   407   797 D audioserver: logFgsApiBegin: FGS Logger Transaction failed, -129
+12-11 15:55:41.961   535   600 W AS.PlaybackActivityMon: No piid assigned for invalid/internal port id 15
+12-11 15:55:41.973   412   412 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-11 15:55:41.979  2302  2302 D LifecycleMonitor: Lifecycle status change: de.dennisguse.opentracks.p0.app.P0SettingsActivity@ca4aabc in: PAUSED
+12-11 15:55:41.979  2302  2302 V ActivityScenario: Update currentActivityStage to PAUSED, currentActivity=de.dennisguse.opentracks.p0.app.P0SettingsActivity@ca4aabc
+12-11 15:55:42.017  2302  2302 D LifecycleMonitor: Lifecycle status change: de.dennisguse.opentracks.p0.routes.ui.RouteLibraryActivity@4709dec in: PRE_ON_CREATE
+12-11 15:55:42.017  2302  2302 V ActivityScenario: Activity lifecycle changed event received but ignored because the intent does not match. startActivityIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 cmp=com.fox.runner.debug/de.dennisguse.opentracks.p0.app.P0SettingsActivity }, activity.getIntent()=Intent { flg=0x20000000 cmp=com.fox.runner.debug/de.dennisguse.opentracks.p0.routes.ui.RouteLibraryActivity }, activity=de.dennisguse.opentracks.p0.routes.ui.RouteLibraryActivity@4709dec
+12-11 15:55:42.022   407   520 D AudioFlinger: mixer(0x74ceef9cc8e0) throttle end: throttle time(32)
+12-11 15:55:42.039  2302  2302 D LifecycleMonitor: Lifecycle status change: de.dennisguse.opentracks.p0.routes.ui.RouteLibraryActivity@4709dec in: CREATED
+12-11 15:55:42.039  2302  2302 V ActivityScenario: Activity lifecycle changed event received but ignored because the intent does not match. startActivityIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 cmp=com.fox.runner.debug/de.dennisguse.opentracks.p0.app.P0SettingsActivity }, activity.getIntent()=Intent { flg=0x20000000 cmp=com.fox.runner.debug/de.dennisguse.opentracks.p0.routes.ui.RouteLibraryActivity }, activity=de.dennisguse.opentracks.p0.routes.ui.RouteLibraryActivity@4709dec
+12-11 15:55:42.040  2302  2302 D LifecycleMonitor: Lifecycle status change: de.dennisguse.opentracks.p0.routes.ui.RouteLibraryActivity@4709dec in: STARTED
+12-11 15:55:42.043  2302  2302 V ActivityScenario: Activity lifecycle changed event received but ignored because the intent does not match. startActivityIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 cmp=com.fox.runner.debug/de.dennisguse.opentracks.p0.app.P0SettingsActivity }, activity.getIntent()=Intent { flg=0x20000000 cmp=com.fox.runner.debug/de.dennisguse.opentracks.p0.routes.ui.RouteLibraryActivity }, activity=de.dennisguse.opentracks.p0.routes.ui.RouteLibraryActivity@4709dec
+12-11 15:55:42.044  2302  2302 D LifecycleMonitor: Lifecycle status change: de.dennisguse.opentracks.p0.routes.ui.RouteLibraryActivity@4709dec in: RESUMED
+12-11 15:55:42.044  2302  2302 V ActivityScenario: Activity lifecycle changed event received but ignored because the intent does not match. startActivityIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 cmp=com.fox.runner.debug/de.dennisguse.opentracks.p0.app.P0SettingsActivity }, activity.getIntent()=Intent { flg=0x20000000 cmp=com.fox.runner.debug/de.dennisguse.opentracks.p0.routes.ui.RouteLibraryActivity }, activity=de.dennisguse.opentracks.p0.routes.ui.RouteLibraryActivity@4709dec
+12-11 15:55:42.118   535   555 I ActivityTaskManager: Displayed com.fox.runner.debug/de.dennisguse.opentracks.p0.routes.ui.RouteLibraryActivity for user 0: +142ms
+12-11 15:55:42.153   407   520 D audioserver: logFgsApiEnd: FGS Logger Transaction failed, -129
+12-11 15:55:42.204   535   558 W system_server: Long monitor contention with owner android.anim (559) at void com.android.server.wm.WindowSurfacePlacer$Traverser.run()(WindowSurfacePlacer.java:58) waiters=0 in void com.android.server.wm.WindowManagerService$H.handleMessage(android.os.Message) for 103ms
+12-11 15:55:42.348  2302  2302 D VRI[P0SettingsActivity]: visibilityChanged oldVisibility=true newVisibility=false
+12-11 15:55:42.349   535   644 I ImeTracker: com.fox.runner.debug:835e9e36: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+12-11 15:55:42.350   535   644 I ImeTracker: com.fox.runner.debug:835e9e36: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-11 15:55:42.411  2302  2302 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.activity.OnBackPressedDispatcher$Api34Impl$createOnBackAnimationCallback$1@59c662
+12-11 15:55:42.412  2302  2302 D LifecycleMonitor: Lifecycle status change: de.dennisguse.opentracks.p0.app.P0SettingsActivity@ca4aabc in: STOPPED
+12-11 15:55:42.412  2302  2302 V ActivityScenario: Update currentActivityStage to STOPPED, currentActivity=de.dennisguse.opentracks.p0.app.P0SettingsActivity@ca4aabc
+12-11 15:55:42.530  2302  2302 D LifecycleMonitor: Lifecycle status change: de.dennisguse.opentracks.p0.routes.ui.RouteLibraryActivity@4709dec in: PAUSED
+12-11 15:55:42.530  2302  2302 V ActivityScenario: Activity lifecycle changed event received but ignored because the intent does not match. startActivityIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 cmp=com.fox.runner.debug/de.dennisguse.opentracks.p0.app.P0SettingsActivity }, activity.getIntent()=Intent { flg=0x20000000 cmp=com.fox.runner.debug/de.dennisguse.opentracks.p0.routes.ui.RouteLibraryActivity }, activity=de.dennisguse.opentracks.p0.routes.ui.RouteLibraryActivity@4709dec
+12-11 15:55:42.533  2302  2302 D LifecycleMonitor: Lifecycle status change: de.dennisguse.opentracks.p0.app.P0SettingsActivity@ca4aabc in: RESTARTED
+12-11 15:55:42.533  2302  2302 V ActivityScenario: Update currentActivityStage to RESTARTED, currentActivity=de.dennisguse.opentracks.p0.app.P0SettingsActivity@ca4aabc
+12-11 15:55:42.534  2302  2302 D LifecycleMonitor: Lifecycle status change: de.dennisguse.opentracks.p0.app.P0SettingsActivity@ca4aabc in: STARTED
+12-11 15:55:42.534  2302  2302 V ActivityScenario: Update currentActivityStage to STARTED, currentActivity=de.dennisguse.opentracks.p0.app.P0SettingsActivity@ca4aabc
+12-11 15:55:42.534  2302  2302 D LifecycleMonitor: Lifecycle status change: de.dennisguse.opentracks.p0.app.P0SettingsActivity@ca4aabc in: RESUMED
+12-11 15:55:42.535  2302  2302 V ActivityScenario: Update currentActivityStage to RESUMED, currentActivity=de.dennisguse.opentracks.p0.app.P0SettingsActivity@ca4aabc
+12-11 15:55:42.538   412   412 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-11 15:55:42.717   342   365 I netd    : tetherGetStats() -> {[]} <0.31ms>
+12-11 15:55:42.775   535   644 I ImeTracker: com.fox.runner.debug:8e3070f5: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+12-11 15:55:42.775   535   644 I ImeTracker: com.fox.runner.debug:8e3070f5: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-11 15:55:42.862   535   600 V GrammaticalInflectionUtils: AttributionSource: AttributionSource { uid = 10149, packageName = null, attributionTag = null, token = android.os.Binder@3224a19, deviceId = 0, next = null } does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+12-11 15:55:42.886  2302  2302 D LifecycleMonitor: Lifecycle status change: de.dennisguse.opentracks.p0.app.P0SettingsActivity@ca4aabc in: PAUSED
+12-11 15:55:42.886  2302  2302 V ActivityScenario: Update currentActivityStage to PAUSED, currentActivity=de.dennisguse.opentracks.p0.app.P0SettingsActivity@ca4aabc
+12-11 15:55:42.893  1246  1246 I TopTaskTracker: onTaskMovedToFront: (moved taskInfo to front) taskId=63, baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.fox.runner.debug.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity }
+12-11 15:55:42.903   853   980 D SplashScreenView: Build android.window.SplashScreenView{d72439e V.E...... ......ID 0,0-0,0}
+12-11 15:55:42.903   853   980 D SplashScreenView: Icon: view: null drawable: null size: 0
+12-11 15:55:42.903   853   980 D SplashScreenView: Branding: view: android.view.View{4751e7f G.ED..... ......I. 0,0-0,0 #1020503 android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+12-11 15:55:42.904  2302  2302 D VRI[RouteLibraryActivity]: visibilityChanged oldVisibility=true newVisibility=false
+12-11 15:55:42.919  2302  2302 D LifecycleMonitor: Lifecycle status change: de.dennisguse.opentracks.p0.routes.ui.RouteLibraryActivity@4709dec in: STOPPED
+12-11 15:55:42.919  2302  2302 V ActivityScenario: Activity lifecycle changed event received but ignored because the intent does not match. startActivityIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 cmp=com.fox.runner.debug/de.dennisguse.opentracks.p0.app.P0SettingsActivity }, activity.getIntent()=Intent { flg=0x20000000 cmp=com.fox.runner.debug/de.dennisguse.opentracks.p0.routes.ui.RouteLibraryActivity }, activity=de.dennisguse.opentracks.p0.routes.ui.RouteLibraryActivity@4709dec
+12-11 15:55:42.920  2302  2302 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.app.Activity$$ExternalSyntheticLambda0@202eee3
+12-11 15:55:42.920  2302  2302 D LifecycleMonitor: Lifecycle status change: de.dennisguse.opentracks.p0.routes.ui.RouteLibraryActivity@4709dec in: DESTROYED
+12-11 15:55:42.920  2302  2302 V ActivityScenario: Activity lifecycle changed event received but ignored because the intent does not match. startActivityIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 cmp=com.fox.runner.debug/de.dennisguse.opentracks.p0.app.P0SettingsActivity }, activity.getIntent()=Intent { flg=0x20000000 cmp=com.fox.runner.debug/de.dennisguse.opentracks.p0.routes.ui.RouteLibraryActivity }, activity=de.dennisguse.opentracks.p0.routes.ui.RouteLibraryActivity@4709dec
+12-11 15:55:42.930   535  1790 W InputManager-JNI: Input channel object 'e0f4176 com.fox.runner.debug/de.dennisguse.opentracks.p0.routes.ui.RouteLibraryActivity (client)' was disposed without first being removed with the input manager!
+12-11 15:55:43.017  2376  2393 I EGL_emulation: Opening libGLESv1_CM_emulation.so
+12-11 15:55:43.017  2376  2393 I EGL_emulation: Opening libGLESv2_emulation.so
+12-11 15:55:43.040  2376  2393 W HWUI    : Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-11 15:55:43.107  2302  2302 D VRI[P0SettingsActivity]: visibilityChanged oldVisibility=true newVisibility=false
+12-11 15:55:43.233   535   555 W ziparchive: Unable to open '/data/app/~~LuwwqK0UbMAPqSupi-Xt9w==/com.fox.runner.debug.test-NlwvjjGLDKcj259LY6GETg==/base.dm': No such file or directory
+12-11 15:55:43.235   535   555 I ActivityTaskManager: Displayed com.fox.runner.debug.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity for user 0: +371ms
+12-11 15:55:43.255  2302  2302 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.activity.OnBackPressedDispatcher$Api34Impl$createOnBackAnimationCallback$1@59c662
+12-11 15:55:43.255   412   412 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-11 15:55:43.258  2302  2302 D LifecycleMonitor: Lifecycle status change: de.dennisguse.opentracks.p0.app.P0SettingsActivity@ca4aabc in: STOPPED
+12-11 15:55:43.258  2302  2302 V ActivityScenario: Update currentActivityStage to STOPPED, currentActivity=de.dennisguse.opentracks.p0.app.P0SettingsActivity@ca4aabc
+12-11 15:55:43.259  2302  2302 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.app.Activity$$ExternalSyntheticLambda0@1d0e12d
+12-11 15:55:43.260  2302  2302 D LifecycleMonitor: Lifecycle status change: de.dennisguse.opentracks.p0.app.P0SettingsActivity@ca4aabc in: DESTROYED
+12-11 15:55:43.260  2302  2302 V ActivityScenario: Update currentActivityStage to DESTROYED, currentActivity=null
+12-11 15:55:43.267  1246  1246 I TopTaskTracker: onTaskMovedToFront: (moved taskInfo to front) taskId=7, baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.android.launcher3/.uioverrides.QuickstepLauncher }
+12-11 15:55:43.275   535   976 W InputManager-JNI: Input channel object '1529aec com.fox.runner.debug/de.dennisguse.opentracks.p0.app.P0SettingsActivity (client)' was disposed without first being removed with the input manager!
+12-11 15:55:43.281  1246  1246 D BaseDepthController: setSurface:
+12-11 15:55:43.281  1246  1246 D BaseDepthController: 	mWaitingOnSurfaceValidity: false
+12-11 15:55:43.281  1246  1246 D BaseDepthController: 	mSurface: Surface(name=com.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher)/@0xae51fc6
+12-11 15:55:43.283  2302  2327 I TestRunner: finished: settingsLibraryBackRetainsPrivacyCategoryAndFourRoots(de.dennisguse.opentracks.p0.routes.P08RouteLibraryUiTest)
