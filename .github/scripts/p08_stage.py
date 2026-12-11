@@ -62,7 +62,7 @@ def gate():
    result['androidFocused']=inspect(Path('build/outputs/androidTest-results'),subset,False)
   assert result['helpers']['passed'] and result['helpers']['source']==plan['commit'] and result['helpers']['tests']>=165 and not result['helpers']['skipped']
   assert result['jvm']['passed'] and result['jvm']['tests']>=(210 if plan['phase']=='A' else 308 if plan['phase'] in 'EF' else 265) and not result['jvm']['skipped']
-  assert result['androidFocused']['passed'] and result['androidFocused']['tests']==({'A':8,'B':14,'C':24,'D':56,'E':115}.get(plan['phase'],115)) and not result['androidFocused']['skipped']
+  assert result['androidFocused']['passed'] and result['androidFocused']['tests']==({'A':8,'B':14,'C':24,'D':56,'E':116}.get(plan['phase'],116)) and not result['androidFocused']['skipped']
   import xml.etree.ElementTree as ET
   parser=[]
   for file in Path('build/test-results/testReproducibleDebugUnitTest').glob('TEST-*.xml'):

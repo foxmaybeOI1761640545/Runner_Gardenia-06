@@ -4,8 +4,8 @@ import json
 from pathlib import Path
 
 SHA = '5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e'
-CASES = {'reader', 'static', 'position', 'outside-position', 'route-coverage', 'missing', 'static-palettes', 'home-palettes', 'follow-states', 'recreation','geometry-views','ambiguity','gps-recovery'}
-SCENARIOS = {'static','zoom','pan','position','before-recenter','recenter','expired','position-outside','partial','route-outside','no-map','unreadable','following','off-route','paused','resumed','ended','recreated','single-segment','date-line','projection-limit','crossing-ambiguous','loop-ambiguous','reacquiring','reacquired'} | {kind+'-'+theme+'-'+mode for kind in ('static','home') for theme in ('precision','quiet','explorer','neon') for mode in ('light','dark')}
+CASES = {'reader', 'static', 'position', 'outside-position', 'route-coverage', 'missing', 'static-palettes', 'home-palettes', 'follow-states', 'recreation','geometry-views','ambiguity','gps-recovery','workout-isolation'}
+SCENARIOS = {'static','zoom','pan','position','before-recenter','recenter','expired','position-outside','partial','route-outside','no-map','unreadable','following','off-route','paused','resumed','ended','recreated','single-segment','date-line','projection-limit','crossing-ambiguous','loop-ambiguous','reacquiring','reacquired','workout-following','workout-ended-route-retained'} | {kind+'-'+theme+'-'+mode for kind in ('static','home') for theme in ('precision','quiet','explorer','neon') for mode in ('light','dark')}
 
 
 def collect(source, root=Path('.')):
@@ -27,4 +27,8 @@ def collect(source, root=Path('.')):
             if not data.startswith(b'\x89PNG\r\n\x1a\n') or hashlib.sha256(data).hexdigest() != row['sha256']: raise ValueError('Original-map native PNG differs')
             captures.append(row)
     if len(captures) != len(SCENARIOS) or {r['scenario'] for r in captures} != SCENARIOS: raise ValueError('Incomplete/duplicate original-map screenshots')
+    workout = {r['scenario']:r for r in captures if r['scenario'].startswith('workout-')}
+    before, after = workout['workout-following'], workout['workout-ended-route-retained']
+    if before.get('workoutRecording') is not True or after.get('workoutRecording') is not False or any(r.get('followPhase') != 'FOLLOWING' for r in (before,after)) or before.get('retainedRouteSha256') != after.get('retainedRouteSha256') or len(before.get('retainedRouteSha256','')) != 64:
+        raise ValueError('Formal workout/independent route-following preservation evidence is missing')
     return {'source':source,'api':35,'mapSha256':SHA,'captures':captures,'visualReview':'PENDING_ACTUAL_REVIEW'}
