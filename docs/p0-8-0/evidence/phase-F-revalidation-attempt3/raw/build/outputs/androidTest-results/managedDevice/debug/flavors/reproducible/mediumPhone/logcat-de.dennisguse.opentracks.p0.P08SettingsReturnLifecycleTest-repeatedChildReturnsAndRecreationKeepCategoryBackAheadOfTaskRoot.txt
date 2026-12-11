@@ -1,0 +1,892 @@
+12-11 22:51:33.969  2337  2352 I TestRunner: started: repeatedChildReturnsAndRecreationKeepCategoryBackAheadOfTaskRoot(de.dennisguse.opentracks.p0.P08SettingsReturnLifecycleTest)
+12-11 22:51:33.971  2337  2352 I UiAutomationPermGranter: Permission: android.permission.BLUETOOTH_SCAN is already granted!
+12-11 22:51:33.971  2337  2352 I UiAutomationPermGranter: Permission: android.permission.BLUETOOTH_CONNECT is already granted!
+12-11 22:51:33.971  2337  2352 I UiAutomationPermGranter: Permission: android.permission.ACCESS_FINE_LOCATION is already granted!
+12-11 22:51:33.971  2337  2352 I UiAutomationPermGranter: Permission: android.permission.POST_NOTIFICATIONS is already granted!
+12-11 22:51:33.973  2337  2811 W Settings: Setting always_finish_activities has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+12-11 22:51:33.975   556  1062 V GrammaticalInflectionUtils: AttributionSource: AttributionSource { uid = 10148, packageName = null, attributionTag = null, token = android.os.Binder@f64a691, deviceId = 0, next = null } does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+12-11 22:51:33.987   878   955 D SplashScreenView: Build android.window.SplashScreenView{d2e280b V.E...... ......ID 0,0-0,0}
+12-11 22:51:33.987   878   955 D SplashScreenView: Icon: view: null drawable: null size: 0
+12-11 22:51:33.987   878   955 D SplashScreenView: Branding: view: android.view.View{5c96e8 G.ED..... ......I. 0,0-0,0 #1020503 android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+12-11 22:51:34.003  1296  1296 W SplitSelectStateCtor: Missing session instanceIds
+12-11 22:51:34.003  1296  1296 D StatsLog: LAUNCHER_SPLIT_SELECTION_EXIT_INTERRUPTED
+12-11 22:51:34.006   435   435 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-11 22:51:34.006   374  2450 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-11 22:51:34.006   374  2450 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-11 22:51:34.013  2337  2337 D LifecycleMonitor: Lifecycle status change: de.dennisguse.opentracks.p0.app.P0SettingsActivity@e852ed9 in: PRE_ON_CREATE
+12-11 22:51:34.013  2337  2337 V ActivityScenario: Activity lifecycle changed event received but ignored because the reported transition was not ON_CREATE while the last known transition was PRE_ON_CREATE
+12-11 22:51:34.013  1296  1296 I TopTaskTracker: onTaskMovedToFront: (moved taskInfo to front) taskId=28, baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 cmp=com.fox.runner.debug/de.dennisguse.opentracks.p0.app.P0SettingsActivity }
+12-11 22:51:34.104  2337  2337 D LifecycleMonitor: Lifecycle status change: de.dennisguse.opentracks.p0.app.P0SettingsActivity@e852ed9 in: CREATED
+12-11 22:51:34.104  2337  2337 V ActivityScenario: Update currentActivityStage to CREATED, currentActivity=de.dennisguse.opentracks.p0.app.P0SettingsActivity@e852ed9
+12-11 22:51:34.109  2337  2337 I TrackRecordingServiceConnection: Binding and starting the service (not in foreground).
+12-11 22:51:34.111  2337  2337 D LifecycleMonitor: Lifecycle status change: de.dennisguse.opentracks.p0.app.P0SettingsActivity@e852ed9 in: STARTED
+12-11 22:51:34.114  2337  2337 V ActivityScenario: Update currentActivityStage to STARTED, currentActivity=de.dennisguse.opentracks.p0.app.P0SettingsActivity@e852ed9
+12-11 22:51:34.144   374  2450 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-11 22:51:34.144   374  2450 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-11 22:51:34.146  2337  2337 D LifecycleMonitor: Lifecycle status change: de.dennisguse.opentracks.p0.app.P0SettingsActivity@e852ed9 in: RESUMED
+12-11 22:51:34.146  2337  2337 V ActivityScenario: Update currentActivityStage to RESUMED, currentActivity=de.dennisguse.opentracks.p0.app.P0SettingsActivity@e852ed9
+12-11 22:51:34.217  2337  2337 D StrictMode: StrictMode policy violation; ~duration=113 ms: android.os.strictmode.DiskReadViolation
+12-11 22:51:34.217  2337  2337 D StrictMode: 	at android.os.StrictMode$AndroidBlockGuardPolicy.onReadFromDisk(StrictMode.java:1683)
+12-11 22:51:34.217  2337  2337 D StrictMode: 	at libcore.io.BlockGuardOs.access(BlockGuardOs.java:74)
+12-11 22:51:34.217  2337  2337 D StrictMode: 	at libcore.io.ForwardingOs.access(ForwardingOs.java:128)
+12-11 22:51:34.217  2337  2337 D StrictMode: 	at android.app.ActivityThread$AndroidOs.access(ActivityThread.java:8582)
+12-11 22:51:34.217  2337  2337 D StrictMode: 	at java.io.UnixFileSystem.checkAccess(UnixFileSystem.java:332)
+12-11 22:51:34.217  2337  2337 D StrictMode: 	at java.io.File.exists(File.java:829)
+12-11 22:51:34.217  2337  2337 D StrictMode: 	at android.app.ContextImpl.getDataDir(ContextImpl.java:3271)
+12-11 22:51:34.217  2337  2337 D StrictMode: 	at android.app.ContextImpl.getPreferencesDir(ContextImpl.java:764)
+12-11 22:51:34.217  2337  2337 D StrictMode: 	at android.app.ContextImpl.getSharedPreferencesPath(ContextImpl.java:991)
+12-11 22:51:34.217  2337  2337 D StrictMode: 	at android.app.ContextImpl.getSharedPreferences(ContextImpl.java:606)
+12-11 22:51:34.217  2337  2337 D StrictMode: 	at android.content.ContextWrapper.getSharedPreferences(ContextWrapper.java:223)
+12-11 22:51:34.217  2337  2337 D StrictMode: 	at android.content.ContextWrapper.getSharedPreferences(ContextWrapper.java:223)
+12-11 22:51:34.217  2337  2337 D StrictMode: 	at androidx.preference.PreferenceManager.getSharedPreferences(PreferenceManager.java:409)
+12-11 22:51:34.217  2337  2337 D StrictMode: 	at androidx.preference.Preference.getSharedPreferences(Preference.java:1250)
+12-11 22:51:34.217  2337  2337 D StrictMode: 	at androidx.preference.Preference.dispatchSetInitialValue(Preference.java:1602)
+12-11 22:51:34.217  2337  2337 D StrictMode: 	at androidx.preference.Preference.onAttachedToHierarchy(Preference.java:1330)
+12-11 22:51:34.217  2337  2337 D StrictMode: 	at androidx.preference.Preference.onAttachedToHierarchy(Preference.java:1345)
+12-11 22:51:34.217  2337  2337 D StrictMode: 	at androidx.preference.PreferenceGroup.addPreference(PreferenceGroup.java:253)
+12-11 22:51:34.217  2337  2337 D StrictMode: 	at de.dennisguse.opentracks.p0.app.P05SettingsHubFragment.onCreatePreferences(P05SettingsHubFragment.java:29)
+12-11 22:51:34.217  2337  2337 D StrictMode: 	at androidx.preference.PreferenceFragmentCompat.onCreate(PreferenceFragmentCompat.java:161)
+12-11 22:51:34.217  2337  2337 D StrictMode: 	at androidx.fragment.app.Fragment.performCreate(Fragment.java:3090)
+12-11 22:51:34.217  2337  2337 D StrictMode: 	at androidx.fragment.app.FragmentStateManager.create(FragmentStateManager.java:475)
+12-11 22:51:34.217  2337  2337 D StrictMode: 	at androidx.fragment.app.FragmentStateManager.moveToExpectedState(FragmentStateManager.java:257)
+12-11 22:51:34.217  2337  2337 D StrictMode: 	at androidx.fragment.app.FragmentManager.executeOpsTogether(FragmentManager.java:1899)
+12-11 22:51:34.217  2337  2337 D StrictMode: 	at androidx.fragment.app.FragmentManager.removeRedundantOperationsAndExecute(FragmentManager.java:1817)
+12-11 22:51:34.217  2337  2337 D StrictMode: 	at androidx.fragment.app.FragmentManager.execSingleAction(FragmentManager.java:1729)
+12-11 22:51:34.217  2337  2337 D StrictMode: 	at androidx.fragment.app.BackStackRecord.commitNow(BackStackRecord.java:317)
+12-11 22:51:34.217  2337  2337 D StrictMode: 	at de.dennisguse.opentracks.p0.app.P0SettingsActivity.onCreate(P0SettingsActivity.java:20)
+12-11 22:51:34.217  2337  2337 D StrictMode: 	at android.app.Activity.performCreate(Activity.java:9002)
+12-11 22:51:34.217  2337  2337 D StrictMode: 	at android.app.Activity.performCreate(Activity.java:8980)
+12-11 22:51:34.217  2337  2337 D StrictMode: 	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1526)
+12-11 22:51:34.217  2337  2337 D StrictMode: 	at androidx.test.runner.MonitoringInstrumentation.callActivityOnCreate(MonitoringInstrumentation.java:766)
+12-11 22:51:34.217  2337  2337 D StrictMode: 	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4030)
+12-11 22:51:34.217  2337  2337 D StrictMode: 	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:4235)
+12-11 22:51:34.217  2337  2337 D StrictMode: 	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:112)
+12-11 22:51:34.217  2337  2337 D StrictMode: 	at android.app.servertransaction.TransactionExecutor.executeNonLifecycleItem(TransactionExecutor.java:174)
+12-11 22:51:34.217  2337  2337 D StrictMode: 	at android.app.servertransaction.TransactionExecutor.executeTransactionItems(TransactionExecutor.java:109)
+12-11 22:51:34.217  2337  2337 D StrictMode: 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:81)
+12-11 22:51:34.217  2337  2337 D StrictMode: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2636)
+12-11 22:51:34.217  2337  2337 D StrictMode: 	at android.os.Handler.dispatchMessage(Handler.java:107)
+12-11 22:51:34.217  2337  2337 D StrictMode: 	at android.os.Looper.loopOnce(Looper.java:232)
+12-11 22:51:34.217  2337  2337 D StrictMode: 	at android.os.Looper.loop(Looper.java:317)
+12-11 22:51:34.217  2337  2337 D StrictMode: 	at android.app.ActivityThread.main(ActivityThread.java:8705)
+12-11 22:51:34.217  2337  2337 D StrictMode: 	at java.lang.reflect.Method.invoke(Native Method)
+12-11 22:51:34.217  2337  2337 D StrictMode: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:580)
+12-11 22:51:34.217  2337  2337 D StrictMode: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:886)
+12-11 22:51:34.218  2337  2337 D StrictMode: StrictMode policy violation; ~duration=113 ms: android.os.strictmode.DiskReadViolation
+12-11 22:51:34.218  2337  2337 D StrictMode: 	at android.os.StrictMode$AndroidBlockGuardPolicy.onReadFromDisk(StrictMode.java:1683)
+12-11 22:51:34.218  2337  2337 D StrictMode: 	at libcore.io.BlockGuardOs.access(BlockGuardOs.java:74)
+12-11 22:51:34.218  2337  2337 D StrictMode: 	at libcore.io.ForwardingOs.access(ForwardingOs.java:128)
+12-11 22:51:34.218  2337  2337 D StrictMode: 	at android.app.ActivityThread$AndroidOs.access(ActivityThread.java:8582)
+12-11 22:51:34.218  2337  2337 D StrictMode: 	at java.io.UnixFileSystem.checkAccess(UnixFileSystem.java:332)
+12-11 22:51:34.218  2337  2337 D StrictMode: 	at java.io.File.exists(File.java:829)
+12-11 22:51:34.218  2337  2337 D StrictMode: 	at android.app.ContextImpl.ensurePrivateDirExists(ContextImpl.java:819)
+12-11 22:51:34.218  2337  2337 D StrictMode: 	at android.app.ContextImpl.ensurePrivateDirExists(ContextImpl.java:810)
+12-11 22:51:34.218  2337  2337 D StrictMode: 	at android.app.ContextImpl.getPreferencesDir(ContextImpl.java:766)
+12-11 22:51:34.218  2337  2337 D StrictMode: 	at android.app.ContextImpl.getSharedPreferencesPath(ContextImpl.java:991)
+12-11 22:51:34.218  2337  2337 D StrictMode: 	at android.app.ContextImpl.getSharedPreferences(ContextImpl.java:606)
+12-11 22:51:34.218  2337  2337 D StrictMode: 	at android.content.ContextWrapper.getSharedPreferences(ContextWrapper.java:223)
+12-11 22:51:34.218  2337  2337 D StrictMode: 	at android.content.ContextWrapper.getSharedPreferences(ContextWrapper.java:223)
+12-11 22:51:34.218  2337  2337 D StrictMode: 	at androidx.preference.PreferenceManager.getSharedPreferences(PreferenceManager.java:409)
+12-11 22:51:34.218  2337  2337 D StrictMode: 	at androidx.preference.Preference.getSharedPreferences(Preference.java:1250)
+12-11 22:51:34.218  2337  2337 D StrictMode: 	at androidx.preference.Preference.dispatchSetInitialValue(Preference.java:1602)
+12-11 22:51:34.218  2337  2337 D StrictMode: 	at androidx.preference.Preference.onAttachedToHierarchy(Preference.java:1330)
+12-11 22:51:34.218  2337  2337 D StrictMode: 	at androidx.preference.Preference.onAttachedToHierarchy(Preference.java:1345)
+12-11 22:51:34.218  2337  2337 D StrictMode: 	at androidx.preference.PreferenceGroup.addPreference(PreferenceGroup.java:253)
+12-11 22:51:34.218  2337  2337 D StrictMode: 	at de.dennisguse.opentracks.p0.app.P05SettingsHubFragment.onCreatePreferences(P05SettingsHubFragment.java:29)
+12-11 22:51:34.218  2337  2337 D StrictMode: 	at androidx.preference.PreferenceFragmentCompat.onCreate(PreferenceFragmentCompat.java:161)
+12-11 22:51:34.218  2337  2337 D StrictMode: 	at androidx.fragment.app.Fragment.performCreate(Fragment.java:3090)
+12-11 22:51:34.218  2337  2337 D StrictMode: 	at androidx.fragment.app.FragmentStateManager.create(FragmentStateManager.java:475)
+12-11 22:51:34.218  2337  2337 D StrictMode: 	at androidx.fragment.app.FragmentStateManager.moveToExpectedState(FragmentStateManager.java:257)
+12-11 22:51:34.218  2337  2337 D StrictMode: 	at androidx.fragment.app.FragmentManager.executeOpsTogether(FragmentManager.java:1899)
+12-11 22:51:34.218  2337  2337 D StrictMode: 	at androidx.fragment.app.FragmentManager.removeRedundantOperationsAndExecute(FragmentManager.java:1817)
+12-11 22:51:34.218  2337  2337 D StrictMode: 	at androidx.fragment.app.FragmentManager.execSingleAction(FragmentManager.java:1729)
+12-11 22:51:34.218  2337  2337 D StrictMode: 	at androidx.fragment.app.BackStackRecord.commitNow(BackStackRecord.java:317)
+12-11 22:51:34.218  2337  2337 D StrictMode: 	at de.dennisguse.opentracks.p0.app.P0SettingsActivity.onCreate(P0SettingsActivity.java:20)
+12-11 22:51:34.218  2337  2337 D StrictMode: 	at android.app.Activity.performCreate(Activity.java:9002)
+12-11 22:51:34.218  2337  2337 D StrictMode: 	at android.app.Activity.performCreate(Activity.java:8980)
+12-11 22:51:34.218  2337  2337 D StrictMode: 	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1526)
+12-11 22:51:34.218  2337  2337 D StrictMode: 	at androidx.test.runner.MonitoringInstrumentation.callActivityOnCreate(MonitoringInstrumentation.java:766)
+12-11 22:51:34.218  2337  2337 D StrictMode: 	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4030)
+12-11 22:51:34.218  2337  2337 D StrictMode: 	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:4235)
+12-11 22:51:34.218  2337  2337 D StrictMode: 	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:112)
+12-11 22:51:34.218  2337  2337 D StrictMode: 	at android.app.servertransaction.TransactionExecutor.executeNonLifecycleItem(TransactionExecutor.java:174)
+12-11 22:51:34.218  2337  2337 D StrictMode: 	at android.app.servertransaction.TransactionExecutor.executeTransactionItems(TransactionExecutor.java:109)
+12-11 22:51:34.218  2337  2337 D StrictMode: 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:81)
+12-11 22:51:34.218  2337  2337 D StrictMode: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2636)
+12-11 22:51:34.218  2337  2337 D StrictMode: 	at android.os.Handler.dispatchMessage(Handler.java:107)
+12-11 22:51:34.218  2337  2337 D StrictMode: 	at android.os.Looper.loopOnce(Looper.java:232)
+12-11 22:51:34.218  2337  2337 D StrictMode: 	at android.os.Looper.loop(Looper.java:317)
+12-11 22:51:34.218  2337  2337 D StrictMode: 	at android.app.ActivityThread.main(ActivityThread.java:8705)
+12-11 22:51:34.218  2337  2337 D StrictMode: 	at java.lang.reflect.Method.invoke(Native Method)
+12-11 22:51:34.218  2337  2337 D StrictMode: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:580)
+12-11 22:51:34.218  2337  2337 D StrictMode: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:886)
+12-11 22:51:34.222  2337  2337 D TrackRecordingService: Create
+12-11 22:51:34.222  2337  2337 I TrackRecordingService: new status null -> RecordingStatus[trackId=null]
+12-11 22:51:34.233  1296  1296 D VRI[QuickstepLauncher]: visibilityChanged oldVisibility=true newVisibility=false
+12-11 22:51:34.250   374  2450 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-11 22:51:34.250   374  2450 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-11 22:51:34.369   374  2450 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-11 22:51:34.370   374  2450 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-11 22:51:34.426  1296  1296 W FrameTracker: Missed App frame:UNKNOWN: 74, 20738, 89066335, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME_FALLBACK>
+12-11 22:51:34.430  1296  1296 W FrameTracker: Missed SF frame:UNKNOWN: 74, 20738, 89066335, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME_FALLBACK>
+12-11 22:51:34.430  1296  1296 W FrameTracker: Missed App frame:UNKNOWN: 24, 20910, 85327444, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME_FALLBACK>
+12-11 22:51:34.430  1296  1296 W FrameTracker: Missed SF frame:UNKNOWN: 24, 20910, 85327444, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME_FALLBACK>
+12-11 22:51:34.430  1296  1296 W FrameTracker: Missed App frame:JANK_APP_DEADLINE_MISSED, 20956, 72532514, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME_FALLBACK>
+12-11 22:51:34.430  1296  1309 V PerfettoTrigger: Not triggering com.android.telemetry.interaction-jank-monitor-78 - not enough time since last trigger
+12-11 22:51:34.432  2337  2337 I TrackRecordingServiceConnection: Connected to the service: de.dennisguse.opentracks.services.TrackRecordingService$Binder@3a87783
+12-11 22:51:34.432  2337  2337 I TrackRecordingService: startSensors
+12-11 22:51:34.432  2337  2337 I SystemUtils: Acquiring wake lock.
+12-11 22:51:34.436  2337  2337 I GpsInternal: Register for location updates
+12-11 22:51:34.436  2337  2337 I TrackRecordingService: newGpsStatus: 2131820803
+12-11 22:51:34.437  2337  2337 I TrackRecordingService: newGpsStatus: 2131820803
+12-11 22:51:34.441   556   581 W ziparchive: Unable to open '/data/app/~~emWGVWxok-0gEXvmBwCIlw==/com.fox.runner.debug-B7iii17PhiVrL0AX6A7Twg==/base.dm': No such file or directory
+12-11 22:51:34.448   556   581 I ActivityTaskManager: Displayed com.fox.runner.debug/de.dennisguse.opentracks.p0.app.P0SettingsActivity for user 0: +462ms
+12-11 22:51:34.452   921  2815 D android.hardware.gnss-service.ranchu: GnssHwConn:workerThread:70
+12-11 22:51:34.464   365   407 I netd    : tetherGetStats() -> {[]} <1.94ms>
+12-11 22:51:34.474   374  2450 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-11 22:51:34.474   374  2450 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-11 22:51:34.478   556   636 W InputManager-JNI: Input channel object '9f4a11a Splash Screen com.fox.runner.debug (client)' was disposed without first being removed with the input manager!
+12-11 22:51:34.481  1296  1296 D BaseDepthController: setSurface:
+12-11 22:51:34.481  1296  1296 D BaseDepthController: 	mWaitingOnSurfaceValidity: false
+12-11 22:51:34.481  1296  1296 D BaseDepthController: 	mSurface: null
+12-11 22:51:34.486  1296  1296 D BaseDepthController: mSurface is null and mCurrentBlur is: 0
+12-11 22:51:34.486   556   669 I ImeTracker: com.fox.runner.debug:fbc8f16e: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+12-11 22:51:34.486   556   669 I ImeTracker: com.fox.runner.debug:fbc8f16e: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-11 22:51:34.486  1296  1296 D StateManager: goToState - fromState: Normal, toState: Normal, partial trace:
+12-11 22:51:34.486  1296  1296 D StateManager: 	at com.android.launcher3.statemanager.StateManager.moveToRestState(StateManager.java:453)
+12-11 22:51:34.486  1296  1296 D StateManager: 	at com.android.launcher3.statemanager.StateManager.moveToRestState(StateManager.java:444)
+12-11 22:51:34.486  1296  1296 D StateManager: 	at com.android.launcher3.statemanager.StatefulActivity.onStop(StatefulActivity.java:119)
+12-11 22:51:34.488  1296  1296 D StatsLog: LAUNCHER_ONSTOP
+12-11 22:51:34.532   878  1000 D EGL_emulation: app_time_stats: avg=162.06ms min=4.09ms max=605.27ms count=7
+12-11 22:51:34.579   374  2450 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-11 22:51:34.579   374  2450 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-11 22:51:34.602  2337  2337 I ImeTracker: com.fox.runner.debug:97d933e0: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT_CLOSE_CURRENT_SESSION fromUser false
+12-11 22:51:34.606   556   669 I ImeTracker: com.fox.runner.debug:97d933e0: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-11 22:51:34.653  2337  2337 I ActivityThread: Schedule relaunch activity: de.dennisguse.opentracks.p0.app.P0SettingsActivity
+12-11 22:51:34.653  2337  2337 D LifecycleMonitor: Lifecycle status change: de.dennisguse.opentracks.p0.app.P0SettingsActivity@e852ed9 in: PAUSED
+12-11 22:51:34.653  2337  2337 V ActivityScenario: Update currentActivityStage to PAUSED, currentActivity=de.dennisguse.opentracks.p0.app.P0SettingsActivity@e852ed9
+12-11 22:51:34.653  2337  2337 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.activity.OnBackPressedDispatcher$Api34Impl$createOnBackAnimationCallback$1@ea68541
+12-11 22:51:34.654  2337  2337 D LifecycleMonitor: Lifecycle status change: de.dennisguse.opentracks.p0.app.P0SettingsActivity@e852ed9 in: STOPPED
+12-11 22:51:34.654  2337  2337 V ActivityScenario: Update currentActivityStage to STOPPED, currentActivity=de.dennisguse.opentracks.p0.app.P0SettingsActivity@e852ed9
+12-11 22:51:34.654  2337  2337 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.app.Activity$$ExternalSyntheticLambda0@a75e428
+12-11 22:51:34.656  2337  2337 D LifecycleMonitor: Lifecycle status change: de.dennisguse.opentracks.p0.app.P0SettingsActivity@e852ed9 in: DESTROYED
+12-11 22:51:34.656  2337  2337 V ActivityScenario: Update currentActivityStage to DESTROYED, currentActivity=null
+12-11 22:51:34.668  2337  2337 D LifecycleMonitor: Lifecycle status change: de.dennisguse.opentracks.p0.app.P0SettingsActivity@4ff4d87 in: PRE_ON_CREATE
+12-11 22:51:34.668  2337  2337 V ActivityScenario: Activity lifecycle changed event received but ignored because the reported transition was not ON_CREATE while the last known transition was DESTROYED
+12-11 22:51:34.684   374  2450 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-11 22:51:34.684   374  2450 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-11 22:51:34.686  2337  2337 D LifecycleMonitor: Lifecycle status change: de.dennisguse.opentracks.p0.app.P0SettingsActivity@4ff4d87 in: CREATED
+12-11 22:51:34.686  2337  2337 V ActivityScenario: Update currentActivityStage to CREATED, currentActivity=de.dennisguse.opentracks.p0.app.P0SettingsActivity@4ff4d87
+12-11 22:51:34.687  2337  2337 D LifecycleMonitor: Lifecycle status change: de.dennisguse.opentracks.p0.app.P0SettingsActivity@4ff4d87 in: STARTED
+12-11 22:51:34.688  2337  2337 V ActivityScenario: Update currentActivityStage to STARTED, currentActivity=de.dennisguse.opentracks.p0.app.P0SettingsActivity@4ff4d87
+12-11 22:51:34.689  2337  2337 D LifecycleMonitor: Lifecycle status change: de.dennisguse.opentracks.p0.app.P0SettingsActivity@4ff4d87 in: RESUMED
+12-11 22:51:34.689  2337  2337 V ActivityScenario: Update currentActivityStage to RESUMED, currentActivity=de.dennisguse.opentracks.p0.app.P0SettingsActivity@4ff4d87
+12-11 22:51:34.691  2337  2337 D StrictMode: StrictMode policy violation; ~duration=15 ms: android.os.strictmode.DiskReadViolation
+12-11 22:51:34.691  2337  2337 D StrictMode: 	at android.os.StrictMode$AndroidBlockGuardPolicy.onReadFromDisk(StrictMode.java:1683)
+12-11 22:51:34.691  2337  2337 D StrictMode: 	at libcore.io.BlockGuardOs.access(BlockGuardOs.java:74)
+12-11 22:51:34.691  2337  2337 D StrictMode: 	at libcore.io.ForwardingOs.access(ForwardingOs.java:128)
+12-11 22:51:34.691  2337  2337 D StrictMode: 	at android.app.ActivityThread$AndroidOs.access(ActivityThread.java:8582)
+12-11 22:51:34.691  2337  2337 D StrictMode: 	at java.io.UnixFileSystem.checkAccess(UnixFileSystem.java:332)
+12-11 22:51:34.691  2337  2337 D StrictMode: 	at java.io.File.exists(File.java:829)
+12-11 22:51:34.691  2337  2337 D StrictMode: 	at android.app.ContextImpl.getDataDir(ContextImpl.java:3271)
+12-11 22:51:34.691  2337  2337 D StrictMode: 	at android.app.ContextImpl.getPreferencesDir(ContextImpl.java:764)
+12-11 22:51:34.691  2337  2337 D StrictMode: 	at android.app.ContextImpl.getSharedPreferencesPath(ContextImpl.java:991)
+12-11 22:51:34.691  2337  2337 D StrictMode: 	at android.app.ContextImpl.getSharedPreferences(ContextImpl.java:606)
+12-11 22:51:34.691  2337  2337 D StrictMode: 	at android.content.ContextWrapper.getSharedPreferences(ContextWrapper.java:223)
+12-11 22:51:34.691  2337  2337 D StrictMode: 	at android.content.ContextWrapper.getSharedPreferences(ContextWrapper.java:223)
+12-11 22:51:34.691  2337  2337 D StrictMode: 	at androidx.preference.PreferenceManager.getSharedPreferences(PreferenceManager.java:409)
+12-11 22:51:34.691  2337  2337 D StrictMode: 	at androidx.preference.Preference.getSharedPreferences(Preference.java:1250)
+12-11 22:51:34.691  2337  2337 D StrictMode: 	at androidx.preference.Preference.dispatchSetInitialValue(Preference.java:1602)
+12-11 22:51:34.691  2337  2337 D StrictMode: 	at androidx.preference.Preference.onAttachedToHierarchy(Preference.java:1330)
+12-11 22:51:34.691  2337  2337 D StrictMode: 	at androidx.preference.Preference.onAttachedToHierarchy(Preference.java:1345)
+12-11 22:51:34.691  2337  2337 D StrictMode: 	at androidx.preference.PreferenceGroup.addPreference(PreferenceGroup.java:253)
+12-11 22:51:34.691  2337  2337 D StrictMode: 	at de.dennisguse.opentracks.p0.app.P05SettingsSectionFragment.link(P05SettingsSectionFragment.java:43)
+12-11 22:51:34.691  2337  2337 D StrictMode: 	at de.dennisguse.opentracks.p0.app.P05SettingsSectionFragment.onCreatePreferences(P05SettingsSectionFragment.java:24)
+12-11 22:51:34.691  2337  2337 D StrictMode: 	at androidx.preference.PreferenceFragmentCompat.onCreate(PreferenceFragmentCompat.java:161)
+12-11 22:51:34.691  2337  2337 D StrictMode: 	at androidx.fragment.app.Fragment.performCreate(Fragment.java:3090)
+12-11 22:51:34.691  2337  2337 D StrictMode: 	at androidx.fragment.app.FragmentStateManager.create(FragmentStateManager.java:475)
+12-11 22:51:34.691  2337  2337 D StrictMode: 	at androidx.fragment.app.FragmentStateManager.moveToExpectedState(FragmentStateManager.java:257)
+12-11 22:51:34.691  2337  2337 D StrictMode: 	at androidx.fragment.app.FragmentStore.moveToExpectedState(FragmentStore.java:113)
+12-11 22:51:34.691  2337  2337 D StrictMode: 	at androidx.fragment.app.FragmentManager.moveToState(FragmentManager.java:1433)
+12-11 22:51:34.691  2337  2337 D StrictMode: 	at androidx.fragment.app.FragmentManager.dispatchStateChange(FragmentManager.java:2977)
+12-11 22:51:34.691  2337  2337 D StrictMode: 	at androidx.fragment.app.FragmentManager.dispatchCreate(FragmentManager.java:2884)
+12-11 22:51:34.691  2337  2337 D StrictMode: 	at androidx.fragment.app.FragmentController.dispatchCreate(FragmentController.java:252)
+12-11 22:51:34.691  2337  2337 D StrictMode: 	at androidx.fragment.app.FragmentActivity.onCreate(FragmentActivity.java:220)
+12-11 22:51:34.691  2337  2337 D StrictMode: 	at de.dennisguse.opentracks.AbstractActivity.onCreate(AbstractActivity.java:46)
+12-11 22:51:34.691  2337  2337 D StrictMode: 	at de.dennisguse.opentracks.p0.app.P0SettingsActivity.onCreate(P0SettingsActivity.java:17)
+12-11 22:51:34.691  2337  2337 D StrictMode: 	at android.app.Activity.performCreate(Activity.java:9002)
+12-11 22:51:34.691  2337  2337 D StrictMode: 	at android.app.Activity.performCreate(Activity.java:8980)
+12-11 22:51:34.691  2337  2337 D StrictMode: 	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1526)
+12-11 22:51:34.691  2337  2337 D StrictMode: 	at androidx.test.runner.MonitoringInstrumentation.callActivityOnCreate(MonitoringInstrumentation.java:766)
+12-11 22:51:34.691  2337  2337 D StrictMode: 	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4030)
+12-11 22:51:34.691  2337  2337 D StrictMode: 	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:4235)
+12-11 22:51:34.691  2337  2337 D StrictMode: 	at android.app.ActivityThread.handleRelaunchActivityInner(ActivityThread.java:6304)
+12-11 22:51:34.691  2337  2337 D StrictMode: 	at android.app.ActivityThread.handleRelaunchActivity(ActivityThread.java:6195)
+12-11 22:51:34.691  2337  2337 D StrictMode: 	at android.app.servertransaction.ActivityRelaunchItem.execute(ActivityRelaunchItem.java:79)
+12-11 22:51:34.691  2337  2337 D StrictMode: 	at android.app.servertransaction.ActivityTransactionItem.execute(ActivityTransactionItem.java:60)
+12-11 22:51:34.691  2337  2337 D StrictMode: 	at android.app.servertransaction.TransactionExecutor.executeNonLifecycleItem(TransactionExecutor.java:174)
+12-11 22:51:34.691  2337  2337 D StrictMode: 	at android.app.servertransaction.TransactionExecutor.executeTransactionItems(TransactionExecutor.java:109)
+12-11 22:51:34.691  2337  2337 D StrictMode: 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:81)
+12-11 22:51:34.691  2337  2337 D StrictMode: 	at android.app.ClientTransactionHandler.executeTransaction(ClientTransactionHandler.java:68)
+12-11 22:51:34.691  2337  2337 D StrictMode: 	at android.app.ActivityThread.handleRelaunchActivityLocally(ActivityThread.java:6261)
+12-11 22:51:34.691  2337  2337 D StrictMode: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2649)
+12-11 22:51:34.691  2337  2337 D StrictMode: 	at android.os.Handler.dispatchMessage(Handler.java:107)
+12-11 22:51:34.691  2337  2337 D StrictMode: 	at android.os.Looper.loopOnce(Looper.java:232)
+12-11 22:51:34.691  2337  2337 D StrictMode: 	at android.os.Looper.loop(Looper.java:317)
+12-11 22:51:34.691  2337  2337 D StrictMode: 	at android.app.ActivityThread.main(ActivityThread.java:8705)
+12-11 22:51:34.691  2337  2337 D StrictMode: 	at java.lang.reflect.Method.invoke(Native Method)
+12-11 22:51:34.691  2337  2337 D StrictMode: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:580)
+12-11 22:51:34.691  2337  2337 D StrictMode: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:886)
+12-11 22:51:34.692  2337  2337 D StrictMode: StrictMode policy violation; ~duration=15 ms: android.os.strictmode.DiskReadViolation
+12-11 22:51:34.692  2337  2337 D StrictMode: 	at android.os.StrictMode$AndroidBlockGuardPolicy.onReadFromDisk(StrictMode.java:1683)
+12-11 22:51:34.692  2337  2337 D StrictMode: 	at libcore.io.BlockGuardOs.access(BlockGuardOs.java:74)
+12-11 22:51:34.692  2337  2337 D StrictMode: 	at libcore.io.ForwardingOs.access(ForwardingOs.java:128)
+12-11 22:51:34.692  2337  2337 D StrictMode: 	at android.app.ActivityThread$AndroidOs.access(ActivityThread.java:8582)
+12-11 22:51:34.692  2337  2337 D StrictMode: 	at java.io.UnixFileSystem.checkAccess(UnixFileSystem.java:332)
+12-11 22:51:34.692  2337  2337 D StrictMode: 	at java.io.File.exists(File.java:829)
+12-11 22:51:34.692  2337  2337 D StrictMode: 	at android.app.ContextImpl.ensurePrivateDirExists(ContextImpl.java:819)
+12-11 22:51:34.692  2337  2337 D StrictMode: 	at android.app.ContextImpl.ensurePrivateDirExists(ContextImpl.java:810)
+12-11 22:51:34.692  2337  2337 D StrictMode: 	at android.app.ContextImpl.getPreferencesDir(ContextImpl.java:766)
+12-11 22:51:34.692  2337  2337 D StrictMode: 	at android.app.ContextImpl.getSharedPreferencesPath(ContextImpl.java:991)
+12-11 22:51:34.692  2337  2337 D StrictMode: 	at android.app.ContextImpl.getSharedPreferences(ContextImpl.java:606)
+12-11 22:51:34.692  2337  2337 D StrictMode: 	at android.content.ContextWrapper.getSharedPreferences(ContextWrapper.java:223)
+12-11 22:51:34.692  2337  2337 D StrictMode: 	at android.content.ContextWrapper.getSharedPreferences(ContextWrapper.java:223)
+12-11 22:51:34.692  2337  2337 D StrictMode: 	at androidx.preference.PreferenceManager.getSharedPreferences(PreferenceManager.java:409)
+12-11 22:51:34.692  2337  2337 D StrictMode: 	at androidx.preference.Preference.getSharedPreferences(Preference.java:1250)
+12-11 22:51:34.692  2337  2337 D StrictMode: 	at androidx.preference.Preference.dispatchSetInitialValue(Preference.java:1602)
+12-11 22:51:34.692  2337  2337 D StrictMode: 	at androidx.preference.Preference.onAttachedToHierarchy(Preference.java:1330)
+12-11 22:51:34.692  2337  2337 D StrictMode: 	at androidx.preference.Preference.onAttachedToHierarchy(Preference.java:1345)
+12-11 22:51:34.692  2337  2337 D StrictMode: 	at androidx.preference.PreferenceGroup.addPreference(PreferenceGroup.java:253)
+12-11 22:51:34.692  2337  2337 D StrictMode: 	at de.dennisguse.opentracks.p0.app.P05SettingsSectionFragment.link(P05SettingsSectionFragment.java:43)
+12-11 22:51:34.692  2337  2337 D StrictMode: 	at de.dennisguse.opentracks.p0.app.P05SettingsSectionFragment.onCreatePreferences(P05SettingsSectionFragment.java:24)
+12-11 22:51:34.692  2337  2337 D StrictMode: 	at androidx.preference.PreferenceFragmentCompat.onCreate(PreferenceFragmentCompat.java:161)
+12-11 22:51:34.692  2337  2337 D StrictMode: 	at androidx.fragment.app.Fragment.performCreate(Fragment.java:3090)
+12-11 22:51:34.692  2337  2337 D StrictMode: 	at androidx.fragment.app.FragmentStateManager.create(FragmentStateManager.java:475)
+12-11 22:51:34.692  2337  2337 D StrictMode: 	at androidx.fragment.app.FragmentStateManager.moveToExpectedState(FragmentStateManager.java:257)
+12-11 22:51:34.692  2337  2337 D StrictMode: 	at androidx.fragment.app.FragmentStore.moveToExpectedState(FragmentStore.java:113)
+12-11 22:51:34.692  2337  2337 D StrictMode: 	at androidx.fragment.app.FragmentManager.moveToState(FragmentManager.java:1433)
+12-11 22:51:34.692  2337  2337 D StrictMode: 	at androidx.fragment.app.FragmentManager.dispatchStateChange(FragmentManager.java:2977)
+12-11 22:51:34.692  2337  2337 D StrictMode: 	at androidx.fragment.app.FragmentManager.dispatchCreate(FragmentManager.java:2884)
+12-11 22:51:34.692  2337  2337 D StrictMode: 	at androidx.fragment.app.FragmentController.dispatchCreate(FragmentController.java:252)
+12-11 22:51:34.692  2337  2337 D StrictMode: 	at androidx.fragment.app.FragmentActivity.onCreate(FragmentActivity.java:220)
+12-11 22:51:34.692  2337  2337 D StrictMode: 	at de.dennisguse.opentracks.AbstractActivity.onCreate(AbstractActivity.java:46)
+12-11 22:51:34.692  2337  2337 D StrictMode: 	at de.dennisguse.opentracks.p0.app.P0SettingsActivity.onCreate(P0SettingsActivity.java:17)
+12-11 22:51:34.692  2337  2337 D StrictMode: 	at android.app.Activity.performCreate(Activity.java:9002)
+12-11 22:51:34.692  2337  2337 D StrictMode: 	at android.app.Activity.performCreate(Activity.java:8980)
+12-11 22:51:34.692  2337  2337 D StrictMode: 	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1526)
+12-11 22:51:34.692  2337  2337 D StrictMode: 	at androidx.test.runner.MonitoringInstrumentation.callActivityOnCreate(MonitoringInstrumentation.java:766)
+12-11 22:51:34.692  2337  2337 D StrictMode: 	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4030)
+12-11 22:51:34.692  2337  2337 D StrictMode: 	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:4235)
+12-11 22:51:34.692  2337  2337 D StrictMode: 	at android.app.ActivityThread.handleRelaunchActivityInner(ActivityThread.java:6304)
+12-11 22:51:34.692  2337  2337 D StrictMode: 	at android.app.ActivityThread.handleRelaunchActivity(ActivityThread.java:6195)
+12-11 22:51:34.692  2337  2337 D StrictMode: 	at android.app.servertransaction.ActivityRelaunchItem.execute(ActivityRelaunchItem.java:79)
+12-11 22:51:34.692  2337  2337 D StrictMode: 	at android.app.servertransaction.ActivityTransactionItem.execute(ActivityTransactionItem.java:60)
+12-11 22:51:34.692  2337  2337 D StrictMode: 	at android.app.servertransaction.TransactionExecutor.executeNonLifecycleItem(TransactionExecutor.java:174)
+12-11 22:51:34.692  2337  2337 D StrictMode: 	at android.app.servertransaction.TransactionExecutor.executeTransactionItems(TransactionExecutor.java:109)
+12-11 22:51:34.692  2337  2337 D StrictMode: 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:81)
+12-11 22:51:34.692  2337  2337 D StrictMode: 	at android.app.ClientTransactionHandler.executeTransaction(ClientTransactionHandler.java:68)
+12-11 22:51:34.692  2337  2337 D StrictMode: 	at android.app.ActivityThread.handleRelaunchActivityLocally(ActivityThread.java:6261)
+12-11 22:51:34.692  2337  2337 D StrictMode: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2649)
+12-11 22:51:34.692  2337  2337 D StrictMode: 	at android.os.Handler.dispatchMessage(Handler.java:107)
+12-11 22:51:34.692  2337  2337 D StrictMode: 	at android.os.Looper.loopOnce(Looper.java:232)
+12-11 22:51:34.692  2337  2337 D StrictMode: 	at android.os.Looper.loop(Looper.java:317)
+12-11 22:51:34.692  2337  2337 D StrictMode: 	at android.app.ActivityThread.main(ActivityThread.java:8705)
+12-11 22:51:34.692  2337  2337 D StrictMode: 	at java.lang.reflect.Method.invoke(Native Method)
+12-11 22:51:34.692  2337  2337 D StrictMode: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:580)
+12-11 22:51:34.692  2337  2337 D StrictMode: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:886)
+12-11 22:51:34.713   878  1313 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-11 22:51:34.720  2337  2337 I ViewInteraction: Performing 'single click' action on view (an instance of android.widget.TextView and view.getText() with or without transformation to match: is "Manage heart rate devices" and is descendant of a view matching is assignable from class <class androidx.recyclerview.widget.RecyclerView>)
+12-11 22:51:34.723   878  1313 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-11 22:51:34.726  2337  2337 D AutofillManager: Fill dialog is enabled:false, hints=[]
+12-11 22:51:34.779   556  1062 V GrammaticalInflectionUtils: AttributionSource: AttributionSource { uid = 10148, packageName = null, attributionTag = null, token = android.os.Binder@f64a691, deviceId = 0, next = null } does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+12-11 22:51:34.792   374  2450 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-11 22:51:34.792   374  2450 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-11 22:51:34.798   430   430 D audioserver: logFgsApiBegin: FGS Logger Transaction failed, -129
+12-11 22:51:34.798   556   636 W AS.PlaybackActivityMon: No piid assigned for invalid/internal port id 15
+12-11 22:51:34.801  2337  2337 D LifecycleMonitor: Lifecycle status change: de.dennisguse.opentracks.p0.app.P0SettingsActivity@4ff4d87 in: PAUSED
+12-11 22:51:34.801  2337  2337 V ActivityScenario: Update currentActivityStage to PAUSED, currentActivity=de.dennisguse.opentracks.p0.app.P0SettingsActivity@4ff4d87
+12-11 22:51:34.806   435   435 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-11 22:51:34.811  2337  2337 D LifecycleMonitor: Lifecycle status change: de.dennisguse.opentracks.p0.app.P0SensorsActivity@f7fa12b in: PRE_ON_CREATE
+12-11 22:51:34.811  2337  2337 V ActivityScenario: Activity lifecycle changed event received but ignored because the intent does not match. startActivityIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 cmp=com.fox.runner.debug/de.dennisguse.opentracks.p0.app.P0SettingsActivity }, activity.getIntent()=Intent { flg=0x20020000 cmp=com.fox.runner.debug/de.dennisguse.opentracks.p0.app.P0SensorsActivity }, activity=de.dennisguse.opentracks.p0.app.P0SensorsActivity@f7fa12b
+12-11 22:51:34.828   430   529 D AudioFlinger: mixer(0x7eedf723c8e0) throttle end: throttle time(5)
+12-11 22:51:34.833  2337  2337 D LifecycleMonitor: Lifecycle status change: de.dennisguse.opentracks.p0.app.P0SensorsActivity@f7fa12b in: CREATED
+12-11 22:51:34.834  2337  2337 V ActivityScenario: Activity lifecycle changed event received but ignored because the intent does not match. startActivityIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 cmp=com.fox.runner.debug/de.dennisguse.opentracks.p0.app.P0SettingsActivity }, activity.getIntent()=Intent { flg=0x20020000 cmp=com.fox.runner.debug/de.dennisguse.opentracks.p0.app.P0SensorsActivity }, activity=de.dennisguse.opentracks.p0.app.P0SensorsActivity@f7fa12b
+12-11 22:51:34.837  2337  2337 I TrackRecordingServiceConnection: Binding and starting the service (not in foreground).
+12-11 22:51:34.838  2337  2337 D LifecycleMonitor: Lifecycle status change: de.dennisguse.opentracks.p0.app.P0SensorsActivity@f7fa12b in: STARTED
+12-11 22:51:34.839  2337  2337 V ActivityScenario: Activity lifecycle changed event received but ignored because the intent does not match. startActivityIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 cmp=com.fox.runner.debug/de.dennisguse.opentracks.p0.app.P0SettingsActivity }, activity.getIntent()=Intent { flg=0x20020000 cmp=com.fox.runner.debug/de.dennisguse.opentracks.p0.app.P0SensorsActivity }, activity=de.dennisguse.opentracks.p0.app.P0SensorsActivity@f7fa12b
+12-11 22:51:34.840  2337  2337 D LifecycleMonitor: Lifecycle status change: de.dennisguse.opentracks.p0.app.P0SensorsActivity@f7fa12b in: RESUMED
+12-11 22:51:34.841  2337  2337 V ActivityScenario: Activity lifecycle changed event received but ignored because the intent does not match. startActivityIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 cmp=com.fox.runner.debug/de.dennisguse.opentracks.p0.app.P0SettingsActivity }, activity.getIntent()=Intent { flg=0x20020000 cmp=com.fox.runner.debug/de.dennisguse.opentracks.p0.app.P0SensorsActivity }, activity=de.dennisguse.opentracks.p0.app.P0SensorsActivity@f7fa12b
+12-11 22:51:34.845  2337  2337 D StrictMode: StrictMode policy violation; ~duration=9 ms: android.os.strictmode.DiskReadViolation
+12-11 22:51:34.845  2337  2337 D StrictMode: 	at android.os.StrictMode$AndroidBlockGuardPolicy.onReadFromDisk(StrictMode.java:1683)
+12-11 22:51:34.845  2337  2337 D StrictMode: 	at libcore.io.BlockGuardOs.access(BlockGuardOs.java:74)
+12-11 22:51:34.845  2337  2337 D StrictMode: 	at libcore.io.ForwardingOs.access(ForwardingOs.java:128)
+12-11 22:51:34.845  2337  2337 D StrictMode: 	at android.app.ActivityThread$AndroidOs.access(ActivityThread.java:8582)
+12-11 22:51:34.845  2337  2337 D StrictMode: 	at java.io.UnixFileSystem.checkAccess(UnixFileSystem.java:332)
+12-11 22:51:34.845  2337  2337 D StrictMode: 	at java.io.File.exists(File.java:829)
+12-11 22:51:34.845  2337  2337 D StrictMode: 	at android.app.ContextImpl.getDataDir(ContextImpl.java:3271)
+12-11 22:51:34.845  2337  2337 D StrictMode: 	at android.app.ContextImpl.getPreferencesDir(ContextImpl.java:764)
+12-11 22:51:34.845  2337  2337 D StrictMode: 	at android.app.ContextImpl.getSharedPreferencesPath(ContextImpl.java:991)
+12-11 22:51:34.845  2337  2337 D StrictMode: 	at android.app.ContextImpl.getSharedPreferences(ContextImpl.java:606)
+12-11 22:51:34.845  2337  2337 D StrictMode: 	at android.content.ContextWrapper.getSharedPreferences(ContextWrapper.java:223)
+12-11 22:51:34.845  2337  2337 D StrictMode: 	at android.content.ContextWrapper.getSharedPreferences(ContextWrapper.java:223)
+12-11 22:51:34.845  2337  2337 D StrictMode: 	at androidx.preference.PreferenceManager.getSharedPreferences(PreferenceManager.java:409)
+12-11 22:51:34.845  2337  2337 D StrictMode: 	at androidx.preference.Preference.getSharedPreferences(Preference.java:1250)
+12-11 22:51:34.845  2337  2337 D StrictMode: 	at androidx.preference.Preference.dispatchSetInitialValue(Preference.java:1602)
+12-11 22:51:34.845  2337  2337 D StrictMode: 	at androidx.preference.Preference.onAttachedToHierarchy(Preference.java:1330)
+12-11 22:51:34.845  2337  2337 D StrictMode: 	at androidx.preference.Preference.onAttachedToHierarchy(Preference.java:1345)
+12-11 22:51:34.845  2337  2337 D StrictMode: 	at androidx.preference.PreferenceGroup.addPreference(PreferenceGroup.java:253)
+12-11 22:51:34.845  2337  2337 D StrictMode: 	at androidx.preference.PreferenceGroup.addItemFromInflater(PreferenceGroup.java:173)
+12-11 22:51:34.845  2337  2337 D StrictMode: 	at androidx.preference.PreferenceInflater.rInflate(PreferenceInflater.java:350)
+12-11 22:51:34.845  2337  2337 D StrictMode: 	at androidx.preference.PreferenceInflater.inflate(PreferenceInflater.java:161)
+12-11 22:51:34.845  2337  2337 D StrictMode: 	at androidx.preference.PreferenceInflater.inflate(PreferenceInflater.java:112)
+12-11 22:51:34.845  2337  2337 D StrictMode: 	at androidx.preference.PreferenceManager.inflateFromResource(PreferenceManager.java:217)
+12-11 22:51:34.845  2337  2337 D StrictMode: 	at androidx.preference.PreferenceFragmentCompat.setPreferencesFromResource(PreferenceFragmentCompat.java:380)
+12-11 22:51:34.845  2337  2337 D StrictMode: 	at de.dennisguse.opentracks.p0.app.P0SensorsFragment.onCreatePreferences(P0SensorsFragment.java:31)
+12-11 22:51:34.845  2337  2337 D StrictMode: 	at androidx.preference.PreferenceFragmentCompat.onCreate(PreferenceFragmentCompat.java:161)
+12-11 22:51:34.845  2337  2337 D StrictMode: 	at de.dennisguse.opentracks.p0.app.P0SensorsFragment.onCreate(P0SensorsFragment.java:24)
+12-11 22:51:34.845  2337  2337 D StrictMode: 	at androidx.fragment.app.Fragment.performCreate(Fragment.java:3090)
+12-11 22:51:34.845  2337  2337 D StrictMode: 	at androidx.fragment.app.FragmentStateManager.create(FragmentStateManager.java:475)
+12-11 22:51:34.845  2337  2337 D StrictMode: 	at androidx.fragment.app.FragmentStateManager.moveToExpectedState(FragmentStateManager.java:257)
+12-11 22:51:34.845  2337  2337 D StrictMode: 	at androidx.fragment.app.FragmentManager.executeOpsTogether(FragmentManager.java:1899)
+12-11 22:51:34.845  2337  2337 D StrictMode: 	at androidx.fragment.app.FragmentManager.removeRedundantOperationsAndExecute(FragmentManager.java:1817)
+12-11 22:51:34.845  2337  2337 D StrictMode: 	at androidx.fragment.app.FragmentManager.execPendingActions(FragmentManager.java:1760)
+12-11 22:51:34.845  2337  2337 D StrictMode: 	at androidx.fragment.app.FragmentManager.dispatchStateChange(FragmentManager.java:2985)
+12-11 22:51:34.845  2337  2337 D StrictMode: 	at androidx.fragment.app.FragmentManager.dispatchActivityCreated(FragmentManager.java:2895)
+12-11 22:51:34.845  2337  2337 D StrictMode: 	at androidx.fragment.app.FragmentController.dispatchActivityCreated(FragmentController.java:263)
+12-11 22:51:34.845  2337  2337 D StrictMode: 	at androidx.fragment.app.FragmentActivity.onStart(FragmentActivity.java:351)
+12-11 22:51:34.845  2337  2337 D StrictMode: 	at androidx.appcompat.app.AppCompatActivity.onStart(AppCompatActivity.java:235)
+12-11 22:51:34.845  2337  2337 D StrictMode: 	at de.dennisguse.opentracks.p0.app.P0SensorsActivity.onStart(P0SensorsActivity.java:27)
+12-11 22:51:34.845  2337  2337 D StrictMode: 	at android.app.Instrumentation.callActivityOnStart(Instrumentation.java:1701)
+12-11 22:51:34.845  2337  2337 D StrictMode: 	at androidx.test.runner.MonitoringInstrumentation.callActivityOnStart(MonitoringInstrumentation.java:778)
+12-11 22:51:34.845  2337  2337 D StrictMode: 	at android.app.Activity.performStart(Activity.java:9045)
+12-11 22:51:34.845  2337  2337 D StrictMode: 	at android.app.ActivityThread.handleStartActivity(ActivityThread.java:4073)
+12-11 22:51:34.845  2337  2337 D StrictMode: 	at android.app.servertransaction.TransactionExecutor.performLifecycleSequence(TransactionExecutor.java:270)
+12-11 22:51:34.845  2337  2337 D StrictMode: 	at android.app.servertransaction.TransactionExecutor.cycleToPath(TransactionExecutor.java:250)
+12-11 22:51:34.845  2337  2337 D StrictMode: 	at android.app.servertransaction.TransactionExecutor.executeLifecycleItem(TransactionExecutor.java:222)
+12-11 22:51:34.845  2337  2337 D StrictMode: 	at android.app.servertransaction.TransactionExecutor.executeTransactionItems(TransactionExecutor.java:107)
+12-11 22:51:34.845  2337  2337 D StrictMode: 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:81)
+12-11 22:51:34.845  2337  2337 D StrictMode: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2636)
+12-11 22:51:34.845  2337  2337 D StrictMode: 	at android.os.Handler.dispatchMessage(Handler.java:107)
+12-11 22:51:34.845  2337  2337 D StrictMode: 	at androidx.test.espresso.base.TestLooperManagerCompat.execute(TestLooperManagerCompat.java:121)
+12-11 22:51:34.845  2337  2337 D StrictMode: 	at androidx.test.espresso.base.Interrogator.loopAndInterrogate(Interrogator.java:128)
+12-11 22:51:34.845  2337  2337 D StrictMode: 	at androidx.test.espresso.base.UiControllerImpl.loopUntil(UiControllerImpl.java:513)
+12-11 22:51:34.845  2337  2337 D StrictMode: 	at androidx.test.espresso.base.UiControllerImpl.loopUntil(UiControllerImpl.java:469)
+12-11 22:51:34.845  2337  2337 D StrictMode: 	at androidx.test.espresso.base.UiControllerImpl.injectMotionEvent(UiControllerImpl.java:235)
+12-11 22:51:34.845  2337  2337 D StrictMode: 	at androidx.test.espresso.action.MotionEvents.sendUp(MotionEvents.java:175)
+12-11 22:51:34.845  2337  2337 D StrictMode: 	at androidx.test.espresso.action.MotionEvents.sendUp(MotionEvents.java:138)
+12-11 22:51:34.845  2337  2337 D StrictMode: 	at androidx.test.espresso.action.Tap.sendSingleTap(Tap.java:168)
+12-11 22:51:34.845  2337  2337 D StrictMode: 	at androidx.test.espresso.action.Tap.-$$Nest$smsendSingleTap(Unknown Source:0)
+12-11 22:51:34.845  2337  2337 D StrictMode: 	at androidx.test.espresso.action.Tap$1.sendTap(Tap.java:46)
+12-11 22:51:34.845  2337  2337 D StrictMode: 	at androidx.test.espresso.action.GeneralClickAction.perform(GeneralClickAction.java:134)
+12-11 22:51:34.845  2337  2337 D StrictMode: 	at androidx.test.espresso.ViewInteraction$SingleExecutionViewAction.perform(ViewInteraction.java:429)
+12-11 22:51:34.845  2337  2337 D StrictMode: 	at androidx.test.espresso.ViewInteraction.doPerform(ViewInteraction.java:297)
+12-11 22:51:34.845  2337  2337 D StrictMode: 	at androidx.test.espresso.ViewInteraction.-$$Nest$mdoPerform(Unknown Source:0)
+12-11 22:51:34.845  2337  2337 D StrictMode: 	at androidx.test.espresso.ViewInteraction$1.call(ViewInteraction.java:193)
+12-11 22:51:34.845  2337  2337 D StrictMode: 	at androidx.test.espresso.ViewInteraction$1.call(ViewInteraction.java:182)
+12-11 22:51:34.845  2337  2337 D StrictMode: 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-11 22:51:34.845  2337  2337 D StrictMode: 	at android.os.Handler.handleCallback(Handler.java:959)
+12-11 22:51:34.845  2337  2337 D StrictMode: 	at android.os.Handler.dispatchMessage(Handler.java:100)
+12-11 22:51:34.845  2337  2337 D StrictMode: 	at android.os.Looper.loopOnce(Looper.java:232)
+12-11 22:51:34.845  2337  2337 D StrictMode: 	at android.os.Looper.loop(Looper.java:317)
+12-11 22:51:34.845  2337  2337 D StrictMode: 	at android.app.ActivityThread.main(ActivityThread.java:8705)
+12-11 22:51:34.845  2337  2337 D StrictMode: 	at java.lang.reflect.Method.invoke(Native Method)
+12-11 22:51:34.845  2337  2337 D StrictMode: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:580)
+12-11 22:51:34.845  2337  2337 D StrictMode: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:886)
+12-11 22:51:34.846  2337  2337 D StrictMode: StrictMode policy violation; ~duration=9 ms: android.os.strictmode.DiskReadViolation
+12-11 22:51:34.846  2337  2337 D StrictMode: 	at android.os.StrictMode$AndroidBlockGuardPolicy.onReadFromDisk(StrictMode.java:1683)
+12-11 22:51:34.846  2337  2337 D StrictMode: 	at libcore.io.BlockGuardOs.access(BlockGuardOs.java:74)
+12-11 22:51:34.846  2337  2337 D StrictMode: 	at libcore.io.ForwardingOs.access(ForwardingOs.java:128)
+12-11 22:51:34.846  2337  2337 D StrictMode: 	at android.app.ActivityThread$AndroidOs.access(ActivityThread.java:8582)
+12-11 22:51:34.846  2337  2337 D StrictMode: 	at java.io.UnixFileSystem.checkAccess(UnixFileSystem.java:332)
+12-11 22:51:34.846  2337  2337 D StrictMode: 	at java.io.File.exists(File.java:829)
+12-11 22:51:34.846  2337  2337 D StrictMode: 	at android.app.ContextImpl.ensurePrivateDirExists(ContextImpl.java:819)
+12-11 22:51:34.846  2337  2337 D StrictMode: 	at android.app.ContextImpl.ensurePrivateDirExists(ContextImpl.java:810)
+12-11 22:51:34.846  2337  2337 D StrictMode: 	at android.app.ContextImpl.getPreferencesDir(ContextImpl.java:766)
+12-11 22:51:34.846  2337  2337 D StrictMode: 	at android.app.ContextImpl.getSharedPreferencesPath(ContextImpl.java:991)
+12-11 22:51:34.846  2337  2337 D StrictMode: 	at android.app.ContextImpl.getSharedPreferences(ContextImpl.java:606)
+12-11 22:51:34.846  2337  2337 D StrictMode: 	at android.content.ContextWrapper.getSharedPreferences(ContextWrapper.java:223)
+12-11 22:51:34.846  2337  2337 D StrictMode: 	at android.content.ContextWrapper.getSharedPreferences(ContextWrapper.java:223)
+12-11 22:51:34.846  2337  2337 D StrictMode: 	at androidx.preference.PreferenceManager.getSharedPreferences(PreferenceManager.java:409)
+12-11 22:51:34.846  2337  2337 D StrictMode: 	at androidx.preference.Preference.getSharedPreferences(Preference.java:1250)
+12-11 22:51:34.846  2337  2337 D StrictMode: 	at androidx.preference.Preference.dispatchSetInitialValue(Preference.java:1602)
+12-11 22:51:34.846  2337  2337 D StrictMode: 	at androidx.preference.Preference.onAttachedToHierarchy(Preference.java:1330)
+12-11 22:51:34.846  2337  2337 D StrictMode: 	at androidx.preference.Preference.onAttachedToHierarchy(Preference.java:1345)
+12-11 22:51:34.846  2337  2337 D StrictMode: 	at androidx.preference.PreferenceGroup.addPreference(PreferenceGroup.java:253)
+12-11 22:51:34.846  2337  2337 D StrictMode: 	at androidx.preference.PreferenceGroup.addItemFromInflater(PreferenceGroup.java:173)
+12-11 22:51:34.846  2337  2337 D StrictMode: 	at androidx.preference.PreferenceInflater.rInflate(PreferenceInflater.java:350)
+12-11 22:51:34.846  2337  2337 D StrictMode: 	at androidx.preference.PreferenceInflater.inflate(PreferenceInflater.java:161)
+12-11 22:51:34.846  2337  2337 D StrictMode: 	at androidx.preference.PreferenceInflater.inflate(PreferenceInflater.java:112)
+12-11 22:51:34.846  2337  2337 D StrictMode: 	at androidx.preference.PreferenceManager.inflateFromResource(PreferenceManager.java:217)
+12-11 22:51:34.846  2337  2337 D StrictMode: 	at androidx.preference.PreferenceFragmentCompat.setPreferencesFromResource(PreferenceFragmentCompat.java:380)
+12-11 22:51:34.846  2337  2337 D StrictMode: 	at de.dennisguse.opentracks.p0.app.P0SensorsFragment.onCreatePreferences(P0SensorsFragment.java:31)
+12-11 22:51:34.846  2337  2337 D StrictMode: 	at androidx.preference.PreferenceFragmentCompat.onCreate(PreferenceFragmentCompat.java:161)
+12-11 22:51:34.846  2337  2337 D StrictMode: 	at de.dennisguse.opentracks.p0.app.P0SensorsFragment.onCreate(P0SensorsFragment.java:24)
+12-11 22:51:34.846  2337  2337 D StrictMode: 	at androidx.fragment.app.Fragment.performCreate(Fragment.java:3090)
+12-11 22:51:34.846  2337  2337 D StrictMode: 	at androidx.fragment.app.FragmentStateManager.create(FragmentStateManager.java:475)
+12-11 22:51:34.846  2337  2337 D StrictMode: 	at androidx.fragment.app.FragmentStateManager.moveToExpectedState(FragmentStateManager.java:257)
+12-11 22:51:34.846  2337  2337 D StrictMode: 	at androidx.fragment.app.FragmentManager.executeOpsTogether(FragmentManager.java:1899)
+12-11 22:51:34.846  2337  2337 D StrictMode: 	at androidx.fragment.app.FragmentManager.removeRedundantOperationsAndExecute(FragmentManager.java:1817)
+12-11 22:51:34.846  2337  2337 D StrictMode: 	at androidx.fragment.app.FragmentManager.execPendingActions(FragmentManager.java:1760)
+12-11 22:51:34.846  2337  2337 D StrictMode: 	at androidx.fragment.app.FragmentManager.dispatchStateChange(FragmentManager.java:2985)
+12-11 22:51:34.846  2337  2337 D StrictMode: 	at androidx.fragment.app.FragmentManager.dispatchActivityCreated(FragmentManager.java:2895)
+12-11 22:51:34.846  2337  2337 D StrictMode: 	at androidx.fragment.app.FragmentController.dispatchActivityCreated(FragmentController.java:263)
+12-11 22:51:34.846  2337  2337 D StrictMode: 	at androidx.fragment.app.FragmentActivity.onStart(FragmentActivity.java:351)
+12-11 22:51:34.846  2337  2337 D StrictMode: 	at androidx.appcompat.app.AppCompatActivity.onStart(AppCompatActivity.java:235)
+12-11 22:51:34.846  2337  2337 D StrictMode: 	at de.dennisguse.opentracks.p0.app.P0SensorsActivity.onStart(P0SensorsActivity.java:27)
+12-11 22:51:34.846  2337  2337 D StrictMode: 	at android.app.Instrumentation.callActivityOnStart(Instrumentation.java:1701)
+12-11 22:51:34.846  2337  2337 D StrictMode: 	at androidx.test.runner.MonitoringInstrumentation.callActivityOnStart(MonitoringInstrumentation.java:778)
+12-11 22:51:34.846  2337  2337 D StrictMode: 	at android.app.Activity.performStart(Activity.java:9045)
+12-11 22:51:34.846  2337  2337 D StrictMode: 	at android.app.ActivityThread.handleStartActivity(ActivityThread.java:4073)
+12-11 22:51:34.846  2337  2337 D StrictMode: 	at android.app.servertransaction.TransactionExecutor.performLifecycleSequence(TransactionExecutor.java:270)
+12-11 22:51:34.846  2337  2337 D StrictMode: 	at android.app.servertransaction.TransactionExecutor.cycleToPath(TransactionExecutor.java:250)
+12-11 22:51:34.846  2337  2337 D StrictMode: 	at android.app.servertransaction.TransactionExecutor.executeLifecycleItem(TransactionExecutor.java:222)
+12-11 22:51:34.846  2337  2337 D StrictMode: 	at android.app.servertransaction.TransactionExecutor.executeTransactionItems(TransactionExecutor.java:107)
+12-11 22:51:34.846  2337  2337 D StrictMode: 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:81)
+12-11 22:51:34.846  2337  2337 D StrictMode: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2636)
+12-11 22:51:34.846  2337  2337 D StrictMode: 	at android.os.Handler.dispatchMessage(Handler.java:107)
+12-11 22:51:34.846  2337  2337 D StrictMode: 	at androidx.test.espresso.base.TestLooperManagerCompat.execute(TestLooperManagerCompat.java:121)
+12-11 22:51:34.846  2337  2337 D StrictMode: 	at androidx.test.espresso.base.Interrogator.loopAndInterrogate(Interrogator.java:128)
+12-11 22:51:34.846  2337  2337 D StrictMode: 	at androidx.test.espresso.base.UiControllerImpl.loopUntil(UiControllerImpl.java:513)
+12-11 22:51:34.846  2337  2337 D StrictMode: 	at androidx.test.espresso.base.UiControllerImpl.loopUntil(UiControllerImpl.java:469)
+12-11 22:51:34.846  2337  2337 D StrictMode: 	at androidx.test.espresso.base.UiControllerImpl.injectMotionEvent(UiControllerImpl.java:235)
+12-11 22:51:34.846  2337  2337 D StrictMode: 	at androidx.test.espresso.action.MotionEvents.sendUp(MotionEvents.java:175)
+12-11 22:51:34.846  2337  2337 D StrictMode: 	at androidx.test.espresso.action.MotionEvents.sendUp(MotionEvents.java:138)
+12-11 22:51:34.846  2337  2337 D StrictMode: 	at androidx.test.espresso.action.Tap.sendSingleTap(Tap.java:168)
+12-11 22:51:34.846  2337  2337 D StrictMode: 	at androidx.test.espresso.action.Tap.-$$Nest$smsendSingleTap(Unknown Source:0)
+12-11 22:51:34.846  2337  2337 D StrictMode: 	at androidx.test.espresso.action.Tap$1.sendTap(Tap.java:46)
+12-11 22:51:34.846  2337  2337 D StrictMode: 	at androidx.test.espresso.action.GeneralClickAction.perform(GeneralClickAction.java:134)
+12-11 22:51:34.846  2337  2337 D StrictMode: 	at androidx.test.espresso.ViewInteraction$SingleExecutionViewAction.perform(ViewInteraction.java:429)
+12-11 22:51:34.846  2337  2337 D StrictMode: 	at androidx.test.espresso.ViewInteraction.doPerform(ViewInteraction.java:297)
+12-11 22:51:34.846  2337  2337 D StrictMode: 	at androidx.test.espresso.ViewInteraction.-$$Nest$mdoPerform(Unknown Source:0)
+12-11 22:51:34.846  2337  2337 D StrictMode: 	at androidx.test.espresso.ViewInteraction$1.call(ViewInteraction.java:193)
+12-11 22:51:34.846  2337  2337 D StrictMode: 	at androidx.test.espresso.ViewInteraction$1.call(ViewInteraction.java:182)
+12-11 22:51:34.846  2337  2337 D StrictMode: 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-11 22:51:34.846  2337  2337 D StrictMode: 	at android.os.Handler.handleCallback(Handler.java:959)
+12-11 22:51:34.846  2337  2337 D StrictMode: 	at android.os.Handler.dispatchMessage(Handler.java:100)
+12-11 22:51:34.846  2337  2337 D StrictMode: 	at android.os.Looper.loopOnce(Looper.java:232)
+12-11 22:51:34.846  2337  2337 D StrictMode: 	at android.os.Looper.loop(Looper.java:317)
+12-11 22:51:34.846  2337  2337 D StrictMode: 	at android.app.ActivityThread.main(ActivityThread.java:8705)
+12-11 22:51:34.846  2337  2337 D StrictMode: 	at java.lang.reflect.Method.invoke(Native Method)
+12-11 22:51:34.846  2337  2337 D StrictMode: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:580)
+12-11 22:51:34.846  2337  2337 D StrictMode: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:886)
+12-11 22:51:34.848  2337  2337 I TrackRecordingServiceConnection: Connected to the service: de.dennisguse.opentracks.services.TrackRecordingService$Binder@3a87783
+12-11 22:51:34.875  2337  2337 D AutofillManager: Fill dialog is enabled:false, hints=[]
+12-11 22:51:34.879  2337  2337 D AutofillManager: notifyViewReadyInner:1073741824
+12-11 22:51:34.895   374  2450 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-11 22:51:34.895   374  2450 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-11 22:51:34.920   556   581 I ActivityTaskManager: Displayed com.fox.runner.debug/de.dennisguse.opentracks.p0.app.P0SensorsActivity for user 0: +128ms
+12-11 22:51:35.002   374  2450 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-11 22:51:35.002   374  2450 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-11 22:51:35.019   430   529 D audioserver: logFgsApiEnd: FGS Logger Transaction failed, -129
+12-11 22:51:35.040   921  2815 D android.hardware.gnss-service.ranchu: GnssHwListener:consume:87 sz=64
+12-11 22:51:35.040   921  2815 D android.hardware.gnss-service.ranchu: GnssHwListener:consume:87 sz=64
+12-11 22:51:35.040   921  2815 D android.hardware.gnss-service.ranchu: Gnss:onGnssLocationCb:311
+12-11 22:51:35.040   921  2815 D android.hardware.gnss-service.ranchu: Gnss:onGnssLocationCb:321
+12-11 22:51:35.087  2337  2337 D VRI[P0SettingsActivity]: visibilityChanged oldVisibility=true newVisibility=false
+12-11 22:51:35.092   556   669 I ImeTracker: com.fox.runner.debug:b1cd3f19: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+12-11 22:51:35.093   556   669 I ImeTracker: com.fox.runner.debug:b1cd3f19: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-11 22:51:35.104   374  2450 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-11 22:51:35.105   374  2450 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-11 22:51:35.163  2337  2337 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.activity.OnBackPressedDispatcher$Api34Impl$createOnBackAnimationCallback$1@b409961
+12-11 22:51:35.164  2337  2337 D LifecycleMonitor: Lifecycle status change: de.dennisguse.opentracks.p0.app.P0SettingsActivity@4ff4d87 in: STOPPED
+12-11 22:51:35.164  2337  2337 V ActivityScenario: Update currentActivityStage to STOPPED, currentActivity=de.dennisguse.opentracks.p0.app.P0SettingsActivity@4ff4d87
+12-11 22:51:35.207   374  2450 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-11 22:51:35.207   374  2450 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-11 22:51:35.265  2337  2337 D LifecycleMonitor: Lifecycle status change: de.dennisguse.opentracks.p0.app.P0SensorsActivity@f7fa12b in: PAUSED
+12-11 22:51:35.265  2337  2337 V ActivityScenario: Activity lifecycle changed event received but ignored because the intent does not match. startActivityIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 cmp=com.fox.runner.debug/de.dennisguse.opentracks.p0.app.P0SettingsActivity }, activity.getIntent()=Intent { flg=0x20020000 cmp=com.fox.runner.debug/de.dennisguse.opentracks.p0.app.P0SensorsActivity }, activity=de.dennisguse.opentracks.p0.app.P0SensorsActivity@f7fa12b
+12-11 22:51:35.267  2337  2337 D LifecycleMonitor: Lifecycle status change: de.dennisguse.opentracks.p0.app.P0SettingsActivity@4ff4d87 in: RESTARTED
+12-11 22:51:35.267  2337  2337 V ActivityScenario: Update currentActivityStage to RESTARTED, currentActivity=de.dennisguse.opentracks.p0.app.P0SettingsActivity@4ff4d87
+12-11 22:51:35.268  2337  2337 D LifecycleMonitor: Lifecycle status change: de.dennisguse.opentracks.p0.app.P0SettingsActivity@4ff4d87 in: STARTED
+12-11 22:51:35.268  2337  2337 V ActivityScenario: Update currentActivityStage to STARTED, currentActivity=de.dennisguse.opentracks.p0.app.P0SettingsActivity@4ff4d87
+12-11 22:51:35.269  2337  2337 D LifecycleMonitor: Lifecycle status change: de.dennisguse.opentracks.p0.app.P0SettingsActivity@4ff4d87 in: RESUMED
+12-11 22:51:35.269  2337  2337 V ActivityScenario: Update currentActivityStage to RESUMED, currentActivity=de.dennisguse.opentracks.p0.app.P0SettingsActivity@4ff4d87
+12-11 22:51:35.272   435   435 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-11 22:51:35.321   374  2450 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-11 22:51:35.321   374  2450 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-11 22:51:35.377  2337  2337 I System.out: P08 SETTINGS BACK before category=devices lifecycle=RESUMED focus=false stack=1 page=P05SettingsSectionFragment{e678115} (f053d6b6-bd03-4b53-96e6-08703043807f id=0x7f090125)
+12-11 22:51:35.377  2337  2337 I System.out: P08 SETTINGS DISPATCHER backInvokedCallbackRegistered=true
+12-11 22:51:35.377  2337  2337 I System.out: P08 SETTINGS DISPATCHER fallbackOnBackPressed=androidx.activity.ComponentActivity$5@6a48c2a
+12-11 22:51:35.379  2337  2337 I System.out: P08 SETTINGS DISPATCHER hasEnabledCallbacks=true
+12-11 22:51:35.379  2337  2337 I System.out: P08 SETTINGS DISPATCHER inProgressCallback=null
+12-11 22:51:35.380  2337  2337 I System.out: P08 SETTINGS DISPATCHER invokedDispatcher=android.window.ProxyOnBackInvokedDispatcher@940aa1b
+12-11 22:51:35.380  2337  2337 I System.out: P08 SETTINGS DISPATCHER onBackInvokedCallback=androidx.activity.OnBackPressedDispatcher$Api34Impl$createOnBackAnimationCallback$1@b409961
+12-11 22:51:35.380  2337  2337 I System.out: P08 SETTINGS CALLBACK onBackPressedCallbacks androidx.fragment.app.FragmentManager$1@3ed7b8 enabled=true
+12-11 22:51:35.380  2337  2337 I System.out: P08 SETTINGS CALLBACK onBackPressedCallbacks androidx.fragment.app.FragmentManager$1@cc1991 enabled=false
+12-11 22:51:35.380  2337  2337 I System.out: P08 SETTINGS CALLBACK onBackPressedCallbacks de.dennisguse.opentracks.p0.app.P0Navigation$2@dd740f6 enabled=true
+12-11 22:51:35.380  2337  2337 I System.out: P08 SETTINGS CALLBACK onBackPressedCallbacks de.dennisguse.opentracks.p0.app.P0SettingsActivity$1@eb5ccf7 enabled=true
+12-11 22:51:35.380  2337  2337 I System.out: P08 SETTINGS DISPATCHER onHasEnabledCallbacksChanged=null
+12-11 22:51:35.383  2337  2337 I System.out: P08 SETTINGS BACK after lifecycle=RESUMED focus=false stack=0 page=P05SettingsHubFragment{595678a} (148692f5-e126-4a8a-88ec-66f97ffc45d5 id=0x7f090125)
+12-11 22:51:35.383  2337  2337 I System.out: P08 SETTINGS DISPATCHER backInvokedCallbackRegistered=true
+12-11 22:51:35.383  2337  2337 I System.out: P08 SETTINGS DISPATCHER fallbackOnBackPressed=androidx.activity.ComponentActivity$5@6a48c2a
+12-11 22:51:35.383  2337  2337 I System.out: P08 SETTINGS DISPATCHER hasEnabledCallbacks=true
+12-11 22:51:35.383  2337  2337 I System.out: P08 SETTINGS DISPATCHER inProgressCallback=null
+12-11 22:51:35.383  2337  2337 I System.out: P08 SETTINGS DISPATCHER invokedDispatcher=android.window.ProxyOnBackInvokedDispatcher@940aa1b
+12-11 22:51:35.383  2337  2337 I System.out: P08 SETTINGS DISPATCHER onBackInvokedCallback=androidx.activity.OnBackPressedDispatcher$Api34Impl$createOnBackAnimationCallback$1@b409961
+12-11 22:51:35.383  2337  2337 I System.out: P08 SETTINGS CALLBACK onBackPressedCallbacks androidx.fragment.app.FragmentManager$1@3ed7b8 enabled=false
+12-11 22:51:35.383  2337  2337 I System.out: P08 SETTINGS CALLBACK onBackPressedCallbacks de.dennisguse.opentracks.p0.app.P0Navigation$2@dd740f6 enabled=true
+12-11 22:51:35.383  2337  2337 I System.out: P08 SETTINGS CALLBACK onBackPressedCallbacks de.dennisguse.opentracks.p0.app.P0SettingsActivity$1@eb5ccf7 enabled=true
+12-11 22:51:35.383  2337  2337 I System.out: P08 SETTINGS CALLBACK onBackPressedCallbacks androidx.fragment.app.FragmentManager$1@4e551fb enabled=false
+12-11 22:51:35.383  2337  2337 I System.out: P08 SETTINGS DISPATCHER onHasEnabledCallbacksChanged=null
+12-11 22:51:35.422   374  2450 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-11 22:51:35.422   374  2450 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-11 22:51:35.500  2337  2337 D VRI[P0SensorsActivity]: visibilityChanged oldVisibility=true newVisibility=false
+12-11 22:51:35.503   556   669 I ImeTracker: com.fox.runner.debug:594b91d3: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+12-11 22:51:35.503   556   669 I ImeTracker: com.fox.runner.debug:594b91d3: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-11 22:51:35.526   374  2450 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-11 22:51:35.526   374  2450 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-11 22:51:35.554  2337  2337 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.activity.OnBackPressedDispatcher$Api34Impl$createOnBackAnimationCallback$1@b152524
+12-11 22:51:35.555  2337  2337 D LifecycleMonitor: Lifecycle status change: de.dennisguse.opentracks.p0.app.P0SensorsActivity@f7fa12b in: STOPPED
+12-11 22:51:35.556  2337  2337 V ActivityScenario: Activity lifecycle changed event received but ignored because the intent does not match. startActivityIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 cmp=com.fox.runner.debug/de.dennisguse.opentracks.p0.app.P0SettingsActivity }, activity.getIntent()=Intent { flg=0x20020000 cmp=com.fox.runner.debug/de.dennisguse.opentracks.p0.app.P0SensorsActivity }, activity=de.dennisguse.opentracks.p0.app.P0SensorsActivity@f7fa12b
+12-11 22:51:35.556  2337  2337 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.app.Activity$$ExternalSyntheticLambda0@3eb59b7
+12-11 22:51:35.559  2337  2337 D LifecycleMonitor: Lifecycle status change: de.dennisguse.opentracks.p0.app.P0SensorsActivity@f7fa12b in: DESTROYED
+12-11 22:51:35.559  2337  2337 V ActivityScenario: Activity lifecycle changed event received but ignored because the intent does not match. startActivityIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 cmp=com.fox.runner.debug/de.dennisguse.opentracks.p0.app.P0SettingsActivity }, activity.getIntent()=Intent { flg=0x20020000 cmp=com.fox.runner.debug/de.dennisguse.opentracks.p0.app.P0SensorsActivity }, activity=de.dennisguse.opentracks.p0.app.P0SensorsActivity@f7fa12b
+12-11 22:51:35.560   556  1062 W InputManager-JNI: Input channel object '1de2700 com.fox.runner.debug/de.dennisguse.opentracks.p0.app.P0SensorsActivity (client)' was disposed without first being removed with the input manager!
+12-11 22:51:35.642   374  2450 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-11 22:51:35.642   374  2450 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-11 22:51:35.660  2337  2337 I ActivityThread: Schedule relaunch activity: de.dennisguse.opentracks.p0.app.P0SettingsActivity
+12-11 22:51:35.661  2337  2337 D LifecycleMonitor: Lifecycle status change: de.dennisguse.opentracks.p0.app.P0SettingsActivity@4ff4d87 in: PAUSED
+12-11 22:51:35.661  2337  2337 V ActivityScenario: Update currentActivityStage to PAUSED, currentActivity=de.dennisguse.opentracks.p0.app.P0SettingsActivity@4ff4d87
+12-11 22:51:35.661  2337  2337 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.activity.OnBackPressedDispatcher$Api34Impl$createOnBackAnimationCallback$1@b409961
+12-11 22:51:35.662  2337  2337 D LifecycleMonitor: Lifecycle status change: de.dennisguse.opentracks.p0.app.P0SettingsActivity@4ff4d87 in: STOPPED
+12-11 22:51:35.662  2337  2337 V ActivityScenario: Update currentActivityStage to STOPPED, currentActivity=de.dennisguse.opentracks.p0.app.P0SettingsActivity@4ff4d87
+12-11 22:51:35.662  2337  2337 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.app.Activity$$ExternalSyntheticLambda0@d1a667f
+12-11 22:51:35.663  2337  2337 D LifecycleMonitor: Lifecycle status change: de.dennisguse.opentracks.p0.app.P0SettingsActivity@4ff4d87 in: DESTROYED
+12-11 22:51:35.663  2337  2337 V ActivityScenario: Update currentActivityStage to DESTROYED, currentActivity=null
+12-11 22:51:35.698  2337  2337 I ox.runner.debug: Explicit concurrent mark compact GC freed 3202KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 6570KB/12MB, paused 94us,3.090ms total 35.250ms
+12-11 22:51:35.715  2337  2337 I ox.runner.debug: Explicit concurrent mark compact GC freed 988KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 5645KB/11MB, paused 50us,1.776ms total 12.979ms
+12-11 22:51:35.720  2337  2337 D LifecycleMonitor: Lifecycle status change: de.dennisguse.opentracks.p0.app.P0SettingsActivity@a2e8199 in: PRE_ON_CREATE
+12-11 22:51:35.720  2337  2337 V ActivityScenario: Activity lifecycle changed event received but ignored because the reported transition was not ON_CREATE while the last known transition was DESTROYED
+12-11 22:51:35.727  2337  2337 D LifecycleMonitor: Lifecycle status change: de.dennisguse.opentracks.p0.app.P0SettingsActivity@a2e8199 in: CREATED
+12-11 22:51:35.727  2337  2337 V ActivityScenario: Update currentActivityStage to CREATED, currentActivity=de.dennisguse.opentracks.p0.app.P0SettingsActivity@a2e8199
+12-11 22:51:35.728  2337  2337 D LifecycleMonitor: Lifecycle status change: de.dennisguse.opentracks.p0.app.P0SettingsActivity@a2e8199 in: STARTED
+12-11 22:51:35.728  2337  2337 V ActivityScenario: Update currentActivityStage to STARTED, currentActivity=de.dennisguse.opentracks.p0.app.P0SettingsActivity@a2e8199
+12-11 22:51:35.729  2337  2337 D LifecycleMonitor: Lifecycle status change: de.dennisguse.opentracks.p0.app.P0SettingsActivity@a2e8199 in: RESUMED
+12-11 22:51:35.729  2337  2337 V ActivityScenario: Update currentActivityStage to RESUMED, currentActivity=de.dennisguse.opentracks.p0.app.P0SettingsActivity@a2e8199
+12-11 22:51:35.730  2337  2337 D StrictMode: StrictMode policy violation; ~duration=66 ms: android.os.strictmode.ExplicitGcViolation
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.os.StrictMode$AndroidBlockGuardPolicy.onExplicitGc(StrictMode.java:1708)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at java.lang.Runtime.gc(Runtime.java:788)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at java.lang.System.gc(System.java:1606)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.os.StrictMode.decrementExpectedActivityCount(StrictMode.java:2913)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.app.ActivityThread.performDestroyActivity(ActivityThread.java:5979)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.app.ActivityThread.handleDestroyActivity(ActivityThread.java:5995)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.app.ActivityThread.handleRelaunchActivityInner(ActivityThread.java:6280)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.app.ActivityThread.handleRelaunchActivity(ActivityThread.java:6195)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.app.servertransaction.ActivityRelaunchItem.execute(ActivityRelaunchItem.java:79)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.app.servertransaction.ActivityTransactionItem.execute(ActivityTransactionItem.java:60)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.app.servertransaction.TransactionExecutor.executeNonLifecycleItem(TransactionExecutor.java:174)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.app.servertransaction.TransactionExecutor.executeTransactionItems(TransactionExecutor.java:109)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:81)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.app.ClientTransactionHandler.executeTransaction(ClientTransactionHandler.java:68)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.app.ActivityThread.handleRelaunchActivityLocally(ActivityThread.java:6261)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2649)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.os.Handler.dispatchMessage(Handler.java:107)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.os.Looper.loopOnce(Looper.java:232)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.os.Looper.loop(Looper.java:317)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.app.ActivityThread.main(ActivityThread.java:8705)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at java.lang.reflect.Method.invoke(Native Method)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:580)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:886)
+12-11 22:51:35.730  2337  2337 D StrictMode: StrictMode policy violation; ~duration=28 ms: android.os.strictmode.ExplicitGcViolation
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.os.StrictMode$AndroidBlockGuardPolicy.onExplicitGc(StrictMode.java:1708)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at java.lang.Runtime.gc(Runtime.java:788)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at java.lang.System.gc(System.java:1606)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.os.StrictMode.decrementExpectedActivityCount(StrictMode.java:2915)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.app.ActivityThread.performDestroyActivity(ActivityThread.java:5979)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.app.ActivityThread.handleDestroyActivity(ActivityThread.java:5995)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.app.ActivityThread.handleRelaunchActivityInner(ActivityThread.java:6280)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.app.ActivityThread.handleRelaunchActivity(ActivityThread.java:6195)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.app.servertransaction.ActivityRelaunchItem.execute(ActivityRelaunchItem.java:79)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.app.servertransaction.ActivityTransactionItem.execute(ActivityTransactionItem.java:60)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.app.servertransaction.TransactionExecutor.executeNonLifecycleItem(TransactionExecutor.java:174)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.app.servertransaction.TransactionExecutor.executeTransactionItems(TransactionExecutor.java:109)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:81)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.app.ClientTransactionHandler.executeTransaction(ClientTransactionHandler.java:68)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.app.ActivityThread.handleRelaunchActivityLocally(ActivityThread.java:6261)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2649)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.os.Handler.dispatchMessage(Handler.java:107)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.os.Looper.loopOnce(Looper.java:232)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.os.Looper.loop(Looper.java:317)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.app.ActivityThread.main(ActivityThread.java:8705)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at java.lang.reflect.Method.invoke(Native Method)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:580)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:886)
+12-11 22:51:35.730  2337  2337 D StrictMode: StrictMode policy violation; ~duration=6 ms: android.os.strictmode.DiskReadViolation
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.os.StrictMode$AndroidBlockGuardPolicy.onReadFromDisk(StrictMode.java:1683)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at libcore.io.BlockGuardOs.access(BlockGuardOs.java:74)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at libcore.io.ForwardingOs.access(ForwardingOs.java:128)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.app.ActivityThread$AndroidOs.access(ActivityThread.java:8582)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at java.io.UnixFileSystem.checkAccess(UnixFileSystem.java:332)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at java.io.File.exists(File.java:829)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.app.ContextImpl.getDataDir(ContextImpl.java:3271)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.app.ContextImpl.getPreferencesDir(ContextImpl.java:764)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.app.ContextImpl.getSharedPreferencesPath(ContextImpl.java:991)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.app.ContextImpl.getSharedPreferences(ContextImpl.java:606)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.content.ContextWrapper.getSharedPreferences(ContextWrapper.java:223)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.content.ContextWrapper.getSharedPreferences(ContextWrapper.java:223)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at androidx.preference.PreferenceManager.getSharedPreferences(PreferenceManager.java:409)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at androidx.preference.Preference.getSharedPreferences(Preference.java:1250)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at androidx.preference.Preference.dispatchSetInitialValue(Preference.java:1602)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at androidx.preference.Preference.onAttachedToHierarchy(Preference.java:1330)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at androidx.preference.Preference.onAttachedToHierarchy(Preference.java:1345)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at androidx.preference.PreferenceGroup.addPreference(PreferenceGroup.java:253)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at de.dennisguse.opentracks.p0.app.P05SettingsSectionFragment.link(P05SettingsSectionFragment.java:43)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at de.dennisguse.opentracks.p0.app.P05SettingsSectionFragment.onCreatePreferences(P05SettingsSectionFragment.java:25)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at androidx.preference.PreferenceFragmentCompat.onCreate(PreferenceFragmentCompat.java:161)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at androidx.fragment.app.Fragment.performCreate(Fragment.java:3090)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at androidx.fragment.app.FragmentStateManager.create(FragmentStateManager.java:475)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at androidx.fragment.app.FragmentStateManager.moveToExpectedState(FragmentStateManager.java:257)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at androidx.fragment.app.FragmentStore.moveToExpectedState(FragmentStore.java:113)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at androidx.fragment.app.FragmentManager.moveToState(FragmentManager.java:1433)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at androidx.fragment.app.FragmentManager.dispatchStateChange(FragmentManager.java:2977)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at androidx.fragment.app.FragmentManager.dispatchCreate(FragmentManager.java:2884)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at androidx.fragment.app.FragmentController.dispatchCreate(FragmentController.java:252)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at androidx.fragment.app.FragmentActivity.onCreate(FragmentActivity.java:220)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at de.dennisguse.opentracks.AbstractActivity.onCreate(AbstractActivity.java:46)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at de.dennisguse.opentracks.p0.app.P0SettingsActivity.onCreate(P0SettingsActivity.java:17)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.app.Activity.performCreate(Activity.java:9002)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.app.Activity.performCreate(Activity.java:8980)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1526)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at androidx.test.runner.MonitoringInstrumentation.callActivityOnCreate(MonitoringInstrumentation.java:766)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4030)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:4235)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.app.ActivityThread.handleRelaunchActivityInner(ActivityThread.java:6304)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.app.ActivityThread.handleRelaunchActivity(ActivityThread.java:6195)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.app.servertransaction.ActivityRelaunchItem.execute(ActivityRelaunchItem.java:79)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.app.servertransaction.ActivityTransactionItem.execute(ActivityTransactionItem.java:60)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.app.servertransaction.TransactionExecutor.executeNonLifecycleItem(TransactionExecutor.java:174)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.app.servertransaction.TransactionExecutor.executeTransactionItems(TransactionExecutor.java:109)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:81)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.app.ClientTransactionHandler.executeTransaction(ClientTransactionHandler.java:68)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.app.ActivityThread.handleRelaunchActivityLocally(ActivityThread.java:6261)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2649)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.os.Handler.dispatchMessage(Handler.java:107)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.os.Looper.loopOnce(Looper.java:232)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.os.Looper.loop(Looper.java:317)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.app.ActivityThread.main(ActivityThread.java:8705)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at java.lang.reflect.Method.invoke(Native Method)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:580)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:886)
+12-11 22:51:35.730  2337  2337 D StrictMode: StrictMode policy violation; ~duration=6 ms: android.os.strictmode.DiskReadViolation
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.os.StrictMode$AndroidBlockGuardPolicy.onReadFromDisk(StrictMode.java:1683)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at libcore.io.BlockGuardOs.access(BlockGuardOs.java:74)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at libcore.io.ForwardingOs.access(ForwardingOs.java:128)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.app.ActivityThread$AndroidOs.access(ActivityThread.java:8582)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at java.io.UnixFileSystem.checkAccess(UnixFileSystem.java:332)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at java.io.File.exists(File.java:829)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.app.ContextImpl.ensurePrivateDirExists(ContextImpl.java:819)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.app.ContextImpl.ensurePrivateDirExists(ContextImpl.java:810)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.app.ContextImpl.getPreferencesDir(ContextImpl.java:766)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.app.ContextImpl.getSharedPreferencesPath(ContextImpl.java:991)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.app.ContextImpl.getSharedPreferences(ContextImpl.java:606)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.content.ContextWrapper.getSharedPreferences(ContextWrapper.java:223)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.content.ContextWrapper.getSharedPreferences(ContextWrapper.java:223)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at androidx.preference.PreferenceManager.getSharedPreferences(PreferenceManager.java:409)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at androidx.preference.Preference.getSharedPreferences(Preference.java:1250)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at androidx.preference.Preference.dispatchSetInitialValue(Preference.java:1602)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at androidx.preference.Preference.onAttachedToHierarchy(Preference.java:1330)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at androidx.preference.Preference.onAttachedToHierarchy(Preference.java:1345)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at androidx.preference.PreferenceGroup.addPreference(PreferenceGroup.java:253)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at de.dennisguse.opentracks.p0.app.P05SettingsSectionFragment.link(P05SettingsSectionFragment.java:43)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at de.dennisguse.opentracks.p0.app.P05SettingsSectionFragment.onCreatePreferences(P05SettingsSectionFragment.java:25)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at androidx.preference.PreferenceFragmentCompat.onCreate(PreferenceFragmentCompat.java:161)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at androidx.fragment.app.Fragment.performCreate(Fragment.java:3090)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at androidx.fragment.app.FragmentStateManager.create(FragmentStateManager.java:475)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at androidx.fragment.app.FragmentStateManager.moveToExpectedState(FragmentStateManager.java:257)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at androidx.fragment.app.FragmentStore.moveToExpectedState(FragmentStore.java:113)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at androidx.fragment.app.FragmentManager.moveToState(FragmentManager.java:1433)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at androidx.fragment.app.FragmentManager.dispatchStateChange(FragmentManager.java:2977)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at androidx.fragment.app.FragmentManager.dispatchCreate(FragmentManager.java:2884)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at androidx.fragment.app.FragmentController.dispatchCreate(FragmentController.java:252)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at androidx.fragment.app.FragmentActivity.onCreate(FragmentActivity.java:220)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at de.dennisguse.opentracks.AbstractActivity.onCreate(AbstractActivity.java:46)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at de.dennisguse.opentracks.p0.app.P0SettingsActivity.onCreate(P0SettingsActivity.java:17)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.app.Activity.performCreate(Activity.java:9002)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.app.Activity.performCreate(Activity.java:8980)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1526)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at androidx.test.runner.MonitoringInstrumentation.callActivityOnCreate(MonitoringInstrumentation.java:766)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4030)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:4235)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.app.ActivityThread.handleRelaunchActivityInner(ActivityThread.java:6304)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.app.ActivityThread.handleRelaunchActivity(ActivityThread.java:6195)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.app.servertransaction.ActivityRelaunchItem.execute(ActivityRelaunchItem.java:79)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.app.servertransaction.ActivityTransactionItem.execute(ActivityTransactionItem.java:60)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.app.servertransaction.TransactionExecutor.executeNonLifecycleItem(TransactionExecutor.java:174)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.app.servertransaction.TransactionExecutor.executeTransactionItems(TransactionExecutor.java:109)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:81)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.app.ClientTransactionHandler.executeTransaction(ClientTransactionHandler.java:68)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.app.ActivityThread.handleRelaunchActivityLocally(ActivityThread.java:6261)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2649)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.os.Handler.dispatchMessage(Handler.java:107)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.os.Looper.loopOnce(Looper.java:232)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.os.Looper.loop(Looper.java:317)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at android.app.ActivityThread.main(ActivityThread.java:8705)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at java.lang.reflect.Method.invoke(Native Method)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:580)
+12-11 22:51:35.730  2337  2337 D StrictMode: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:886)
+12-11 22:51:35.746   374  2450 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-11 22:51:35.746   374  2450 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-11 22:51:35.755  2337  2337 I ViewInteraction: Performing 'single click' action on view (an instance of android.widget.TextView and view.getText() with or without transformation to match: is "Manage workout history" and is descendant of a view matching is assignable from class <class androidx.recyclerview.widget.RecyclerView>)
+12-11 22:51:35.764  2337  2337 D AutofillManager: Fill dialog is enabled:false, hints=[]
+12-11 22:51:35.808   556  1691 V GrammaticalInflectionUtils: AttributionSource: AttributionSource { uid = 10148, packageName = null, attributionTag = null, token = android.os.Binder@f64a691, deviceId = 0, next = null } does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+12-11 22:51:35.809   430   430 D audioserver: logFgsApiBegin: FGS Logger Transaction failed, -129
+12-11 22:51:35.813   556  1062 W AS.PlaybackActivityMon: No piid assigned for invalid/internal port id 15
+12-11 22:51:35.822   435   435 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-11 22:51:35.830  2337  2337 D LifecycleMonitor: Lifecycle status change: de.dennisguse.opentracks.p0.app.P0SettingsActivity@a2e8199 in: PAUSED
+12-11 22:51:35.830  2337  2337 V ActivityScenario: Update currentActivityStage to PAUSED, currentActivity=de.dennisguse.opentracks.p0.app.P0SettingsActivity@a2e8199
+12-11 22:51:35.838  2337  2337 D LifecycleMonitor: Lifecycle status change: de.dennisguse.opentracks.p0.app.P0HistoryActivity@9aad063 in: PRE_ON_CREATE
+12-11 22:51:35.838  2337  2337 V ActivityScenario: Activity lifecycle changed event received but ignored because the intent does not match. startActivityIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 cmp=com.fox.runner.debug/de.dennisguse.opentracks.p0.app.P0SettingsActivity }, activity.getIntent()=Intent { flg=0x20020000 cmp=com.fox.runner.debug/de.dennisguse.opentracks.p0.app.P0HistoryActivity (has extras) }, activity=de.dennisguse.opentracks.p0.app.P0HistoryActivity@9aad063
+12-11 22:51:35.850   374  2450 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-11 22:51:35.850   374  2450 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-11 22:51:35.869  2337  2337 D LifecycleMonitor: Lifecycle status change: de.dennisguse.opentracks.p0.app.P0HistoryActivity@9aad063 in: CREATED
+12-11 22:51:35.870  2337  2337 V ActivityScenario: Activity lifecycle changed event received but ignored because the intent does not match. startActivityIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 cmp=com.fox.runner.debug/de.dennisguse.opentracks.p0.app.P0SettingsActivity }, activity.getIntent()=Intent { flg=0x20020000 cmp=com.fox.runner.debug/de.dennisguse.opentracks.p0.app.P0HistoryActivity (has extras) }, activity=de.dennisguse.opentracks.p0.app.P0HistoryActivity@9aad063
+12-11 22:51:35.871  2337  2337 D LifecycleMonitor: Lifecycle status change: de.dennisguse.opentracks.p0.app.P0HistoryActivity@9aad063 in: STARTED
+12-11 22:51:35.871  2337  2337 V ActivityScenario: Activity lifecycle changed event received but ignored because the intent does not match. startActivityIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 cmp=com.fox.runner.debug/de.dennisguse.opentracks.p0.app.P0SettingsActivity }, activity.getIntent()=Intent { flg=0x20020000 cmp=com.fox.runner.debug/de.dennisguse.opentracks.p0.app.P0HistoryActivity (has extras) }, activity=de.dennisguse.opentracks.p0.app.P0HistoryActivity@9aad063
+12-11 22:51:35.876  2337  2337 D LifecycleMonitor: Lifecycle status change: de.dennisguse.opentracks.p0.app.P0HistoryActivity@9aad063 in: RESUMED
+12-11 22:51:35.876  2337  2337 V ActivityScenario: Activity lifecycle changed event received but ignored because the intent does not match. startActivityIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 cmp=com.fox.runner.debug/de.dennisguse.opentracks.p0.app.P0SettingsActivity }, activity.getIntent()=Intent { flg=0x20020000 cmp=com.fox.runner.debug/de.dennisguse.opentracks.p0.app.P0HistoryActivity (has extras) }, activity=de.dennisguse.opentracks.p0.app.P0HistoryActivity@9aad063
+12-11 22:51:35.944   556   581 I ActivityTaskManager: Displayed com.fox.runner.debug/de.dennisguse.opentracks.p0.app.P0HistoryActivity for user 0: +125ms
+12-11 22:51:35.974   374  2450 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-11 22:51:35.974   374  2450 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-11 22:51:36.031   921  2815 D android.hardware.gnss-service.ranchu: GnssHwListener:consume:87 sz=64
+12-11 22:51:36.036   921  2815 D android.hardware.gnss-service.ranchu: GnssHwListener:consume:87 sz=64
+12-11 22:51:36.036   921  2815 D android.hardware.gnss-service.ranchu: Gnss:onGnssLocationCb:311
+12-11 22:51:36.036   921  2815 D android.hardware.gnss-service.ranchu: Gnss:onGnssLocationCb:321
+12-11 22:51:36.079   374  2450 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-11 22:51:36.079   374  2450 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-11 22:51:36.093   430   529 D audioserver: logFgsApiEnd: FGS Logger Transaction failed, -129
+12-11 22:51:36.148   556   669 I ImeTracker: com.fox.runner.debug:2921c136: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+12-11 22:51:36.148   556   669 I ImeTracker: com.fox.runner.debug:2921c136: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-11 22:51:36.167  2337  2337 D VRI[P0SettingsActivity]: visibilityChanged oldVisibility=true newVisibility=false
+12-11 22:51:36.180   374  2450 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-11 22:51:36.180   374  2450 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-11 22:51:36.196  2337  2337 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.activity.OnBackPressedDispatcher$Api34Impl$createOnBackAnimationCallback$1@61eefd2
+12-11 22:51:36.197  2337  2337 D LifecycleMonitor: Lifecycle status change: de.dennisguse.opentracks.p0.app.P0SettingsActivity@a2e8199 in: STOPPED
+12-11 22:51:36.197  2337  2337 V ActivityScenario: Update currentActivityStage to STOPPED, currentActivity=de.dennisguse.opentracks.p0.app.P0SettingsActivity@a2e8199
+12-11 22:51:36.282   374  2450 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-11 22:51:36.282   374  2450 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-11 22:51:36.290  2337  2337 I System.out: P08 SETTINGS BACK before category=history lifecycle=CREATED focus=false stack=1 page=P05SettingsSectionFragment{30e9ff4} (f7293f3c-9f1e-491e-9ed8-0073ebd1bad5 id=0x7f090125)
+12-11 22:51:36.290  2337  2337 I System.out: P08 SETTINGS DISPATCHER backInvokedCallbackRegistered=false
+12-11 22:51:36.290  2337  2337 I System.out: P08 SETTINGS DISPATCHER fallbackOnBackPressed=androidx.activity.ComponentActivity$5@caea31d
+12-11 22:51:36.290  2337  2337 I System.out: P08 SETTINGS DISPATCHER hasEnabledCallbacks=false
+12-11 22:51:36.290  2337  2337 I System.out: P08 SETTINGS DISPATCHER inProgressCallback=null
+12-11 22:51:36.290  2337  2337 I System.out: P08 SETTINGS DISPATCHER invokedDispatcher=android.window.ProxyOnBackInvokedDispatcher@17c7992
+12-11 22:51:36.290  2337  2337 I System.out: P08 SETTINGS DISPATCHER onBackInvokedCallback=androidx.activity.OnBackPressedDispatcher$Api34Impl$createOnBackAnimationCallback$1@61eefd2
+12-11 22:51:36.290  2337  2337 I System.out: P08 SETTINGS DISPATCHER onHasEnabledCallbacksChanged=null
+12-11 22:51:36.292  2337  2337 I System.out: P08 SETTINGS BACK after lifecycle=CREATED focus=false stack=1 page=P05SettingsSectionFragment{30e9ff4} (f7293f3c-9f1e-491e-9ed8-0073ebd1bad5 id=0x7f090125)
+12-11 22:51:36.292  2337  2337 I System.out: P08 SETTINGS DISPATCHER backInvokedCallbackRegistered=false
+12-11 22:51:36.292  2337  2337 I System.out: P08 SETTINGS DISPATCHER fallbackOnBackPressed=androidx.activity.ComponentActivity$5@caea31d
+12-11 22:51:36.292  2337  2337 I System.out: P08 SETTINGS DISPATCHER hasEnabledCallbacks=false
+12-11 22:51:36.292  2337  2337 I System.out: P08 SETTINGS DISPATCHER inProgressCallback=null
+12-11 22:51:36.292  2337  2337 I System.out: P08 SETTINGS DISPATCHER invokedDispatcher=android.window.ProxyOnBackInvokedDispatcher@17c7992
+12-11 22:51:36.292  2337  2337 I System.out: P08 SETTINGS DISPATCHER onBackInvokedCallback=androidx.activity.OnBackPressedDispatcher$Api34Impl$createOnBackAnimationCallback$1@61eefd2
+12-11 22:51:36.292  2337  2337 I System.out: P08 SETTINGS DISPATCHER onHasEnabledCallbacksChanged=null
+12-11 22:51:36.293  2337  2337 D LifecycleMonitor: Lifecycle status change: de.dennisguse.opentracks.p0.app.P0HistoryActivity@9aad063 in: PAUSED
+12-11 22:51:36.293  2337  2337 V ActivityScenario: Activity lifecycle changed event received but ignored because the intent does not match. startActivityIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 cmp=com.fox.runner.debug/de.dennisguse.opentracks.p0.app.P0SettingsActivity }, activity.getIntent()=Intent { flg=0x20020000 cmp=com.fox.runner.debug/de.dennisguse.opentracks.p0.app.P0HistoryActivity (has extras) }, activity=de.dennisguse.opentracks.p0.app.P0HistoryActivity@9aad063
+12-11 22:51:36.296  2337  2337 D LifecycleMonitor: Lifecycle status change: de.dennisguse.opentracks.p0.app.P0SettingsActivity@a2e8199 in: RESTARTED
+12-11 22:51:36.297  2337  2337 V ActivityScenario: Update currentActivityStage to RESTARTED, currentActivity=de.dennisguse.opentracks.p0.app.P0SettingsActivity@a2e8199
+12-11 22:51:36.297  1296  1296 I TopTaskTracker: onTaskMovedToFront: (moved taskInfo to front) taskId=7, baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.android.launcher3/.uioverrides.QuickstepLauncher }
+12-11 22:51:36.300  1296  1296 D StatsLog: LAUNCHER_ONRESUME
+12-11 22:51:36.306   435   435 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-11 22:51:36.311  1296  1296 D BaseDepthController: setSurface:
+12-11 22:51:36.311  1296  1296 D BaseDepthController: 	mWaitingOnSurfaceValidity: false
+12-11 22:51:36.311  1296  1296 D BaseDepthController: 	mSurface: Surface(name=com.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher)/@0xe030a30
+12-11 22:51:36.320   365   407 I netd    : tetherGetStats() -> {[]} <6.31ms>
+12-11 22:51:36.340  1296  1296 D StateManager: createAtomicAnimation - fromState: Background, toState: Normal, partial trace:
+12-11 22:51:36.340  1296  1296 D StateManager: 	at com.android.quickstep.util.WorkspaceRevealAnim.prepareToAnimate(WorkspaceRevealAnim.java:130)
+12-11 22:51:36.340  1296  1296 D StateManager: 	at com.android.quickstep.util.WorkspaceRevealAnim.<init>(WorkspaceRevealAnim.java:66)
+12-11 22:51:36.340  1296  1296 D StateManager: 	at com.android.launcher3.QuickstepTransitionManager.createWallpaperOpenAnimations(QuickstepTransitionManager.java:1716)
+12-11 22:51:36.354  1296  1502 D EGL_emulation: app_time_stats: avg=911.48ms min=245.00ms max=2122.74ms count=3
+12-11 22:51:36.361   556   669 I ImeTracker: com.android.launcher3:d9ceea94: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+12-11 22:51:36.362   556   669 I ImeTracker: com.android.launcher3:d9ceea94: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-11 22:51:36.387   374  2450 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-11 22:51:36.387   374  2450 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-11 22:51:36.395  2337  2337 D VRI[P0HistoryActivity]: visibilityChanged oldVisibility=true newVisibility=false
+12-11 22:51:36.396  2337  2337 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.activity.OnBackPressedDispatcher$Api34Impl$createOnBackAnimationCallback$1@c17d89c
+12-11 22:51:36.484  2337  2337 I TrackRecordingService: newGpsStatus: 2131820797
+12-11 22:51:36.489   921  2815 D android.hardware.gnss-service.ranchu: GnssHwConn:workerThread:119
+12-11 22:51:36.494   374  2450 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-11 22:51:36.494   374  2450 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-11 22:51:36.497   556   581 W AlarmManager: Unrecognized alarm listener com.android.server.location.gnss.GnssLocationProvider$$ExternalSyntheticLambda14@3c7af6d
+12-11 22:51:36.497   556   581 W AlarmManager: Unrecognized alarm listener com.android.server.location.gnss.GnssLocationProvider$$ExternalSyntheticLambda13@d449c33
+12-11 22:51:36.498  2337  2337 D LifecycleMonitor: Lifecycle status change: de.dennisguse.opentracks.p0.app.P0HistoryActivity@9aad063 in: STOPPED
+12-11 22:51:36.499  2337  2337 V ActivityScenario: Activity lifecycle changed event received but ignored because the intent does not match. startActivityIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 cmp=com.fox.runner.debug/de.dennisguse.opentracks.p0.app.P0SettingsActivity }, activity.getIntent()=Intent { flg=0x20020000 cmp=com.fox.runner.debug/de.dennisguse.opentracks.p0.app.P0HistoryActivity (has extras) }, activity=de.dennisguse.opentracks.p0.app.P0HistoryActivity@9aad063
+12-11 22:51:36.505  2337  2337 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.app.Activity$$ExternalSyntheticLambda0@673500f
+12-11 22:51:36.505  2337  2337 D LifecycleMonitor: Lifecycle status change: de.dennisguse.opentracks.p0.app.P0HistoryActivity@9aad063 in: DESTROYED
+12-11 22:51:36.505  2337  2337 V ActivityScenario: Activity lifecycle changed event received but ignored because the intent does not match. startActivityIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10008000 cmp=com.fox.runner.debug/de.dennisguse.opentracks.p0.app.P0SettingsActivity }, activity.getIntent()=Intent { flg=0x20020000 cmp=com.fox.runner.debug/de.dennisguse.opentracks.p0.app.P0HistoryActivity (has extras) }, activity=de.dennisguse.opentracks.p0.app.P0HistoryActivity@9aad063
+12-11 22:51:36.516   878  1000 D EGL_emulation: app_time_stats: avg=486.33ms min=2.57ms max=1714.37ms count=4
+12-11 22:51:36.518   556  1076 W InputManager-JNI: Input channel object '573078e com.fox.runner.debug/de.dennisguse.opentracks.p0.app.P0HistoryActivity (client)' was disposed without first being removed with the input manager!
+12-11 22:51:36.519  2337  2337 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.app.Activity$$ExternalSyntheticLambda0@d4785f8
+12-11 22:51:36.530  2337  2337 D LifecycleMonitor: Lifecycle status change: de.dennisguse.opentracks.p0.app.P0SettingsActivity@a2e8199 in: DESTROYED
+12-11 22:51:36.530  2337  2337 V ActivityScenario: Update currentActivityStage to DESTROYED, currentActivity=null
+12-11 22:51:36.611   374  2450 W android.hardware.audio@7.1-impl.ranchu: pcmWrite:259 pcm_writei failed with 'cannot read/write stream data: I/O error' (-1)
+12-11 22:51:36.611   374  2450 E android.hardware.audio@7.1-impl.ranchu: pcmWrite:260 failure: -1
+12-11 22:51:36.615  2337  2337 I ox.runner.debug: Explicit concurrent mark compact GC freed 1792KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 6096KB/11MB, paused 94us,3.837ms total 84.547ms
+12-11 22:51:36.632   878   882 I ndroid.systemui: NativeAlloc concurrent mark compact GC freed 11MB AllocSpace bytes, 2(40KB) LOS objects, 49% free, 18MB/36MB, paused 401us,2.878ms total 272.369ms
+12-11 22:51:36.645  2337  2337 I ox.runner.debug: Explicit concurrent mark compact GC freed 320KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 5840KB/11MB, paused 81us,1.538ms total 24.202ms
+12-11 22:51:36.652   556  1062 W InputManager-JNI: Input channel object '7e27abe com.fox.runner.debug/de.dennisguse.opentracks.p0.app.P0SettingsActivity (client)' was disposed without first being removed with the input manager!
+12-11 22:51:36.654  2337  2337 D StrictMode: StrictMode policy violation; ~duration=123 ms: android.os.strictmode.ExplicitGcViolation
+12-11 22:51:36.654  2337  2337 D StrictMode: 	at android.os.StrictMode$AndroidBlockGuardPolicy.onExplicitGc(StrictMode.java:1708)
+12-11 22:51:36.654  2337  2337 D StrictMode: 	at java.lang.Runtime.gc(Runtime.java:788)
+12-11 22:51:36.654  2337  2337 D StrictMode: 	at java.lang.System.gc(System.java:1606)
+12-11 22:51:36.654  2337  2337 D StrictMode: 	at android.os.StrictMode.decrementExpectedActivityCount(StrictMode.java:2913)
+12-11 22:51:36.654  2337  2337 D StrictMode: 	at android.app.ActivityThread.performDestroyActivity(ActivityThread.java:5979)
+12-11 22:51:36.654  2337  2337 D StrictMode: 	at android.app.ActivityThread.handleDestroyActivity(ActivityThread.java:5995)
+12-11 22:51:36.654  2337  2337 D StrictMode: 	at android.app.servertransaction.DestroyActivityItem.execute(DestroyActivityItem.java:46)
+12-11 22:51:36.654  2337  2337 D StrictMode: 	at android.app.servertransaction.ActivityTransactionItem.execute(ActivityTransactionItem.java:60)
+12-11 22:51:36.654  2337  2337 D StrictMode: 	at android.app.servertransaction.TransactionExecutor.executeLifecycleItem(TransactionExecutor.java:225)
+12-11 22:51:36.654  2337  2337 D StrictMode: 	at android.app.servertransaction.TransactionExecutor.executeTransactionItems(TransactionExecutor.java:107)
+12-11 22:51:36.654  2337  2337 D StrictMode: 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:81)
+12-11 22:51:36.654  2337  2337 D StrictMode: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2636)
+12-11 22:51:36.654  2337  2337 D StrictMode: 	at android.os.Handler.dispatchMessage(Handler.java:107)
+12-11 22:51:36.654  2337  2337 D StrictMode: 	at android.os.Looper.loopOnce(Looper.java:232)
+12-11 22:51:36.654  2337  2337 D StrictMode: 	at android.os.Looper.loop(Looper.java:317)
+12-11 22:51:36.654  2337  2337 D StrictMode: 	at android.app.ActivityThread.main(ActivityThread.java:8705)
+12-11 22:51:36.654  2337  2337 D StrictMode: 	at java.lang.reflect.Method.invoke(Native Method)
+12-11 22:51:36.654  2337  2337 D StrictMode: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:580)
+12-11 22:51:36.654  2337  2337 D StrictMode: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:886)
+12-11 22:51:36.654  2337  2337 D StrictMode: StrictMode policy violation; ~duration=32 ms: android.os.strictmode.ExplicitGcViolation
+12-11 22:51:36.654  2337  2337 D StrictMode: 	at android.os.StrictMode$AndroidBlockGuardPolicy.onExplicitGc(StrictMode.java:1708)
+12-11 22:51:36.654  2337  2337 D StrictMode: 	at java.lang.Runtime.gc(Runtime.java:788)
+12-11 22:51:36.654  2337  2337 D StrictMode: 	at java.lang.System.gc(System.java:1606)
+12-11 22:51:36.654  2337  2337 D StrictMode: 	at android.os.StrictMode.decrementExpectedActivityCount(StrictMode.java:2915)
+12-11 22:51:36.654  2337  2337 D StrictMode: 	at android.app.ActivityThread.performDestroyActivity(ActivityThread.java:5979)
+12-11 22:51:36.654  2337  2337 D StrictMode: 	at android.app.ActivityThread.handleDestroyActivity(ActivityThread.java:5995)
+12-11 22:51:36.654  2337  2337 D StrictMode: 	at android.app.servertransaction.DestroyActivityItem.execute(DestroyActivityItem.java:46)
+12-11 22:51:36.654  2337  2337 D StrictMode: 	at android.app.servertransaction.ActivityTransactionItem.execute(ActivityTransactionItem.java:60)
+12-11 22:51:36.654  2337  2337 D StrictMode: 	at android.app.servertransaction.TransactionExecutor.executeLifecycleItem(TransactionExecutor.java:225)
+12-11 22:51:36.654  2337  2337 D StrictMode: 	at android.app.servertransaction.TransactionExecutor.executeTransactionItems(TransactionExecutor.java:107)
+12-11 22:51:36.654  2337  2337 D StrictMode: 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:81)
+12-11 22:51:36.654  2337  2337 D StrictMode: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2636)
+12-11 22:51:36.654  2337  2337 D StrictMode: 	at android.os.Handler.dispatchMessage(Handler.java:107)
+12-11 22:51:36.654  2337  2337 D StrictMode: 	at android.os.Looper.loopOnce(Looper.java:232)
+12-11 22:51:36.654  2337  2337 D StrictMode: 	at android.os.Looper.loop(Looper.java:317)
+12-11 22:51:36.654  2337  2337 D StrictMode: 	at android.app.ActivityThread.main(ActivityThread.java:8705)
+12-11 22:51:36.654  2337  2337 D StrictMode: 	at java.lang.reflect.Method.invoke(Native Method)
+12-11 22:51:36.654  2337  2337 D StrictMode: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:580)
+12-11 22:51:36.654  2337  2337 D StrictMode: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:886)
+12-11 22:51:36.655  1296  1296 I TopTaskTracker: onTaskRemoved: taskId=28
+12-11 22:51:36.655  1296  1296 I TopTaskTracker: onTaskRemoved: taskId=28
+12-11 22:51:36.665  2337  2337 D TrackRecordingService: Destroying
+12-11 22:51:36.665  2337  2337 D TrackRecordingService: Destroyed
+12-11 22:51:36.674  2337  2352 E TestRunner: failed: repeatedChildReturnsAndRecreationKeepCategoryBackAheadOfTaskRoot(de.dennisguse.opentracks.p0.P08SettingsReturnLifecycleTest)
+12-11 22:51:36.674  2337  2352 E TestRunner: ----- begin exception -----
+12-11 22:51:36.674  2337  2352 E TestRunner: java.lang.AssertionError: Category Back must return to settings hub
+12-11 22:51:36.674  2337  2352 E TestRunner: 	at org.junit.Assert.fail(Assert.java:89)
+12-11 22:51:36.674  2337  2352 E TestRunner: 	at org.junit.Assert.assertTrue(Assert.java:42)
+12-11 22:51:36.674  2337  2352 E TestRunner: 	at de.dennisguse.opentracks.p0.P08SettingsReturnLifecycleTest.lambda$repeatedChildReturnsAndRecreationKeepCategoryBackAheadOfTaskRoot$3(P08SettingsReturnLifecycleTest.java:69)
+12-11 22:51:36.674  2337  2352 E TestRunner: 	at de.dennisguse.opentracks.p0.P08SettingsReturnLifecycleTest.$r8$lambda$V3or2xKFaPGTPfDtOm3chsh4Vos(Unknown Source:0)
+12-11 22:51:36.674  2337  2352 E TestRunner: 	at de.dennisguse.opentracks.p0.P08SettingsReturnLifecycleTest$$ExternalSyntheticLambda3.perform(D8$$SyntheticClass:0)
+12-11 22:51:36.674  2337  2352 E TestRunner: 	at androidx.test.core.app.ActivityScenario.lambda$onActivity$2$androidx-test-core-app-ActivityScenario(ActivityScenario.java:794)
+12-11 22:51:36.674  2337  2352 E TestRunner: 	at androidx.test.core.app.ActivityScenario$$ExternalSyntheticLambda2.run(D8$$SyntheticClass:0)
+12-11 22:51:36.674  2337  2352 E TestRunner: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+12-11 22:51:36.674  2337  2352 E TestRunner: 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-11 22:51:36.674  2337  2352 E TestRunner: 	at android.app.Instrumentation$SyncRunnable.run(Instrumentation.java:2612)
+12-11 22:51:36.674  2337  2352 E TestRunner: 	at android.os.Handler.handleCallback(Handler.java:959)
+12-11 22:51:36.674  2337  2352 E TestRunner: 	at android.os.Handler.dispatchMessage(Handler.java:100)
+12-11 22:51:36.674  2337  2352 E TestRunner: 	at android.os.Looper.loopOnce(Looper.java:232)
+12-11 22:51:36.674  2337  2352 E TestRunner: 	at android.os.Looper.loop(Looper.java:317)
+12-11 22:51:36.674  2337  2352 E TestRunner: 	at android.app.ActivityThread.main(ActivityThread.java:8705)
+12-11 22:51:36.674  2337  2352 E TestRunner: 	at java.lang.reflect.Method.invoke(Native Method)
+12-11 22:51:36.674  2337  2352 E TestRunner: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:580)
+12-11 22:51:36.674  2337  2352 E TestRunner: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:886)
+12-11 22:51:36.674  2337  2352 E TestRunner: ----- end exception -----
+12-11 22:51:36.679  2337  2352 I TestRunner: finished: repeatedChildReturnsAndRecreationKeepCategoryBackAheadOfTaskRoot(de.dennisguse.opentracks.p0.P08SettingsReturnLifecycleTest)

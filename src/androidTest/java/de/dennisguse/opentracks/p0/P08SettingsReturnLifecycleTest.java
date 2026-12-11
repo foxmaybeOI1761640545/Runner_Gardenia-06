@@ -27,16 +27,7 @@ public class P08SettingsReturnLifecycleTest {
     @Rule public final GrantPermissionRule permissions=TestUtil.createScanPermissionRule();
     private void main(Runnable action){InstrumentationRegistry.getInstrumentation().runOnMainSync(action);}
     private void trace(P0SettingsActivity activity,String when){
-        System.out.println("P08 SETTINGS BACK "+when+" lifecycle="+activity.getLifecycle().getCurrentState()+" focus="+activity.hasWindowFocus()+" stack="+activity.getSupportFragmentManager().getBackStackEntryCount()+" page="+activity.getSupportFragmentManager().findFragmentById(R.id.gardenia_settings_container));
-        Object dispatcher=activity.getOnBackPressedDispatcher();
-        for(var field:dispatcher.getClass().getDeclaredFields()){
-            try{
-                field.setAccessible(true);Object value=field.get(dispatcher);
-                if(value instanceof Iterable<?> callbacks){
-                    for(Object callback:callbacks)System.out.println("P08 SETTINGS CALLBACK "+field.getName()+" "+callback+" enabled="+(callback instanceof androidx.activity.OnBackPressedCallback back?back.isEnabled():"unknown"));
-                }else System.out.println("P08 SETTINGS DISPATCHER "+field.getName()+"="+value);
-            }catch(ReflectiveOperationException error){throw new AssertionError("Native Back diagnostics unavailable",error);}
-        }
+        System.out.println("P08 SETTINGS BACK "+when+" lifecycle="+activity.getLifecycle().getCurrentState()+" focus="+activity.hasWindowFocus()+" stack="+activity.getSupportFragmentManager().getBackStackEntryCount());
     }
     @Test public void repeatedChildReturnsAndRecreationKeepCategoryBackAheadOfTaskRoot(){
         try(var scenario=ActivityScenario.launch(P0SettingsActivity.class)){
@@ -63,6 +54,8 @@ public class P08SettingsReturnLifecycleTest {
                     InstrumentationRegistry.getInstrumentation().waitForIdleSync();
                     scenario.onActivity(activity->{
                         trace(activity,"before category="+category);
+                        assertEquals("Actual settings must be resumed before native Back",androidx.lifecycle.Lifecycle.State.RESUMED,activity.getLifecycle().getCurrentState());
+                        assertTrue("Actual settings must have window focus before native Back",activity.hasWindowFocus());
                         assertEquals("Retained category stack before Back",1,activity.getSupportFragmentManager().getBackStackEntryCount());
                         activity.getOnBackPressedDispatcher().onBackPressed();
                         trace(activity,"after");

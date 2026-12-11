@@ -27,3 +27,7 @@ e40a20119d8b95158bc1bcaf1f34714dd1a95a58的[48803956935](https://github.com/foxm
 原Artifact16535025367，2760778 bytes，SHA-256 `32eeae4476a07448fcc6a3d3290d3faae0a531d781baccbf5c9ddb2c2f939af5`，大小/摘要/CRC独立复核，完整ZIP/XML/logcat/工作日志归档phase-F-revalidation-attempt2。首次“回调优先级”判断仍需调用时证据确认；子页结束后的waitForIdleSync也不保证Activity已恢复到RESUMED，需区分无窗口焦点/生命周期尚未恢复的测试观察时机与真正回调竞争。
 
 新增用例补充只读调用前后生命周期、焦点、分类栈和Dispatcher队列日志，保留原有断言；Actions同时输出实际解析的androidx.activity依赖。先取证再决定进一步最小修复，不通过增加Ignore、删除原测试、把失败说成抖动或盲目重跑制造通过。
+
+## 调用时证据已否定优先级推断
+
+后续091b5b3诊断明确捕获CREATED/无焦点/回调队列为空时的过早Back，详见[21号根因及同步修复](21-settings-return-synchronization.md)。产品回调调整恢复原样，仅修复测试APK中真实返回的就绪等待，原断言全部保留并增加就绪断言。不得将本报告较早的优先级推断当作最终根因。

@@ -1,0 +1,37 @@
+{
+  "source": "091b5b312020008fb621d556a92381913ab63bf4",
+  "runId": 48805886311,
+  "artifactId": 16534034321,
+  "artifactBytes": 2757613,
+  "artifactSha256": "f676cb470c0f063fc4e8e35e5284d608b0e56f912bca513ce9a1c4fd06117227",
+  "zipCrcVerified": true,
+  "overallPassed": false,
+  "focusedSettings": {
+    "tests": 4,
+    "executed": 4,
+    "passed": 3,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0
+  },
+  "full591Executed": false,
+  "observedFailure": {
+    "category": "history",
+    "lifecycle": "CREATED",
+    "windowFocus": false,
+    "backStack": 1,
+    "hasEnabledCallbacks": false,
+    "callbackQueueEmpty": true,
+    "afterBackStack": 1
+  },
+  "comparisonSuccessfulBack": {
+    "category": "devices",
+    "lifecycle": "RESUMED",
+    "windowFocus": false,
+    "backStackBefore": 1,
+    "backStackAfter": 0,
+    "settingsCallbackEnabled": true
+  },
+  "resolvedActivityDependency": "1.8.0",
+  "conclusion": "waitForIdleSync does not guarantee the returning settings Activity is RESUMED/focused; early synthetic Back invokes platform fallback, not a product callback priority defect."
+}

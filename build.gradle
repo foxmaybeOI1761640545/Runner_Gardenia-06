@@ -64,8 +64,8 @@ android {
         minSdk = 26
         targetSdk = 37
 
-        // Only the dedicated debug storage probe swaps its test APK runner.
-        // Production APKs and the normal regression runner are unchanged.
+        // Probe runners and the P08 foreground-return synchronization affect test APKs only.
+        // P08 extends the original regression runner; production APKs are unchanged.
         testInstrumentationRunner(
                 providers.gradleProperty('p08FollowEdgeRunner').getOrElse('false') == 'true'
                         ? 'de.dennisguse.opentracks.p0.routes.P08FollowRecoveryEdgeRunner'
@@ -75,7 +75,7 @@ android {
                         ? 'de.dennisguse.opentracks.p0.routes.P08RouteTransactionRunner'
                         : providers.gradleProperty('p0DurabilityRunner').getOrElse('false') == 'true'
                         ? 'de.dennisguse.opentracks.p0.P0DurabilityRunner'
-                        : 'de.dennisguse.opentracks.TestRunner')
+                        : 'de.dennisguse.opentracks.p0.P08SettingsReturnRunner')
         testInstrumentationRunnerArguments clearPackageData: 'true'
     }
     testOptions {
