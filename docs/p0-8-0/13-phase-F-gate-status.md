@@ -1,7 +1,3 @@
-# 当前更新：签名RGB565观测器修正后须重新F（2026-12-11）
-
-**F_REVALIDATION_REQUIRED_AFTER_RGB565_OBSERVER_CORRECTION — 尚未交付。** 签名运行48866699077固定签名与实际P071升级/88原生页面等已执行，但静态地图观测器错误要求RGB888输入色，真实RGB565紫色点被误判缺失，整体失败。原ZIP/完整日志/PNG/XML及原始升级收据已保留signed-attempt3。实际查看PNG和依赖源码确认量化格式，唯一精确颜色修正保留原10点/8像素及全部几何/数据门禁；本地231辅助测试通过，产品主树不变。新源码完整F/633图/重新签名及124图仍待执行，当前审批关闭。见[26号报告](26-signed-rgb565-observation-correction.md)。以下保留上一源码的有效验收状态。
-
 # P0.8.0 阶段 F 当前门禁状态（2026-12-11）
 
 **F_RAW_AND_633_VISUAL_ACCEPTED — 正在激活固定签名，尚未交付。**
@@ -9,14 +5,14 @@
 | 门禁 | 当前真实状态 |
 |---|---|
 | 阶段E | 已验收，16号报告；A～D保留 |
-| 最终候选源码 |4cbe69b6a337a0c4757f9d1face4ca9f88e3a7b1；生产主树6440869fc6790135b6218a92e323c2bbb3798ae5与44不变 |
-| F实际完整回归 |48850702382成功；API35 591 Tests/590 Executed/590 Passed/0 Failures/0 Errors/1指定历史Skip，JVM308/308，Python225/225 |
-| 原始证据独立核验 |Artifact16562119682，256035836bytes，SHA31c3340aecac1eeaf89d780562b120f1264af47f04cd22369f77dd1086c7c69b；CRC/源码/原XML/门禁独立重放全部通过 |
+| 最终候选源码 |c14512c1f13b12a884923007a45c87a8214e31c6；生产主树6440869fc6790135b6218a92e323c2bbb3798ae5与44不变 |
+| F实际完整回归 |48875038309成功；API35 591 Tests/590 Executed/590 Passed/0 Failures/0 Errors/1指定历史Skip，JVM308/308，Python231/231 |
+| 原始证据独立核验 |Artifact16574762386，255948231bytes，SHAaa0f73e47af6a444633a6ecec810f794b1b7730b5b82c02d9ce2d5bec7b67531；CRC/源码/原XML/门禁独立重放全部通过 |
 | 生命周期/持久化 |8冷启动+8事务终止+1跟随恢复实际通过；原地图105834033bytes/SHA541206…保持 |
-| 633原生截图 |633路径/SHA、627种像素，78联系表及7原图实际审查完成，无视觉阻断；25号报告和逐项清单 |
+| 633原生截图 |633路径/SHA、625种像素，78联系表及10原图实际审查完成，无视觉阻断；27号报告和逐项清单 |
 | 当前签名审批 |基于上述实际证据批准，只签已审查源码；通过现有工作流激活 |
-| 固定签名/覆盖升级 |本轮待执行；历史两轮签名失败继续保留18/19号报告，不冒充当前成功 |
+| 固定签名/覆盖升级 |本轮待执行；历史三轮签名失败继续保留18/19/26号报告，不冒充当前成功 |
 | 签名124图/发布审批 |待本轮正式Artifact产生后独立审查；尚未批准 |
 | 产品Tag/Pre-release/匿名复验 |尚未创建/执行，尚无公开P08交付 |
 
-v0.1.0-p0.8.0 /6782、com.fox.runner、schema43和原固定证书E3E7D46BFCB869F5A521A7FBA6FD1BA5790D7DBCAF37F722DDC69D7BB1439A22不变。只使用既有android-release和工作流，不手工Tag/上传/发布。42历史ref、13产品Release/121资产复查不变；PR7 Open/Draft/base正确不合并。10/12和17～24历史报告及原始失败证据全部保留。真实手机GNSS/BLE/OEM仍NEEDS_DEVICE_VALIDATION。
+v0.1.0-p0.8.0 /6782、com.fox.runner、schema43和原固定证书E3E7D46BFCB869F5A521A7FBA6FD1BA5790D7DBCAF37F722DDC69D7BB1439A22不变。只使用既有android-release和工作流，不手工Tag/上传/发布。42历史ref、13产品Release/121资产复查不变；PR7 Open/Draft/base正确不合并。10/12和17～26历史报告及原始失败证据全部保留。真实手机GNSS/BLE/OEM仍NEEDS_DEVICE_VALIDATION。
