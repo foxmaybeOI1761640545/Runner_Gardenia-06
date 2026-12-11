@@ -23,3 +23,11 @@
 6d6a975的运行48827265840在原导航专项中17/18通过，T16仍失败，全量591未执行。原Artifact16545418704，5087709 bytes，SHA-256 `52a354e5bab33c18568260cb67e298e823b40c9338bea0640217950aaf2cbffe`，大小/摘要/CRC及安全路径已独立核验，完整ZIP/XML/logcat/完整日志和失败PNG保留attempt6。
 
 原生日志确认T16开始时监听器已等到实际竖屏，随后约0.605秒显示又变为ROTATION_90。因此仅在用例开始前设置基线不足，尚不能接受方向修复。新增只读诊断限定T16：UiAutomation请求flags前后系统user/auto/display方向，Activity创建/恢复时请求方向及实际配置；不修改原用例或点击约束，不将新推断当作确认根因。必须先用调用时证据定位后续改变来源，再决定进一步修复。
+
+## 同源码导航18项通过，随后模拟器蓝牙系统崩溃
+
+d772592运行48830972152首轮：设置4/4、路线生命周期2项、冷启动8项、原导航18/18通过；随后GPS/BLE专项47 Tests/47 Executed/46 Passed/1 Failure/0 Errors/0 Skipped，完整591尚未执行。失败为原P0SensorsTest.scanDialogRemembersSelectedDeviceWithoutStartingAnUnrequestedConnection第77行对话框非空断言。
+
+原始logcat确有平台崩溃证据：01:10:41.488蓝牙系统进程Abort `system/gd/hci/hci_layer.cc:478 on_hardware_error: Hardware Error Event with code 0x42`，随后AdapterService断开，系统记录Reason CRASH并关闭蓝牙；同一用例01:10:41.630出现DeadObjectException，.631记录BluetoothLeScanner is null并关闭对话框，导致原断言失败。不是静默忽略该断言。原ZIP 6424502 bytes、SHA-256 `f4f8cffe08a8c0cea5816d02a6305e35a7f0a8859e130c39a65299d22f2a4269`的大小/摘要/CRC/安全路径已独立验证，完整原ZIP/XML/logcat/Gradle和工作日志保留attempt7。
+
+在保留失败证据后，仅请求同一不可变源码d772592的整个失败job在新runner重跑一次（同Run、attempt2），没有测试内重试、没有改BLE业务/原断言，没有把首轮失败计入通过。新job150155534814必须实际完成所有原有门禁；若再失败继续按原证据判定。导航本轮聚焦通过仍不能替代完整F和633图视觉验收。签名/发布仍未批准，产品尚未交付。
