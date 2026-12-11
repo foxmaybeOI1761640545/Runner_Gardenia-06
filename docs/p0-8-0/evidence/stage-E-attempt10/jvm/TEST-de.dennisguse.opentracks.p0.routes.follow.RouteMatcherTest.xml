@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="de.dennisguse.opentracks.p0.routes.follow.RouteMatcherTest" tests="29" skipped="0" failures="0" errors="0" timestamp="2026-12-11T06:47:30.861Z" hostname="runnervmdxvd2" time="0.075">
+  <properties/>
+  <testcase name="recoveryAfterLongGapNeedsThreeConsistentUniqueFixes" classname="de.dennisguse.opentracks.p0.routes.follow.RouteMatcherTest" time="0.002"/>
+  <testcase name="nonmonotonicObservationIsRejected" classname="de.dennisguse.opentracks.p0.routes.follow.RouteMatcherTest" time="0.0"/>
+  <testcase name="antipodalAmbiguousArcCannotOfferReliableFollowing" classname="de.dennisguse.opentracks.p0.routes.follow.RouteMatcherTest" time="0.0"/>
+  <testcase name="implausiblePositionJumpPreservesLastProgress" classname="de.dennisguse.opentracks.p0.routes.follow.RouteMatcherTest" time="0.0"/>
+  <testcase name="highLatitudeProjectionRemainsOnGreatCircle" classname="de.dennisguse.opentracks.p0.routes.follow.RouteMatcherTest" time="0.003"/>
+  <testcase name="firstFixMayStartOnUniqueMiddleOfRoute" classname="de.dennisguse.opentracks.p0.routes.follow.RouteMatcherTest" time="0.0"/>
+  <testcase name="duplicateFixDoesNotAdvanceOrSupplyFakeMovement" classname="de.dennisguse.opentracks.p0.routes.follow.RouteMatcherTest" time="0.001"/>
+  <testcase name="returnAfterSustainedOffRouteCanReacquireWithoutGpsTimeGap" classname="de.dennisguse.opentracks.p0.routes.follow.RouteMatcherTest" time="0.0"/>
+  <testcase name="offRouteDistanceRemainsRealWhileProgressIsHeld" classname="de.dennisguse.opentracks.p0.routes.follow.RouteMatcherTest" time="0.001"/>
+  <testcase name="accuracyBoundaryAccepts30AndRejectsAboveWithoutProgress" classname="de.dennisguse.opentracks.p0.routes.follow.RouteMatcherTest" time="0.0"/>
+  <testcase name="nearestDoesNotBridgeDisconnectedSegments" classname="de.dennisguse.opentracks.p0.routes.follow.RouteMatcherTest" time="0.0"/>
+  <testcase name="loopSharedStartEndIsExplicitlyAmbiguousUntilAwayFromCrossing" classname="de.dennisguse.opentracks.p0.routes.follow.RouteMatcherTest" time="0.0"/>
+  <testcase name="singlePointHasUnavailableDistanceAndProgress" classname="de.dennisguse.opentracks.p0.routes.follow.RouteMatcherTest" time="0.0"/>
+  <testcase name="emptySegmentsRetainOriginalSegmentIdentity" classname="de.dennisguse.opentracks.p0.routes.follow.RouteMatcherTest" time="0.0"/>
+  <testcase name="resetRequiresNewFixAndDropsOldProgress" classname="de.dennisguse.opentracks.p0.routes.follow.RouteMatcherTest" time="0.0"/>
+  <testcase name="nearestUsesSegmentInteriorRatherThanNearestVertex" classname="de.dennisguse.opentracks.p0.routes.follow.RouteMatcherTest" time="0.001"/>
+  <testcase name="rawFixIsNeverSnappedOrMutated" classname="de.dennisguse.opentracks.p0.routes.follow.RouteMatcherTest" time="0.0"/>
+  <testcase name="sphereProjectionHandlesDateLineWithoutWorldSpanningEdge" classname="de.dennisguse.opentracks.p0.routes.follow.RouteMatcherTest" time="0.0"/>
+  <testcase name="backwardJitterNeverIncreasesRemainingOrDecreasesProgress" classname="de.dennisguse.opentracks.p0.routes.follow.RouteMatcherTest" time="0.0"/>
+  <testcase name="projectionIsClampedBeforeStartAndAfterEnd" classname="de.dennisguse.opentracks.p0.routes.follow.RouteMatcherTest" time="0.003"/>
+  <testcase name="lossKeepsLastReliableProgressButRemovesStaleDeviation" classname="de.dennisguse.opentracks.p0.routes.follow.RouteMatcherTest" time="0.0"/>
+  <testcase name="crossingWithoutContextDoesNotInventHalfOrFullProgress" classname="de.dennisguse.opentracks.p0.routes.follow.RouteMatcherTest" time="0.001"/>
+  <testcase name="zeroLengthGeometryHasKnownZeroButNoInventedCompletion" classname="de.dennisguse.opentracks.p0.routes.follow.RouteMatcherTest" time="0.0"/>
+  <testcase name="actual20000PointRouteIndexIsBoundedAndNearestStillUsesInterior" classname="de.dennisguse.opentracks.p0.routes.follow.RouteMatcherTest" time="0.058"/>
+  <testcase name="endOfRouteIsClampedToKnownLength" classname="de.dennisguse.opentracks.p0.routes.follow.RouteMatcherTest" time="0.0"/>
+  <testcase name="exactAgeBoundaryAndFutureAllowanceAreBounded" classname="de.dennisguse.opentracks.p0.routes.follow.RouteMatcherTest" time="0.0"/>
+  <testcase name="totalCompletedRemainingAndFractionAreConsistent" classname="de.dennisguse.opentracks.p0.routes.follow.RouteMatcherTest" time="0.0"/>
+  <testcase name="invalidCoordinatesAndNonfiniteAccuracyAreRejected" classname="de.dennisguse.opentracks.p0.routes.follow.RouteMatcherTest" time="0.0"/>
+  <testcase name="continuityAvoidsJumpToFutureCrossingBranch" classname="de.dennisguse.opentracks.p0.routes.follow.RouteMatcherTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
