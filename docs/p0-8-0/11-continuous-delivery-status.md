@@ -6,11 +6,15 @@
 
 长期测试资源为独立[Mapsforge 测试数据 Pre-release](https://github.com/foxmaybeOI1761640545/Runner_Gardenia-06/releases/tag/test-data-mapsforge-5412067262da)，非 Latest、没有 Android 版本号、不是产品P08发布。原始地图/manifest/署名/ODbL/说明/摘要六项资产已从公开API匿名下载并逐项核验，Actions也已实际取得。固定版本、URL、长度和摘要写入 .github/p08/map-fixture.json；每次下载与测试结束后重验，不依赖短期Artifact或缓存，不入普通Git或产品APK。详见[原始地图恢复](14-original-map-restored.md)、[持久化资源报告](15-persistent-map-fixture.md)。
 
-最新E候选源码 **8349a648c862498465e20705d3d18913a38d17a4**；[运行48727625096](https://github.com/foxmaybeOI1761640545/Runner_Gardenia-06/actions/runs/48727625096) 当前执行115项API35专项。该工作流的Debug/无签名优化Release构建、Debug/Release Lint、实际Release包名/版本/严格离线组件检查已完成；完整原始结果与本轮114张PNG仍须下载、核对并实际审查，不能提前标为阶段E通过。
+最新 E 候选源码 **874d5c2c0225671069ec06903cd7e148d6b23e5a**；[运行48739436997](https://github.com/foxmaybeOI1761640545/Runner_Gardenia-06/actions/runs/48739436997) 正在重新执行完整 Debug/无签名优化 Release、两种 Lint、JVM、Python、117项API35和8+1进程探针。117项包含新增1项测试设备动画比例断言；116张PNG的数量不变。新增4项真实失败截图反例后，本地完整Python207/207通过；这不能冒充该源码Actions最终结果。仍未接受阶段E、未进入F。
+
+上一候选 **159bc8b436737725a57e6b4dd21431f879c54663** [运行48735712815](https://github.com/foxmaybeOI1761640545/Runner_Gardenia-06/actions/runs/48735712815) 自动化全部通过：Python203、JVM308、API35 Tests116/Executed116/Passed116、Failures0/Errors0/Skipped0；8+1外部进程恢复和原地图测试后摘要通过。原始ZIP大小/SHA独立核验并按历史源码重跑原始XML门禁成功。实际查看全部116张PNG（13联系表、113种不同摘要）发现两张路线库截到空白启动窗口或过渡叠层，**视觉门禁拒绝接受**。错误地图文案和可见Mapsforge/OSM署名修复已在像素中确认。attempt12保留原ZIP、完整日志、原始XML和逐图审查，后续修复只关闭测试设备动画、断言实际比例为0并检查每张P08图根背景色；没有修改P071/A-D原测试，也没有以机器色值替代实际逐图审查。
+
+更早c906候选同样116/116原生、308/308JVM、203/203Python通过，但实际像素审查发现地图错误提示和署名缺失，见attempt10；052b候选在测试前遭遇Maven Central HTTP429，实际执行0，见attempt11。原始日志的空格/换行按原样保存，不为Git格式检查改写证据。所有历史失败和未接受结果继续保留。
 
 已经恢复共享现有GPS预览的静态地图重新居中、过期/覆盖范围外状态，以及真实原地图读取/渲染、缩放拖动、断段/起终点/途经点、日期变更线/投影边界、八配色、偏离/歧义/三点重确认场景。共享控制器仍只bindService flags0、不新增GPS owner或服务，不改TrackRecordingService/BLE/数据库schema43。发现并修复了独立Release Manifest漏列四个私有路线页面的实际发布缺陷。无签名检查模式不选用签名配置、拒绝签名输入且产物不可发布；默认正式构建仍要求原固定密钥。
 
-原始结果已核验的前一轮8fce052运行48724067539：JVM308/308、Python199/199、API35 Tests86/Executed86/Passed86、Failures0/Errors0/Skipped0；8项事务终止及FOLLOWING新进程恢复PAUSED通过，114张原生PNG已生成。但Gradle clean删除地图下载收据使总门禁失败，一般场景还发现继承明暗模式导致元数据不准，因此**没有接受该轮E**，没有将原生成功转写成总门禁成功。后续修正clean顺序与配色元数据，并将既有29项匹配边界断言在API35复跑；这些与JVM场景重叠，不累计为新增功能覆盖。原始XML、日志、ZIP和失败解释见 evidence/stage-E-attempt5～8；尚未执行/取消的运行不计通过。
+原始结果已核验的前一轮8fce052运行48724067539：JVM308/308、Python199/199、API35 Tests86/Executed86/Passed86、Failures0/Errors0/Skipped0；8项事务终止及FOLLOWING新进程恢复PAUSED通过，114张原生PNG已生成。但Gradle clean删除地图下载收据使总门禁失败，一般场景还发现继承明暗模式导致元数据不准，因此**没有接受该轮E**，没有将原生成功转写成总门禁成功。后续修正clean顺序与配色元数据，并将既有29项匹配边界断言在API35复跑；这些与JVM场景重叠，不累计为新增功能覆盖。原始XML、日志、ZIP和失败解释见 evidence/stage-E-attempt5～12；尚未执行/取消的运行不计通过。
 
 没有 P08 固定签名APK、覆盖升级、产品Tag或产品Release。阶段E全部原始结果/独立像素审查通过并提交验收收据后，自动进入F，继续全部旧业务API35回归、权限/持久化/GPX1.1、固定签名P071→P08覆盖升级及独立公开下载验证，不再要求阶段确认。
 
