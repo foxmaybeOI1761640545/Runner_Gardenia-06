@@ -27,7 +27,13 @@ def remote_history(api,commit,code):
         if len(batch)<100:break
         page+=1
     for release in releases:
-        assets=api.assets(release);hits=[a for a in assets if a['name']=='build-info.json']
+        assets=api.assets(release)
+        from p08_map_fixture import lock as fixture_lock,validate_release
+        if release['tag_name']==fixture_lock()['tag']:
+            # A pinned data-only release allocates no Android versionCode. Unknown
+            # releases still require build-info; the fixture gets its own strict gate.
+            validate_release(release,assets,allow_draft=True);continue
+        hits=[a for a in assets if a['name']=='build-info.json']
         if not hits and not assets and release['tag_name']==TAG and release['draft'] and release['target_commitish']==commit:continue
         if len(hits)!=1:raise ValueError('Release lacks unambiguous build-info: '+release['tag_name'])
         info=json.loads(api.request(hits[0]['url'],binary=True))

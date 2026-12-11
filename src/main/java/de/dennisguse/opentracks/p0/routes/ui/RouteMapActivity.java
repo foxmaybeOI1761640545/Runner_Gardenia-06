@@ -7,6 +7,7 @@ import android.view.View;
 import de.dennisguse.opentracks.AbstractActivity;
 import de.dennisguse.opentracks.R;
 import de.dennisguse.opentracks.databinding.P08RouteMapBinding;
+import de.dennisguse.opentracks.data.models.Position;
 import de.dennisguse.opentracks.p0.map.*;
 import de.dennisguse.opentracks.p0.routes.*;
 import de.dennisguse.opentracks.p0.routes.follow.*;
@@ -22,11 +23,20 @@ public final class RouteMapActivity extends AbstractActivity {
     private final Handler main=new Handler(Looper.getMainLooper());
     private boolean closed;
     private Bundle restored;
+    private RouteFollowController follow;
+    private Position position;
+    private RouteCoverage.Bounds mapBounds;
     public static Intent intent(Context context,UUID id){return new Intent(context,RouteMapActivity.class).putExtra(RouteDetailActivity.ID,id.toString()).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP);}
     @Override protected View createRootView(){binding=P08RouteMapBinding.inflate(getLayoutInflater());return binding.getRoot();}
     @Override protected void onCreate(Bundle saved){
         super.onCreate(saved);restored=saved;setSupportActionBar(binding.p08MapToolbar);if(getSupportActionBar()!=null){getSupportActionBar().setTitle(R.string.p08_static_map_title);getSupportActionBar().setDisplayHomeAsUpEnabled(true);}
         map=new OfflineMapView(this);binding.p08MapContainer.addView(map,new android.widget.FrameLayout.LayoutParams(-1,-1));binding.p08MapFit.setOnClickListener(v->map.fitPlanned());binding.p08MapStatus.setText(R.string.p08_library_loading);
+        follow=RouteFollowController.get(this);follow.preview().observe(this,this::showPosition);
+        binding.p08MapLocate.setOnClickListener(v->{
+            if(position==null||!fresh(position)){showPosition(null);return;}
+            // Updates never move this static viewport; only an explicit click recenters it.
+            map.centerPosition();
+        });
         worker.execute(()->{
             org.mapsforge.map.reader.MapFile file=null;Route route=null;RouteMapGeometry geometry=null;RouteCoverage.Coverage coverage=null;String error=null;
             try{
@@ -38,7 +48,7 @@ public final class RouteMapActivity extends AbstractActivity {
                 if(closed){if(opened!=null)opened.close();return;}binding.p08MapProgress.setVisibility(View.GONE);
                 if(data==null||shape==null){binding.p08MapStatus.setText(getString(R.string.p08_detail_error,problem));return;}
                 binding.p08MapName.setText(data.displayName());
-                try{if(opened!=null)map.load(opened);else map.loadEmpty();map.bindPlanned(shape);map.bind(java.util.List.of(),null);}
+                try{if(opened!=null){var b=opened.boundingBox();mapBounds=new RouteCoverage.Bounds(b.minLatitude,b.minLongitude,b.maxLatitude,b.maxLongitude);map.load(opened);}else map.loadEmpty();map.bindPlanned(shape);showPosition(position);}
                 catch(RuntimeException failure){if(opened!=null)opened.close();map.clear();binding.p08MapStatus.setText(getString(R.string.p08_detail_error,failure.getMessage()));return;}
                 int message=opened==null?R.string.p08_map_no_basemap:region==RouteCoverage.Coverage.INSIDE?R.string.p08_map_inside:region==RouteCoverage.Coverage.PARTIAL?R.string.p08_map_partial:R.string.p08_map_outside;
                 String status=getString(message);if(problem!=null)status+="\n"+getString(R.string.p08_library_error,problem);if(shape.mercatorLimited())status+="\n"+getString(R.string.p08_map_projection_limit);binding.p08MapStatus.setText(status);binding.p08MapFit.setEnabled(true);
@@ -47,6 +57,15 @@ public final class RouteMapActivity extends AbstractActivity {
             });
         });
     }
+    private boolean fresh(Position fix){if(fix==null||!fix.hasValidLocation()||fix.time()==null)return false;long age=System.currentTimeMillis()-fix.time().toEpochMilli();return age<=RouteMatcher.MAX_FIX_AGE_MILLIS&&age>=-RouteMatcher.MAX_FUTURE_MILLIS;}
+    private void showPosition(Position fix){
+        position=fresh(fix)?fix:null;map.bind(java.util.List.of(),position);
+        binding.p08MapLocate.setEnabled(position!=null&&map.mapView()!=null);
+        boolean outside=position!=null&&mapBounds!=null&&(position.latitude()<mapBounds.minLatitude()||position.latitude()>mapBounds.maxLatitude()||position.longitude()<mapBounds.minLongitude()||position.longitude()>mapBounds.maxLongitude());
+        binding.p08MapPositionStatus.setText(position==null?R.string.p08_map_position_unavailable:outside?R.string.p08_map_position_outside:R.string.p08_map_position_ready);
+    }
+    @Override protected void onStart(){super.onStart();follow.attachPreviewReader(this);}
+    @Override protected void onStop(){follow.detachPreviewReader(this);showPosition(null);super.onStop();}
     @Override protected void onSaveInstanceState(Bundle state){if(map.mapView()!=null){var viewport=map.mapView().getModel().mapViewPosition;state.putDouble("lat",viewport.getCenter().latitude);state.putDouble("lon",viewport.getCenter().longitude);state.putByte("zoom",viewport.getZoomLevel());}super.onSaveInstanceState(state);}
     @Override protected void onDestroy(){closed=true;worker.shutdownNow();map.bindPlanned(null);map.clear();super.onDestroy();}
     public OfflineMapView offlineMap(){return map;}

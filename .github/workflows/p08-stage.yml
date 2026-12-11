@@ -32,14 +32,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 .github/scripts/p08_stage.py prepare
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
-        with:
-          artifact-ids: '14061852955'
-          merge-multiple: true
-          github-token: ${{ github.token }}
-          run-id: '43470716313'
-          path: work/real-map
-      - run: python3 .github/scripts/p061_real_map.py fixture
       - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
         with:
           distribution: temurin
@@ -57,12 +49,23 @@ jobs:
         with:
           cache-read-only: true
       - name: Compile native Android, Lint, complete original and new JVM regressions
-        run: ./gradlew --no-daemon --no-configuration-cache clean assembleReproducibleDebug lintReproducibleDebug testReproducibleDebugUnitTest compileReproducibleDebugAndroidTestJavaWithJavac
+        run: |
+          set -o pipefail
+          mkdir -p work/p08-logs
+          ./gradlew --no-daemon --no-configuration-cache --stacktrace clean assembleReproducibleDebug lintReproducibleDebug testReproducibleDebugUnitTest compileReproducibleDebugAndroidTestJavaWithJavac processReproducibleReleaseManifest 2>&1 | tee work/p08-logs/build.log
       - name: Execute every original and new Python helper regression
-        run: python3 .github/scripts/p08_stage.py helpers
+        run: |
+          set -o pipefail
+          python3 .github/scripts/p08_stage.py helpers 2>&1 | tee work/p08-logs/python.log
+      - name: Download pinned original map from independent persistent test-data Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/p08_map_fixture.py download work/real-map
+      - run: python3 .github/scripts/p061_real_map.py fixture
       - name: Actual API35 routes, SAF/library/details, static map/following, preserved navigation18 and native theme screenshots
         run: |
-          timeout --signal=INT --kill-after=30s 20m ./gradlew --no-daemon --no-configuration-cache --info --stacktrace mediumPhoneReproducibleDebugAndroidTest -Pandroid.testoptions.manageddevices.emulator.gpu=swiftshader_indirect -Pandroid.testInstrumentationRunnerArguments.timezone=Asia/Singapore "-Pandroid.testInstrumentationRunnerArguments.buildCommit=$GITHUB_SHA" -Pandroid.testInstrumentationRunnerArguments.class=de.dennisguse.opentracks.p0.routes.P08GpxParserPlatformTest,de.dennisguse.opentracks.p0.routes.P08RouteRepositoryPlatformTest,de.dennisguse.opentracks.p0.routes.P08RouteImportUiTest,de.dennisguse.opentracks.p0.routes.P08RouteLibraryUiTest,de.dennisguse.opentracks.p0.P071NavigationTest,de.dennisguse.opentracks.p0.routes.P08RouteMapUiTest,de.dennisguse.opentracks.p0.routes.P08RouteFollowUiTest -Pandroid.testInstrumentationRunnerArguments.timeout_msec=1200000
+          set -o pipefail
+          timeout --signal=INT --kill-after=30s 30m ./gradlew --no-daemon --no-configuration-cache --info --stacktrace mediumPhoneReproducibleDebugAndroidTest -Pandroid.testoptions.manageddevices.emulator.gpu=swiftshader_indirect -Pandroid.testInstrumentationRunnerArguments.timezone=Asia/Singapore "-Pandroid.testInstrumentationRunnerArguments.buildCommit=$GITHUB_SHA" -Pandroid.testInstrumentationRunnerArguments.class=de.dennisguse.opentracks.p0.routes.P08GpxParserPlatformTest,de.dennisguse.opentracks.p0.routes.P08RouteRepositoryPlatformTest,de.dennisguse.opentracks.p0.routes.P08RouteImportUiTest,de.dennisguse.opentracks.p0.routes.P08RouteLibraryUiTest,de.dennisguse.opentracks.p0.P071NavigationTest,de.dennisguse.opentracks.p0.routes.P08RouteMapUiTest,de.dennisguse.opentracks.p0.routes.P08RouteFollowUiTest,de.dennisguse.opentracks.p0.routes.P08RealMapUiTest -Pandroid.testInstrumentationRunnerArguments.timeout_msec=1800000 2>&1 | tee work/p08-logs/native.log
       - name: Compile dedicated transaction probe runner (test APK only)
         run: ./gradlew --no-daemon --no-configuration-cache -Pp08FollowRunner=true assembleReproducibleDebugAndroidTest
       - name: Externally kill eight transactions and one FOLLOWING session, verify new API35 processes
@@ -73,6 +76,9 @@ jobs:
       - name: Reject missing, stale, zero-execution, skipped or failed source-bound evidence
         if: always()
         run: python3 .github/scripts/p08_stage.py gate
+      - name: Verify original map bytes again after tests
+        if: always()
+        run: python3 .github/scripts/p08_map_fixture.py verify work/real-map
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
@@ -88,6 +94,8 @@ jobs:
             build/outputs/**/p08-library/
             build/outputs/**/p08-map/
             build/outputs/**/p08-follow/
+            build/outputs/**/p08-real-map/
             build/outputs/**/p0-ui/
+            work/p08-logs/
           if-no-files-found: error
           retention-days: 90

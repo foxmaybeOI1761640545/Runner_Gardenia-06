@@ -30,6 +30,9 @@ public final class RouteFollowController implements Application.ActivityLifecycl
     private final Handler main=new Handler(Looper.getMainLooper());
     private final ExecutorService worker=Executors.newSingleThreadExecutor();
     private final Set<Activity> started=Collections.newSetFromMap(new IdentityHashMap<>());
+    // UI readers of an already-running service; these are NOT sensor/GPS owners.
+    private final Set<Object> previewReaders=Collections.newSetFromMap(new IdentityHashMap<>());
+    private final MutableLiveData<Position> preview=new MutableLiveData<>(null);
     private final MutableLiveData<State> state=new MutableLiveData<>(new State(Phase.NONE,null,null,null,null,null,false,false,null));
     private RouteMatcher engine;
     private TrackRecordingService service;
@@ -46,6 +49,9 @@ public final class RouteFollowController implements Application.ActivityLifecycl
     };
     private RouteFollowController(Application application){app=application;app.registerActivityLifecycleCallbacks(this);restore();}
     public LiveData<State> state(){return state;}
+    public LiveData<Position> preview(){return preview;}
+    public void attachPreviewReader(Object reader){previewReaders.add(Objects.requireNonNull(reader));reconcile();}
+    public void detachPreviewReader(Object reader){previewReaders.remove(reader);reconcile();}
     public State snapshot(){return state.getValue();}
     private AtomicFile storage(){return new AtomicFile(new File(app.getFilesDir(),"route-follow/state.json"));}
     private RouteRepository repository(){return new RouteRepository(new File(app.getFilesDir(),"route-library"));}
@@ -93,15 +99,21 @@ public final class RouteFollowController implements Application.ActivityLifecycl
             });
         });
     }
-    private boolean wanted(){State s=snapshot();return !started.isEmpty()&&s.phase()==Phase.FOLLOWING&&s.route()!=null&&!s.loading();}
-    private void reconcile(){main.removeCallbacks(poll);if(!wanted()){release();return;}main.post(poll);}
+    private boolean followingWanted(){State s=snapshot();return !started.isEmpty()&&s.phase()==Phase.FOLLOWING&&s.route()!=null&&!s.loading();}
+    private boolean wanted(){return !started.isEmpty()&&(!previewReaders.isEmpty()||followingWanted());}
+    private void reconcile(){main.removeCallbacks(poll);if(!wanted()){release();preview.setValue(null);return;}main.post(poll);}
     private void release(){service=null;if(bound){bound=false;try{app.unbindService(connection);}catch(IllegalArgumentException ignored){}}}
     private void tick(){
         if(!wanted())return;
         if(!bound){try{bound=app.bindService(new Intent(app,TrackRecordingService.class),connection,0);}catch(RuntimeException unavailable){bound=false;}}
         Position position=null;boolean fresh=false;
         try{if(service!=null){fresh=service.hasFreshGpsPreview();position=service.getGpsPreview();}}catch(RuntimeException unavailable){release();}
-        State s=snapshot();if(!fresh||position==null||!position.hasValidLocation()||position.time()==null){
+        long now=System.currentTimeMillis();
+        if(position!=null&&position.time()!=null){long age=now-position.time().toEpochMilli();fresh&=age<=RouteMatcher.MAX_FIX_AGE_MILLIS&&age>=-RouteMatcher.MAX_FUTURE_MILLIS;}
+        boolean usable=fresh&&position!=null&&position.hasValidLocation()&&position.time()!=null;
+        preview.setValue(usable?position:null);
+        if(!followingWanted())return;
+        State s=snapshot();if(!usable){
             RouteMatcher.Result old=s.progress();var waiting=old==null?null:new RouteMatcher.Result(RouteMatcher.Status.WAITING_FIX,old.totalMeters(),old.completedMeters(),old.remainingMeters(),old.fraction(),null);
             emit(new State(s.phase(),s.id(),s.route(),s.geometry(),waiting,null,false,s.restored(),s.error()));return;
         }
@@ -109,7 +121,7 @@ public final class RouteFollowController implements Application.ActivityLifecycl
         double accuracy=fix.hasHorizontalAccuracy()?fix.horizontalAccuracy().toM():Double.NaN;long wall=System.currentTimeMillis(),elapsed=SystemClock.elapsedRealtime();
         worker.execute(()->{
             RouteMatcher.Result result;try{result=math.update(new RouteMatcher.Fix(fix.latitude(),fix.longitude(),accuracy,fix.time().toEpochMilli(),elapsed),wall);}catch(RuntimeException invalid){result=math.unavailable(RouteMatcher.Status.INVALID_FIX);}
-            var outcome=result;main.post(()->{matching=false;if(token!=generation||!wanted())return;State current=snapshot();emit(new State(current.phase(),current.id(),current.route(),current.geometry(),outcome,fix,false,current.restored(),current.error()));});
+            var outcome=result;main.post(()->{matching=false;if(token!=generation||!followingWanted())return;State current=snapshot();emit(new State(current.phase(),current.id(),current.route(),current.geometry(),outcome,fix,false,current.restored(),current.error()));});
         });
     }
     @Override public void onActivityStarted(Activity activity){main.removeCallbacks(configurationTimeout);started.add(activity);reconcile();}

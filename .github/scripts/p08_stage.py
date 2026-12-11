@@ -57,11 +57,11 @@ def gate():
     shutil.copy2('src/androidTest/java/de/dennisguse/opentracks/p0/routes/P08RouteLibraryUiTest.java',subset/'P08RouteLibraryUiTest.java')
     shutil.copy2('src/androidTest/java/de/dennisguse/opentracks/p0/P071NavigationTest.java',subset/'P071NavigationTest.java')
    if plan['phase'] in 'EF':
-    for name in ('P08RouteMapUiTest','P08RouteFollowUiTest'):shutil.copy2('src/androidTest/java/de/dennisguse/opentracks/p0/routes/'+name+'.java',subset/(name+'.java'))
+    for name in ('P08RouteMapUiTest','P08RouteFollowUiTest','P08RealMapUiTest'):shutil.copy2('src/androidTest/java/de/dennisguse/opentracks/p0/routes/'+name+'.java',subset/(name+'.java'))
    result['androidFocused']=inspect(Path('build/outputs/androidTest-results'),subset,False)
   assert result['helpers']['passed'] and result['helpers']['source']==plan['commit'] and result['helpers']['tests']>=165 and not result['helpers']['skipped']
   assert result['jvm']['passed'] and result['jvm']['tests']>=(210 if plan['phase']=='A' else 308 if plan['phase'] in 'EF' else 265) and not result['jvm']['skipped']
-  assert result['androidFocused']['passed'] and result['androidFocused']['tests']==({'A':8,'B':14,'C':24,'D':56,'E':73}.get(plan['phase'],73)) and not result['androidFocused']['skipped']
+  assert result['androidFocused']['passed'] and result['androidFocused']['tests']==({'A':8,'B':14,'C':24,'D':56,'E':83}.get(plan['phase'],83)) and not result['androidFocused']['skipped']
   import xml.etree.ElementTree as ET
   parser=[]
   for file in Path('build/test-results/testReproducibleDebugUnitTest').glob('TEST-*.xml'):
@@ -104,6 +104,9 @@ def gate():
    expected=set(re.findall(r'@Test\s+public void (\w+)\(',Path('src/androidTest/java/de/dennisguse/opentracks/p0/P071NavigationTest.java').read_text()))
    assert len(cases)==18 and set(cases)==expected;result['retainedP071NavigationMethods']=cases
   if plan['phase'] in 'EF':
+   from p08_real_evidence import collect as real_evidence
+   result['nativeOriginalMapScreenshots']=real_evidence(plan['commit'])
+   fixture=json.loads(Path('build/reports/p08-fixture/download.json').read_text());assert fixture['source']==plan['commit'] and fixture['mapBytes']==105834033 and fixture['mapSha256']=='5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e' and fixture['allPinnedFilesVerified'];result['persistentMapFixture']=fixture
    from p08_follow_restart import validate
    follow=json.loads(Path('build/reports/p08-transactions/follow-result.json').read_text());validate(follow,plan['commit'])
    assert follow['forceStopped'] and follow['noClearOrReinstallBetweenProcesses'] and follow['producerOutcome']=='INTENTIONALLY_INTERRUPTED_NOT_A_PASSED_JUNIT_TEST';result['actualFollowProcessDeath']=follow
