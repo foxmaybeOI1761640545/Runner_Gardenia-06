@@ -30,7 +30,7 @@ public final class RouteFollowFormat {
     }
     public static String compact(Context c,RouteFollowController.State state){
         String name=state.route()==null?"":state.route().displayName();if(name.length()>16){int n=16;if(Character.isHighSurrogate(name.charAt(n-1)))n--;name=name.substring(0,n)+"…";}
-        int label=switch(state.phase()){case NONE->R.string.p08_follow_none;case SELECTED->R.string.p08_short_selected;case PAUSED->R.string.p08_short_paused;case ENDED->R.string.p08_short_ended;case FOLLOWING->state.progress()!=null&&state.progress().status()==RouteMatcher.Status.TRACKING?R.string.p08_short_following:state.progress()!=null&&state.progress().status()==RouteMatcher.Status.OFF_ROUTE?R.string.p08_short_offroute:R.string.p08_short_waiting;};
+        int label=switch(state.phase()){case NONE->R.string.p08_follow_none;case SELECTED->R.string.p08_short_selected;case PAUSED->R.string.p08_short_paused;case ENDED->R.string.p08_short_ended;case FOLLOWING->state.progress()==null?R.string.p08_short_waiting:switch(state.progress().status()){case TRACKING->R.string.p08_short_following;case OFF_ROUTE->R.string.p08_short_offroute;case AMBIGUOUS->R.string.p08_short_ambiguous;case REACQUIRING->R.string.p08_short_reacquiring;default->R.string.p08_short_waiting;};};
         var r=state.progress();return name+" · "+c.getString(label)+(r!=null&&r.fraction()!=null?" · "+String.format(Locale.getDefault(),"%.0f%%",100*r.fraction()):"");
     }
 }

@@ -1,0 +1,307 @@
+{
+  "passed": false,
+  "plan": {
+    "predecessor": {
+      "phase": "D",
+      "source": "dae9de23dfbeaf4e324c4222b70182668830eb2c",
+      "runId": 45127118513,
+      "artifactId": 14797225165,
+      "artifactSha256": "7855b3aa921732e71b0c3d3e64e9361cb949c4c8efacaee04ade0db3395200cf",
+      "historicalRawGateRerun": true
+    },
+    "commit": "bb35c8fde645e1507b1566e6052d95c2bf61ddbf",
+    "stage": 4,
+    "phase": "E",
+    "milestone": "P0.8.0 independent GPX routes and foreground route following",
+    "baselineProductSource": "857c744321825a2656d77f45d57c6e43b4334962",
+    "baselineDeliveryHead": "f2d57b7440dca0350813313ad9e7ef4a12e55fa6",
+    "fullRegression": false,
+    "signed": false,
+    "publishing": false,
+    "branch": "feature/p0-8-0-gpx-route-follow",
+    "runId": "48720873723",
+    "versionName": "v0.1.0-p0.8.0",
+    "versionCode": 6782
+  },
+  "helpers": {
+    "source": "bb35c8fde645e1507b1566e6052d95c2bf61ddbf",
+    "runId": "48720873723",
+    "tests": 199,
+    "executed": 199,
+    "passed": true,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "jvm": {
+    "tests": 308,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "total": 308,
+    "executed": 308,
+    "missingClasses": [],
+    "missingRequiredTests": [],
+    "suites": [
+      {
+        "name": "de.dennisguse.opentracks.TimezoneEnvironmentUnitTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.chart.HeartRatePlotTest",
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.ForegroundModeTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.GpsMotionFilterTest",
+        "tests": 25,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.GpsReadinessTest",
+        "tests": 20,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.HeartRateSummaryTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.MapRenderBudgetTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.MapViewportTest",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.MotionFormatTest",
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.OfflineMapFixtureTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.P0PermissionPolicyTest",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.RealMapFileTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.RecordingSessionTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.app.DashboardMetricLayoutTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.app.RouteGeometryTest",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.export.HeartRateTimeMatcherTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.routes.GpxRouteImporterTest",
+        "tests": 43,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.routes.RouteCodecTest",
+        "tests": 21,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.routes.RouteRepositoryTest",
+        "tests": 34,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.routes.follow.RouteMapGeometryTest",
+        "tests": 14,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.routes.follow.RouteMatcherTest",
+        "tests": 29,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.sensors.driver.BleConnectionSessionTest",
+        "tests": 23,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.sensors.driver.BleScanSessionTest",
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.sensors.driver.HeartRateMeasurementTest",
+        "tests": 17,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.ui.GardeniaThemeFamilyTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    ],
+    "failureDetails": [],
+    "passed": true
+  },
+  "androidFocused": {
+    "tests": 83,
+    "failures": 10,
+    "errors": 0,
+    "skipped": 0,
+    "total": 83,
+    "executed": 83,
+    "missingClasses": [],
+    "missingRequiredTests": [],
+    "suites": [
+      {
+        "name": "de.dennisguse.opentracks.p0.routes.P08GpxParserPlatformTest",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.routes.P08RouteRepositoryPlatformTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.routes.P08RouteImportUiTest",
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.routes.P08RouteLibraryUiTest",
+        "tests": 14,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.P071NavigationTest",
+        "tests": 18,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.routes.P08RouteMapUiTest",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.routes.P08RouteFollowUiTest",
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.routes.P08RealMapUiTest",
+        "tests": 10,
+        "failures": 10,
+        "errors": 0,
+        "skipped": 0
+      }
+    ],
+    "failureDetails": [
+      "de.dennisguse.opentracks.p0.routes.P08RealMapUiTest.currentPositionOutsideRealMapIsExplicit\n\njava.lang.NoSuchMethodError: No static method writeString(Ljava/nio/file/Path;Ljava/lang/CharSequence;[Ljava/nio/file/OpenOption;)Ljava/nio/file/Path; in class Ljava/nio/file/Files; or its super classes (declaration of 'java.nio.file.Files' appears in /apex/com.android.art/javalib/core-oj.jar)\n\tat de.dennisguse.opentracks.p0.routes.P08RealMapUiTest.receipt(P08RealMapUiTest.java:94)\n\tat de.dennisguse.opentracks.p0.routes.P08RealMapUiTest.currentPositionOutsideRealMapIsExplicit(P08RealMapUiTest.java:109)\n",
+      "de.dennisguse.opentracks.p0.routes.P08RealMapUiTest.originalReaderMetadataBoundsFeaturesReleaseAndReopen\n\njava.lang.NoSuchMethodError: No static method writeString(Ljava/nio/file/Path;Ljava/lang/CharSequence;[Ljava/nio/file/OpenOption;)Ljava/nio/file/Path; in class Ljava/nio/file/Files; or its super classes (declaration of 'java.nio.file.Files' appears in /apex/com.android.art/javalib/core-oj.jar)\n\tat de.dennisguse.opentracks.p0.routes.P08RealMapUiTest.receipt(P08RealMapUiTest.java:94)\n\tat de.dennisguse.opentracks.p0.routes.P08RealMapUiTest.originalReaderMetadataBoundsFeaturesReleaseAndReopen(P08RealMapUiTest.java:97)\n",
+      "de.dennisguse.opentracks.p0.routes.P08RealMapUiTest.missingAndUnreadableMapDoNotFabricateBasemapOrPosition\n\njava.lang.NoSuchMethodError: No static method writeString(Ljava/nio/file/Path;Ljava/lang/CharSequence;[Ljava/nio/file/OpenOption;)Ljava/nio/file/Path; in class Ljava/nio/file/Files; or its super classes (declaration of 'java.nio.file.Files' appears in /apex/com.android.art/javalib/core-oj.jar)\n\tat de.dennisguse.opentracks.p0.routes.P08RealMapUiTest.receipt(P08RealMapUiTest.java:94)\n\tat de.dennisguse.opentracks.p0.routes.P08RealMapUiTest.missingAndUnreadableMapDoNotFabricateBasemapOrPosition(P08RealMapUiTest.java:119)\n",
+      "de.dennisguse.opentracks.p0.routes.P08RealMapUiTest.passiveFreshPositionExplicitRecenterPreservesManualCameraAndExpires\n\njava.lang.AssertionError: expected:<23.12924> but was:<23.1292>\n\tat org.junit.Assert.fail(Assert.java:89)\n\tat org.junit.Assert.failNotEquals(Assert.java:835)\n\tat org.junit.Assert.assertEquals(Assert.java:555)\n\tat org.junit.Assert.assertEquals(Assert.java:685)\n\tat de.dennisguse.opentracks.p0.routes.P08RealMapUiTest.passiveFreshPositionExplicitRecenterPreservesManualCameraAndExpires(P08RealMapUiTest.java:106)\n",
+      "de.dennisguse.opentracks.p0.routes.P08RealMapUiTest.originalMapFollowingOffRoutePauseResumeAndEndScreenshots\n\njava.lang.NoSuchMethodError: No static method writeString(Ljava/nio/file/Path;Ljava/lang/CharSequence;[Ljava/nio/file/OpenOption;)Ljava/nio/file/Path; in class Ljava/nio/file/Files; or its super classes (declaration of 'java.nio.file.Files' appears in /apex/com.android.art/javalib/core-oj.jar)\n\tat de.dennisguse.opentracks.p0.routes.P08RealMapUiTest.receipt(P08RealMapUiTest.java:94)\n\tat de.dennisguse.opentracks.p0.routes.P08RealMapUiTest.originalMapFollowingOffRoutePauseResumeAndEndScreenshots(P08RealMapUiTest.java:129)\n",
+      "de.dennisguse.opentracks.p0.routes.P08RealMapUiTest.originalMapFollowingHomeEightPalettes\n\njava.lang.NoSuchMethodError: No static method writeString(Ljava/nio/file/Path;Ljava/lang/CharSequence;[Ljava/nio/file/OpenOption;)Ljava/nio/file/Path; in class Ljava/nio/file/Files; or its super classes (declaration of 'java.nio.file.Files' appears in /apex/com.android.art/javalib/core-oj.jar)\n\tat de.dennisguse.opentracks.p0.routes.P08RealMapUiTest.receipt(P08RealMapUiTest.java:94)\n\tat de.dennisguse.opentracks.p0.routes.P08RealMapUiTest.originalMapFollowingHomeEightPalettes(P08RealMapUiTest.java:125)\n",
+      "de.dennisguse.opentracks.p0.routes.P08RealMapUiTest.originalMapStaticEightPalettes\n\njava.lang.NoSuchMethodError: No static method writeString(Ljava/nio/file/Path;Ljava/lang/CharSequence;[Ljava/nio/file/OpenOption;)Ljava/nio/file/Path; in class Ljava/nio/file/Files; or its super classes (declaration of 'java.nio.file.Files' appears in /apex/com.android.art/javalib/core-oj.jar)\n\tat de.dennisguse.opentracks.p0.routes.P08RealMapUiTest.receipt(P08RealMapUiTest.java:94)\n\tat de.dennisguse.opentracks.p0.routes.P08RealMapUiTest.originalMapStaticEightPalettes(P08RealMapUiTest.java:122)\n",
+      "de.dennisguse.opentracks.p0.routes.P08RealMapUiTest.realPartialAndOutsideRouteCoverageRemainHonest\n\njava.lang.NoSuchMethodError: No static method writeString(Ljava/nio/file/Path;Ljava/lang/CharSequence;[Ljava/nio/file/OpenOption;)Ljava/nio/file/Path; in class Ljava/nio/file/Files; or its super classes (declaration of 'java.nio.file.Files' appears in /apex/com.android.art/javalib/core-oj.jar)\n\tat de.dennisguse.opentracks.p0.routes.P08RealMapUiTest.receipt(P08RealMapUiTest.java:94)\n\tat de.dennisguse.opentracks.p0.routes.P08RealMapUiTest.realPartialAndOutsideRouteCoverageRemainHonest(P08RealMapUiTest.java:114)\n",
+      "de.dennisguse.opentracks.p0.routes.P08RealMapUiTest.realMapRecreationRetainsCameraAndReleasesOldRenderer\n\njava.lang.NoSuchMethodError: No static method writeString(Ljava/nio/file/Path;Ljava/lang/CharSequence;[Ljava/nio/file/OpenOption;)Ljava/nio/file/Path; in class Ljava/nio/file/Files; or its super classes (declaration of 'java.nio.file.Files' appears in /apex/com.android.art/javalib/core-oj.jar)\n\tat de.dennisguse.opentracks.p0.routes.P08RealMapUiTest.receipt(P08RealMapUiTest.java:94)\n\tat de.dennisguse.opentracks.p0.routes.P08RealMapUiTest.realMapRecreationRetainsCameraAndReleasesOldRenderer(P08RealMapUiTest.java:132)\n",
+      "de.dennisguse.opentracks.p0.routes.P08RealMapUiTest.originalRenderingDisconnectedSegmentsZoomPanFitAndReopen\n\njava.lang.NoSuchMethodError: No static method writeString(Ljava/nio/file/Path;Ljava/lang/CharSequence;[Ljava/nio/file/OpenOption;)Ljava/nio/file/Path; in class Ljava/nio/file/Files; or its super classes (declaration of 'java.nio.file.Files' appears in /apex/com.android.art/javalib/core-oj.jar)\n\tat de.dennisguse.opentracks.p0.routes.P08RealMapUiTest.receipt(P08RealMapUiTest.java:94)\n\tat de.dennisguse.opentracks.p0.routes.P08RealMapUiTest.originalRenderingDisconnectedSegmentsZoomPanFitAndReopen(P08RealMapUiTest.java:102)\n"
+    ],
+    "passed": false
+  },
+  "error": "AssertionError()"
+}

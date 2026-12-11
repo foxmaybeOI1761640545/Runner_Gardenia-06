@@ -4,8 +4,8 @@ import json
 from pathlib import Path
 
 SHA = '5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e'
-CASES = {'reader', 'static', 'position', 'outside-position', 'route-coverage', 'missing', 'static-palettes', 'home-palettes', 'follow-states', 'recreation'}
-SCENARIOS = {'static','zoom','pan','position','before-recenter','recenter','expired','position-outside','partial','route-outside','no-map','unreadable','following','off-route','paused','resumed','ended','recreated'} | {kind+'-'+theme+'-'+mode for kind in ('static','home') for theme in ('precision','quiet','explorer','neon') for mode in ('light','dark')}
+CASES = {'reader', 'static', 'position', 'outside-position', 'route-coverage', 'missing', 'static-palettes', 'home-palettes', 'follow-states', 'recreation','geometry-views','ambiguity','gps-recovery'}
+SCENARIOS = {'static','zoom','pan','position','before-recenter','recenter','expired','position-outside','partial','route-outside','no-map','unreadable','following','off-route','paused','resumed','ended','recreated','single-segment','date-line','projection-limit','crossing-ambiguous','loop-ambiguous','reacquiring','reacquired'} | {kind+'-'+theme+'-'+mode for kind in ('static','home') for theme in ('precision','quiet','explorer','neon') for mode in ('light','dark')}
 
 
 def collect(source, root=Path('.')):
