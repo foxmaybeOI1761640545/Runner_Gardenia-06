@@ -152,7 +152,7 @@ android {
                         ['release_store_file', 'release_store_password', 'release_key_alias', 'release_key_password'].any { System.getProperty(it) }) {
                     throw new GradleException('Unsigned checks must not receive signing credentials')
                 }
-                signingConfig = null
+                // Leave this check unsigned; do not select a signing configuration.
             } else {
                 signingConfig = signingConfigs.release
             }
