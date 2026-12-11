@@ -90,7 +90,7 @@ jobs:
         if: steps.plan.outputs.phase == 'F'
         run: |
           set -o pipefail
-          timeout --signal=INT --kill-after=30s 20m ./gradlew --no-daemon --no-configuration-cache --no-build-cache --info --stacktrace mediumPhoneReproducibleDebugAndroidTest -Pandroid.testoptions.manageddevices.emulator.gpu=swiftshader_indirect -Pandroid.testInstrumentationRunnerArguments.timezone=Asia/Singapore "-Pandroid.testInstrumentationRunnerArguments.buildCommit=$GITHUB_SHA" -Pandroid.testInstrumentationRunnerArguments.class=de.dennisguse.opentracks.p0.P071NavigationTest -Pandroid.testInstrumentationRunnerArguments.timeout_msec=1200000 2>&1 | tee work/p08-logs/focused-navigation.log
+          timeout --signal=INT --kill-after=30s 20m ./gradlew --no-daemon --no-configuration-cache --no-build-cache --info --stacktrace mediumPhoneReproducibleDebugAndroidTest -Pp08SettingsSync=true -Pandroid.testoptions.manageddevices.emulator.gpu=swiftshader_indirect -Pandroid.testInstrumentationRunnerArguments.timezone=Asia/Singapore "-Pandroid.testInstrumentationRunnerArguments.buildCommit=$GITHUB_SHA" -Pandroid.testInstrumentationRunnerArguments.class=de.dennisguse.opentracks.p0.P071NavigationTest -Pandroid.testInstrumentationRunnerArguments.timeout_msec=1200000 2>&1 | tee work/p08-logs/focused-navigation.log
           python3 .github/scripts/p071_navigation.py focused
           mv build/reports/p071-navigation build/reports/p08-focused-navigation
       - name: F original GPS, BLE, ownership, preferences and journal47

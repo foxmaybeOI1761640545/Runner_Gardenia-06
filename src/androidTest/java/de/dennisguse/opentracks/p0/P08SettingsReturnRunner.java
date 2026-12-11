@@ -3,9 +3,13 @@ package de.dennisguse.opentracks.p0;
 import android.app.Activity;
 import android.os.Bundle;
 import android.os.SystemClock;
+import android.content.res.Configuration;
+import android.view.Surface;
+import android.view.WindowManager;
 import androidx.lifecycle.Lifecycle;
 import androidx.test.runner.lifecycle.ActivityLifecycleMonitorRegistry;
 import androidx.test.runner.lifecycle.Stage;
+import androidx.test.platform.app.InstrumentationRegistry;
 import de.dennisguse.opentracks.TestRunner;
 import de.dennisguse.opentracks.p0.app.P0SettingsActivity;
 import de.dennisguse.opentracks.p0.app.P0SensorsActivity;
@@ -15,14 +19,40 @@ import java.util.concurrent.atomic.AtomicReference;
 import org.junit.runner.Description;
 import org.junit.runner.notification.RunListener;
 
-/** Test-only synchronization for actual child-finish -> focused settings resume. */
+/** Test-only native return synchronization and per-case navigation display isolation. */
 public class P08SettingsReturnRunner extends TestRunner {
     private static volatile boolean settingsReturnTest;
     public static class SettingsReturnListener extends RunListener {
-        @Override public void testStarted(Description description){
+        private String rotation,accelerometer;
+        @Override public void testStarted(Description description)throws Exception{
             settingsReturnTest=(description.getClassName().equals("de.dennisguse.opentracks.p0.P05SettingsHubTest")&&description.getMethodName().equals("sixCategoriesRestoreAndReturnToHubWithRealDeviceAndHistoryDestinations")) || description.getClassName().equals("de.dennisguse.opentracks.p0.P08SettingsReturnLifecycleTest");
+            if(description.getClassName().equals("de.dennisguse.opentracks.p0.P071NavigationTest")){
+                rotation=SystemThemeTestUtils.shell("settings get system user_rotation");
+                accelerometer=SystemThemeTestUtils.shell("settings get system accelerometer_rotation");
+                SystemThemeTestUtils.shell("settings put system accelerometer_rotation 0");
+                SystemThemeTestUtils.shell("settings put system user_rotation 0");
+                long deadline=SystemClock.uptimeMillis()+10000;boolean ready;
+                do{
+                    AtomicReference<Boolean> portrait=new AtomicReference<>(false);
+                    InstrumentationRegistry.getInstrumentation().runOnMainSync(()->{
+                        var context=InstrumentationRegistry.getInstrumentation().getTargetContext();
+                        portrait.set(context.getSystemService(WindowManager.class).getDefaultDisplay().getRotation()==Surface.ROTATION_0&&context.getResources().getConfiguration().orientation==Configuration.ORIENTATION_PORTRAIT);
+                    });
+                    ready=portrait.get();if(!ready)SystemClock.sleep(25);
+                }while(!ready&&SystemClock.uptimeMillis()<deadline);
+                if(!ready)throw new AssertionError("Native navigation display did not reach portrait baseline");
+                System.out.println("P08 native navigation baseline portrait: "+description.getMethodName()+"; T14 still performs its original real rotation");
+            }
         }
-        @Override public void testFinished(Description description){settingsReturnTest=false;}
+        @Override public void testFinished(Description description)throws Exception{
+            try{
+                if(rotation!=null){
+                    restore("user_rotation",rotation);restore("accelerometer_rotation",accelerometer);
+                    rotation=null;accelerometer=null;
+                }
+            }finally{settingsReturnTest=false;}
+        }
+        private void restore(String key,String value)throws Exception{SystemThemeTestUtils.shell("settings "+(value.equals("null")?"delete system "+key:"put system "+key+" "+value));}
     }
     @Override public void onCreate(Bundle arguments){
         String listeners=arguments.getString("listener","");

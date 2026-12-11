@@ -1,0 +1,63 @@
+{
+  "source": "1b6ff368badde426086971e87216d38cce548ab2",
+  "runId": 48812074448,
+  "artifactId": 16544637072,
+  "artifactBytes": 141582946,
+  "artifactSha256": "d38593f98abc423dd1f42024a10195a30f0d695f15acb831793be4fff73f72c8",
+  "overallPassed": false,
+  "android": {
+    "tests": 591,
+    "executed": 590,
+    "passed": 589,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 1
+  },
+  "jvm": {
+    "tests": 308,
+    "executed": 308,
+    "passed": 308,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "python": {
+    "tests": 225,
+    "executed": 225,
+    "passed": 225,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "failure": "P071NavigationTest.T16_recordingContinuesAcrossTabsAndRootBack:184 Espresso click90% visibility constraint",
+  "focusedNavigationPassed": 18,
+  "focusedT16ImageDimensions": [
+    1080,
+    2400
+  ],
+  "fullT16ImageDimensions": [
+    2400,
+    1080
+  ],
+  "fullLandscapePngActuallyOpened": true,
+  "nativeLog": "T16 display changed ROTATION_0 to ROTATION_90 during original case; Pause outside first landscape scroll viewport",
+  "originalAssertionsPreserved": true,
+  "signatureApproval": false,
+  "publicationApproval": false,
+  "visualFindings": [
+    {
+      "file": "full-landscape.png",
+      "sha256": "8abbb666ed5d71c2e8e7064d0b5bf9259b351b21344065950a9923c182ea28b1",
+      "severity": "TEST_BLOCKER",
+      "finding": "Pause lies below first landscape scroll viewport; original90% visible click fails",
+      "actuallyOpened": true
+    },
+    {
+      "file": "focused-portrait.png",
+      "sha256": "137c683b7619fe2cf5a1ccc6ee210646fadb693d5a62ecd58e8e26e6f4ece4d8",
+      "severity": "COMPARISON",
+      "finding": "Same-source focused navigation uses portrait and passes T16",
+      "actuallyOpened": false
+    }
+  ]
+}
