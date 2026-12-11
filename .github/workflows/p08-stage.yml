@@ -48,6 +48,8 @@ jobs:
       - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a
         with:
           cache-read-only: true
+      - name: Clean generated outputs before source-bound fixture download and receipt
+        run: ./gradlew --no-daemon --no-configuration-cache clean
       - name: Download pinned original map from independent persistent test-data Release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -57,7 +59,7 @@ jobs:
         run: |
           set -o pipefail
           mkdir -p work/p08-logs
-          ./gradlew --no-daemon --no-configuration-cache --stacktrace clean assembleReproducibleDebug lintReproducibleDebug testReproducibleDebugUnitTest compileReproducibleDebugAndroidTestJavaWithJavac assembleReproducibleRelease lintReproducibleRelease 2>&1 | tee work/p08-logs/build.log
+          ./gradlew --no-daemon --no-configuration-cache --stacktrace assembleReproducibleDebug lintReproducibleDebug testReproducibleDebugUnitTest compileReproducibleDebugAndroidTestJavaWithJavac assembleReproducibleRelease lintReproducibleRelease 2>&1 | tee work/p08-logs/build.log
       - name: Verify actual unsigned Release identity and strict offline manifest
         run: python3 .github/scripts/p08_apk_check.py
       - name: Execute every original and new Python helper regression
