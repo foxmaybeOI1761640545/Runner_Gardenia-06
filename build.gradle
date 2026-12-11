@@ -64,8 +64,8 @@ android {
         minSdk = 26
         targetSdk = 37
 
-        // Probe runners and the P08 foreground-return synchronization affect test APKs only.
-        // P08 extends the original regression runner; production APKs are unchanged.
+        // Dedicated probes and explicitly requested P08 return synchronization are test-only.
+        // Independent legacy workflows keep their original runner component and assertions.
         testInstrumentationRunner(
                 providers.gradleProperty('p08FollowEdgeRunner').getOrElse('false') == 'true'
                         ? 'de.dennisguse.opentracks.p0.routes.P08FollowRecoveryEdgeRunner'
@@ -75,7 +75,9 @@ android {
                         ? 'de.dennisguse.opentracks.p0.routes.P08RouteTransactionRunner'
                         : providers.gradleProperty('p0DurabilityRunner').getOrElse('false') == 'true'
                         ? 'de.dennisguse.opentracks.p0.P0DurabilityRunner'
-                        : 'de.dennisguse.opentracks.p0.P08SettingsReturnRunner')
+                        : providers.gradleProperty('p08SettingsSync').getOrElse('false') == 'true'
+                        ? 'de.dennisguse.opentracks.p0.P08SettingsReturnRunner'
+                        : 'de.dennisguse.opentracks.TestRunner')
         testInstrumentationRunnerArguments clearPackageData: 'true'
     }
     testOptions {
