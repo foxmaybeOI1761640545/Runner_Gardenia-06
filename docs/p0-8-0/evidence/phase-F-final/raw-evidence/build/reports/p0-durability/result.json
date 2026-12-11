@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "commit": "4cbe69b6a337a0c4757f9d1face4ca9f88e3a7b1",
+  "database": "p0-durability.db",
+  "p05MetricProbe": true,
+  "p05BatchProbe": true,
+  "forceStopped": true,
+  "timezone": "Asia/Singapore",
+  "phases": {
+    "write": {
+      "tests": 1,
+      "executed": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "pid": 1944,
+      "batchCacheState": "staged"
+    },
+    "read": {
+      "tests": 1,
+      "executed": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "pid": 2259,
+      "batchCacheState": "cleaned-retained-completed"
+    }
+  }
+}
