@@ -41,6 +41,32 @@ def wait(predicate, message, seconds=30):
     raise ValueError('Signed P08 native acceptance timed out: ' + message)
 
 
+def rgb565_color(rgb):
+    # Mapsforge 0.25 AndroidGraphicFactory uses RGB_565 unless
+    # Parameters.ANDROID_32BIT_COLOR is enabled; production keeps its false default.
+    # Normalize through the actual 5/6/5 channel precision, without a color tolerance.
+    return tuple(round(round(channel * levels / 255) * 255 / levels)
+                 for channel, levels in zip(rgb, (31, 63, 31)))
+
+
+def position_marker_pixels(raw, canvas_bounds):
+    left, top, right, bottom = canvas_bounds
+    coords = [(x, y) for y in range(top + 3, bottom - 3, 3)
+              for x in range(left + 3, right - 3, 3)]
+    # OfflineMapView paint remains 0xff9b3dc8. Its native RGB565 output is exact.
+    expected = rgb565_color((155, 61, 200))
+    hits = [point for point, color in zip(coords, png_pixels(raw, coords)) if color == expected]
+    if len(hits) < 10:
+        raise ValueError('Actual signed shared-GPS marker is missing')
+    return {'x': sum(x for x, _ in hits) / len(hits), 'y': sum(y for _, y in hits) / len(hits),
+            'centerX': (left + right) / 2, 'centerY': (top + bottom) / 2, 'pixels': len(hits)}
+
+
+def centered(proof):
+    if abs(proof['x'] - proof['centerX']) > 8 or abs(proof['y'] - proof['centerY']) > 8:
+        raise ValueError('Explicit recenter did not center the actual shared position')
+
+
 def capture(device, dump, screenshot, tap, start, output):
     info = json.loads(Path('dist/build-info.json').read_text()); rows = []
     base = '/data/user/0/' + PACKAGE
@@ -176,17 +202,7 @@ def capture(device, dump, screenshot, tap, start, output):
 
     def marker(raw, tree):
         node = next(n for n in tree.iter('node') if n.get('resource-id') == PACKAGE + ':id/p08_map_container')
-        left, top, right, bottom = bounds(node)
-        coords = [(x, y) for y in range(top + 3, bottom - 3, 3) for x in range(left + 3, right - 3, 3)]
-        hits = [point for point, color in zip(coords, png_pixels(raw, coords)) if color == (155, 61, 200)]
-        if len(hits) < 10:
-            raise ValueError('Actual signed shared-GPS marker is missing')
-        return {'x': sum(x for x, _ in hits) / len(hits), 'y': sum(y for _, y in hits) / len(hits),
-                'centerX': (left + right) / 2, 'centerY': (top + bottom) / 2, 'pixels': len(hits)}
-
-    def centered(proof):
-        if abs(proof['x'] - proof['centerX']) > 8 or abs(proof['y'] - proof['centerY']) > 8:
-            raise ValueError('Explicit recenter did not center the actual shared position')
+        return position_marker_pixels(raw, bounds(node))
 
     def follow():
         tap('p08_follow_start_pause'); phase('FOLLOWING')

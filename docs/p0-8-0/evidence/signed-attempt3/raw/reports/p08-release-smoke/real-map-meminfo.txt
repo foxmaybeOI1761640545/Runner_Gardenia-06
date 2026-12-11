@@ -1,0 +1,57 @@
+Applications Memory Usage (in Kilobytes):
+Uptime: 1871604 Realtime: 1871604
+
+** MEMINFO in pid 32228 [com.fox.runner] **
+                   Pss  Private  Private     Swap      Rss     Heap     Heap     Heap
+                 Total    Dirty    Clean    Dirty    Total     Size    Alloc     Free
+                ------   ------   ------   ------   ------   ------   ------   ------
+  Native Heap    78847    78712        0        0    82660   105352    79446    22181
+  Dalvik Heap    18697    18420        0        0    26056    10406     5203     5203
+ Dalvik Other     2205     1176        0        0     3908                           
+        Stack      724      724        0        0      732                           
+       Ashmem       23        0        0        0      572                           
+    Other dev       14        0       12        0      260                           
+     .so mmap     2667      160       64        0    39200                           
+    .jar mmap     2423        0        0        0    39524                           
+    .apk mmap      676        0       48        0     3516                           
+    .ttf mmap      179        0       60        0      688                           
+    .dex mmap     1962        4     1932        0     2828                           
+    .oat mmap      708        0        0        0    12780                           
+    .art mmap     2427     1336        8        0    30240                           
+   Other mmap    15396        4    14848        0    17588                           
+      Unknown      543      528        0        0     1392                           
+        TOTAL   127491   101064    16972        0   261944   115758    84649    27384
+ 
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    19764                          56296
+         Native Heap:    78712                          82660
+                Code:     2272                         100560
+               Stack:      724                            732
+            Graphics:        0                              0
+       Private Other:    16564
+              System:     9455
+             Unknown:                                   21696
+ 
+           TOTAL PSS:   127491            TOTAL RSS:   261944      TOTAL SWAP (KB):        0
+ 
+ Objects
+               Views:      152         ViewRootImpl:        2
+         AppContexts:        8           Activities:        2
+              Assets:       11        AssetManagers:        0
+       Local Binders:      158        Proxy Binders:       74
+       Parcel memory:       12         Parcel count:       52
+    Death Recipients:        0             WebViews:        0
+ 
+ SQL
+         MEMORY_USED:      183
+  PAGECACHE_OVERFLOW:       67          MALLOC_SIZE:       46
+ 
+ DATABASES
+      pgsz     dbsz   Lookaside(b) cache hits cache misses cache size  Dbname
+PER CONNECTION STATS
+         4       64            122  1569   198    12  /data/user/0/com.fox.runner/databases/database.db
+POOL STATS
+     cache hits  cache misses    cache size  Dbname
+           1569           199          1768  /data/user/0/com.fox.runner/databases/database.db
