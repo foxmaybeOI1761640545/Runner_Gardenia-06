@@ -1,6 +1,8 @@
 # P0.7.1 → P0.8.0 连续任务交付状态（2026-12-11，恢复进行中）
 
-## 当前结论：实际591项回归成功，精确汇总计数漏同步已修正，最终源码重新F；尚未发布
+## 当前结论：导航环境系统方向被后续写入覆盖，固定测试Activity视口后重新F；尚未发布
+
+c13c6b3运行48847136837导航17/18，完整591未执行。T16原生日志确认系统user_rotation在竖屏就绪后0→1，应用requestedOrientation=-1，UiAutomation flags一直0，写入来源尚未确定。原ZIP 5129714 bytes/SHA f8d22ab193d34b55bf8cf1082a101aab067ed6aab57903bf1432024fbfe18fa7及全部XML/logcat/日志保留attempt9。新夹具仅对普通P071四根Activity固定竖屏视口，保存/恢复原请求；T14真实旋转和原90%点击约束均保留，产品主树/原820文件不变，本地Python225通过。新源码仍须导航18及完整591、633图、签名升级和公开发布全部门禁，见[24号报告](24-native-navigation-viewport-fixture.md)。
 
 d772592运行48830972152 attempt2实际API35原XML为591 Tests/590 Executed/590 Passed/0 Failures/0 Errors/1历史Skip，JVM308和Python225通过，所有实际持久化/进程步骤通过。原590项身份和结果逐项与44原ZIP一致，仅新增设置返回1项实际通过。最终汇总仍固定590/589，漏同步而拒绝；只将精确要求提高591/590，原Skip/断言不改。原Artifact16556081121/254033138 bytes/SHA 3e1f065bbbd723113912aa8a4fc0a96d6947169e6ecc38cee9ac03ac73efeb62保留attempt8。修正校验器在独立副本重放完整门禁通过，633PNG摘要全部匹配，但不是新CI成功/视觉审查/签名许可。新的最终源码须重新完整F和633图实际审查，见[23号报告](23-native-regression-count-correction.md)。
 

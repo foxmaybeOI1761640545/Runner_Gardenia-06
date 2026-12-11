@@ -6,6 +6,7 @@ import android.provider.Settings;
 import android.os.Bundle;
 import android.os.SystemClock;
 import android.content.res.Configuration;
+import android.content.pm.ActivityInfo;
 import android.view.Surface;
 import android.view.WindowManager;
 import androidx.lifecycle.Lifecycle;
@@ -17,6 +18,8 @@ import de.dennisguse.opentracks.p0.app.P0SettingsActivity;
 import de.dennisguse.opentracks.p0.app.P0SensorsActivity;
 import de.dennisguse.opentracks.p0.app.P0HistoryActivity;
 import java.util.ArrayList;
+import java.util.Map;
+import java.util.HashMap;
 import java.util.concurrent.atomic.AtomicReference;
 import org.junit.runner.Description;
 import org.junit.runner.notification.RunListener;
@@ -25,6 +28,8 @@ import org.junit.runner.notification.RunListener;
 public class P08SettingsReturnRunner extends TestRunner {
     private static volatile boolean settingsReturnTest;
     private static volatile String navigationMethod;
+    private record NavigationOrientation(Activity activity,int original){}
+    private static final Map<Class<?>,NavigationOrientation> navigationOrientations=new HashMap<>();
     public static class SettingsReturnListener extends RunListener {
         private String rotation,accelerometer;
         @Override public void testStarted(Description description)throws Exception{
@@ -50,6 +55,11 @@ public class P08SettingsReturnRunner extends TestRunner {
         }
         @Override public void testFinished(Description description)throws Exception{
             try{
+                if(navigationMethod!=null)InstrumentationRegistry.getInstrumentation().runOnMainSync(()->{
+                    try{
+                        for(var entry:new ArrayList<>(navigationOrientations.values()))if(!entry.activity().isDestroyed()&&!entry.activity().isFinishing())entry.activity().setRequestedOrientation(entry.original());
+                    }finally{navigationOrientations.clear();}
+                });
                 if(rotation!=null){
                     restore("user_rotation",rotation);restore("accelerometer_rotation",accelerometer);
                     rotation=null;accelerometer=null;
@@ -57,6 +67,14 @@ public class P08SettingsReturnRunner extends TestRunner {
             }finally{settingsReturnTest=false;navigationMethod=null;}
         }
         private void restore(String key,String value)throws Exception{SystemThemeTestUtils.shell("settings "+(value.equals("null")?"delete system "+key:"put system "+key+" "+value));}
+    }
+    private void navigationViewport(Activity activity){
+        // Ordinary navigation cases use a portrait fixture; T14 keeps its real OS rotation.
+        if(navigationMethod==null||navigationMethod.equals("T14_actualRotationRetainsSelectedRoot"))return;
+        if(!(activity instanceof de.dennisguse.opentracks.p0.app.P0Activity||activity instanceof P0HistoryActivity||activity instanceof P0SensorsActivity||activity instanceof P0SettingsActivity))return;
+        var previous=navigationOrientations.get(activity.getClass());
+        navigationOrientations.put(activity.getClass(),new NavigationOrientation(activity,previous==null?activity.getRequestedOrientation():previous.original()));
+        if(activity.getRequestedOrientation()!=ActivityInfo.SCREEN_ORIENTATION_PORTRAIT)activity.setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
     }
     private void traceRotation(String when,Activity activity){
         if(!"T16_recordingContinuesAcrossTabsAndRootBack".equals(navigationMethod))return;
@@ -68,8 +86,8 @@ public class P08SettingsReturnRunner extends TestRunner {
         UiAutomation result=super.getUiAutomation(flags);
         traceRotation("automation-after flags="+flags,null);return result;
     }
-    @Override public void callActivityOnCreate(Activity activity,Bundle state){super.callActivityOnCreate(activity,state);traceRotation("created",activity);}
-    @Override public void callActivityOnResume(Activity activity){super.callActivityOnResume(activity);traceRotation("resumed",activity);}
+    @Override public void callActivityOnCreate(Activity activity,Bundle state){navigationViewport(activity);super.callActivityOnCreate(activity,state);traceRotation("created",activity);}
+    @Override public void callActivityOnResume(Activity activity){navigationViewport(activity);super.callActivityOnResume(activity);traceRotation("resumed",activity);}
     @Override public void onCreate(Bundle arguments){
         String listeners=arguments.getString("listener","");
         arguments.putString("listener",(listeners.isEmpty()?"":listeners+",")+SettingsReturnListener.class.getName());
