@@ -1,0 +1,56 @@
+[
+  {
+    "file": "native-theme/p06-release-neon-light-home.png",
+    "sha256": "9f29d09edf7301dcf64bf15d465a3f79005045ad3f8132b1568c7463b2519926",
+    "reviewed": true,
+    "reviewedAt": "2026-12-11T23:21:23.658121+00:00",
+    "findings": [
+      "Original-resolution Neon HR card checked: connection reason wraps within left column, last/reconnect text separate, all metrics and start/navigation controls intact."
+    ]
+  },
+  {
+    "file": "p08-routes/p08-signed-paused.png",
+    "sha256": "104a4f01be3316d6e582a8183e31af52785cd14de31170ab11202b88d2c2339c",
+    "reviewed": true,
+    "reviewedAt": "2026-12-11T23:21:23.658508+00:00",
+    "findings": [
+      "Original paused detail: reliable retained metrics explicit. Metadata bottom is inside native ScrollView [0,359][1080,1643], not covered by fixed action footer; scrollable=true in signed XML, all action labels fit."
+    ]
+  },
+  {
+    "file": "p08-routes/p08-signed-new-process-paused.png",
+    "sha256": "8c2d7f420b2c7188c34715a24611fae15d2696efd985c20aea9543d6642093ec",
+    "reviewed": true,
+    "reviewedAt": "2026-12-11T23:21:23.658776+00:00",
+    "findings": [
+      "Original restart detail: PAUSED explanatory text and all progress fields Unavailable, explicit resume button visible. Same native scroll viewport; no stale restored Fix/progress."
+    ]
+  },
+  {
+    "file": "p08-routes/p08-signed-static-recenter.png",
+    "sha256": "7444733e04b5a63559fd731379f75cb9f3f6e68f9c94cf6a6e4a38a149d86bf1",
+    "reviewed": true,
+    "reviewedAt": "2026-12-11T23:21:23.659340+00:00",
+    "findings": [
+      "Original real-map recenter: purple shared-GPS marker centered, green start and orange route distinct, honest map coverage/fresh-position text, scale/zoom and Mapsforge/OSM attribution clear."
+    ]
+  },
+  {
+    "file": "real-map/p061-signed-real-320dp-large-font.png",
+    "sha256": "ab5542941cb41de7252a2654d8fdc8e5a07b7f7ca1ac24f21a1b603c3e046e94",
+    "reviewed": true,
+    "reviewedAt": "2026-12-11T23:21:23.659521+00:00",
+    "findings": [
+      "Original 320dp/large-font: import/position text wraps wholly inside buttons, filename wraps; all controls/attribution fit, map canvas smaller but visible with scale and zoom. No clipped action."
+    ]
+  },
+  {
+    "file": "p08-routes/p08-signed-workout-ended-route-retained.png",
+    "sha256": "a33d18594a5b3b8f70b1f0fefc37ae45c0d8d81271c092fdd94d1ce4cc7550e7",
+    "reviewed": true,
+    "reviewedAt": "2026-12-11T23:21:23.659937+00:00",
+    "findings": [
+      "Original Finished26m/1:02 with route retained and explicit Ambiguous match35%. Suspected contact-thumbnail edge collision excluded by signed native XML: label bounds [53,1671][817,1770], Routes [817,1671][1027,1797], disjoint; all status glyphs visible. No blocking finding."
+    ]
+  }
+]

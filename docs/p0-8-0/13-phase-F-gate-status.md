@@ -1,18 +1,9 @@
-# P0.8.0 阶段 F 当前门禁状态（2026-12-11）
+# P0.8.0 阶段 F 当前门禁状态
 
-**F_RAW_AND_633_VISUAL_ACCEPTED — 正在激活固定签名，尚未交付。**
+**SIGNED_UPGRADE_AND_124_VISUAL_ACCEPTED — 正在激活公开发布，尚未交付。**
 
-| 门禁 | 当前真实状态 |
-|---|---|
-| 阶段E | 已验收，16号报告；A～D保留 |
-| 最终候选源码 |c14512c1f13b12a884923007a45c87a8214e31c6；生产主树6440869fc6790135b6218a92e323c2bbb3798ae5与44不变 |
-| F实际完整回归 |48875038309成功；API35 591 Tests/590 Executed/590 Passed/0 Failures/0 Errors/1指定历史Skip，JVM308/308，Python231/231 |
-| 原始证据独立核验 |Artifact16574762386，255948231bytes，SHAaa0f73e47af6a444633a6ecec810f794b1b7730b5b82c02d9ce2d5bec7b67531；CRC/源码/原XML/门禁独立重放全部通过 |
-| 生命周期/持久化 |8冷启动+8事务终止+1跟随恢复实际通过；原地图105834033bytes/SHA541206…保持 |
-| 633原生截图 |633路径/SHA、625种像素，78联系表及10原图实际审查完成，无视觉阻断；27号报告和逐项清单 |
-| 当前签名审批 |基于上述实际证据批准，只签已审查源码；通过现有工作流激活 |
-| 固定签名/覆盖升级 |本轮待执行；历史三轮签名失败继续保留18/19/26号报告，不冒充当前成功 |
-| 签名124图/发布审批 |待本轮正式Artifact产生后独立审查；尚未批准 |
-| 产品Tag/Pre-release/匿名复验 |尚未创建/执行，尚无公开P08交付 |
+E已验收（16号），最终源码 `c14512c1f13b12a884923007a45c87a8214e31c6` 完整F/原始XML复核/633图已接受（27号）。API35 591 Tests/590 Executed/590 Passed/0 Failures/0 Errors/1指定历史Skip，JVM308/308、Python231/231。原始生产主树与44不变。
 
-v0.1.0-p0.8.0 /6782、com.fox.runner、schema43和原固定证书E3E7D46BFCB869F5A521A7FBA6FD1BA5790D7DBCAF37F722DDC69D7BB1439A22不变。只使用既有android-release和工作流，不手工Tag/上传/发布。42历史ref、13产品Release/121资产复查不变；PR7 Open/Draft/base正确不合并。10/12和17～26历史报告及原始失败证据全部保留。真实手机GNSS/BLE/OEM仍NEEDS_DEVICE_VALIDATION。
+固定签名运行 `48888101979` attempt3成功；原证书、实际APK、P071 install-r无损升级、schema43/历史GPS和原心率/地图/配置保留、88原生页面、原导航、真实原地图和25路线场景均通过。正式Artifact `16581155424` 已独立下载核验，124签名PNG全部实际视觉审查通过，见[28号报告](28-signed-upgrade-and-visual-acceptance.md)和逐项清单。APK `3350432` bytes /SHA-256 `ba9ff8a514f694b884e65490c9312eb3b9fc97e1fb4317a6599f94ccacbc0c6e`。attempt1/2外部Maven429原始失败不计成功且保留。
+
+当前只激活现有工作流公开发布已接受的唯一APK；目标test-p0-v0.1.0-p0.8.0的annotated Tag、非Draft/非Latest Pre-release及independent-public-verification尚待真正完成，尚无本报告可宣称的公开交付。所有历史报告、失败证据、分支/Tag/Release资产保留。PR7 Open/Draft不合并；真机GNSS/BLE/OEM继续NEEDS_DEVICE_VALIDATION。
