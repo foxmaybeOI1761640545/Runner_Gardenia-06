@@ -42,16 +42,16 @@ public final class RouteMapActivity extends AbstractActivity {
             try{
                 UUID id=UUID.fromString(getIntent().getStringExtra(RouteDetailActivity.ID));route=new RouteRepository(new File(getFilesDir(),"route-library")).get(id);if(route==null)throw new java.io.IOException("Route no longer exists");geometry=new RouteMapGeometry(route);
                 OfflineMapRepository repository=new OfflineMapRepository(this);var maps=repository.read();if(maps.current()!=null){file=repository.open(maps.current());var b=file.boundingBox();coverage=RouteCoverage.inspect(geometry,new RouteCoverage.Bounds(b.minLatitude,b.minLongitude,b.maxLatitude,b.maxLongitude));}
-            }catch(Exception failure){error=failure.getClass().getSimpleName()+": "+failure.getMessage();if(file!=null){file.close();file=null;}}
+            }catch(Exception failure){android.util.Log.w("RouteMap","Unable to read planned route or offline map",failure);error=failure.getClass().getSimpleName()+": "+failure.getMessage();if(file!=null){file.close();file=null;}}
             var opened=file;var data=route;var shape=geometry;var region=coverage;var problem=error;
             main.post(()->{
                 if(closed){if(opened!=null)opened.close();return;}binding.p08MapProgress.setVisibility(View.GONE);
                 if(data==null||shape==null){binding.p08MapStatus.setText(getString(R.string.p08_detail_error,problem));return;}
                 binding.p08MapName.setText(data.displayName());
                 try{if(opened!=null){var b=opened.boundingBox();mapBounds=new RouteCoverage.Bounds(b.minLatitude,b.minLongitude,b.maxLatitude,b.maxLongitude);map.load(opened);}else map.loadEmpty();map.bindPlanned(shape);showPosition(position);}
-                catch(RuntimeException failure){if(opened!=null)opened.close();map.clear();binding.p08MapStatus.setText(getString(R.string.p08_detail_error,failure.getMessage()));return;}
-                int message=opened==null?R.string.p08_map_no_basemap:region==RouteCoverage.Coverage.INSIDE?R.string.p08_map_inside:region==RouteCoverage.Coverage.PARTIAL?R.string.p08_map_partial:R.string.p08_map_outside;
-                String status=getString(message);if(problem!=null)status+="\n"+getString(R.string.p08_library_error,problem);if(shape.mercatorLimited())status+="\n"+getString(R.string.p08_map_projection_limit);binding.p08MapStatus.setText(status);binding.p08MapFit.setEnabled(true);
+                catch(RuntimeException failure){android.util.Log.w("RouteMap","Unable to render offline map preview",failure);if(opened!=null)opened.close();map.clear();binding.p08MapStatus.setText(R.string.p08_map_render_error);return;}
+                int message=opened==null?(problem==null?R.string.p08_map_no_basemap:R.string.p08_map_unreadable):region==RouteCoverage.Coverage.INSIDE?R.string.p08_map_inside:region==RouteCoverage.Coverage.PARTIAL?R.string.p08_map_partial:R.string.p08_map_outside;
+                String status=getString(message);if(shape.mercatorLimited())status+="\n"+getString(R.string.p08_map_projection_limit);binding.p08MapStatus.setText(status);binding.p08MapFit.setEnabled(true);
                 if(restored!=null&&restored.containsKey("zoom")){map.mapView().setCenter(new org.mapsforge.core.model.LatLong(restored.getDouble("lat"),restored.getDouble("lon")));map.mapView().setZoomLevel(restored.getByte("zoom"));restored=null;}
                 else map.post(map::fitPlanned);
             });
