@@ -57,12 +57,12 @@ def gate():
     shutil.copy2('src/androidTest/java/de/dennisguse/opentracks/p0/routes/P08RouteLibraryUiTest.java',subset/'P08RouteLibraryUiTest.java')
     shutil.copy2('src/androidTest/java/de/dennisguse/opentracks/p0/P071NavigationTest.java',subset/'P071NavigationTest.java')
    if plan['phase'] in 'EF':
-    for name in ('P08RouteMapUiTest','P08RouteFollowUiTest','P08RealMapUiTest'):shutil.copy2('src/androidTest/java/de/dennisguse/opentracks/p0/routes/'+name+'.java',subset/(name+'.java'))
+    for name in ('P08RouteMapUiTest','P08RouteFollowUiTest','P08RealMapUiTest','P08CaptureEnvironmentTest'):shutil.copy2('src/androidTest/java/de/dennisguse/opentracks/p0/routes/'+name+'.java',subset/(name+'.java'))
    if plan['phase'] in 'EF':shutil.copy2('src/androidTest/java/de/dennisguse/opentracks/p0/routes/follow/P08RouteMatcherPlatformTest.java',subset/'P08RouteMatcherPlatformTest.java')
    result['androidFocused']=inspect(Path('build/outputs/androidTest-results'),subset,False)
   assert result['helpers']['passed'] and result['helpers']['source']==plan['commit'] and result['helpers']['tests']>=165 and not result['helpers']['skipped']
   assert result['jvm']['passed'] and result['jvm']['tests']>=(210 if plan['phase']=='A' else 308 if plan['phase'] in 'EF' else 265) and not result['jvm']['skipped']
-  assert result['androidFocused']['passed'] and result['androidFocused']['tests']==({'A':8,'B':14,'C':24,'D':56,'E':116}.get(plan['phase'],116)) and not result['androidFocused']['skipped']
+  assert result['androidFocused']['passed'] and result['androidFocused']['tests']==({'A':8,'B':14,'C':24,'D':56,'E':117}.get(plan['phase'],117)) and not result['androidFocused']['skipped']
   import xml.etree.ElementTree as ET
   parser=[]
   for file in Path('build/test-results/testReproducibleDebugUnitTest').glob('TEST-*.xml'):
@@ -122,6 +122,9 @@ def gate():
     for row in rows:
      image=folders[0].parent/'p0-ui'/row['file'];assert row['native'] and image.is_file() and image.read_bytes().startswith(b'\x89PNG\r\n\x1a\n') and hashlib.sha256(image.read_bytes()).hexdigest()==row['sha256']
     result['native'+('Map' if folder=='p08-map' else 'Follow')+'Screenshots']=shots
+  if plan['phase'] in 'EF':
+   from p08_native_palette import collect as palette_evidence
+   result['nativePaletteSafeguard']=palette_evidence(result)
   result['scope']='Independent GPX/private route repository and phase-specific SAF/library/detail UI with P071 navigation18: complete JVM/Python and focused actual API35; complete legacy API/UI/signed upgrade/publication still required in phaseF'
   result['passed']=True
  except Exception as error:result['error']=repr(error)

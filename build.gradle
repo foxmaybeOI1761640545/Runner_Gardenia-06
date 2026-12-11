@@ -77,6 +77,9 @@ android {
         testInstrumentationRunnerArguments clearPackageData: 'true'
     }
     testOptions {
+        // Keep native evidence out of OS window-transition intermediate frames.
+        // This affects test devices only; production animations remain unchanged.
+        animationsDisabled = true
         managedDevices {
             localDevices {
                 mediumPhone {
