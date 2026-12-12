@@ -86,6 +86,13 @@ jobs:
           ./gradlew --no-daemon --no-configuration-cache --no-build-cache assembleReproducibleDebug 2>&1 | tee work/p081-logs/assemble.log
       - name: Every original helper regression
         run: python3 -m unittest discover -s .github/tests -v > work/p081-logs/helpers.log 2>&1
+      - name: Focused P081 native data, path gaps, lifecycle and eight-theme captures
+        run: |
+          set -o pipefail
+          ./gradlew --no-daemon --no-configuration-cache --no-build-cache mediumPhoneReproducibleDebugAndroidTest -Pp08SettingsSync=true -Pandroid.testoptions.manageddevices.emulator.gpu=swiftshader_indirect -Pandroid.testInstrumentationRunnerArguments.timezone=Asia/Singapore "-Pandroid.testInstrumentationRunnerArguments.buildCommit=$GITHUB_SHA" -Pandroid.testInstrumentationRunnerArguments.class=de.dennisguse.opentracks.p0.app.P081HistoryVisualizationTest,de.dennisguse.opentracks.chart.HistorySpeedChartViewTest 2>&1 | tee work/p081-logs/focused.log
+          mkdir -p build/reports/p081-focused
+          cp -R build/outputs/androidTest-results build/reports/p081-focused/results
+          cp -R build/outputs/managed_device_android_test_additional_output build/reports/p081-focused/screenshots
       - name: Complete API35 regression including P081 native theme captures
         run: |
           set -o pipefail
