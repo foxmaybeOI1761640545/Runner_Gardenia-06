@@ -1,0 +1,36 @@
+"""Exact-source, nonzero JUnit and original-skip admission. Do not count focused results twice."""
+import json,os,hashlib,xml.etree.ElementTree as E
+from pathlib import Path
+SKIP=('de.dennisguse.opentracks.services.TrackRecordingServiceStateMachineTest','recording_stopGPS_noop')
+def junit(root):
+    paths=list(Path(root).rglob('TEST-*.xml'));cases={};skips=[]
+    for p in paths:
+        for c in E.parse(p).getroot().iter('testcase'):
+            key=(c.get('classname'),c.get('name'))
+            if key in cases:raise ValueError('Duplicate test case '+str(key))
+            cases[key]=c
+            if c.find('skipped') is not None:skips.append(key)
+    n=len(cases);f=sum(c.find('failure') is not None for c in cases.values());e=sum(c.find('error') is not None for c in cases.values());s=len(skips)
+    return {'tests':n,'executed':n-s,'passed':n-f-e-s,'failures':f,'errors':e,'skipped':s},skips
+def collect():
+    unit,us=junit('build/test-results/testReproducibleDebugUnitTest');native,ns=junit('build/outputs/androidTest-results')
+    helpers=json.loads(Path('build/reports/p081/helpers.json').read_text())
+    lint=E.parse('build/reports/lint-results-reproducibleDebug.xml').getroot();severities={}
+    for issue in lint.findall('issue'):severities[issue.get('severity')]=severities.get(issue.get('severity'),0)+1
+    screenshots={}
+    for p in Path('build/outputs/managed_device_android_test_additional_output').rglob('p09-*.png'):
+        if p.name in screenshots:raise ValueError('Duplicate P09 screenshot '+p.name)
+        if not p.read_bytes().startswith(b'\x89PNG\r\n\x1a\n'):raise ValueError('Invalid native PNG')
+        screenshots[p.name]={'file':str(p),'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}
+    expected={f'p09-{family}-{mode}-{screen}.png' for family in ('precision','quiet','explorer','neon') for mode in ('light','dark') for screen in ('selection','waypoints','preview','saved-detail')}
+    real=json.loads(Path('build/reports/p09/real-map-jvm.json').read_text())
+    source=os.environ['GITHUB_SHA'];result={'source':source,'runId':os.environ.get('GITHUB_RUN_ID'),'unit':unit,'api35':native,'python':helpers,'lint':severities,'historicalSkip':ns,'realMap':real,'screenshots':screenshots,'visualReview':'PENDING_ACTUAL_PIXEL_REVIEW','physicalDevices':'NEEDS_DEVICE_VALIDATION'}
+    Path('build/reports/p09').mkdir(parents=True,exist_ok=True);Path('build/reports/p09/results.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps({k:v for k,v in result.items() if k!='screenshots'},indent=2))
+    if unit['tests']<380 or native['tests']<610:raise ValueError('Original or new tests missing')
+    for counts in (unit,native,helpers):
+        if not counts['tests'] or counts['failures'] or counts['errors'] or counts['passed']!=counts['executed']:raise ValueError('Failed or absent execution')
+    if us or ns!=[SKIP] or helpers['skipped']:raise ValueError('New or changed Skip')
+    if severities.get('Error',0) or severities.get('Fatal',0):raise ValueError('Lint errors')
+    if set(screenshots)!=expected:raise ValueError('Missing/extra native P09 theme screenshots')
+    if real['source']!=source or real['pathPoints']<20 or real['roadMeters']<1000 or real['mapSha256Before']!=real['mapSha256After'] or real['mapSha256Before']!='5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e' or not real['namedPoiVerified']:raise ValueError('Real map route proof missing')
+if __name__=='__main__':collect()

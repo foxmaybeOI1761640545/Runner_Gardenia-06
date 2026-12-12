@@ -40,6 +40,7 @@ public final class RouteLibraryActivity extends AbstractActivity {
     @Override protected void onSaveInstanceState(Bundle out) {out.putInt("listPosition",binding.p08RouteList.getFirstVisiblePosition());View first=binding.p08RouteList.getChildAt(0);out.putInt("listTop",first==null?0:first.getTop());super.onSaveInstanceState(out);}
     private void open(RouteEntry entry, int action) { if (opening) return; opening = true; startActivity(RouteDetailActivity.intent(this, entry.id()).putExtra(RouteDetailActivity.ACTION, action)); }
     @Override public boolean onCreateOptionsMenu(Menu menu) {
+        menu.add(0, 9, -1, R.string.p09_title).setShowAsAction(MenuItem.SHOW_AS_ACTION_IF_ROOM);
         menu.add(0, 1, 0, R.string.p08_refresh); menu.add(0, 2, 1, R.string.p08_verify_files); menu.add(0, 3, 2, R.string.p08_repair_index); menu.add(0, 4, 3, R.string.p08_dismiss_recovery); menu.add(0, 5, 4, R.string.p08_review_issues); return true;
     }
     @Override public boolean onPrepareOptionsMenu(Menu menu) {
@@ -47,6 +48,7 @@ public final class RouteLibraryActivity extends AbstractActivity {
     }
     @Override public boolean onOptionsItemSelected(android.view.MenuItem item) {
         switch (item.getItemId()) {
+            case 9 -> startActivity(de.dennisguse.opentracks.p0.routes.planner.RoutePlannerActivity.intent(this));
             case 1 -> model.refresh(null); case 2 -> model.verifyFiles();
             case 3 -> new AlertDialog.Builder(this).setTitle(R.string.p08_repair_index).setMessage(R.string.p08_repair_confirm).setNegativeButton(android.R.string.cancel, null).setPositiveButton(android.R.string.ok, (d, w) -> model.repair()).show();
             case 4 -> model.dismissRepairNotice();

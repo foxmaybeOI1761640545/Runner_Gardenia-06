@@ -1,0 +1,71 @@
+package de.dennisguse.opentracks.p0.routes.planner;
+
+import java.util.*;
+import org.mapsforge.core.model.*;
+import org.mapsforge.core.util.MercatorProjection;
+import org.mapsforge.map.reader.MapFile;
+import de.dennisguse.opentracks.p0.routes.planner.RoadGraph.*;
+
+/** Worker-only adapter. Own MapFile per request; never modifies Mapsforge global read parameters. */
+public final class MapsforgeRoadReader {
+    public record Place(String name,Geo position) {}
+    public record Extracted(RoadGraph graph,List<Place> places,int tiles,int roadWays,boolean footTagsAvailable) {
+        public Extracted { places=List.copyOf(places); }
+    }
+    private static Map<String,String> tags(List<Tag> tags){var result=new HashMap<String,String>();for(var t:tags)result.put(t.key,t.value);return result;}
+    public static void inside(MapFile file,List<Geo> points)throws Failure{
+        var b=file.boundingBox();
+        for(int i=0;i<points.size();i++){var p=points.get(i);if(!b.contains(p.latitude(),p.longitude()))throw new Failure(Reason.OUTSIDE_MAP,i,"Point "+(i+1)+" is outside the installed map");}
+    }
+    public Extracted read(MapFile file,List<Geo> stops,Budget budget)throws Failure{
+        inside(file,stops);var box=region(file,stops,1500);var builder=new RoadGraph.Builder(budget);var places=new LinkedHashMap<String,Place>();int tiles=0,ways=0;
+        // Query zoom 16 retains minor roads and POIs in the detailed subfile, with bounded tile reads.
+        byte zoom=16;int left=MercatorProjection.longitudeToTileX(box.minLongitude,zoom),right=MercatorProjection.longitudeToTileX(box.maxLongitude,zoom);
+        int top=MercatorProjection.latitudeToTileY(box.maxLatitude,zoom),bottom=MercatorProjection.latitudeToTileY(box.minLatitude,zoom);
+        if((long)(right-left+1)*(bottom-top+1)>budget.limits.tiles())throw new Failure(Reason.RESOURCE_LIMIT,-1,"Selected area exceeds "+budget.limits.tiles()+" detailed tiles; select closer points");
+        try{
+            for(int y=top;y<=bottom;y++)for(int x=left;x<=right;x++){
+                budget.check();var data=file.readMapData(new Tile(x,y,zoom,256));tiles++;
+                if(data==null)throw new Failure(Reason.CORRUPT_MAP,-1,"Offline map tile cannot be read");
+                if(data.ways.size()>100000||data.pois.size()>100000)throw new Failure(Reason.RESOURCE_LIMIT,-1,"Map tile exceeds resource limit");
+                for(var way:data.ways){
+                    budget.check();var t=tags(way.tags);if(!t.containsKey("highway"))continue;ways++;
+                    for(var line:way.latLongs){
+                        if(line.length>budget.limits.nodes())throw new Failure(Reason.RESOURCE_LIMIT,-1,"Road geometry exceeds resource limit");
+                        var points=new ArrayList<Geo>();for(var p:line)points.add(new Geo(p.latitude,p.longitude));builder.add(new Road(points,t,way.layer));
+                    }
+                }
+                for(var poi:data.pois){var t=tags(poi.tags);String name=t.getOrDefault("name","").strip();if(!name.isEmpty()&&places.size()<20000){var p=new Geo(poi.position.latitude,poi.position.longitude);places.putIfAbsent(name+":"+p,new Place(name,p));}}
+            }
+            boolean foot=Arrays.stream(file.getMapFileInfo().wayTags).anyMatch(t->t.key.equals("foot"));
+            return new Extracted(builder.build(),new ArrayList<>(places.values()),tiles,ways,foot);
+        }catch(Failure failure){throw failure;}
+        catch(RuntimeException invalid){throw new Failure(Reason.CORRUPT_MAP,-1,"Offline map is damaged or unsupported: "+invalid.getClass().getSimpleName());}
+    }
+    /** POI search deliberately independent of road availability. Search the displayed map region, never a geocoder. */
+    public List<Place> search(MapFile file,BoundingBox viewport,String query,Budget budget)throws Failure{
+        String text=query.strip().toLowerCase(Locale.ROOT);if(text.isEmpty())return List.of();if(text.length()>128)throw new IllegalArgumentException("Search text too long");
+        byte zoom=16;var map=file.boundingBox();
+        double minLon=Math.max(map.minLongitude,viewport.minLongitude),maxLon=Math.min(map.maxLongitude,viewport.maxLongitude);
+        double minLat=Math.max(map.minLatitude,viewport.minLatitude),maxLat=Math.min(map.maxLatitude,viewport.maxLatitude);
+        if(minLon>maxLon||minLat>maxLat)throw new Failure(Reason.OUTSIDE_MAP,-1,"Displayed area is outside the installed map");
+        int left=MercatorProjection.longitudeToTileX(minLon,zoom),right=MercatorProjection.longitudeToTileX(maxLon,zoom),top=MercatorProjection.latitudeToTileY(maxLat,zoom),bottom=MercatorProjection.latitudeToTileY(minLat,zoom);
+        if((long)(right-left+1)*(bottom-top+1)>budget.limits.tiles())throw new Failure(Reason.RESOURCE_LIMIT,-1,"Zoom in to search offline POIs in the displayed area");
+        var result=new LinkedHashMap<String,Place>();
+        try{
+            for(int y=top;y<=bottom;y++)for(int x=left;x<=right;x++){
+                budget.check();var data=file.readPoiData(new Tile(x,y,zoom,256));if(data==null)throw new Failure(Reason.CORRUPT_MAP,-1,"Offline POI tile cannot be read");
+                for(var poi:data.pois){var t=tags(poi.tags);String name=t.getOrDefault("name","");if(name.toLowerCase(Locale.ROOT).contains(text)&&viewport.contains(poi.position)){
+                    var p=new Geo(poi.position.latitude,poi.position.longitude);result.putIfAbsent(name+":"+p,new Place(name,p));if(result.size()>=100)return List.copyOf(result.values());
+                }}
+            }
+        }catch(Failure failure){throw failure;}catch(RuntimeException invalid){throw new Failure(Reason.CORRUPT_MAP,-1,"Offline POI data cannot be read");}
+        return List.copyOf(result.values());
+    }
+    private static BoundingBox region(MapFile file,List<Geo> stops,double padding){
+        double minLat=90,maxLat=-90,minLon=180,maxLon=-180;
+        for(var p:stops){minLat=Math.min(minLat,p.latitude());maxLat=Math.max(maxLat,p.latitude());minLon=Math.min(minLon,p.longitude());maxLon=Math.max(maxLon,p.longitude());}
+        double lat=padding/111195,lon=lat/Math.max(.01,Math.cos(Math.toRadians((minLat+maxLat)/2)));var b=file.boundingBox();
+        return new BoundingBox(Math.max(b.minLatitude,minLat-lat),Math.max(b.minLongitude,minLon-lon),Math.min(b.maxLatitude,maxLat+lat),Math.min(b.maxLongitude,maxLon+lon));
+    }
+}

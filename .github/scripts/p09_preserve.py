@@ -1,0 +1,20 @@
+"""P09 additions may not change the P081 recording, database, sensor, route-core or test contracts."""
+import subprocess
+from pathlib import Path
+BASE='89d5f80b766ec53e79bd2a30212ca37ece697889'
+def git(*args):return subprocess.check_output(['git',*args],text=True).strip()
+def check():
+    roots=['src/test','src/androidTest','.github/tests','src/main/java/de/dennisguse/opentracks/services','src/main/java/de/dennisguse/opentracks/sensors','src/main/java/de/dennisguse/opentracks/data','src/main/java/de/dennisguse/opentracks/p0/data','src/main/java/de/dennisguse/opentracks/p0/gps','src/main/java/de/dennisguse/opentracks/p0/ble','src/main/java/de/dennisguse/opentracks/p0/recording','src/main/java/de/dennisguse/opentracks/p0/export','src/main/java/de/dennisguse/opentracks/p0/map','src/main/java/de/dennisguse/opentracks/p0/routes']
+    paths=git('ls-tree','-r','--name-only',BASE,'--',*roots).splitlines()
+    exceptions={'src/main/java/de/dennisguse/opentracks/p0/routes/ui/RouteLibraryActivity.java'}
+    for p in paths:
+        if p in exceptions:continue
+        if not Path(p).is_file() or git('hash-object',p)!=git('rev-parse',BASE+':'+p):raise ValueError('Protected P081 file changed: '+p)
+    for manifest in ('src/main/AndroidManifest.xml','src/release/AndroidManifest.xml'):
+        old=git('show',BASE+':'+manifest);current=Path(manifest).read_text()
+        added='        <activity android:name="'+('.p0.routes.planner.RoutePlannerActivity' if '/main/' in manifest else 'de.dennisguse.opentracks.p0.routes.planner.RoutePlannerActivity')+'" android:exported="false" />\n'
+        if current.replace(added,'',1)!=old+'\n':raise ValueError('Manifest changed beyond the single private planner Activity')
+    for path in ('build.gradle','src/main/java/de/dennisguse/opentracks/p0/app/P0Navigation.java'):
+        if git('hash-object',path)!=git('rev-parse',BASE+':'+path):raise ValueError('Protected build/navigation changed')
+    print('Preserved',len(paths)-len(exceptions),'P081 original tests and protected business files byte for byte')
+if __name__=='__main__':check()

@@ -1,0 +1,109 @@
+name: P0.9 offline destination and route planner checks
+on:
+  push:
+    branches: [feature/p0-9-destination-route-planner]
+    paths-ignore: ['docs/**', '.github/p09/release-approval.json', '.github/p09/publication-approval.json']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: p09-${{ github.ref }}
+  cancel-in-progress: false
+defaults:
+  run:
+    shell: bash
+env:
+  TZ: Asia/Singapore
+  JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+  ANDROID_HOME: /usr/local/lib/android/sdk
+  ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+jobs:
+  complete-regression:
+    if: github.repository == 'foxmaybeOI1761640545/Runner_Gardenia-06' && github.ref == 'refs/heads/feature/p0-9-destination-route-planner'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /.github/
+            /src/
+            /gradle/
+            /tools/
+            /docs/p0-9/
+            /docs/p0-8-1/evidence/final/version-audit.json
+            /docs/p0-8-1/evidence/final/historical-allocations.json
+            /docs/p0-8-0/evidence/recovery-2026-12-11/build-manifest.json
+            /docs/p0-8-0/evidence/recovery-2026-12-11/ATTRIBUTION.txt
+            /docs/p0-8-0/evidence/phase-C/acceptance.json
+            /docs/p0-8-0/evidence/phase-C/build/reports/p08-stage/gate.json
+            /docs/p0-8-0/evidence/stage-E-attempt12/raw-artifact.zip
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407
+        with:
+          cmdline-tools-version: '16111833'
+          packages: platform-tools
+      - run: |
+          sudo timedatectl set-timezone Asia/Singapore
+          sdkmanager 'platform-tools' 'platforms;android-37.0' 'build-tools;36.0.0' 'emulator' 'system-images;android-35;default;x86_64'
+          test -c /dev/kvm
+          sudo chmod a+rw /dev/kvm
+          mkdir -p work/p09-logs
+      - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a
+        with:
+          cache-read-only: false
+      - name: Preserve original tests and recording, database, GPS, BLE and route contracts
+        run: |
+          git fetch --no-tags --filter=blob:none --depth=1 origin 89d5f80b766ec53e79bd2a30212ca37ece697889
+          python3 .github/scripts/p09_preserve.py
+      - name: Verify original real map and inject into test APK only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 .github/scripts/p08_map_fixture.py download work/real-map
+          python3 .github/scripts/p061_real_map.py fixture
+      - name: JVM tests including original real-map road extraction and A star
+        run: |
+          set -o pipefail
+          ./gradlew --no-daemon --no-configuration-cache --no-build-cache testReproducibleDebugUnitTest 2>&1 | tee work/p09-logs/unit.log
+      - name: Lint with all real warnings retained
+        run: |
+          set -o pipefail
+          ./gradlew --no-daemon --no-configuration-cache --no-build-cache lintReproducibleDebug 2>&1 | tee work/p09-logs/lint.log
+      - name: Android integration test compilation
+        run: |
+          set -o pipefail
+          ./gradlew --no-daemon --no-configuration-cache --no-build-cache compileReproducibleDebugAndroidTestJavaWithJavac 2>&1 | tee work/p09-logs/android-compile.log
+      - name: Debug APK
+        run: |
+          set -o pipefail
+          ./gradlew --no-daemon --no-configuration-cache --no-build-cache assembleReproducibleDebug 2>&1 | tee work/p09-logs/assemble.log
+      - name: Every Python helper regression
+        run: python3 .github/scripts/p081_helpers.py > work/p09-logs/helpers.log 2>&1
+      - name: Full API35 regression, real-map planner gestures, lifecycle and 32 new theme captures
+        run: |
+          set -o pipefail
+          ./gradlew --no-daemon --no-configuration-cache --no-build-cache mediumPhoneReproducibleDebugAndroidTest -Pp08SettingsSync=true -Pandroid.testoptions.manageddevices.emulator.gpu=swiftshader_indirect -Pandroid.testInstrumentationRunnerArguments.timezone=Asia/Singapore "-Pandroid.testInstrumentationRunnerArguments.buildCommit=$GITHUB_SHA" -Pandroid.testInstrumentationRunnerArguments.timeout_msec=3600000 2>&1 | tee work/p09-logs/android.log
+      - name: Count actual nonduplicated JUnit XML and verify exact-source receipts
+        if: always()
+        run: python3 .github/scripts/p09_results.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: P09-checks-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            work/p09-logs/
+            build/reports/
+            build/test-results/
+            build/outputs/androidTest-results/
+            build/outputs/managed_device_android_test_additional_output/
+            build/outputs/apk/reproducible/debug/
+          retention-days: 90
