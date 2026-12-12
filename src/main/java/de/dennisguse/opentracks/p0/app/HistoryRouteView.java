@@ -11,7 +11,7 @@ import de.dennisguse.opentracks.ui.util.ThemeUtils;
 
 /** Honest standalone historical geometry. No tiles, GPS, network, or imaginary geography. */
 public final class HistoryRouteView extends View {
-    private final Paint line = new Paint(Paint.ANTI_ALIAS_FLAG), marker = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint outline = new Paint(Paint.ANTI_ALIAS_FLAG), line = new Paint(Paint.ANTI_ALIAS_FLAG), marker = new Paint(Paint.ANTI_ALIAS_FLAG);
     private List<RouteGeometry.Point> points = List.of();
     private List<RouteGeometry.ScreenPoint> projected = List.of();
     public HistoryRouteView(Context context, AttributeSet attrs) {
@@ -19,6 +19,11 @@ public final class HistoryRouteView extends View {
         line.setColor(ThemeUtils.colorOr(context, R.attr.gardeniaAccent, ThemeUtils.getTextColorPrimary(context)));
         line.setStrokeWidth(3 * getResources().getDisplayMetrics().density);
         line.setStrokeCap(Paint.Cap.ROUND);
+        // Precision Light uses a pale lime accent. Its theme-provided contrast
+        // companion keeps the real route visible while retaining the accent core.
+        outline.setColor(ThemeUtils.colorOr(context, R.attr.gardeniaAccentText, line.getColor()));
+        outline.setStrokeWidth(5 * getResources().getDisplayMetrics().density);
+        outline.setStrokeCap(Paint.Cap.ROUND);
         setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_YES);
     }
     public void bind(List<RouteGeometry.Point> values) { points = values; project(); invalidate(); }
@@ -29,7 +34,11 @@ public final class HistoryRouteView extends View {
         RouteGeometry.ScreenPoint previous = null;
         float radius = 6 * getResources().getDisplayMetrics().density;
         for (var point : projected) {
-            if (previous != null && !point.breakBefore()) canvas.drawLine(previous.x(), previous.y(), point.x(), point.y(), line);
+            if (previous != null && !point.breakBefore()) {
+                canvas.drawLine(previous.x(), previous.y(), point.x(), point.y(), outline);
+                canvas.drawLine(previous.x(), previous.y(), point.x(), point.y(), line);
+            }
+            canvas.drawCircle(point.x(), point.y(), outline.getStrokeWidth() / 2, outline);
             canvas.drawCircle(point.x(), point.y(), line.getStrokeWidth() / 2, line);
             previous = point;
         }
