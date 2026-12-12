@@ -1,5 +1,7 @@
 # P0.8.1 — History Visualization
 
+当前状态更新：P0.8.1 已按用户明确新指令提升为 **Stable / Latest**，沿用同一Release479485326、Tag和原APK，20资产未变。[正式发布记录](stable-release/STABLE-PUBLICATION.md) · [用户真机测试清单](device-validation/USER-DEVICE-TEST-CHECKLIST.md) · [结果空表](device-validation/DEVICE-TEST-RESULTS.md)。真实设备验证为 **PENDING_USER_TESTING**。以下原交付段落保留当时Pre-release历史，不代表当前正式状态。
+
 P0.8.1 最终交付已完成：`v0.1.0-p0.8.1 / 6783`，固定JKS签名，公开正式P0.8.0实际install-r升级，原目标PR #8普通合并，独立Tag和非Latest [GitHub Pre-release](https://github.com/foxmaybeOI1761640545/Runner_Gardenia-06/releases/tag/test-p0-v0.1.0-p0.8.1)，独立Runner及交付端两次匿名下载验证通过。产品源码/构建/Tag为 `89d5f80b766ec53e79bd2a30212ca37ece697889`，合并为 `990f02dd7ae1d9b92874d6cd4780c61975ebec0d`。完整身份、文件清单、真实测试、失败历史和签名升级收据见 [最终交付报告](30-final-delivery.md)。
 
 本轮最终测试：JVM343/343，API35 599通过/1原Skip，专项9/9独立执行不重复累计，Python250/250（原231+19发布保护/驱动回归），Lint0 Error/Fatal、1125 Warning、191 Hint；Debug32图及升级后的实际签名APK另32图均实际检查八主题通过。APK3365272字节，SHA-256 `ae0e25be34d9aa8bc70aa8f75b9082640c6d118f0d30d2eae428ce7780027ae2`。原P080专用工作流合并后按6782身份拒绝P081，保留真实失败、未执行JUnit，不计为通过；独立P081必要门禁全部通过，原保护不变。
