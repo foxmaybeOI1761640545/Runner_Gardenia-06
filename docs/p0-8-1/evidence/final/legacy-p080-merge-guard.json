@@ -1,0 +1,18 @@
+{
+  "runId": 48977841532,
+  "source": "990f02dd7ae1d9b92874d6cd4780c61975ebec0d",
+  "workflow": ".github/workflows/p08-stage.yml",
+  "conclusion": "failure",
+  "classification": "P080_ONLY_IDENTITY_REJECTED_P081",
+  "reason": "Original p08_version.VERSION=v0.1.0-p0.8.0 / reservation6782 rejects merged v0.1.0-p0.8.1 / 6783: ValueError Version properties differ from reservation. Always-run old evidence/map collectors then fail because preparation stopped before downloads/build/tests.",
+  "gradleExecuted": false,
+  "junitProduced": false,
+  "countedAsPassed": false,
+  "protectionModified": false,
+  "p081RequiredGates": {
+    "completeTestRun": 48971744233,
+    "fixedSigningAndActualUpgradeRun": 48976540285,
+    "conclusion": "success"
+  },
+  "log": "legacy-p080-merge-guard.log"
+}

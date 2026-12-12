@@ -1,10 +1,14 @@
 # P0.8.1 最终交付记录
 
-## 当前执行进度（后续以实际收据更新）
+## 当前执行进度（签名升级与合并完成，公开发布待执行）
 
 新的精确源码 `89d5f80b766ec53e79bd2a30212ca37ece697889` 已完成 [全量CI 48971744233](https://github.com/foxmaybeOI1761640545/Runner_Gardenia-06/actions/runs/48971744233)。下载并读取本次原始XML：JVM343/343；API35 Tests600、Executed/Passed599、Failures0、Errors0、原Skip1；专项9/9单列；Python250/250（原231+16发布保护+3驱动导航）；Lint0 Error/Fatal、1125 Warning、191 Hint。实际检查本轮32张原生PNG的四联系表及抽查原图，八种主题四区域通过。产品Java/XML、主题、build.gradle及版本/台账相对740246de完全相同，仅签名驱动/失败证据修正。
 
-准备按原固定JKS重新构建并完整执行签名覆盖升级。首次签名失败保留为失败，不能由新Debug测试通过推断签名验收成功；尚未合并、创建Tag或发布。下文保留此前执行经过，最终完成后重写为完整交付报告。
+[签名与实际升级48976540285](https://github.com/foxmaybeOI1761640545/Runner_Gardenia-06/actions/runs/48976540285)已完整成功。实际固定JKS Release APK：3365272 bytes，SHA `ae0e25be34d9aa8bc70aa8f75b9082640c6d118f0d30d2eae428ce7780027ae2`，原固定证书、身份/权限/ZIP/alignment/R8检查通过；真实公开P080 install-r升级，全部DB文件/行/设置/地图/路线/GPX摘要保留，实际八主题32图已打开检查，GPX分享选择器及40点导出通过。首次失败保留，不冒充通过。
+
+PR #8已Ready并普通merge至原目标，合并提交 `990f02dd7ae1d9b92874d6cd4780c61975ebec0d`；全src及version/ledger Tree与APK源码89d5f80b完全相同。独立Tag/Pre-release/匿名下载门禁仍待执行，不提前写通过。下文保留此前执行经过，最终完成后重写为完整交付报告。
+
+合并后原P080专用阶段工作流 [48977841532](https://github.com/foxmaybeOI1761640545/Runner_Gardenia-06/actions/runs/48977841532) 在版本准入按v0.1.0-p0.8.0/6782拒绝P081/6783；未执行Gradle或产生JUnit，不计通过。旧always收集因无前置产物失败。按用户要求原保护不变；P081必要门禁由独立完整CI48971744233和签名升级48976540285实际通过。失败原始日志和分类收据保留。
 
 ## 历史执行记录
 

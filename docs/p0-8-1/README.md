@@ -1,10 +1,10 @@
 # P0.8.1 — History Visualization
 
-开发阶段的实现、Debug 构建、完整 Gradle/JUnit 回归与八主题视觉检查已完成，以下保留当时的原始验收记录。2026-12-12 新一轮用户授权独立固定签名测试预发布：已审计并分配 `v0.1.0-p0.8.1 / 6783`，最终测试、签名、覆盖升级、合并和公开下载的真实状态见 [最终交付报告](30-final-delivery.md)。本轮不增加产品功能。最终精确源码 `89d5f80b766ec53e79bd2a30212ca37ece697889` 的 [完整门禁48971744233](https://github.com/foxmaybeOI1761640545/Runner_Gardenia-06/actions/runs/48971744233) 已重新通过：343 JVM、599 API35通过/1原Skip、250 Python、Lint0 Error/1125 Warning/191 Hint；32张本轮图已实际检查。固定签名和完整覆盖升级正在重试，未提前宣称发布通过。
+开发阶段的实现、Debug 构建、完整 Gradle/JUnit 回归与八主题视觉检查已完成，以下保留当时的原始验收记录。2026-12-12 新一轮用户授权独立固定签名测试预发布：已审计并分配 `v0.1.0-p0.8.1 / 6783`，最终测试、签名、覆盖升级、合并和公开下载的真实状态见 [最终交付报告](30-final-delivery.md)。本轮不增加产品功能。最终精确源码 `89d5f80b766ec53e79bd2a30212ca37ece697889` 的 [完整门禁48971744233](https://github.com/foxmaybeOI1761640545/Runner_Gardenia-06/actions/runs/48971744233) 已重新通过：343 JVM、599 API35通过/1原Skip、250 Python、Lint0 Error/1125 Warning/191 Hint；32张本轮图已实际检查。固定签名及完整API35覆盖升级48976540285、签名APK另32图实际审查均已通过，PR #8正常合并提交990f02dd；独立Tag/Pre-release/公开下载正在执行，未提前宣称发布通过。
 
 - 指定基线：`c14512c1f13b12a884923007a45c87a8214e31c6`，不是旧 main。
 - 验证源码：`3caa61e0a3280b91d45c02962b6b4868e0dbb839`。
-- 开发分支：`feature/p0-8-1-history-visualization`；[草稿 PR #8](https://github.com/foxmaybeOI1761640545/Runner_Gardenia-06/pull/8)，未合并。
+- 开发分支：`feature/p0-8-1-history-visualization`；[已正常合并 PR #8](https://github.com/foxmaybeOI1761640545/Runner_Gardenia-06/pull/8)，原目标保持 `feature/p0-8-0-gpx-route-follow`。
 - [完整 CI 48944309674](https://github.com/foxmaybeOI1761640545/Runner_Gardenia-06/actions/runs/48944309674)，attempt 1，实际成功。
 - 开始时原 checkout 为干净的 `work` / `9b5d7b0`，不含 P0。创建独立 worktree，从指定提交开发；原 checkout 保持干净。稀疏检出仅减少历史证据下载，完整原 Git 树和交付历史未删除。
 - 374 个原测试与受保护业务文件逐字节校验通过。GPS/BLE/录制服务、生命周期、数据库 schema43、WorkoutRepository 语义、GPX、P0Navigation、路线库/跟随、权限、依赖、版本配置、JKS 均未改动。
