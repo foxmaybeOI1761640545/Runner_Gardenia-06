@@ -147,6 +147,28 @@ def inputs():
                 require(int(props['VERSION_CODE'])<a['versionCode'] or (int(props['VERSION_CODE'])==a['versionCode'] and props['VERSION_NAME']==VERSION),'Concurrent remote version conflict')
             else:
                 require(all(row['versionCode']<a['versionCode'] or row==own for row in json.loads(raw)['allocations']),'Concurrent remote reservation conflict')
+    # Tags and published build-info may outlive their allocation branch.
+    for page in range(1,100):
+        tags=api.request(api.base+f'/tags?per_page=100&page={page}')
+        for tag in tags:
+            value=api.request(api.base+'/contents/version.properties?ref='+tag['commit']['sha'],optional=True)
+            if value is not None:
+                from release_policy import properties
+                props=properties(base64.b64decode(value['content']).decode())
+                require(int(props['VERSION_CODE'])<a['versionCode'],'Concurrent Tag version conflict')
+        if len(tags)<100:break
+    for page in range(1,100):
+        releases=api.request(api.base+f'/releases?per_page=100&page={page}')
+        for release in releases:
+            assets=api.assets(release)
+            if release['tag_name']=='test-data-mapsforge-5412067262da':
+                from p08_map_fixture import validate_release
+                validate_release(release,assets);continue
+            hits=[r for r in assets if r['name']=='build-info.json']
+            require(len(hits)==1,'Release lacks unique version evidence')
+            info=json.loads(api.request(hits[0]['url'],binary=True))
+            require(info['versionCode']<a['versionCode'],'Concurrent Release version conflict')
+        if len(releases)<100:break
     require(not api.release(TAG), 'Tag/Release already exists; never replace it')
     require(not git('ls-remote','--tags','origin','refs/tags/'+TAG), 'Remote Tag already exists')
 

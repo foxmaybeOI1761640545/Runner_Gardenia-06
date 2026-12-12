@@ -49,6 +49,9 @@ def publish():
     require(pr['merged'] is True and pr['base']['ref']=='feature/p0-8-0-gpx-route-follow' and pr['merge_commit_sha']==p['mergeCommit'],'Normal PR8 merge into original base is required')
     compare=api.request(api.base+'/compare/'+a['source']+'...'+p['mergeCommit'])
     require(compare['status'] in ('ahead','identical') and compare['merge_base_commit']['sha']==a['source'],'Merged base does not contain exact APK source')
+    require(git('rev-parse',p['mergeCommit']+':src/main')==a['mainTree'],'Merged product tree differs from tested APK source')
+    for path in ('version.properties','release-ledger.json'):
+        require(git('rev-parse',p['mergeCommit']+':'+path)==git('rev-parse',a['source']+':'+path),'Merged version identity differs: '+path)
     unpack(api,p['formalArtifact'],p['buildWorkflowCommit'],p['buildRunId'],Path('dist'))
     info=validate_payload(Path('dist'),p)
     require(not api.request(api.base+'/git/ref/tags/'+TAG,optional=True) and not api.release(TAG),'Tag/Release exists; never replace or move it')
