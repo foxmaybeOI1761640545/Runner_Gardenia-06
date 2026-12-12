@@ -1,6 +1,6 @@
 # P0.8.1 最终交付记录
 
-当前状态：发布准备已实现，最终版本源码的 Actions 门禁尚待执行。**未签名、未进行覆盖升级、未合并、未创建 Tag、未发布**。每个阶段完成后以实际收据更新本文件；任何必要门禁失败均停止后续发布。
+当前状态：最终源码 `740246de616e35a79b5ca71c7c0dbbfddd13765e` 的完整 Actions 门禁和32张本次原生图实际检查已完成。**固定签名、覆盖升级、PR合并、Tag和发布仍待执行，尚未声称通过**。每个阶段完成后以实际收据更新本文件；任何必要门禁失败均停止后续发布。
 
 ## A. 已核对的源码与版本
 
@@ -25,7 +25,7 @@
 
 原32张PNG逐一重核摘要，实际打开四张联系表（八种主题、地图/回退/速度/心率）再次检查，未见布局或对比度阻断问题。最终版本配置后将重新运行既有完整门禁；当前不把旧结果计为本轮执行。
 
-本地发布脚本预检：Python247/247（原231全部保留 +16项新发布保护测试）；保护检查通过。最终 Actions JVM/API35/Python/Lint/编译/Debug：**待执行**。固定签名 APK 原生八主题截图：**待执行、待实际检查**。
+本地发布脚本预检：Python247/247（原231全部保留 +16项新发布保护测试）；保护检查通过。最终 Actions [48964823335](https://github.com/foxmaybeOI1761640545/Runner_Gardenia-06/actions/runs/48964823335) 实际成功：JVM343/343；API35 Tests600、Executed/Passed599、Failures0、Errors0、原Skip1；专项9/9单列不重复累计；Python247/247；Lint0 Error/Fatal、1125 Warning、191 Hint；Java编译与Debug构建成功。Artifact16615130076共158287686 bytes，SHA-256 `07e6afb27cffd80baf8d3e4f2acc614db829cee1ac578f8c26dfb6c7fbfa6086`，1819成员CRC全部核验。32张本次完整回归PNG的四张联系表已实际打开检查，另看Precision Dark heart和Neon Light standalone两张原图；八组合四区域均无阻断问题。专项目录中的重复截图不混作全量截图。见 [本次收据](evidence/final/final-tests.json) 和 [联系表](evidence/final/visual-ci)。固定签名 APK 原生八主题截图：**待执行、待实际检查**。
 
 ## D. 已发布 P080 基线与固定签名
 
@@ -44,3 +44,5 @@
 ## F. 尚需真实设备
 
 `NEEDS_DEVICE_VALIDATION`：真实GNSS、BLE心率带射频、OEM后台、真实手机返回手势、长期运行稳定性和真实接收应用分享。模拟器不替代硬件验收；全部自动化、原证书和实际签名覆盖升级门禁通过后才可发布测试 Pre-release。
+
+补充宿主实际地图探测已执行：原始105834033字节文件SHA前后相同，广州夹具完整原始包络及实际瓦片覆盖为true，新加坡夹具为false；每条40个GPS点/两段/38个可靠速度点且含估算。不是Android或Gradle测试，不叠加测试数量，亦不替代签名升级。
