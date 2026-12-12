@@ -20,8 +20,9 @@ public final class HistoryTrackData {
         if (p.type() == 1 || p.type() == 3) { gap(); return; }
         if (p.type() == -2 || p.type() == -1) gap();
         if (p.type() != 0 && p.type() != 2 && p.type() != -2 && p.type() != -1) return;
-        boolean hasCoordinates = p.latitude() != null || p.longitude() != null;
-        boolean valid = p.latitude() != null && p.longitude() != null
+        boolean gpsSample = p.type() != 2; // RoutePreviewModel excludes legacy SENSORPOINT geometry.
+        boolean hasCoordinates = gpsSample && (p.latitude() != null || p.longitude() != null);
+        boolean valid = gpsSample && p.latitude() != null && p.longitude() != null
                 && new RouteGeometry.Point(p.latitude(), p.longitude(), false).valid();
         boolean nearby = valid && gps != null && p.timeMillis() > gps.timeMillis()
                 && p.timeMillis() - gps.timeMillis() <= 15000;
