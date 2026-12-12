@@ -8,7 +8,7 @@
 
 仅新增历史运动轨迹和速度曲线。列表结构、原统计文本、心率曲线及其统计、导出/分享/确认删除均保留。复用 `WorkoutRepository.forEachPoint()` / `TrackPointIterator`（自动关闭 Cursor）、`TrackStatisticsUpdater` 累计时钟、`ChartPoint` / `ChartView`、`UnitSystem`、`OfflineMapRepository` / `OfflineMapView`、`RouteGeometry` / `MapRouteSegments` / `MapViewport`。
 
-新增：`HistoryTrackData`、`HistorySpeedChartModel`、`HistoryVisualization`、`HistoryRouteView`、`HistoryMapCoverage`、`HistoryMapSelector`。修改：`P0HistoryActivity`、`P0HistoryViewModel`、`OfflineMapView`、`ChartView`、`p0_history.xml`。新增默认英文/简中 `p081_strings.xml`、3 个 JVM 测试类、`P081HistoryVisualizationTest`、专用非发布 CI 和证据脚本。
+新增：`HistoryTrackData`、`HistorySpeedChartModel`、`HistoryVisualization`、`HistoryRouteView`、`HistoryMapCoverage`、`HistoryMapSelector`。修改：`P0HistoryActivity`、`P0HistoryViewModel`、`OfflineMapView`、`ChartView`、`p0_history.xml`。新增默认英文/简中 `p081_strings.xml`、3 个 JVM 测试类、`P081HistoryVisualizationTest` 和 `HistorySpeedChartViewTest`、专用非发布 CI 和证据脚本。
 
 未修改 GPS/BLE、录制服务/生命周期、数据库 schema43、Repository 业务语义、GPX、P0Navigation、路线库/跟随、权限或依赖。
 
@@ -16,7 +16,7 @@
 
 后台遍历记录时，先对全部有效原始轨迹点累计精确经纬度包络以及 zoom14 去重瓦片集合，再做显示降采样。先尝试全局当前地图，再按安装顺序检查其他地图。每个候选只打开一次：包络完整包含、`supportsTile()`、每个去重采样瓦片 `readMapData()` 返回实际 ways/POIs 全部通过后，将同一已打开 MapFile 转交 UI 渲染器；未选中、损坏、缺失、异常和过期句柄关闭。完全不调用地图 `select()`，不写全局选择。
 
-已实际阅读 Mapsforge **0.25.0 官方 sources JAR**：`MapFile.supportsTile()` 仅边界相交+zoom，不能证明真实覆盖；`readMapData()` I/O 异常可返回 null，块解析异常也可能产生非 null 空结果；`isWater` 已停止设置。因此不能只判断存在、supportsTile 或非 null。实现采取保守策略：空瓦片也回退。这可能使没有矢量要素的合法荒野/海域选择独立轨迹，避免展示误导性半覆盖地图。瓦片特征是采样可用性证据，不能证明采样点附近每条道路均存在。最多 4096 个不同 zoom14 瓦片；超出预算或极区无法可靠确认覆盖则回退，不增加无限 I/O。
+已实际阅读 Mapsforge **0.25.0 官方 sources JAR**：`MapFile.supportsTile()` 仅边界相交+zoom，不能证明真实覆盖；`readMapData()` I/O 异常可返回 null，块解析异常也可能产生非 null 空结果；`isWater` 已停止设置。因此不能只判断存在、supportsTile 或非 null（另有非 null 空数据负例测试）。实现采取保守策略：空瓦片也回退。这可能使没有矢量要素的合法荒野/海域选择独立轨迹，避免展示误导性半覆盖地图。瓦片特征是采样可用性证据，不能证明采样点附近每条道路均存在。最多 4096 个不同 zoom14 瓦片；超出预算或极区无法可靠确认覆盖则回退，不增加无限 I/O。
 
 无地图时实际使用独立 Canvas `HistoryRouteView`，不创建空 OfflineMapView。主题 gardeniaAccent、真实坐标、RouteGeometry 投影/有界抽样；起点绿色圆点、终点橙色方形（地图内为不同尺寸标记），重合端点仍可辨。无障碍描述含端点坐标/单点说明；可见图例说明颜色。无 GPS 时明确显示空状态，不影响统计。地图模式沿用 Mapsforge 风格/缩放/移动，使用保存轨迹、起终点，无当前位置、权限、定位或录制请求。
 
@@ -34,7 +34,7 @@
 
 ## 测试与执行记录（持续更新，以最终证据为准）
 
-- 本地新增纯 JVM：**32 tests, 32 passed, 0 failures/errors/skips**。使用 JRE21 + Eclipse ECJ Java17 编译（环境未提供 javac），JUnit4.13.2 和实际 Mapsforge0.25.0；结果 `work/local-jvm.log`。这是补充验证，不等同 Gradle 全套通过。
+- 本地新增纯 JVM：**33 tests, 33 passed, 0 failures/errors/skips**。使用 JRE21 + Eclipse ECJ Java17 编译（环境未提供 javac），JUnit4.13.2 和实际 Mapsforge0.25.0；结果 `work/local-jvm.log`。这是补充验证，不等同 Gradle 全套通过。
 - 全部原 Python 辅助回归本地实际通过：231 tests, 231 passed, 0 failures/errors/skips（恢复 sparse checkout 未展开的原始测试夹具后重跑；第一次缺夹具的8个错误保留在 work/helpers.log）。
 - 基线保护脚本实际通过：374 原测试/受保护业务文件逐字节不变。
 - 本地 `./gradlew --no-daemon --no-configuration-cache --no-build-cache testReproducibleDebugUnitTest`：**失败于配置阶段**，AGP9.5.0 Google Maven 网络不可达，没有执行任何 Gradle 单元测试。

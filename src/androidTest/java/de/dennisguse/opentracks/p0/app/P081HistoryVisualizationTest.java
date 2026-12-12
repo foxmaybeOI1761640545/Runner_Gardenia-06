@@ -51,7 +51,25 @@ public class P081HistoryVisualizationTest {
         PreferencesUtils.setGardeniaTheme(theme);PreferencesUtils.setUnit(units);PreferencesUtils.setString(R.string.settings_sensor_gps_key,gps);PreferencesUtils.setString(R.string.settings_sensor_bluetooth_heart_rate_key,heart);
         InstrumentationRegistry.getInstrumentation().runOnMainSync(()->AppCompatDelegate.setDefaultNightMode(night));
     }
-    private Track.Id workout(String name){return P05HistoryFixtures.create(context,name,true);}
+    private Track.Id workout(String name){
+        var id=P05HistoryFixtures.create(context,name,false);var store=new ContentProviderUtils(context);var time=Instant.parse("2026-11-09T02:00:00Z");
+        store.insertTrackPoint(TrackPoint.createSegmentStartManualWithTime(time),id);
+        for(int i=0;i<2;i++){
+            store.insertTrackPoint(new TrackPoint(TrackPoint.Type.TRACKPOINT,new Position(time.plusSeconds(i),1.3+i*.00001,103.8,Distance.of(2),null,null,null,Speed.of(3+i))),id);
+            new HeartRateRepository(context).insert(id,new HeartRate(70+i*20,new HeartRateSample(time.plusSeconds(i),"synthetic","P081 synthetic strap",true,null,List.of())));
+        }
+        return id;
+    }
+    private Track.Id visualWorkout(){
+        var id=P05HistoryFixtures.create(context,"P081 eight-theme synthetic",false);var store=new ContentProviderUtils(context);var time=Instant.parse("2026-11-09T02:00:00Z");
+        store.insertTrackPoint(TrackPoint.createSegmentStartManualWithTime(time),id);
+        for(int i=0;i<80;i++){
+            double angle=i*Math.PI*1.7/79;
+            store.insertTrackPoint(new TrackPoint(TrackPoint.Type.TRACKPOINT,new Position(time.plusSeconds(i),1.3+.0008*Math.sin(angle),103.8+.0008*Math.cos(angle),Distance.of(2),null,null,null,Speed.of(3+2*Math.sin(i*.2)))),id);
+            new HeartRateRepository(context).insert(id,new HeartRate(90+i%60,new HeartRateSample(time.plusSeconds(i),"synthetic","P081 synthetic strap",true,null,List.of())));
+        }
+        store.insertTrackPoint(new TrackPoint(TrackPoint.Type.SEGMENT_END_MANUAL,time.plusSeconds(80)),id);return id;
+    }
     private P0HistoryViewModel.Visualization loaded(ActivityScenario<P0HistoryActivity> screen){
         AtomicReference<P0HistoryViewModel.Visualization> value=new AtomicReference<>();
         long end=SystemClock.uptimeMillis()+20000;
@@ -103,7 +121,7 @@ public class P081HistoryVisualizationTest {
         try(var screen=ActivityScenario.launch(P0HistoryActivity.intent(context,first.id()))){screen.onActivity(a->{var m=new ViewModelProvider(a).get(P0HistoryViewModel.class);for(int i=0;i<10;i++){m.open(first.id());m.open(second.id());}});var result=loaded(screen);assertTrue(result.route().isEmpty());assertTrue(result.speed().isEmpty());screen.onActivity(a->{var m=new ViewModelProvider(a).get(P0HistoryViewModel.class);assertEquals(second,m.state().getValue().selected().track().id());assertTrue(m.chartPoints().getValue().isEmpty());});}
     }
     @Test public void allEightThemesCaptureActualMapFallbackSpeedAndHeart()throws Exception{
-        var id=workout("P081 eight-theme synthetic");var entry=installMap();
+        var id=visualWorkout();var entry=installMap();
         for(var family:ThemeUtils.Family.values())for(int mode:new int[]{1,2}){
             PreferencesUtils.setGardeniaTheme(family);InstrumentationRegistry.getInstrumentation().runOnMainSync(()->AppCompatDelegate.setDefaultNightMode(mode));
             String prefix="p081-"+family.id+(mode==2?"-dark":"-light");

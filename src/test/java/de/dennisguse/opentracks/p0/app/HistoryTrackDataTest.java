@@ -1,6 +1,5 @@
 package de.dennisguse.opentracks.p0.app;
 
-import java.util.List;
 import org.junit.Test;
 import static org.junit.Assert.*;
 
