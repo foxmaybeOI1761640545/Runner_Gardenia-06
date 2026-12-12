@@ -1,7 +1,7 @@
 """Record counts, never turn a missing report or a failing native suite into a pass."""
 from pathlib import Path
 import json,os,xml.etree.ElementTree as ET
-result={'source':os.environ.get('GITHUB_SHA'),'visualReview':'PENDING_ACTUAL_PIXEL_REVIEW'}
+result={'source':os.environ.get('GITHUB_SHA'),'runId':os.environ.get('GITHUB_RUN_ID'),'attempt':os.environ.get('GITHUB_RUN_ATTEMPT'),'visualReview':'PENDING_ACTUAL_PIXEL_REVIEW'}
 for name,folder in [('unit','build/test-results/testReproducibleDebugUnitTest'),('android','build/outputs/androidTest-results')]:
     cases=[]
     for path in Path(folder).rglob('TEST-*.xml'):cases.extend(ET.parse(path).getroot().iter('testcase'))

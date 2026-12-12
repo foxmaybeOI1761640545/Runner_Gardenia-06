@@ -55,6 +55,9 @@ jobs:
           test -c /dev/kvm
           sudo chmod a+rw /dev/kvm
           mkdir -p work/p081-logs
+      - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a
+        with:
+          cache-read-only: false
       - name: Preserve all P0.8.0 tests and protected production paths
         run: |
           git fetch --no-tags --filter=blob:none --depth=1 origin c14512c1f13b12a884923007a45c87a8214e31c6
@@ -93,7 +96,7 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: P081-debug-checks-${{ github.sha }}
+          name: P081-debug-checks-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             work/p081-logs/
             build/reports/
