@@ -35,6 +35,11 @@ public final class RoutePlannerActivity extends AbstractActivity {
         super.onCreate(saved);viewport=saved;setSupportActionBar(binding.p09Toolbar);
         if(getSupportActionBar()!=null){getSupportActionBar().setTitle(R.string.p09_title);getSupportActionBar().setDisplayHomeAsUpEnabled(true);}
         model=new ViewModelProvider(this).get(PlannerViewModel.class);map=new OfflineMapView(this);binding.p09Map.addView(map,new FrameLayout.LayoutParams(-1,-1));
+        binding.getRoot().getViewTreeObserver().addOnGlobalLayoutListener(()->{
+            float density=getResources().getDisplayMetrics().density;int available=binding.getRoot().getHeight()-binding.getRoot().getPaddingTop()-binding.getRoot().getPaddingBottom()-binding.p09Toolbar.getHeight();
+            int height=Math.min(Math.round(272*density),Math.max(Math.round(96*density),available-Math.round(100*density)));var params=binding.p09Panel.getLayoutParams();
+            if(params.height!=height){params.height=height;binding.p09Panel.setLayoutParams(params);}
+        });
         binding.p09Target.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener(){public void onNothingSelected(AdapterView<?> a){}public void onItemSelected(AdapterView<?> p,View v,int index,long id){if(!bindingTarget&&index==binding.p09Target.getSelectedItemPosition()&&index<targetValues.size())model.target(targetValues.get(index));}});
         binding.p09Calculate.setOnClickListener(v->model.calculate());binding.p09Cancel.setOnClickListener(v->model.cancel());binding.p09Manage.setOnClickListener(v->showStops());binding.p09Save.setOnClickListener(v->save());binding.p09Segments.setOnClickListener(v->segments());binding.p09Search.setOnClickListener(v->search());
         binding.p09Input.setOnEditorActionListener((v,action,event)->{if(action==android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH){search();return true;}return false;});
@@ -47,7 +52,7 @@ public final class RoutePlannerActivity extends AbstractActivity {
                 if(closed){if(file!=null)file.close();return;}
                 if(file==null){binding.p09Status.setText(problem);return;}
                 try{
-                    map.load(file);int color=com.google.android.material.color.MaterialColors.getColor(binding.getRoot(),androidx.appcompat.R.attr.colorPrimary);
+                    map.load(file);int color=de.dennisguse.opentracks.ui.util.ThemeUtils.color(this,R.attr.gardeniaAccent);
                     overlay=new PlannerPointsLayer(getResources().getDisplayMetrics().density,color,(p,longPress)->{if(longPress)context(p);else select(p,model.target(),"");});
                     map.mapView().getLayerManager().getLayers().add(overlay);render(model.state().getValue());
                     if(viewport!=null&&viewport.containsKey("p09.zoom")){map.mapView().setCenter(new LatLong(viewport.getDouble("p09.lat"),viewport.getDouble("p09.lon")));map.mapView().setZoomLevel(viewport.getByte("p09.zoom"));viewport=null;}
@@ -99,6 +104,7 @@ public final class RoutePlannerActivity extends AbstractActivity {
     }
     private void search(){
         String text=binding.p09Input.getText().toString().strip();if(text.isEmpty()){binding.p09Input.setError("Enter an offline POI name or latitude,longitude");return;}
+        getSystemService(android.view.inputmethod.InputMethodManager.class).hideSoftInputFromWindow(binding.p09Input.getWindowToken(),0);binding.p09Input.clearFocus();
         var coordinate=PlannerDraft.coordinates(text);if(coordinate!=null){select(coordinate.point(),model.target(),"");if(map.mapView()!=null){map.mapView().setCenter(new LatLong(coordinate.point().latitude(),coordinate.point().longitude()));map.mapView().setZoomLevel((byte)16);}return;}
         if(text.contains(",")&&coordinateLike(text)){binding.p09Input.setError("Invalid latitude,longitude (Mercator latitude ±85.05112878)");return;}
         if(map.mapView()==null){message("No readable offline map");return;}if(model.wholeMapSearch())model.searchAll(text);else model.search(text,map.mapView().getBoundingBox());
@@ -119,7 +125,7 @@ public final class RoutePlannerActivity extends AbstractActivity {
         for(var snap:state.plan().snaps())text.append(String.format(Locale.ROOT,"\nPoint %d · road %.1f m away",++i,snap.meters()));message(text.toString());
     }
     private void message(String text){var view=new TextView(this);view.setText(text);view.setTextIsSelectable(true);view.setPadding(24,16,24,16);var scroll=new ScrollView(this);scroll.addView(view);new AlertDialog.Builder(this).setView(scroll).setPositiveButton(android.R.string.ok,null).show();}
-    public void fit(){if(map.mapView()==null)return;var state=model.state().getValue();var stops=state.draft().ordered();if(stops.isEmpty())return;var geometry=state.plan()==null?stops.stream().map(PlannerDraft.Stop::point).toList():state.plan().geometry();var points=geometry.stream().map(p->new de.dennisguse.opentracks.p0.app.RouteGeometry.Point(p.latitude(),p.longitude(),false)).toList();var fit=MapViewport.fit(points,map.getWidth(),map.getHeight(),map.mapView().getModel().displayModel.getTileSize());map.mapView().setCenter(new LatLong(fit.latitude(),fit.longitude()));map.mapView().setZoomLevel(fit.zoom());}
+    public void fit(){if(map.mapView()==null)return;var state=model.state().getValue();var stops=state.draft().ordered();if(stops.isEmpty())return;var geometry=state.plan()==null?stops.stream().map(PlannerDraft.Stop::point).toList():state.plan().geometry();var points=geometry.stream().map(p->new de.dennisguse.opentracks.p0.app.RouteGeometry.Point(p.latitude(),p.longitude(),false)).toList();int controlsInset=Math.round(80*getResources().getDisplayMetrics().density);var fit=MapViewport.fit(points,Math.max(97,map.getWidth()-controlsInset),Math.max(97,map.getHeight()-controlsInset),map.mapView().getModel().displayModel.getTileSize());map.mapView().setCenter(new LatLong(fit.latitude(),fit.longitude()));map.mapView().setZoomLevel(fit.zoom());}
     @Override public boolean onCreateOptionsMenu(Menu menu){menu.add(0,1,0,R.string.p09_fit);menu.add(0,2,1,R.string.p09_library);menu.add(0,3,2,"Search displayed area only").setCheckable(true).setChecked(!model.wholeMapSearch());menu.add(0,4,3,R.string.p09_open_saved);return true;}
     @Override public boolean onPrepareOptionsMenu(Menu menu){menu.findItem(4).setVisible(model.state().getValue().saved()!=null);return super.onPrepareOptionsMenu(menu);}
     @Override public boolean onOptionsItemSelected(MenuItem item){if(item.getItemId()==1){fit();return true;}if(item.getItemId()==2){if(getIntent().getBooleanExtra("p09.fromLibrary",false))finish();else startActivity(RouteLibraryActivity.intent(this));return true;}if(item.getItemId()==3){item.setChecked(!item.isChecked());model.wholeMapSearch(!item.isChecked());return true;}if(item.getItemId()==4){var id=model.state().getValue().saved();if(id!=null)startActivity(RouteDetailActivity.intent(this,id));return true;}return super.onOptionsItemSelected(item);}

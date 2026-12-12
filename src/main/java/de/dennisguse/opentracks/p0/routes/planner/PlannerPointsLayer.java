@@ -12,9 +12,9 @@ final class PlannerPointsLayer extends Layer {
     interface Selection { void at(Geo point,boolean longPress); }
     private final Selection selection;
     private PlannerDraft draft=PlannerDraft.empty();private Plan plan;
-    private final float density;private final Paint line,halo,start,end,via,text;
+    private final float density;private final Paint line,halo,border,start,end,via,text;
     PlannerPointsLayer(float density,int color,Selection selection){
-        this.density=density;this.selection=selection;line=paint(color,Style.STROKE,5*density);halo=paint(0xff242424,Style.STROKE,9*density);
+        this.density=density;this.selection=selection;line=paint(color,Style.STROKE,5*density);halo=paint(0xff242424,Style.STROKE,9*density);border=paint(0xff242424,Style.FILL,0);
         start=paint(0xff176b37,Style.FILL,0);end=paint(0xffad231b,Style.FILL,0);via=paint(0xff194f90,Style.FILL,0);text=paint(0xffffffff,Style.FILL,0);text.setTextSize(11*density);text.setTypeface(FontFamily.DEFAULT,FontStyle.BOLD);
     }
     private static Paint paint(int color,Style style,float width){var p=AndroidGraphicFactory.INSTANCE.createPaint();p.setColor(color);p.setStyle(style);p.setStrokeWidth(width);return p;}
@@ -35,6 +35,6 @@ final class PlannerPointsLayer extends Layer {
     private void marker(Canvas c,Geo p,String label,Paint fill,long size,Point origin){
         int x=(int)Math.round(MercatorProjection.longitudeToPixelX(p.longitude(),size)-origin.x),y=(int)Math.round(MercatorProjection.latitudeToPixelY(p.latitude(),size)-origin.y),r=Math.round(15*density);
         if(x< -r||y< -r||x>c.getWidth()+r||y>c.getHeight()+r)return;
-        c.drawCircle(x,y,r+Math.round(2*density),halo);c.drawCircle(x,y,r,fill);c.drawText(label,x-text.getTextWidth(label)/2,y+Math.round(4*density),text);
+        c.drawCircle(x,y,r+Math.round(2*density),border);c.drawCircle(x,y,r,fill);c.drawText(label,x-text.getTextWidth(label)/2,y+Math.round(4*density),text);
     }
 }

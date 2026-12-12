@@ -61,7 +61,7 @@ public final class PlannerViewModel extends AndroidViewModel {
             try{
                 var budget=new Budget(Limits.DEFAULT);file=open();var stops=draft.ordered().stream().map(PlannerDraft.Stop::point).toList();var extracted=new MapsforgeRoadReader().read(file,stops,budget);
                 var plan=extracted.graph().plan(stops,budget);var preview=PlannerRoutes.create(draft,plan,"Offline route",System.currentTimeMillis());
-                String status=String.format(Locale.ROOT,"Road route · %.0f m · %d road Ways · %d tiles",plan.meters(),extracted.roadWays(),extracted.tiles());
+                String status=String.format(Locale.ROOT,"Road route · %.0f m · %d legs",plan.meters(),plan.legs().size());
                 if(!extracted.footTagsAvailable())status+="\nMap omits foot restrictions. Verify local access.";
                 String ready=status;main.post(()->{if(!cleared&&token==generation)state.setValue(new State(draft,ready,false,plan,preview,null));});
             }catch(Exception problem){postFailure(token,draft,problem);}finally{if(file!=null)file.close();}

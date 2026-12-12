@@ -140,7 +140,7 @@ def finalize():
     shutil.copy2('docs/p0-9/40-device-test-checklist.md','dist/40-device-test-checklist.md')
     notes=f'''# [TEST][P0.9.0] {VERSION}
 
-离线道路路线规划：地图单击/长按选点、可见范围内离线POI和坐标输入、最多20个途经点、排序/插入/替换/删除、A*道路路径、各段距离和吸附偏移、复用原路线库保存与跟随。所有地图读取和搜索在后台，失败保留选点，不以直线替代道路结果。
+离线道路路线规划：地图单击/长按选点、整图/可见范围离线POI搜索和坐标输入、最多20个途经点、排序/插入/替换/删除、A*道路路径、各段距离和吸附偏移、复用原路线库保存与跟随。所有地图读取和搜索在后台，失败保留选点，不以直线替代道路结果。
 
 - Application ID / Version Code: `com.fox.runner` / `{info['versionCode']}`
 - Product/test/APK source and Tag target: `{a['source']}`

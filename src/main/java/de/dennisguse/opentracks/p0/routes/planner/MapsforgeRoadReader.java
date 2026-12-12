@@ -57,7 +57,7 @@ public final class MapsforgeRoadReader {
         var result=new LinkedHashMap<String,Place>();
         try{
             for(int y=top;y<=bottom;y++)for(int x=left;x<=right;x++){
-                budget.check();var data=file.readPoiData(new Tile(x,y,zoom,256));if(data==null)throw new Failure(Reason.CORRUPT_MAP,-1,"Offline POI tile cannot be read");
+                budget.check();byte detail=(byte)Math.max(zoom,file.getMapFileInfo().zoomLevelMax);int scale=1<<(detail-zoom);var data=file.readPoiData(new Tile(x*scale,y*scale,detail,256),new Tile((x+1)*scale-1,(y+1)*scale-1,detail,256));if(data==null)throw new Failure(Reason.CORRUPT_MAP,-1,"Offline POI tile cannot be read");
                 for(var poi:data.pois){var t=tags(poi.tags);String name=t.getOrDefault("name","");if(name.toLowerCase(Locale.ROOT).contains(text)&&viewport.contains(poi.position)){
                     var p=new Geo(poi.position.latitude,poi.position.longitude);result.putIfAbsent(name+":"+p,new Place(name,p));if(result.size()>=100)return List.copyOf(result.values());
                 }}
@@ -65,7 +65,7 @@ public final class MapsforgeRoadReader {
         }catch(Failure failure){throw failure;}catch(RuntimeException invalid){throw new Failure(Reason.CORRUPT_MAP,-1,"Offline POI data cannot be read");}
         return List.copyOf(result.values());
     }
-    /** Stream one complete detailed base block at a time. Never allocate a whole-map POI list. */
+    /** Stream small batches of detailed base blocks. Never allocate a whole-map POI list. */
     public PoiSearch searchAll(MapFile file,String query,Budget budget)throws Failure{
         String text=query.strip().toLowerCase(Locale.ROOT);if(text.isEmpty()||text.length()>128)throw new IllegalArgumentException("Enter up to 128 search characters");
         var info=file.getMapFileInfo();byte zoom=info.zoomLevelMax;var sub=file.getMapFileHeader().getSubFileParameter(zoom);
@@ -73,9 +73,10 @@ public final class MapsforgeRoadReader {
         long total=sub.numberOfBlocks;if(total>budget.limits.tiles())throw new Failure(Reason.RESOURCE_LIMIT,-1,"Installed map has too many POI blocks; choose displayed-area search");
         int scale=1<<(zoom-sub.baseZoomLevel),blocks=0;var matches=new LinkedHashMap<String,Place>();
         try{
-            for(long y=sub.boundaryTileTop;y<=sub.boundaryTileBottom;y++)for(long x=sub.boundaryTileLeft;x<=sub.boundaryTileRight;x++){
-                budget.check();int left=Math.toIntExact(x*scale),top=Math.toIntExact(y*scale);
-                var data=file.readPoiData(new Tile(left,top,zoom,256),new Tile(left+scale-1,top+scale-1,zoom,256));blocks++;
+            for(long y=sub.boundaryTileTop;y<=sub.boundaryTileBottom;y+=8)for(long x=sub.boundaryTileLeft;x<=sub.boundaryTileRight;x+=8){
+                budget.check();long endX=Math.min(x+7,sub.boundaryTileRight),endY=Math.min(y+7,sub.boundaryTileBottom);
+                int left=Math.toIntExact(x*scale),top=Math.toIntExact(y*scale),right=Math.toIntExact((endX+1)*scale-1),bottom=Math.toIntExact((endY+1)*scale-1);
+                var data=file.readPoiData(new Tile(left,top,zoom,256),new Tile(right,bottom,zoom,256));blocks+=Math.toIntExact((endX-x+1)*(endY-y+1));
                 if(data==null)throw new Failure(Reason.CORRUPT_MAP,-1,"Detailed offline POI block cannot be read");
                 if(data.pois.size()>100000)throw new Failure(Reason.RESOURCE_LIMIT,-1,"POI block exceeds memory budget");
                 for(var poi:data.pois){String name=tags(poi.tags).getOrDefault("name","");if(name.toLowerCase(Locale.ROOT).contains(text)){
