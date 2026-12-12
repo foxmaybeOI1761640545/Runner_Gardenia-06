@@ -20,7 +20,7 @@ complete-regression	Android integration test compilation	2026-12-12T18:45:08.639
 complete-regression	Android integration test compilation	2026-12-12T18:45:08.6396125Z ##[endgroup]
 complete-regression	Android integration test compilation	2026-12-12T18:45:08.6512094Z Picked up JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
 complete-regression	Android integration test compilation	2026-12-12T18:45:09.2284983Z To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
-complete-regression	Android integration test compilation	2026-12-12T18:45:10.0241580Z Daemon will be stopped at the end of the build 
+complete-regression	Android integration test compilation	2026-12-12T18:45:10.0241580Z Daemon will be stopped at the end of the build
 complete-regression	Android integration test compilation	2026-12-12T18:45:16.7237266Z > Task :preBuild UP-TO-DATE
 complete-regression	Android integration test compilation	2026-12-12T18:45:16.7473546Z > Task :preReproducibleDebugBuild UP-TO-DATE
 complete-regression	Android integration test compilation	2026-12-12T18:45:17.2253965Z > Task :dataBindingMergeDependencyArtifactsReproducibleDebug UP-TO-DATE
@@ -63,7 +63,7 @@ complete-regression	Android integration test compilation	2026-12-12T18:45:18.523
 complete-regression	Android integration test compilation	2026-12-12T18:45:18.5240569Z > Task :parseReproducibleDebugAndroidTestLocalResources
 complete-regression	Android integration test compilation	2026-12-12T18:45:18.6334096Z > Task :generateReproducibleDebugAndroidTestRFile
 complete-regression	Android integration test compilation	2026-12-12T18:45:18.6346122Z > Task :compileReproducibleDebugAndroidTestKotlin NO-SOURCE
-complete-regression	Android integration test compilation	2026-12-12T18:45:21.7239809Z 
+complete-regression	Android integration test compilation	2026-12-12T18:45:21.7239809Z
 complete-regression	Android integration test compilation	2026-12-12T18:45:21.7240888Z > Task :compileReproducibleDebugAndroidTestJavaWithJavac
 complete-regression	Android integration test compilation	2026-12-12T18:45:21.7258348Z /home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/src/androidTest/java/de/dennisguse/opentracks/p0/routes/planner/P09PlannerUiTest.java:53: error: incompatible types: ActivityScenario<Activity> cannot be converted to ActivityScenario<RoutePlannerActivity>
 complete-regression	Android integration test compilation	2026-12-12T18:45:21.7320554Z     @Test public void realRoadGraphAndMultiLegRouteRenderWithoutRecording()throws Exception{try(var screen=ActivityScenario.launch(RoutePlannerActivity.intent(app))){mapReady(screen);planned(screen);screen.onActivity(RoutePlannerActivity::fit);tilesReady(screen);assertTrue(state(screen).preview().description().contains("W1"));var plan=state(screen).plan();var proof=new org.json.JSONObject().put("source",InstrumentationRegistry.getArguments().getString("buildCommit")).put("mapBytes",mapFile.length()).put("mapSha256Before",SHA).put("mapSha256After",sha(mapFile)).put("roadMeters",plan.meters()).put("pathPoints",plan.geometry().size()).put("legs",plan.legs().size()).put("recordingStarted",TrackRecordingService.activeTrackId(app)!=null);String configured=InstrumentationRegistry.getArguments().getString("additionalTestOutputDir");File root=new File(configured!=null?new File(configured):new File(app.getExternalMediaDirs()[0],"additional_test_output"),"p0-ui");assertTrue(root.isDirectory()||root.mkdirs());Files.writeString(new File(root,"p09-real-road-native.json").toPath(),proof.toString(2));}}
@@ -277,14 +277,14 @@ complete-regression	Android integration test compilation	2026-12-12T18:45:22.325
 complete-regression	Android integration test compilation	2026-12-12T18:45:22.3283316Z Note: Recompile with -Xlint:deprecation for details.
 complete-regression	Android integration test compilation	2026-12-12T18:45:22.3313442Z Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
 complete-regression	Android integration test compilation	2026-12-12T18:45:22.4260066Z 63 errors
-complete-regression	Android integration test compilation	2026-12-12T18:45:22.5252967Z 
+complete-regression	Android integration test compilation	2026-12-12T18:45:22.5252967Z
 complete-regression	Android integration test compilation	2026-12-12T18:45:22.5309201Z > Task :compileReproducibleDebugAndroidTestJavaWithJavac FAILED
 complete-regression	Android integration test compilation	2026-12-12T18:45:22.5343829Z gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_6-1797101111426.json
-complete-regression	Android integration test compilation	2026-12-12T18:45:22.5372814Z 
+complete-regression	Android integration test compilation	2026-12-12T18:45:22.5372814Z
 complete-regression	Android integration test compilation	2026-12-12T18:45:22.5454181Z [Incubating] Problems report is available at: file:///home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/build/reports/problems/problems-report.html
-complete-regression	Android integration test compilation	2026-12-12T18:45:22.5466108Z 
+complete-regression	Android integration test compilation	2026-12-12T18:45:22.5466108Z
 complete-regression	Android integration test compilation	2026-12-12T18:45:22.5483648Z FAILURE: Build failed with an exception.
-complete-regression	Android integration test compilation	2026-12-12T18:45:22.5530444Z 
+complete-regression	Android integration test compilation	2026-12-12T18:45:22.5530444Z
 complete-regression	Android integration test compilation	2026-12-12T18:45:22.5530968Z * What went wrong:
 complete-regression	Android integration test compilation	2026-12-12T18:45:22.5532151Z Execution failed for task ':compileReproducibleDebugAndroidTestJavaWithJavac' (registered by plugin 'com.android.internal.application').
 complete-regression	Android integration test compilation	2026-12-12T18:45:22.5535129Z > Compilation failed; see the compiler output below.
@@ -500,17 +500,17 @@ complete-regression	Android integration test compilation	2026-12-12T18:45:22.696
 complete-regression	Android integration test compilation	2026-12-12T18:45:22.6964696Z   Note: Recompile with -Xlint:deprecation for details.
 complete-regression	Android integration test compilation	2026-12-12T18:45:22.6965506Z   Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
 complete-regression	Android integration test compilation	2026-12-12T18:45:22.6966280Z   63 errors
-complete-regression	Android integration test compilation	2026-12-12T18:45:22.6966455Z 
+complete-regression	Android integration test compilation	2026-12-12T18:45:22.6966455Z
 complete-regression	Android integration test compilation	2026-12-12T18:45:22.6966587Z * Try:
 complete-regression	Android integration test compilation	2026-12-12T18:45:22.6967105Z > Check your code and dependencies to fix the compilation error(s)
 complete-regression	Android integration test compilation	2026-12-12T18:45:22.6967881Z > Run with --scan to get full insights from a Build Scan (powered by Develocity).
-complete-regression	Android integration test compilation	2026-12-12T18:45:22.6968409Z 
+complete-regression	Android integration test compilation	2026-12-12T18:45:22.6968409Z
 complete-regression	Android integration test compilation	2026-12-12T18:45:22.6968910Z Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
-complete-regression	Android integration test compilation	2026-12-12T18:45:22.6969405Z 
+complete-regression	Android integration test compilation	2026-12-12T18:45:22.6969405Z
 complete-regression	Android integration test compilation	2026-12-12T18:45:22.6970129Z You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
-complete-regression	Android integration test compilation	2026-12-12T18:45:22.6970794Z 
+complete-regression	Android integration test compilation	2026-12-12T18:45:22.6970794Z
 complete-regression	Android integration test compilation	2026-12-12T18:45:22.6971623Z For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
-complete-regression	Android integration test compilation	2026-12-12T18:45:22.6972488Z 
+complete-regression	Android integration test compilation	2026-12-12T18:45:22.6972488Z
 complete-regression	Android integration test compilation	2026-12-12T18:45:22.6972672Z BUILD FAILED in 13s
 complete-regression	Android integration test compilation	2026-12-12T18:45:22.6973134Z 38 actionable tasks: 13 executed, 25 up-to-date
 complete-regression	Android integration test compilation	2026-12-12T18:45:22.8301900Z ##[error]Process completed with exit code 1.
