@@ -23,12 +23,13 @@ public final class HistoryTrackData {
         boolean hasCoordinates = p.latitude() != null || p.longitude() != null;
         boolean valid = p.latitude() != null && p.longitude() != null
                 && new RouteGeometry.Point(p.latitude(), p.longitude(), false).valid();
-        boolean connected = valid && gps != null && !routeGap && p.timeMillis() > gps.timeMillis()
+        boolean nearby = valid && gps != null && p.timeMillis() > gps.timeMillis()
                 && p.timeMillis() - gps.timeMillis() <= 15000;
-        double distance = connected ? distance(gps, p) : 0;
-        double seconds = connected ? (p.timeMillis() - gps.timeMillis()) / 1000d : 0;
+        boolean connected = nearby && !routeGap;
+        double distance = nearby ? distance(gps, p) : 0;
+        double seconds = nearby ? (p.timeMillis() - gps.timeMillis()) / 1000d : 0;
         double allowance = Math.max(8, Math.min(15, accuracy(gps) + accuracy(p)));
-        if (hasCoordinates && (!valid || (connected && distance > allowance + 20 * seconds))) {
+        if (hasCoordinates && (!valid || (nearby && distance > allowance + 20 * seconds))) {
             routeGap = true; speedGap = true; return;
         }
         if (valid && gps != null && !connected) speedGap = true;
