@@ -137,8 +137,10 @@ def run():
         (output/(label+'.json')).write_text(json.dumps(proof,indent=2)+'\n');return proof
     def history(title):
         start();tap('p0_all_history');wait(lambda:node('p0_history_list'),'history list');text(title)
-        wait(lambda:node('p0_workout_details'),'history details')
-        return wait(lambda:node('p081_route_status') if node('p081_route_status') is not None and node('p081_route_status').get('text','') not in ('','Loading…','Loading...') else None,'historical geometry')
+        def loaded():
+            n=node('p081_route_status')
+            return n if n is not None and n.get('text','').startswith(('Offline map:','Recorded GPS track')) else None
+        return wait(loaded,'loaded historical geometry')
     try:
         subprocess.run([shutil.which('avdmanager'),'create','avd','-n',avd,'-k','system-images;android-35;default;x86_64','-d','pixel_6','-p',str(temp/'avd'),'-f'],input='no\n',text=True,check=True,timeout=60)
         log=(output/'emulator.log').open('w')
@@ -192,8 +194,11 @@ def run():
         device('push',str(files)+'/.',BASE+'/files/',timeout=180);device('shell','chown','-R',uid+':'+uid,BASE+'/files')
         device('push',gpx_file,'/sdcard/Download/P081-retained.gpx')
         # Read the original app's list before upgrading, then checkpoint stopped app bytes.
-        start();tap('p0_all_history');wait(lambda:node('p0_history_list'),'P080 history list');text(TITLE);wait(lambda:node('p0_workout_details'),'P080 original details')
-        baseline_stats=node('p0_workout_details').get('text','');require(TITLE in baseline_stats and 'Samples 40' in baseline_stats,'P080 history/raw HR did not load')
+        start();tap('p0_all_history');wait(lambda:node('p0_history_list'),'P080 history list');text(TITLE)
+        def baseline_loaded():
+            n=node('p0_workout_details')
+            return n if n is not None and TITLE in n.get('text','') and 'Samples 40' in n.get('text','') else None
+        baseline_stats=wait(baseline_loaded,'P080 loaded original statistics and raw HR').get('text','')
         stop();before=snapshot('before-install-r')
         install_new=device('install','-r',apk,timeout=120);require('Success' in install_new,'P081 install-r failed')
         after=snapshot('after-install-r');validate(before,after,info['versionCode'])
