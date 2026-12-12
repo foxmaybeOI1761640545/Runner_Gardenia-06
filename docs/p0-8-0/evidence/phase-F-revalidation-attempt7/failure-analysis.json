@@ -1,0 +1,43 @@
+{
+  "source": "d772592310ad61c8a8746f197b5365afc01e0d8e",
+  "runId": 48830972152,
+  "jobId": 150144996681,
+  "artifactId": 16548492525,
+  "artifactBytes": 6424502,
+  "artifactSha256": "f4f8cffe08a8c0cea5816d02a6305e35a7f0a8859e130c39a65299d22f2a4269",
+  "zipSizeShaCrcAndSafePathsVerified": true,
+  "settingsFocused": {
+    "tests": 4,
+    "executed": 4,
+    "passed": 4,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "navigationFocused": {
+    "tests": 18,
+    "executed": 18,
+    "passed": 18,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "gpsFocused": {
+    "tests": 47,
+    "executed": 47,
+    "passed": 46,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0
+  },
+  "fullNativeExecuted": false,
+  "failedCase": "P0SensorsTest.scanDialogRemembersSelectedDeviceWithoutStartingAnUnrequestedConnection:77",
+  "platformEvidence": [
+    "01:10:41.488 DEBUG Abort message system/gd/hci/hci_layer.cc:478 on_hardware_error Hardware Error Event with code 0x42",
+    "01:10:41.615 BluetoothSystemServer ServiceConnection.onServiceDisconnected(com.android.bluetooth.btservice.AdapterService)",
+    "01:10:41.618 BluetoothManagerService requested Disable Reason CRASH",
+    "01:10:41.630 BluetoothAdapter android.os.DeadObjectException",
+    "01:10:41.631 BluetoothLeSensorPreference BluetoothLeScanner is null."
+  ],
+  "retryPolicy": "One new-runner rerun of the exact immutable source and entire failed job, preserving all assertions and this original failed evidence; not accepted until every gate actually succeeds."
+}

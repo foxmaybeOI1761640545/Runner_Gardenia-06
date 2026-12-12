@@ -1,0 +1,33 @@
+name: P08 original-map data bootstrap (no Android publication)
+on:
+  push:
+    branches: [feature/p0-8-0-gpx-route-follow]
+    paths:
+      - .github/workflows/p08-map-bootstrap.yml
+      - .github/scripts/p08_map_bootstrap.py
+      - .github/p08/map-bootstrap.json
+permissions:
+  contents: write
+concurrency:
+  group: p08-original-data-release
+  cancel-in-progress: false
+jobs:
+  licensed-data-transfer:
+    if: github.repository == 'foxmaybeOI1761640545/Runner_Gardenia-06' && github.ref == 'refs/heads/feature/p0-8-0-gpx-route-follow'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Verify original bytes, preserve ODbL and upload data-only Draft using this runner's existing token
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/p08_map_bootstrap.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: P08-map-data-bootstrap-${{ github.run_id }}
+          path: build/reports/p08-fixture-bootstrap/
+          if-no-files-found: error
+          retention-days: 90

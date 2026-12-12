@@ -1,0 +1,1936 @@
+{
+  "passed": true,
+  "sourceCommit": "1b6ff368badde426086971e87216d38cce548ab2",
+  "api": 35,
+  "policy": "FOLLOW_SYSTEM",
+  "native": true,
+  "productionFixtureEntry": false,
+  "screenshots": [
+    {
+      "file": "p04-precision-light-360x800-idle.png",
+      "family": "precision",
+      "appearance": "light",
+      "widthDp": 360,
+      "heightDp": 800,
+      "state": "idle",
+      "sha256": "37f031b3459d0e230b6bfd1226e1e52d8ca7310c47db4210cfc0a154e0b6dfcf",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-precision-light-360x800-gps-searching.png",
+      "family": "precision",
+      "appearance": "light",
+      "widthDp": 360,
+      "heightDp": 800,
+      "state": "gps-searching",
+      "sha256": "2a7fd7af50a72aae7bb97c1dacbae351bd9e610dfaddcee66ce776779e19a5f3",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-precision-light-360x800-gps-fixed.png",
+      "family": "precision",
+      "appearance": "light",
+      "widthDp": 360,
+      "heightDp": 800,
+      "state": "gps-fixed",
+      "sha256": "353ab4aa335ff0bbf8940cc90fe63a67ae183d364b0b8f531d918126e4a052af",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-precision-light-360x800-recording.png",
+      "family": "precision",
+      "appearance": "light",
+      "widthDp": 360,
+      "heightDp": 800,
+      "state": "recording",
+      "sha256": "f761c5f5fb3ef1c5bb46b45d8d55f16e4c33a386e8e9b7fd6901545e83db0119",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-precision-light-360x800-paused.png",
+      "family": "precision",
+      "appearance": "light",
+      "widthDp": 360,
+      "heightDp": 800,
+      "state": "paused",
+      "sha256": "674ad3b111a67f3dd13458acbea3f27023c9116ddf7b0bbc31f23e154c53bd77",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-precision-light-360x800-finished.png",
+      "family": "precision",
+      "appearance": "light",
+      "widthDp": 360,
+      "heightDp": 800,
+      "state": "finished",
+      "sha256": "d721ff6eeaa3ad85202941be0bf4b52a30bb1d1ef6abdc0ce36871d5e924fe75",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-precision-light-360x800-disconnected.png",
+      "family": "precision",
+      "appearance": "light",
+      "widthDp": 360,
+      "heightDp": 800,
+      "state": "disconnected",
+      "sha256": "71cbff9e93c8f7069c209f07f198bb211a991679d67117e8c412373dd0adf79c",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-precision-light-360x800-connected-no-sample.png",
+      "family": "precision",
+      "appearance": "light",
+      "widthDp": 360,
+      "heightDp": 800,
+      "state": "connected-no-sample",
+      "sha256": "0703d16120719a1d8d8402a55269948ffdb0125c4474a1440d4add4b6f36651d",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-precision-dark-360x800-idle.png",
+      "family": "precision",
+      "appearance": "dark",
+      "widthDp": 360,
+      "heightDp": 800,
+      "state": "idle",
+      "sha256": "7a8ea966a3e08c5f5db9493012a31038dc4843ac9a32096ccac76473e0c4c6fb",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-precision-dark-360x800-gps-searching.png",
+      "family": "precision",
+      "appearance": "dark",
+      "widthDp": 360,
+      "heightDp": 800,
+      "state": "gps-searching",
+      "sha256": "2f6d2bb6030c0335da2c884ebbe9109432cbe331274c747981b08b2361f2460c",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-precision-dark-360x800-gps-fixed.png",
+      "family": "precision",
+      "appearance": "dark",
+      "widthDp": 360,
+      "heightDp": 800,
+      "state": "gps-fixed",
+      "sha256": "8d176904c95ba45e02325300aaac0795aea860126101dde572c2f81096ca4aae",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-precision-dark-360x800-recording.png",
+      "family": "precision",
+      "appearance": "dark",
+      "widthDp": 360,
+      "heightDp": 800,
+      "state": "recording",
+      "sha256": "67d996ce8db610a786d4dc757ab5de4201b2def1a9a14ce469b4ab7f21047254",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-precision-dark-360x800-paused.png",
+      "family": "precision",
+      "appearance": "dark",
+      "widthDp": 360,
+      "heightDp": 800,
+      "state": "paused",
+      "sha256": "6d629b9699e6acb5b71bcb93298ac6ebd18baba652407c59ced810c0c135ddae",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-precision-dark-360x800-finished.png",
+      "family": "precision",
+      "appearance": "dark",
+      "widthDp": 360,
+      "heightDp": 800,
+      "state": "finished",
+      "sha256": "1ee223146d110f9c89e28ddfd1ac0faaab4d57194e1c06f845bddccdb5ba9526",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-precision-dark-360x800-disconnected.png",
+      "family": "precision",
+      "appearance": "dark",
+      "widthDp": 360,
+      "heightDp": 800,
+      "state": "disconnected",
+      "sha256": "3566a6e91393196080da6580a9328efe40c068f564a0b3d41888564223a558fb",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-precision-dark-360x800-connected-no-sample.png",
+      "family": "precision",
+      "appearance": "dark",
+      "widthDp": 360,
+      "heightDp": 800,
+      "state": "connected-no-sample",
+      "sha256": "800eb53ad7e357ffca0c27a307c8effa03d98863408bd377883da0ebd0131e29",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-quiet-light-360x800-idle.png",
+      "family": "quiet",
+      "appearance": "light",
+      "widthDp": 360,
+      "heightDp": 800,
+      "state": "idle",
+      "sha256": "d6c3e567731fbcb26e4f6e623c3d3ea8f950f500075324f0c4d5212f3537338a",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-quiet-light-360x800-gps-searching.png",
+      "family": "quiet",
+      "appearance": "light",
+      "widthDp": 360,
+      "heightDp": 800,
+      "state": "gps-searching",
+      "sha256": "755541f7c94e6fd6c96938927592dcfb1f714f5d6bd373db93b23ef7852dada2",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-quiet-light-360x800-gps-fixed.png",
+      "family": "quiet",
+      "appearance": "light",
+      "widthDp": 360,
+      "heightDp": 800,
+      "state": "gps-fixed",
+      "sha256": "7e5a62beb658065d1335b119b4b6559b14d673e32ae98687ea1f7f451a3ef49e",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-quiet-light-360x800-recording.png",
+      "family": "quiet",
+      "appearance": "light",
+      "widthDp": 360,
+      "heightDp": 800,
+      "state": "recording",
+      "sha256": "55e086f75100fdfd3ceb4d19a4da5ab173bbb9cddd543013b3a505c100664b46",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-quiet-light-360x800-paused.png",
+      "family": "quiet",
+      "appearance": "light",
+      "widthDp": 360,
+      "heightDp": 800,
+      "state": "paused",
+      "sha256": "bfbc3ba866a3b5ea5e79472869005724872f91670b4b1b6bd7ef9917f7b9a2d2",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-quiet-light-360x800-finished.png",
+      "family": "quiet",
+      "appearance": "light",
+      "widthDp": 360,
+      "heightDp": 800,
+      "state": "finished",
+      "sha256": "49c952efdf8c1d0d60e8c97e527005a4876c18869217aeec05d67495b249a1e9",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-quiet-light-360x800-disconnected.png",
+      "family": "quiet",
+      "appearance": "light",
+      "widthDp": 360,
+      "heightDp": 800,
+      "state": "disconnected",
+      "sha256": "5067df84d74f4a1e102b6851e871394d782d8af109a02b758845fc8a0186464e",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-quiet-light-360x800-connected-no-sample.png",
+      "family": "quiet",
+      "appearance": "light",
+      "widthDp": 360,
+      "heightDp": 800,
+      "state": "connected-no-sample",
+      "sha256": "f3e9fb43996225055d8de33858887788cbf02c2f7751b4a98a8a33d7c3ce6aa4",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-quiet-dark-360x800-idle.png",
+      "family": "quiet",
+      "appearance": "dark",
+      "widthDp": 360,
+      "heightDp": 800,
+      "state": "idle",
+      "sha256": "650f45c3f8d1d6b0d8ec596c9a429107f7b0ca4ff7fb20b2a8e3b983c0e64866",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-quiet-dark-360x800-gps-searching.png",
+      "family": "quiet",
+      "appearance": "dark",
+      "widthDp": 360,
+      "heightDp": 800,
+      "state": "gps-searching",
+      "sha256": "11f5c789c162492b9588da6decc55f7a6de8a64f99ce6ed560fe47e9c93965d4",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-quiet-dark-360x800-gps-fixed.png",
+      "family": "quiet",
+      "appearance": "dark",
+      "widthDp": 360,
+      "heightDp": 800,
+      "state": "gps-fixed",
+      "sha256": "85d1f704ace70de3b1bd4569f071bc5573bda2623ad21e70b59829739c9c5035",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-quiet-dark-360x800-recording.png",
+      "family": "quiet",
+      "appearance": "dark",
+      "widthDp": 360,
+      "heightDp": 800,
+      "state": "recording",
+      "sha256": "d3b476e4d5ec3439a103229612f6417e647f559506aea91e7166d544556c8973",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-quiet-dark-360x800-paused.png",
+      "family": "quiet",
+      "appearance": "dark",
+      "widthDp": 360,
+      "heightDp": 800,
+      "state": "paused",
+      "sha256": "d473d0d247e03dc7c70e96bfd257d18896e01bcfb192c66de0bbdb4a80b8a4c8",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-quiet-dark-360x800-finished.png",
+      "family": "quiet",
+      "appearance": "dark",
+      "widthDp": 360,
+      "heightDp": 800,
+      "state": "finished",
+      "sha256": "d4961bfe4d49e4200f74f1afd1d6ce62353d7d870892a7533c45f4ca763b7026",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-quiet-dark-360x800-disconnected.png",
+      "family": "quiet",
+      "appearance": "dark",
+      "widthDp": 360,
+      "heightDp": 800,
+      "state": "disconnected",
+      "sha256": "d993c84608ca3c0bdff029ce44378aa66be576b9a52e43e0e1931856a998498a",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-quiet-dark-360x800-connected-no-sample.png",
+      "family": "quiet",
+      "appearance": "dark",
+      "widthDp": 360,
+      "heightDp": 800,
+      "state": "connected-no-sample",
+      "sha256": "3435e6e1d108b9c581f5176cab3860d407169d570b8fcc8171d13f20a210467f",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-explorer-light-360x800-idle.png",
+      "family": "explorer",
+      "appearance": "light",
+      "widthDp": 360,
+      "heightDp": 800,
+      "state": "idle",
+      "sha256": "1a740572669554c554c033a246d045a13ce68dc4d7317596b90ecf9066adb3c9",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-explorer-light-360x800-gps-searching.png",
+      "family": "explorer",
+      "appearance": "light",
+      "widthDp": 360,
+      "heightDp": 800,
+      "state": "gps-searching",
+      "sha256": "af41733311972c34aa5be812119808631840bfd59011e37fdcd7a8db210335cd",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-explorer-light-360x800-gps-fixed.png",
+      "family": "explorer",
+      "appearance": "light",
+      "widthDp": 360,
+      "heightDp": 800,
+      "state": "gps-fixed",
+      "sha256": "647d6d3ef3c3cd6231e4c75c4e980ad8fea87f90a743790a8d4b3982a4dee8ad",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-explorer-light-360x800-recording.png",
+      "family": "explorer",
+      "appearance": "light",
+      "widthDp": 360,
+      "heightDp": 800,
+      "state": "recording",
+      "sha256": "e781a9367c24c76d0846d23007425bd9e5fb41b7f37bafdc4f03113bb651435b",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-explorer-light-360x800-paused.png",
+      "family": "explorer",
+      "appearance": "light",
+      "widthDp": 360,
+      "heightDp": 800,
+      "state": "paused",
+      "sha256": "5c8c3053d778b2e37a01f36eec3077d495f878430431beac828424b707619d4c",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-explorer-light-360x800-finished.png",
+      "family": "explorer",
+      "appearance": "light",
+      "widthDp": 360,
+      "heightDp": 800,
+      "state": "finished",
+      "sha256": "47900223b557e2ca4dfae33693bb5e6c1707e98dea48137c2dbc499eee4daca1",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-explorer-light-360x800-disconnected.png",
+      "family": "explorer",
+      "appearance": "light",
+      "widthDp": 360,
+      "heightDp": 800,
+      "state": "disconnected",
+      "sha256": "ab25185c08f8cef0467adf0e0ddab13e65a75cfab40867b9e6d82508858f8d4f",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-explorer-light-360x800-connected-no-sample.png",
+      "family": "explorer",
+      "appearance": "light",
+      "widthDp": 360,
+      "heightDp": 800,
+      "state": "connected-no-sample",
+      "sha256": "6dcca304314823a1db76a424e9a136f192944153e34753bbd87106825e5b4bab",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-explorer-dark-360x800-idle.png",
+      "family": "explorer",
+      "appearance": "dark",
+      "widthDp": 360,
+      "heightDp": 800,
+      "state": "idle",
+      "sha256": "f92b60a92f0069471d35aaff15ebadcfa5c0466b534fcc02c81706de9b69c6a8",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-explorer-dark-360x800-gps-searching.png",
+      "family": "explorer",
+      "appearance": "dark",
+      "widthDp": 360,
+      "heightDp": 800,
+      "state": "gps-searching",
+      "sha256": "188ad58511a9e488fc69595f78f8f2725b548e8987ec9f0fb1bee3ae1169668a",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-explorer-dark-360x800-gps-fixed.png",
+      "family": "explorer",
+      "appearance": "dark",
+      "widthDp": 360,
+      "heightDp": 800,
+      "state": "gps-fixed",
+      "sha256": "ffe287ed3da35a37aaa57b0a8c3c148ac97f2807ed78ca8976d4c67ec6e95c28",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-explorer-dark-360x800-recording.png",
+      "family": "explorer",
+      "appearance": "dark",
+      "widthDp": 360,
+      "heightDp": 800,
+      "state": "recording",
+      "sha256": "625c466ccec057bd03840b58c5d839602ab1e943455873c5276b601ec273e5bf",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-explorer-dark-360x800-paused.png",
+      "family": "explorer",
+      "appearance": "dark",
+      "widthDp": 360,
+      "heightDp": 800,
+      "state": "paused",
+      "sha256": "2626723c99f610c63159d0c07a8b0d00fe5697d4fa5f9847ee1d134688d074b8",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-explorer-dark-360x800-finished.png",
+      "family": "explorer",
+      "appearance": "dark",
+      "widthDp": 360,
+      "heightDp": 800,
+      "state": "finished",
+      "sha256": "59a64655553ffed1d3250a3de2229edc4e0e7b19df1a23ee6e650dda3d789c4f",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-explorer-dark-360x800-disconnected.png",
+      "family": "explorer",
+      "appearance": "dark",
+      "widthDp": 360,
+      "heightDp": 800,
+      "state": "disconnected",
+      "sha256": "08a4c603d7b3674a628dd6d2213f2cfa4ebe54cf45bd46f167f7a8d8c7fc183d",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-explorer-dark-360x800-connected-no-sample.png",
+      "family": "explorer",
+      "appearance": "dark",
+      "widthDp": 360,
+      "heightDp": 800,
+      "state": "connected-no-sample",
+      "sha256": "d0267f723f36638e9587ac630ab6e9d0b167a68d0fcb462e89c85034f559e5dc",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-neon-light-360x800-idle.png",
+      "family": "neon",
+      "appearance": "light",
+      "widthDp": 360,
+      "heightDp": 800,
+      "state": "idle",
+      "sha256": "279dc124866543607ca63cbbd14f46d899b29bd1a0985d3fc591fbd7d7b849ac",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-neon-light-360x800-gps-searching.png",
+      "family": "neon",
+      "appearance": "light",
+      "widthDp": 360,
+      "heightDp": 800,
+      "state": "gps-searching",
+      "sha256": "1aaa30c6c989444cfc665e3a02a878f1d1d68dbad549ddcdec504479f28618de",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-neon-light-360x800-gps-fixed.png",
+      "family": "neon",
+      "appearance": "light",
+      "widthDp": 360,
+      "heightDp": 800,
+      "state": "gps-fixed",
+      "sha256": "88554e55c9a3fbab73b5ba629a78c723944833bb5b4e957e01db53448321b190",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-neon-light-360x800-recording.png",
+      "family": "neon",
+      "appearance": "light",
+      "widthDp": 360,
+      "heightDp": 800,
+      "state": "recording",
+      "sha256": "96f249fa195117c94a8c30e421bc902084a40dcfb81aebbd48ee0c1c9540d9b5",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-neon-light-360x800-paused.png",
+      "family": "neon",
+      "appearance": "light",
+      "widthDp": 360,
+      "heightDp": 800,
+      "state": "paused",
+      "sha256": "076747df3a9e49b37f1b1a4128b2cb5aa1e36632a258c55a38ad475afa44133f",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-neon-light-360x800-finished.png",
+      "family": "neon",
+      "appearance": "light",
+      "widthDp": 360,
+      "heightDp": 800,
+      "state": "finished",
+      "sha256": "3ddbbb28d3a971dc3f2bc4b76b416eb2f93dfb79ac5942acd88472756931575d",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-neon-light-360x800-disconnected.png",
+      "family": "neon",
+      "appearance": "light",
+      "widthDp": 360,
+      "heightDp": 800,
+      "state": "disconnected",
+      "sha256": "7d337203d989069b785f33370dba22970f13658359200da8a68f53b0f5a1ffeb",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-neon-light-360x800-connected-no-sample.png",
+      "family": "neon",
+      "appearance": "light",
+      "widthDp": 360,
+      "heightDp": 800,
+      "state": "connected-no-sample",
+      "sha256": "c8f9b9a6a977d796db29f9a934f157037ff4bbe11cadee7e2d094594a9b35e7c",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-neon-dark-360x800-idle.png",
+      "family": "neon",
+      "appearance": "dark",
+      "widthDp": 360,
+      "heightDp": 800,
+      "state": "idle",
+      "sha256": "042479d686d1a08b4b2f0c41049c9119ba4f887b93e8b080c38d3d514bb558d9",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-neon-dark-360x800-gps-searching.png",
+      "family": "neon",
+      "appearance": "dark",
+      "widthDp": 360,
+      "heightDp": 800,
+      "state": "gps-searching",
+      "sha256": "298cb5ba7818f068d41cad729aafc7c78ff1cb8012c664996c47b424acb7ddb3",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-neon-dark-360x800-gps-fixed.png",
+      "family": "neon",
+      "appearance": "dark",
+      "widthDp": 360,
+      "heightDp": 800,
+      "state": "gps-fixed",
+      "sha256": "84a7a9c8e713755f968d7d5c040d581118a31fdd567316dd0b8c2974928ca22d",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-neon-dark-360x800-recording.png",
+      "family": "neon",
+      "appearance": "dark",
+      "widthDp": 360,
+      "heightDp": 800,
+      "state": "recording",
+      "sha256": "5f8da976fdb0570abe9c342dc1720ab26a8b6d42eec2571c13072c73a6e92878",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-neon-dark-360x800-paused.png",
+      "family": "neon",
+      "appearance": "dark",
+      "widthDp": 360,
+      "heightDp": 800,
+      "state": "paused",
+      "sha256": "16ac161c6c54fc555f7209df317a4cc5c1a649eb1cf2a7389e29107197cec28e",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-neon-dark-360x800-finished.png",
+      "family": "neon",
+      "appearance": "dark",
+      "widthDp": 360,
+      "heightDp": 800,
+      "state": "finished",
+      "sha256": "e55dff2c7a140f04d95c63f5aa3417d43ad19e893aebf6f4df365c8e5c5b89ac",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-neon-dark-360x800-disconnected.png",
+      "family": "neon",
+      "appearance": "dark",
+      "widthDp": 360,
+      "heightDp": 800,
+      "state": "disconnected",
+      "sha256": "a2fa7b9da0f03bd697c00a36e9f29a159f5dbf915db29ecc62944093ed536c77",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-neon-dark-360x800-connected-no-sample.png",
+      "family": "neon",
+      "appearance": "dark",
+      "widthDp": 360,
+      "heightDp": 800,
+      "state": "connected-no-sample",
+      "sha256": "327022cade1bf6eab14ec9d795bead7c4e01791217467cdfcde5d9ea4bd993ec",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-precision-light-390x844-idle.png",
+      "family": "precision",
+      "appearance": "light",
+      "widthDp": 390,
+      "heightDp": 844,
+      "state": "idle",
+      "sha256": "d446f86d32dba4309a03f403698032d3141b07f618dafc4af252177d93f79641",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-precision-light-390x844-gps-searching.png",
+      "family": "precision",
+      "appearance": "light",
+      "widthDp": 390,
+      "heightDp": 844,
+      "state": "gps-searching",
+      "sha256": "2936fcbd8c01bf5559c4c46fab8682fb8a3000f1f59095c7c407807a49c5a6ef",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-precision-light-390x844-gps-fixed.png",
+      "family": "precision",
+      "appearance": "light",
+      "widthDp": 390,
+      "heightDp": 844,
+      "state": "gps-fixed",
+      "sha256": "ac4553b746f74fd9cd2b18134482328c8f0c1acd3aae433b78194762d68b97e6",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-precision-light-390x844-recording.png",
+      "family": "precision",
+      "appearance": "light",
+      "widthDp": 390,
+      "heightDp": 844,
+      "state": "recording",
+      "sha256": "357ad7c6dfc016b7443bebe8ac816c374c9df52acbda6096b238b19e131e6150",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-precision-light-390x844-paused.png",
+      "family": "precision",
+      "appearance": "light",
+      "widthDp": 390,
+      "heightDp": 844,
+      "state": "paused",
+      "sha256": "a43e2232f9d1b9a87a64a2694625f634f0352fef3d299096d7fe20716249397c",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-precision-light-390x844-finished.png",
+      "family": "precision",
+      "appearance": "light",
+      "widthDp": 390,
+      "heightDp": 844,
+      "state": "finished",
+      "sha256": "5f3bde405cba431595104008a106ffba1d24f9151018285fd447c52caec33ccb",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-precision-light-390x844-disconnected.png",
+      "family": "precision",
+      "appearance": "light",
+      "widthDp": 390,
+      "heightDp": 844,
+      "state": "disconnected",
+      "sha256": "42cc56ea2745253e5c89fabefaee52a7da30414be0989b23bb3208ff322b085c",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-precision-light-390x844-connected-no-sample.png",
+      "family": "precision",
+      "appearance": "light",
+      "widthDp": 390,
+      "heightDp": 844,
+      "state": "connected-no-sample",
+      "sha256": "ea17d1d1df676ffce74c53f5e91b37ee75287a19dc326129f1ba0517712bb6a0",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-precision-dark-390x844-idle.png",
+      "family": "precision",
+      "appearance": "dark",
+      "widthDp": 390,
+      "heightDp": 844,
+      "state": "idle",
+      "sha256": "4a2191cff512004eeedae6624bfe509e59ae22a4f42d2a5c16ec2997e61dc985",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-precision-dark-390x844-gps-searching.png",
+      "family": "precision",
+      "appearance": "dark",
+      "widthDp": 390,
+      "heightDp": 844,
+      "state": "gps-searching",
+      "sha256": "607d52b063aeb5aba1fe6adfadef2c5e38a74b0ed1d5f2fcae59688e1c188fc8",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-precision-dark-390x844-gps-fixed.png",
+      "family": "precision",
+      "appearance": "dark",
+      "widthDp": 390,
+      "heightDp": 844,
+      "state": "gps-fixed",
+      "sha256": "7d0755946a4128f6340c17d3f4e2fb843f5f63980a0cbeb99cdf0d5f57af97fb",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-precision-dark-390x844-recording.png",
+      "family": "precision",
+      "appearance": "dark",
+      "widthDp": 390,
+      "heightDp": 844,
+      "state": "recording",
+      "sha256": "e06bbb4866b256f67df306741e7cb130807d32a694f69a0aa6280fd1fff1336f",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-precision-dark-390x844-paused.png",
+      "family": "precision",
+      "appearance": "dark",
+      "widthDp": 390,
+      "heightDp": 844,
+      "state": "paused",
+      "sha256": "e1ee9476b832fb54fe2b37108a0551e9677e4fee33735da3d28fb16528940cc7",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-precision-dark-390x844-finished.png",
+      "family": "precision",
+      "appearance": "dark",
+      "widthDp": 390,
+      "heightDp": 844,
+      "state": "finished",
+      "sha256": "46cbda819c103b372f1e5ea6ff88eda33181466861cb5cae8f31eea8cb666d48",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-precision-dark-390x844-disconnected.png",
+      "family": "precision",
+      "appearance": "dark",
+      "widthDp": 390,
+      "heightDp": 844,
+      "state": "disconnected",
+      "sha256": "e2693b73eeb0c6236a3adffc38c5fe743634b0bba610f4e89c4c15cc151064cc",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-precision-dark-390x844-connected-no-sample.png",
+      "family": "precision",
+      "appearance": "dark",
+      "widthDp": 390,
+      "heightDp": 844,
+      "state": "connected-no-sample",
+      "sha256": "20540be85efa2489c6e6b4ca8a6053b7877c9cd04f1c4b603d13f8ab7476cfe2",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-quiet-light-390x844-idle.png",
+      "family": "quiet",
+      "appearance": "light",
+      "widthDp": 390,
+      "heightDp": 844,
+      "state": "idle",
+      "sha256": "65df81054025b85eaaae15b1880b02064c5dcf3b5c9beb4ffab6f00e9ee5ff6e",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-quiet-light-390x844-gps-searching.png",
+      "family": "quiet",
+      "appearance": "light",
+      "widthDp": 390,
+      "heightDp": 844,
+      "state": "gps-searching",
+      "sha256": "166e6bd33beb1f1f5360d9027419914cd6db8a15a95496711918a400fc6d4513",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-quiet-light-390x844-gps-fixed.png",
+      "family": "quiet",
+      "appearance": "light",
+      "widthDp": 390,
+      "heightDp": 844,
+      "state": "gps-fixed",
+      "sha256": "9766a8d7bee39c8d878e0c10f41b7604db84901bd2d173ae66d615f7965a87e4",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-quiet-light-390x844-recording.png",
+      "family": "quiet",
+      "appearance": "light",
+      "widthDp": 390,
+      "heightDp": 844,
+      "state": "recording",
+      "sha256": "63c58766f7b023ba3f6ce24336cda2b3abf31ed4e9e92b88644e8091c02e29da",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-quiet-light-390x844-paused.png",
+      "family": "quiet",
+      "appearance": "light",
+      "widthDp": 390,
+      "heightDp": 844,
+      "state": "paused",
+      "sha256": "1a2225bbcf43169a9ac82a66a42bd24c70cd2213cd87e46079ff96d4fe34a520",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-quiet-light-390x844-finished.png",
+      "family": "quiet",
+      "appearance": "light",
+      "widthDp": 390,
+      "heightDp": 844,
+      "state": "finished",
+      "sha256": "2e8eca1b34655d444fd8c9f599bc612e8c224dacde6c49a0f96945c6cb76d0af",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-quiet-light-390x844-disconnected.png",
+      "family": "quiet",
+      "appearance": "light",
+      "widthDp": 390,
+      "heightDp": 844,
+      "state": "disconnected",
+      "sha256": "5bc30fe4b82e2716fb5f07e696a8c26c1e8ca9f64f39d3ed43a28c87261c2b89",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-quiet-light-390x844-connected-no-sample.png",
+      "family": "quiet",
+      "appearance": "light",
+      "widthDp": 390,
+      "heightDp": 844,
+      "state": "connected-no-sample",
+      "sha256": "3408bfc19d1bfe0be8874ea4095dcab7f29282b83cac455f5ab5df24c54ed0b0",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-quiet-dark-390x844-idle.png",
+      "family": "quiet",
+      "appearance": "dark",
+      "widthDp": 390,
+      "heightDp": 844,
+      "state": "idle",
+      "sha256": "51e22babb0709d8ecb670832aed5a04ea49a069365c968a82fdd9be235a3ee46",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-quiet-dark-390x844-gps-searching.png",
+      "family": "quiet",
+      "appearance": "dark",
+      "widthDp": 390,
+      "heightDp": 844,
+      "state": "gps-searching",
+      "sha256": "30b72afe03a370331ed223e2209531fbe83c9e4e32174aff356f5cebefde8e3b",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-quiet-dark-390x844-gps-fixed.png",
+      "family": "quiet",
+      "appearance": "dark",
+      "widthDp": 390,
+      "heightDp": 844,
+      "state": "gps-fixed",
+      "sha256": "05a61c9206159f3cda90568e3088f089490a38517e7a921a5771a1d340e9806d",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-quiet-dark-390x844-recording.png",
+      "family": "quiet",
+      "appearance": "dark",
+      "widthDp": 390,
+      "heightDp": 844,
+      "state": "recording",
+      "sha256": "2267a48238b4d4de18af0f7fe58e2ee42f7e8a98e90ebec595645571fd151173",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-quiet-dark-390x844-paused.png",
+      "family": "quiet",
+      "appearance": "dark",
+      "widthDp": 390,
+      "heightDp": 844,
+      "state": "paused",
+      "sha256": "62ecc5b783b20ce959314094012478b0c5cad41bb0c03fb07e33899b57403c8d",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-quiet-dark-390x844-finished.png",
+      "family": "quiet",
+      "appearance": "dark",
+      "widthDp": 390,
+      "heightDp": 844,
+      "state": "finished",
+      "sha256": "9944ec1f6a83e603b42040e9a37b0db08a3e22a21a7822ebca41f1fa57bf79b3",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-quiet-dark-390x844-disconnected.png",
+      "family": "quiet",
+      "appearance": "dark",
+      "widthDp": 390,
+      "heightDp": 844,
+      "state": "disconnected",
+      "sha256": "a98d58f0e8edb19c6d71d4d54c216b305020be73804157a2011aaeab20264af3",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-quiet-dark-390x844-connected-no-sample.png",
+      "family": "quiet",
+      "appearance": "dark",
+      "widthDp": 390,
+      "heightDp": 844,
+      "state": "connected-no-sample",
+      "sha256": "09b7361d0d0291aa1098a806e0e3e83965dd871240983eeff4c49dbcc6975d10",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-explorer-light-390x844-idle.png",
+      "family": "explorer",
+      "appearance": "light",
+      "widthDp": 390,
+      "heightDp": 844,
+      "state": "idle",
+      "sha256": "7ef1fb0291a09136cfb839af56e80228a7bea0502fdfceaba2b9150a3140a008",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-explorer-light-390x844-gps-searching.png",
+      "family": "explorer",
+      "appearance": "light",
+      "widthDp": 390,
+      "heightDp": 844,
+      "state": "gps-searching",
+      "sha256": "66b93ed85f0f2f01c5b66e0bcc4c4c60e58dd152ef38ca35cdc5d3c2d9cba605",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-explorer-light-390x844-gps-fixed.png",
+      "family": "explorer",
+      "appearance": "light",
+      "widthDp": 390,
+      "heightDp": 844,
+      "state": "gps-fixed",
+      "sha256": "405ce73c5635b741dbf950cd528be2dd1fe0cabe34670a4025f52fb6431e0e77",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-explorer-light-390x844-recording.png",
+      "family": "explorer",
+      "appearance": "light",
+      "widthDp": 390,
+      "heightDp": 844,
+      "state": "recording",
+      "sha256": "cd56db35c716b498fab553422cddbe9a7164869b7ccc9522095da676115486a9",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-explorer-light-390x844-paused.png",
+      "family": "explorer",
+      "appearance": "light",
+      "widthDp": 390,
+      "heightDp": 844,
+      "state": "paused",
+      "sha256": "22edaaa3ae39d5ee0066c4b87643baabdf8a63cd8fa843071d6c9abbcc320241",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-explorer-light-390x844-finished.png",
+      "family": "explorer",
+      "appearance": "light",
+      "widthDp": 390,
+      "heightDp": 844,
+      "state": "finished",
+      "sha256": "40cf8f56697964296522505f2dea1be8a2b1ef6ab00823735cd7a8c984f5b667",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-explorer-light-390x844-disconnected.png",
+      "family": "explorer",
+      "appearance": "light",
+      "widthDp": 390,
+      "heightDp": 844,
+      "state": "disconnected",
+      "sha256": "a8b0bfdbd5267a03a9af6064dde1593bc425b7de3d44a9e1e76280dfbe45368b",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-explorer-light-390x844-connected-no-sample.png",
+      "family": "explorer",
+      "appearance": "light",
+      "widthDp": 390,
+      "heightDp": 844,
+      "state": "connected-no-sample",
+      "sha256": "2d199d34d61c59349145b9e8856b1ea82b7db4601e30fa10de1fd67b328d1f33",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-explorer-dark-390x844-idle.png",
+      "family": "explorer",
+      "appearance": "dark",
+      "widthDp": 390,
+      "heightDp": 844,
+      "state": "idle",
+      "sha256": "01581ed65d0e81894fa069f12bae33d5478ec38f6961ea6b0b69823e765555be",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-explorer-dark-390x844-gps-searching.png",
+      "family": "explorer",
+      "appearance": "dark",
+      "widthDp": 390,
+      "heightDp": 844,
+      "state": "gps-searching",
+      "sha256": "53fd7b474a085222bbc3b4f213cd2e92e7154e1ecf209ef5d9073ad96ead9dcd",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-explorer-dark-390x844-gps-fixed.png",
+      "family": "explorer",
+      "appearance": "dark",
+      "widthDp": 390,
+      "heightDp": 844,
+      "state": "gps-fixed",
+      "sha256": "2bf706b19aa0aa11716126842e544c040d0308e85b36f74633904ab5b9e3c2a7",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-explorer-dark-390x844-recording.png",
+      "family": "explorer",
+      "appearance": "dark",
+      "widthDp": 390,
+      "heightDp": 844,
+      "state": "recording",
+      "sha256": "a048eb119dd24d8b29171d5868f4605bc1bddb8b341bfff60cbf775e8fb475df",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-explorer-dark-390x844-paused.png",
+      "family": "explorer",
+      "appearance": "dark",
+      "widthDp": 390,
+      "heightDp": 844,
+      "state": "paused",
+      "sha256": "03c4cd458f33368cd9a1fd5976bc165c569808b9c51fa518f55439bb22d09c1d",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-explorer-dark-390x844-finished.png",
+      "family": "explorer",
+      "appearance": "dark",
+      "widthDp": 390,
+      "heightDp": 844,
+      "state": "finished",
+      "sha256": "89f6a32816f37d9917dc1654377b1f48396f61d3e28867acb9c1d1ebe35e1fd3",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-explorer-dark-390x844-disconnected.png",
+      "family": "explorer",
+      "appearance": "dark",
+      "widthDp": 390,
+      "heightDp": 844,
+      "state": "disconnected",
+      "sha256": "1ecdf0af9b0f236dfdda4ba70e6027b784d717eeaf937607d993d1452aa3c43a",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-explorer-dark-390x844-connected-no-sample.png",
+      "family": "explorer",
+      "appearance": "dark",
+      "widthDp": 390,
+      "heightDp": 844,
+      "state": "connected-no-sample",
+      "sha256": "e01384ffc4dee783efe6702f3d624580bab1336443dfc87b99400484e5fb30bb",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-neon-light-390x844-idle.png",
+      "family": "neon",
+      "appearance": "light",
+      "widthDp": 390,
+      "heightDp": 844,
+      "state": "idle",
+      "sha256": "c4270611df5e76065007357fab8eea1779edb9240912f5178ba673790781b299",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-neon-light-390x844-gps-searching.png",
+      "family": "neon",
+      "appearance": "light",
+      "widthDp": 390,
+      "heightDp": 844,
+      "state": "gps-searching",
+      "sha256": "dc1168d4941758a5179ad0f40120b279c02de4db7d74f4e67c900164507121a4",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-neon-light-390x844-gps-fixed.png",
+      "family": "neon",
+      "appearance": "light",
+      "widthDp": 390,
+      "heightDp": 844,
+      "state": "gps-fixed",
+      "sha256": "a2fcc533b4c223b9857c71076bd7c321cbd3beb35ac983369bc9d07bb3d5c04d",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-neon-light-390x844-recording.png",
+      "family": "neon",
+      "appearance": "light",
+      "widthDp": 390,
+      "heightDp": 844,
+      "state": "recording",
+      "sha256": "59f59824a03159198e09a08cd66b8c828949b1b18f49a590a89c31cc390f906c",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-neon-light-390x844-paused.png",
+      "family": "neon",
+      "appearance": "light",
+      "widthDp": 390,
+      "heightDp": 844,
+      "state": "paused",
+      "sha256": "c900f9406797f6d1d713f75f41b6084c50d1e035861ad86fd5733233ba620095",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-neon-light-390x844-finished.png",
+      "family": "neon",
+      "appearance": "light",
+      "widthDp": 390,
+      "heightDp": 844,
+      "state": "finished",
+      "sha256": "5f876bfcad692d9c6df146b18af923d4ccc4ee1a25a634c5b7d137c3985b94f0",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-neon-light-390x844-disconnected.png",
+      "family": "neon",
+      "appearance": "light",
+      "widthDp": 390,
+      "heightDp": 844,
+      "state": "disconnected",
+      "sha256": "9bf23b7e67df48367227419e10dabe29817cfd64de29f4b8709e6947e29746b9",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-neon-light-390x844-connected-no-sample.png",
+      "family": "neon",
+      "appearance": "light",
+      "widthDp": 390,
+      "heightDp": 844,
+      "state": "connected-no-sample",
+      "sha256": "270036f6c636660af8c0f647f7d76abe5a6ac664d5c7db55c26f5805860028a7",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-neon-dark-390x844-idle.png",
+      "family": "neon",
+      "appearance": "dark",
+      "widthDp": 390,
+      "heightDp": 844,
+      "state": "idle",
+      "sha256": "7557739122fa26b69b05d565f64dd95667ea02121f875cad68d1ef8371fad414",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-neon-dark-390x844-gps-searching.png",
+      "family": "neon",
+      "appearance": "dark",
+      "widthDp": 390,
+      "heightDp": 844,
+      "state": "gps-searching",
+      "sha256": "07259fbd3223b53ff97aaed7bdcb9de84ea4eec17cc56c731258a2e7800e27f8",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-neon-dark-390x844-gps-fixed.png",
+      "family": "neon",
+      "appearance": "dark",
+      "widthDp": 390,
+      "heightDp": 844,
+      "state": "gps-fixed",
+      "sha256": "ce7a2589a2f09e9fa8572fc5bc284df52852dfd9f522041be1761a327e59aa8e",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-neon-dark-390x844-recording.png",
+      "family": "neon",
+      "appearance": "dark",
+      "widthDp": 390,
+      "heightDp": 844,
+      "state": "recording",
+      "sha256": "afb69ec70f14b3e3850209a137c7b33681e100a0e35f526b9068de41aa165213",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-neon-dark-390x844-paused.png",
+      "family": "neon",
+      "appearance": "dark",
+      "widthDp": 390,
+      "heightDp": 844,
+      "state": "paused",
+      "sha256": "b529456186862dee14701bdd24e23fbf304156dabded7999eea2f92b8a1e6324",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-neon-dark-390x844-finished.png",
+      "family": "neon",
+      "appearance": "dark",
+      "widthDp": 390,
+      "heightDp": 844,
+      "state": "finished",
+      "sha256": "fce2e98ee46fd588ddec788a6cc762915be4681019e119eed8a1176827a8f593",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-neon-dark-390x844-disconnected.png",
+      "family": "neon",
+      "appearance": "dark",
+      "widthDp": 390,
+      "heightDp": 844,
+      "state": "disconnected",
+      "sha256": "1d034b1f4f52cd5ee250f0f205f0fb0c69288cb5f6c2ed6dd5e4240439b70705",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-neon-dark-390x844-connected-no-sample.png",
+      "family": "neon",
+      "appearance": "dark",
+      "widthDp": 390,
+      "heightDp": 844,
+      "state": "connected-no-sample",
+      "sha256": "342d895af233c80925d2bd92979035c6e552da1311896215673aa129aea5088e",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-precision-light-412x915-idle.png",
+      "family": "precision",
+      "appearance": "light",
+      "widthDp": 412,
+      "heightDp": 915,
+      "state": "idle",
+      "sha256": "d92e9cefc4d9d68694dde10dac7f33050442a5ae60ce7657804b4d5427608bab",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-precision-light-412x915-gps-searching.png",
+      "family": "precision",
+      "appearance": "light",
+      "widthDp": 412,
+      "heightDp": 915,
+      "state": "gps-searching",
+      "sha256": "abf6e193ccd7f3335e5ad1ea5e3757a86f4434a13879d2d6afa016e96e6cc3e5",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-precision-light-412x915-gps-fixed.png",
+      "family": "precision",
+      "appearance": "light",
+      "widthDp": 412,
+      "heightDp": 915,
+      "state": "gps-fixed",
+      "sha256": "48695f5ecf90827073860e646e640bb1a2391634e53bf7d0377a214b2a218063",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-precision-light-412x915-recording.png",
+      "family": "precision",
+      "appearance": "light",
+      "widthDp": 412,
+      "heightDp": 915,
+      "state": "recording",
+      "sha256": "ebdec3f242491c19b12679e06563677c97704d2f29173d205ce5f1a44b5c5414",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-precision-light-412x915-paused.png",
+      "family": "precision",
+      "appearance": "light",
+      "widthDp": 412,
+      "heightDp": 915,
+      "state": "paused",
+      "sha256": "e773f33ef36da54a203c6b28732a478e14094f4fdebb8209d3c5c19a6c0be580",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-precision-light-412x915-finished.png",
+      "family": "precision",
+      "appearance": "light",
+      "widthDp": 412,
+      "heightDp": 915,
+      "state": "finished",
+      "sha256": "236d8f9ce31838ac599fc7f684499345f96c7c5cd34868cfa115fc7d8160d6ab",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-precision-light-412x915-disconnected.png",
+      "family": "precision",
+      "appearance": "light",
+      "widthDp": 412,
+      "heightDp": 915,
+      "state": "disconnected",
+      "sha256": "d07a7a9b4c12819feb210c03e7e8839a119283dd4f4998810c98a2a8535fb474",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-precision-light-412x915-connected-no-sample.png",
+      "family": "precision",
+      "appearance": "light",
+      "widthDp": 412,
+      "heightDp": 915,
+      "state": "connected-no-sample",
+      "sha256": "254810367214ef6508e88c1dbc06e8bdcb0be7122bfcd44ec14cdf1b1b466dc1",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-precision-dark-412x915-idle.png",
+      "family": "precision",
+      "appearance": "dark",
+      "widthDp": 412,
+      "heightDp": 915,
+      "state": "idle",
+      "sha256": "9b1c62b0dba5283c1659f93f89cdb87056c12277e7c909efc218195359cd5811",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-precision-dark-412x915-gps-searching.png",
+      "family": "precision",
+      "appearance": "dark",
+      "widthDp": 412,
+      "heightDp": 915,
+      "state": "gps-searching",
+      "sha256": "cbb3b70009d4ca7e0a689312d300c6e5e24b631f157ad44fa31adae32a994499",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-precision-dark-412x915-gps-fixed.png",
+      "family": "precision",
+      "appearance": "dark",
+      "widthDp": 412,
+      "heightDp": 915,
+      "state": "gps-fixed",
+      "sha256": "e156318cb2843f020ebb4db02fc9d95d3357bd14cb1efb5cbc84bc041f78ad62",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-precision-dark-412x915-recording.png",
+      "family": "precision",
+      "appearance": "dark",
+      "widthDp": 412,
+      "heightDp": 915,
+      "state": "recording",
+      "sha256": "e1eede73122478299f95791e0555da7f7f4e92dbcc99804568ff985d9fe4945f",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-precision-dark-412x915-paused.png",
+      "family": "precision",
+      "appearance": "dark",
+      "widthDp": 412,
+      "heightDp": 915,
+      "state": "paused",
+      "sha256": "123ba73d39b543e4eccd6b77e87c6676777324a3b9ca9870a0ec0a92d4138a73",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-precision-dark-412x915-finished.png",
+      "family": "precision",
+      "appearance": "dark",
+      "widthDp": 412,
+      "heightDp": 915,
+      "state": "finished",
+      "sha256": "7febafd7e3e01934b0f06075c8971e4b489fb8dabb4c89bb98a825aaf8f89cdf",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-precision-dark-412x915-disconnected.png",
+      "family": "precision",
+      "appearance": "dark",
+      "widthDp": 412,
+      "heightDp": 915,
+      "state": "disconnected",
+      "sha256": "9bdd22bcb49becf1520f919f941dc6259f86493209c90f31ae049eec540562aa",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-precision-dark-412x915-connected-no-sample.png",
+      "family": "precision",
+      "appearance": "dark",
+      "widthDp": 412,
+      "heightDp": 915,
+      "state": "connected-no-sample",
+      "sha256": "2f2b048da2154ff0a0b3572f10f4bcd58bdc3fd5488002ea5da094e2f8a8476f",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-quiet-light-412x915-idle.png",
+      "family": "quiet",
+      "appearance": "light",
+      "widthDp": 412,
+      "heightDp": 915,
+      "state": "idle",
+      "sha256": "5e22419dc1d70c28ac02f64c25b55e3ab3c91a6b39293923abaeb1e13be0a101",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-quiet-light-412x915-gps-searching.png",
+      "family": "quiet",
+      "appearance": "light",
+      "widthDp": 412,
+      "heightDp": 915,
+      "state": "gps-searching",
+      "sha256": "b6514afda4588fa3b6a26acfb6e9b8bc970b31684706ce20c7076bea0e87c746",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-quiet-light-412x915-gps-fixed.png",
+      "family": "quiet",
+      "appearance": "light",
+      "widthDp": 412,
+      "heightDp": 915,
+      "state": "gps-fixed",
+      "sha256": "57388fee9a41ac5ed449be29de732200c12c4310323cfa250bbd40239f7cdfec",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-quiet-light-412x915-recording.png",
+      "family": "quiet",
+      "appearance": "light",
+      "widthDp": 412,
+      "heightDp": 915,
+      "state": "recording",
+      "sha256": "7fe0d25f2a8eb073634761cb695703855dbccd14c1f8abe2869bfa66cc1f67c7",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-quiet-light-412x915-paused.png",
+      "family": "quiet",
+      "appearance": "light",
+      "widthDp": 412,
+      "heightDp": 915,
+      "state": "paused",
+      "sha256": "33c71e95a75f97b03ff45cc3af6ea153feec31f1bc55f2b8660746c5dc90fec6",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-quiet-light-412x915-finished.png",
+      "family": "quiet",
+      "appearance": "light",
+      "widthDp": 412,
+      "heightDp": 915,
+      "state": "finished",
+      "sha256": "919f5a0e54fa0079096a36fbb2fb3c9d8b7cc13482aa049772e9e471c9fe1fb3",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-quiet-light-412x915-disconnected.png",
+      "family": "quiet",
+      "appearance": "light",
+      "widthDp": 412,
+      "heightDp": 915,
+      "state": "disconnected",
+      "sha256": "1374b677d598dba081a8b61aefe9913f0d2bd26ad3efbbca3b192417773b41f6",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-quiet-light-412x915-connected-no-sample.png",
+      "family": "quiet",
+      "appearance": "light",
+      "widthDp": 412,
+      "heightDp": 915,
+      "state": "connected-no-sample",
+      "sha256": "802961aef80d88629fc79950cce1bf3b5304cc84ca538b9ee0f07a90aacfcf59",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-quiet-dark-412x915-idle.png",
+      "family": "quiet",
+      "appearance": "dark",
+      "widthDp": 412,
+      "heightDp": 915,
+      "state": "idle",
+      "sha256": "c377b6fbfd46e10f65ee7d2a86c387d6b880b4692f84b70d3e52abb881348293",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-quiet-dark-412x915-gps-searching.png",
+      "family": "quiet",
+      "appearance": "dark",
+      "widthDp": 412,
+      "heightDp": 915,
+      "state": "gps-searching",
+      "sha256": "a334698fbda7c6c9d9eaca28cf7d9c9d0a61245545599de42a0172a73a059d8e",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-quiet-dark-412x915-gps-fixed.png",
+      "family": "quiet",
+      "appearance": "dark",
+      "widthDp": 412,
+      "heightDp": 915,
+      "state": "gps-fixed",
+      "sha256": "9c9d7a9aa189e448b2fd183a3e2abe010d358a5f05da538aca92246d3fbeb141",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-quiet-dark-412x915-recording.png",
+      "family": "quiet",
+      "appearance": "dark",
+      "widthDp": 412,
+      "heightDp": 915,
+      "state": "recording",
+      "sha256": "8309969a85e57b12fe2f2ca744ad7972e8362ac655e536412531fcc2fa0e27bf",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-quiet-dark-412x915-paused.png",
+      "family": "quiet",
+      "appearance": "dark",
+      "widthDp": 412,
+      "heightDp": 915,
+      "state": "paused",
+      "sha256": "7a2b00aeca1ca9a42c41d8e1e044794201c791d76add5be5b09520e19dd20c88",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-quiet-dark-412x915-finished.png",
+      "family": "quiet",
+      "appearance": "dark",
+      "widthDp": 412,
+      "heightDp": 915,
+      "state": "finished",
+      "sha256": "3cf31697f1f769f35f87868e0455e23913246e8ff5ff911edcee788480f034a9",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-quiet-dark-412x915-disconnected.png",
+      "family": "quiet",
+      "appearance": "dark",
+      "widthDp": 412,
+      "heightDp": 915,
+      "state": "disconnected",
+      "sha256": "e2ef766423fc88dfed14075941d583dcd3b60790ac95b517dba19fa518528034",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-quiet-dark-412x915-connected-no-sample.png",
+      "family": "quiet",
+      "appearance": "dark",
+      "widthDp": 412,
+      "heightDp": 915,
+      "state": "connected-no-sample",
+      "sha256": "8e6802a9d3f7c2fe8dc38f1498d0eb59e594fc600f80a3736cd24ca37b9a2211",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-explorer-light-412x915-idle.png",
+      "family": "explorer",
+      "appearance": "light",
+      "widthDp": 412,
+      "heightDp": 915,
+      "state": "idle",
+      "sha256": "c6981852d4892253a9ab2bda8e8cc25bb7b05e5dfe4fa85af1dac7daeba1a788",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-explorer-light-412x915-gps-searching.png",
+      "family": "explorer",
+      "appearance": "light",
+      "widthDp": 412,
+      "heightDp": 915,
+      "state": "gps-searching",
+      "sha256": "350d98e424aee7de2f65c27c963c2315a0c6ed4969ec924e63262b294eefb971",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-explorer-light-412x915-gps-fixed.png",
+      "family": "explorer",
+      "appearance": "light",
+      "widthDp": 412,
+      "heightDp": 915,
+      "state": "gps-fixed",
+      "sha256": "78462f473d090a3e098916be1d1cc12b3ea435c6fd700affcbcf38271778a13e",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-explorer-light-412x915-recording.png",
+      "family": "explorer",
+      "appearance": "light",
+      "widthDp": 412,
+      "heightDp": 915,
+      "state": "recording",
+      "sha256": "7f7f12a558f02ae7a2d0fd2392de4926635afec175e86e4a567f78639cb7fad3",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-explorer-light-412x915-paused.png",
+      "family": "explorer",
+      "appearance": "light",
+      "widthDp": 412,
+      "heightDp": 915,
+      "state": "paused",
+      "sha256": "fc4bd3ebdcb4962a854587d995c37b4ae144f60d98662d20294d47762605bac3",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-explorer-light-412x915-finished.png",
+      "family": "explorer",
+      "appearance": "light",
+      "widthDp": 412,
+      "heightDp": 915,
+      "state": "finished",
+      "sha256": "3eddd48e50c57530dd364e6df2b9550ba1af3f90b876edfc84d5aeb11c9779d4",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-explorer-light-412x915-disconnected.png",
+      "family": "explorer",
+      "appearance": "light",
+      "widthDp": 412,
+      "heightDp": 915,
+      "state": "disconnected",
+      "sha256": "f07dea3116836415c7d8382abc7f429c0622d1d409e617cbc45c66d82a139f45",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-explorer-light-412x915-connected-no-sample.png",
+      "family": "explorer",
+      "appearance": "light",
+      "widthDp": 412,
+      "heightDp": 915,
+      "state": "connected-no-sample",
+      "sha256": "fa0fe46696daa44aa1d778bd2b09bcaa9fc970a61744737a8715bd951ff84346",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-explorer-dark-412x915-idle.png",
+      "family": "explorer",
+      "appearance": "dark",
+      "widthDp": 412,
+      "heightDp": 915,
+      "state": "idle",
+      "sha256": "1a2e71f496326cc61a13b109c39092cf26aa24eded5cf4d808ff6c8930b34c6c",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-explorer-dark-412x915-gps-searching.png",
+      "family": "explorer",
+      "appearance": "dark",
+      "widthDp": 412,
+      "heightDp": 915,
+      "state": "gps-searching",
+      "sha256": "e3b249468dfd28462edafa7a560a4edaec6a0af8e51294c8f6e34c85e67a7954",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-explorer-dark-412x915-gps-fixed.png",
+      "family": "explorer",
+      "appearance": "dark",
+      "widthDp": 412,
+      "heightDp": 915,
+      "state": "gps-fixed",
+      "sha256": "d769184c1d9bded4b52931bb177421b08878936359235a302dee2b12f18b6297",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-explorer-dark-412x915-recording.png",
+      "family": "explorer",
+      "appearance": "dark",
+      "widthDp": 412,
+      "heightDp": 915,
+      "state": "recording",
+      "sha256": "ac04add2d193251f972f5b41ac57454180810cb140bf23287bf2074839ae0dc3",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-explorer-dark-412x915-paused.png",
+      "family": "explorer",
+      "appearance": "dark",
+      "widthDp": 412,
+      "heightDp": 915,
+      "state": "paused",
+      "sha256": "904a7ec3cf0abbd6e98a3bb27bd2ee1a4ae8edd5d72a5d8c89d853a4256813ee",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-explorer-dark-412x915-finished.png",
+      "family": "explorer",
+      "appearance": "dark",
+      "widthDp": 412,
+      "heightDp": 915,
+      "state": "finished",
+      "sha256": "37c819a12fc48a6700deae9c68e0fec3c4f97dbdf3b3351a5300f44861f4bab3",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-explorer-dark-412x915-disconnected.png",
+      "family": "explorer",
+      "appearance": "dark",
+      "widthDp": 412,
+      "heightDp": 915,
+      "state": "disconnected",
+      "sha256": "05d750d1c7d588125437f21fb7065e44a06414d4fe2458693244de5bf57bdd49",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-explorer-dark-412x915-connected-no-sample.png",
+      "family": "explorer",
+      "appearance": "dark",
+      "widthDp": 412,
+      "heightDp": 915,
+      "state": "connected-no-sample",
+      "sha256": "745e72e725d5bc6a0d10c4672f2853a09d1a05650cb4e356592cbc490f11dc90",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-neon-light-412x915-idle.png",
+      "family": "neon",
+      "appearance": "light",
+      "widthDp": 412,
+      "heightDp": 915,
+      "state": "idle",
+      "sha256": "1ea936942693429bca1352a8c93f5d2592a9a5eee87eda819e6bfa5ae38cb816",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-neon-light-412x915-gps-searching.png",
+      "family": "neon",
+      "appearance": "light",
+      "widthDp": 412,
+      "heightDp": 915,
+      "state": "gps-searching",
+      "sha256": "631e1b3e2ad7d676e1fa9eb8cffaccfc007843ea33a331424be81b2d4ed33c90",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-neon-light-412x915-gps-fixed.png",
+      "family": "neon",
+      "appearance": "light",
+      "widthDp": 412,
+      "heightDp": 915,
+      "state": "gps-fixed",
+      "sha256": "65a71f710b6f9307f61d031a1253c4cdc3e4b235bb92b8231205308288d4b88f",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-neon-light-412x915-recording.png",
+      "family": "neon",
+      "appearance": "light",
+      "widthDp": 412,
+      "heightDp": 915,
+      "state": "recording",
+      "sha256": "de679652cf3ed6ab4e089a452b38f3243d1f97517434daff5a89780f0ae5b5d4",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-neon-light-412x915-paused.png",
+      "family": "neon",
+      "appearance": "light",
+      "widthDp": 412,
+      "heightDp": 915,
+      "state": "paused",
+      "sha256": "652cb7e991ba5e7bd4caec454f50088944f6e1103fbe4b6997321facab08a254",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-neon-light-412x915-finished.png",
+      "family": "neon",
+      "appearance": "light",
+      "widthDp": 412,
+      "heightDp": 915,
+      "state": "finished",
+      "sha256": "c29463d9f89ac82c0a14188067960dfdf843fef9d8765f3f9048a747d60ea337",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-neon-light-412x915-disconnected.png",
+      "family": "neon",
+      "appearance": "light",
+      "widthDp": 412,
+      "heightDp": 915,
+      "state": "disconnected",
+      "sha256": "8f3828dc59676e54447779487b2ce1b7216d10fb080b127f74675b0a201d4adc",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-neon-light-412x915-connected-no-sample.png",
+      "family": "neon",
+      "appearance": "light",
+      "widthDp": 412,
+      "heightDp": 915,
+      "state": "connected-no-sample",
+      "sha256": "5463f2f1b595464c86f1ace6ca92d09dce4a75cbe299534861321f745dc8380d",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-neon-dark-412x915-idle.png",
+      "family": "neon",
+      "appearance": "dark",
+      "widthDp": 412,
+      "heightDp": 915,
+      "state": "idle",
+      "sha256": "8824737a3d2801673588d76531474ac944bdde6b7216567e453a0a836fb2dc1a",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-neon-dark-412x915-gps-searching.png",
+      "family": "neon",
+      "appearance": "dark",
+      "widthDp": 412,
+      "heightDp": 915,
+      "state": "gps-searching",
+      "sha256": "cedff3ac890290bd6d2679100b62819b6708210b3400f7eb6e2eb34c5c99fff6",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-neon-dark-412x915-gps-fixed.png",
+      "family": "neon",
+      "appearance": "dark",
+      "widthDp": 412,
+      "heightDp": 915,
+      "state": "gps-fixed",
+      "sha256": "b1e42e5c09690b0c3965aaf4ab89a132d3fffc21592b7ed0e73508ff8f7f8c80",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-neon-dark-412x915-recording.png",
+      "family": "neon",
+      "appearance": "dark",
+      "widthDp": 412,
+      "heightDp": 915,
+      "state": "recording",
+      "sha256": "bf3ef49394b52278ab6988e72ac42f343ac88867f27bdef8c60081af15c64dbc",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-neon-dark-412x915-paused.png",
+      "family": "neon",
+      "appearance": "dark",
+      "widthDp": 412,
+      "heightDp": 915,
+      "state": "paused",
+      "sha256": "b11dea667bd62a90e3838a0ba335dbb9ac7f7e56fd11a592b605b2150b3f093f",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-neon-dark-412x915-finished.png",
+      "family": "neon",
+      "appearance": "dark",
+      "widthDp": 412,
+      "heightDp": 915,
+      "state": "finished",
+      "sha256": "158e7640aac18bcfc8962b9e5fef29bb0dc2757d5d7f239abd83c4aa420a4001",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-neon-dark-412x915-disconnected.png",
+      "family": "neon",
+      "appearance": "dark",
+      "widthDp": 412,
+      "heightDp": 915,
+      "state": "disconnected",
+      "sha256": "216fced901fc27ee79bc22260a4f475612e6afe9a176f0434ee66e9412f7abd3",
+      "syntheticUiFixture": true
+    },
+    {
+      "file": "p04-neon-dark-412x915-connected-no-sample.png",
+      "family": "neon",
+      "appearance": "dark",
+      "widthDp": 412,
+      "heightDp": 915,
+      "state": "connected-no-sample",
+      "sha256": "2f1159aedcd0347cb48854e2b4bc8a18ffea04d90b353111e6ee5f00aaff4a0e",
+      "syntheticUiFixture": true
+    }
+  ],
+  "fixture": {
+    "distanceKm": 5.25,
+    "duration": "28:36",
+    "pace": "5:27 \/km",
+    "bpm": 148
+  }
+}

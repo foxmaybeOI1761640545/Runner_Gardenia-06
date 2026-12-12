@@ -34,8 +34,23 @@ public class P0HistoryViewModel extends AndroidViewModel {
     private final de.dennisguse.opentracks.chart.HeartRateChartHistory chartHistory=new de.dennisguse.opentracks.chart.HeartRateChartHistory();
     private final MutableLiveData<List<de.dennisguse.opentracks.chart.HeartRatePlot.Point>> chartPoints=new MutableLiveData<>(List.of());
     public LiveData<List<de.dennisguse.opentracks.chart.HeartRatePlot.Point>> chartPoints(){return chartPoints;}
+    public record Visualization(List<RouteGeometry.Point> route, List<de.dennisguse.opentracks.chart.ChartPoint> speed,
+                                boolean estimated, boolean loading, boolean failed, String mapName) {}
+    private final MutableLiveData<Visualization> visualization=new MutableLiveData<>(emptyVisualization(false));
+    private org.mapsforge.map.reader.MapFile pendingMap;
+    private Visualization pendingOwner;
+    public LiveData<Visualization> visualization(){return visualization;}
+    private static Visualization emptyVisualization(boolean loading){return new Visualization(List.of(),List.of(),false,loading,false,null);}
+    /** Exactly one Activity/renderer may own a verified file. Rotation reloads after destroying the old renderer. */
+    public org.mapsforge.map.reader.MapFile takeMap(Visualization owner){
+        if(owner!=pendingOwner)return null;
+        var file=pendingMap;pendingMap=null;pendingOwner=null;return file;
+    }
+    private void discardPendingMap(){if(pendingMap!=null){pendingMap.close();pendingMap=null;pendingOwner=null;}}
+    private void checkGeneration(int token){if(closed||generation!=token||Thread.currentThread().isInterrupted())throw new java.util.concurrent.CancellationException();}
     private Long selectedId;
-    private int limit=50,generation,operationToken;
+    private int limit=50,operationToken;
+    private volatile int generation;
     private volatile boolean closed;
     public P0HistoryViewModel(Application app){super(app);repository=new WorkoutRepository(app);}
     public LiveData<State> state(){return state;}
@@ -57,16 +72,47 @@ public class P0HistoryViewModel extends AndroidViewModel {
     public void refresh() {
         if(closed)return;
         int token=++generation,window=limit;Long id=selectedId;
-        State previous=state.getValue();state.setValue(new State(previous.rows(),previous.selected(),previous.protectedWorkout(),true,null,previous.more()));
+        discardPendingMap();visualization.setValue(emptyVisualization(id!=null));chartPoints.setValue(List.of());
+        State previous=state.getValue();
+        var previousSelected=previous.selected()!=null&&java.util.Objects.equals(id,previous.selected().track().id().id())?previous.selected():null;
+        state.setValue(new State(previous.rows(),previousSelected,previousSelected!=null&&previous.protectedWorkout(),true,null,previous.more()));
         worker.execute(()->{
             try {
+                checkGeneration(token);
                 List<WorkoutSummary> rows=id==null?repository.listNewest(window):List.of();
                 WorkoutSummary selected=id==null?null:repository.find(new Track.Id(id));
                 var points=selected==null?List.<de.dennisguse.opentracks.chart.HeartRatePlot.Point>of():chartHistory.load(getApplication(),selected.track().id()).points();
                 boolean locked=selected!=null&&repository.isProtected(selected.track().id());
                 String error=id!=null&&selected==null?getApplication().getString(R.string.p0_workout_missing):null;
-                main.post(()->{if(!closed&&token==generation){chartPoints.setValue(points);state.setValue(new State(rows,selected,locked,false,error,id==null&&rows.size()==window));}});
-            }catch(RuntimeException failure){main.post(()->{if(!closed&&token==generation)state.setValue(new State(List.of(),null,false,false,getApplication().getString(R.string.p0_operation_failed),false));});}
+                HistoryTrackData data=null;boolean failed=false;
+                org.mapsforge.map.reader.MapFile map=null;String mapName=null;
+                if(selected!=null){
+                    try{data=HistoryVisualization.load(repository,selected.track().id(),()->checkGeneration(token));}
+                    catch(java.util.concurrent.CancellationException cancelled){return;}
+                    catch(RuntimeException unreadable){failed=true;}
+                    if(data!=null&&!data.route().isEmpty()){
+                        var mapRepository=new de.dennisguse.opentracks.p0.map.OfflineMapRepository(getApplication());
+                        var coverage=data.coverage();
+                        try{
+                            var maps=mapRepository.read();
+                            var match=de.dennisguse.opentracks.p0.map.HistoryMapSelector.select(maps.entries(),maps.current(),
+                                new de.dennisguse.opentracks.p0.map.HistoryMapSelector.Source<de.dennisguse.opentracks.p0.map.OfflineMapRepository.Entry,org.mapsforge.map.reader.MapFile>(){
+                                    public org.mapsforge.map.reader.MapFile open(de.dennisguse.opentracks.p0.map.OfflineMapRepository.Entry entry)throws java.io.IOException{return mapRepository.open(entry);}
+                                    public boolean covers(org.mapsforge.map.reader.MapFile handle){checkGeneration(token);return coverage.covers(handle,()->closed||generation!=token);}
+                                    public void close(org.mapsforge.map.reader.MapFile handle){handle.close();}
+                                },()->closed||generation!=token);
+                            if(match!=null){map=match.handle();mapName=match.entry().name();}
+                        }catch(java.io.IOException|RuntimeException unavailable){/* Standalone geometry remains available. */}
+                    }
+                }
+                var result=data==null?new Visualization(List.of(),List.of(),false,false,failed,null):new Visualization(data.route(),HistoryVisualization.chart(data,de.dennisguse.opentracks.settings.PreferencesUtils.getUnitSystem()),data.speeds().includesEstimates(),false,false,mapName);
+                var opened=map;
+                main.post(()->{
+                    if(closed||token!=generation){if(opened!=null)opened.close();return;}
+                    discardPendingMap();pendingMap=opened;pendingOwner=result;visualization.setValue(result);
+                    chartPoints.setValue(points);state.setValue(new State(rows,selected,locked,false,error,id==null&&rows.size()==window));
+                });
+            }catch(RuntimeException failure){main.post(()->{if(!closed&&token==generation){visualization.setValue(emptyVisualization(false));state.setValue(new State(List.of(),null,false,false,getApplication().getString(R.string.p0_operation_failed),false));}});}
         });
     }
     private boolean begin(int total){if(closed||busy()||total==0)return false;operationError.setValue(null);operation.setValue(new Operation(true,0,total,false));operationToken++;return true;}
@@ -115,5 +161,5 @@ public class P0HistoryViewModel extends AndroidViewModel {
             main.post(()->{if(!closed&&token==operationToken){operation.setValue(new Operation(false,done,ids.size(),false));if(done!=ids.size())operationError.setValue(result.message());exported.setValue(result);}});
         });
     }
-    @Override protected void onCleared(){closed=true;generation++;operationToken++;worker.shutdownNow();super.onCleared();}
+    @Override protected void onCleared(){closed=true;generation++;operationToken++;discardPendingMap();worker.shutdownNow();super.onCleared();}
 }

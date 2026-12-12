@@ -1,0 +1,29 @@
+{
+  "source": "c13c6b3194d0715bbe5d33cb2fb0902cc97088f9",
+  "runId": 48847136837,
+  "jobId": 150202508863,
+  "artifactId": 16555679896,
+  "artifactBytes": 5129714,
+  "artifactSha256": "f8d22ab193d34b55bf8cf1082a101aab067ed6aab57903bf1432024fbfe18fa7",
+  "zipSizeShaCrcAndSafePathsVerified": true,
+  "nativeFocused": {
+    "tests": 18,
+    "executed": 18,
+    "passed": 17,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0
+  },
+  "fullNativeExecuted": false,
+  "failedCase": "P071NavigationTest.T16_recordingContinuesAcrossTabsAndRootBack:184",
+  "actualEvidence": [
+    "02:36:41.119 user=0 auto=0 display=0 context=1",
+    "02:36:41.583 created user=1 auto=0 display=0 context=1 activity=P0Activity requested=-1 actual=1",
+    "02:36:41.832 created user=1 auto=0 display=1 context=2 activity=P0Activity requested=-1 actual=2",
+    "All observed UiAutomation flags=0; no app request for landscape; origin of later system user_rotation write not identified"
+  ],
+  "fix": "Test-only ordinary P071 root Activity portrait viewport, T14 actual rotation remains unrestricted, original orientation restored for surviving instances, original assertions and click constraints unchanged",
+  "nativeFixAcceptance": "PENDING_NEW_ACTIONS",
+  "visualApproval": false,
+  "publicationApproval": false
+}

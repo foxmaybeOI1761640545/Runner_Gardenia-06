@@ -1,0 +1,164 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="116" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-12-11T07:40:00" hostname="localhost">
+  <testsuite name="de.dennisguse.opentracks.p0.routes.P08GpxParserPlatformTest" tests="8" failures="0" errors="0" skipped="0" time="2.849" timestamp="2026-12-11T07:40:00" hostname="localhost">
+    <properties>
+      <property name="device" value="_mediumPhoneReproducibleDebugAndroidTest" />
+    </properties>
+    <testcase name="nativeNamespacesAndMultipleSegmentsArePreserved" classname="de.dennisguse.opentracks.p0.routes.P08GpxParserPlatformTest" time="0.002" />
+    <testcase name="nativeCancelledReaderReturnsNoRoute" classname="de.dennisguse.opentracks.p0.routes.P08GpxParserPlatformTest" time="0.003" />
+    <testcase name="nativeActual16MiBFileBoundary" classname="de.dennisguse.opentracks.p0.routes.P08GpxParserPlatformTest" time="2.342" />
+    <testcase name="nativeSaxRejectsInternalExternalAndParameterDtd" classname="de.dennisguse.opentracks.p0.routes.P08GpxParserPlatformTest" time="0.001" />
+    <testcase name="nativeActual20000PointBoundary" classname="de.dennisguse.opentracks.p0.routes.P08GpxParserPlatformTest" time="0.491" />
+    <testcase name="nativeUtf16AndLiteralMetadataSurvive" classname="de.dennisguse.opentracks.p0.routes.P08GpxParserPlatformTest" time="0.006" />
+    <testcase name="nativeMalformedDocumentHasNoPartialSuccessButInvalidCandidatesRemainVisible" classname="de.dennisguse.opentracks.p0.routes.P08GpxParserPlatformTest" time="0.002" />
+    <testcase name="nativeWaypointIsNotRouteAndSinglePointHasNoDistance" classname="de.dennisguse.opentracks.p0.routes.P08GpxParserPlatformTest" time="0.002" />
+  </testsuite>
+  <testsuite name="de.dennisguse.opentracks.p0.routes.P08RouteRepositoryPlatformTest" tests="6" failures="0" errors="0" skipped="0" time="0.480" timestamp="2026-12-11T07:40:00" hostname="localhost">
+    <properties>
+      <property name="device" value="_mediumPhoneReproducibleDebugAndroidTest" />
+    </properties>
+    <testcase name="nativeAtomicBatchRenameDeleteAndReopen" classname="de.dennisguse.opentracks.p0.routes.P08RouteRepositoryPlatformTest" time="0.117" />
+    <testcase name="nativeDamagedFileIsVisibleAndNeverReturnedAsValidGeometry" classname="de.dennisguse.opentracks.p0.routes.P08RouteRepositoryPlatformTest" time="0.045" />
+    <testcase name="nativeHistoryAllRowsPreferencesAndOfflineMapRemainByteIdentical" classname="de.dennisguse.opentracks.p0.routes.P08RouteRepositoryPlatformTest" time="0.141" />
+    <testcase name="nativeDuplicateSourceNeedsExplicitAdditionalCopy" classname="de.dennisguse.opentracks.p0.routes.P08RouteRepositoryPlatformTest" time="0.061" />
+    <testcase name="nativePrecommitIoRollsBackWholeSelection" classname="de.dennisguse.opentracks.p0.routes.P08RouteRepositoryPlatformTest" time="0.060" />
+    <testcase name="nativeMirrorRecoveryAndFutureSchemaFailClosed" classname="de.dennisguse.opentracks.p0.routes.P08RouteRepositoryPlatformTest" time="0.056" />
+  </testsuite>
+  <testsuite name="de.dennisguse.opentracks.p0.routes.P08RouteImportUiTest" tests="10" failures="0" errors="0" skipped="0" time="105.033" timestamp="2026-12-11T07:40:00" hostname="localhost">
+    <properties>
+      <property name="device" value="_mediumPhoneReproducibleDebugAndroidTest" />
+    </properties>
+    <testcase name="repeatedCommitClicksCannotImportDuplicateOrReopenCompletedSelection" classname="de.dennisguse.opentracks.p0.routes.P08RouteImportUiTest" time="5.919" />
+    <testcase name="partialInvalidCandidateIsExplicitDisabledAndNeverImported" classname="de.dennisguse.opentracks.p0.routes.P08RouteImportUiTest" time="5.916" />
+    <testcase name="absentDisplayNameAndPickerExceptionAreRecoverable" classname="de.dennisguse.opentracks.p0.routes.P08RouteImportUiTest" time="5.486" />
+    <testcase name="nativeImportScreensAllFourThemesBothModes" classname="de.dennisguse.opentracks.p0.routes.P08RouteImportUiTest" time="36.771" />
+    <testcase name="rotationRetainsPreviewSelectionAndOriginalProviderNeedNotBeReopened" classname="de.dennisguse.opentracks.p0.routes.P08RouteImportUiTest" time="6.053" />
+    <testcase name="duplicateNeedsExplicitCopyConfirmationAndNeverOverwrites" classname="de.dennisguse.opentracks.p0.routes.P08RouteImportUiTest" time="13.144" />
+    <testcase name="pickerCancelLeavesNoDataAndNoError" classname="de.dennisguse.opentracks.p0.routes.P08RouteImportUiTest" time="2.845" />
+    <testcase name="safPipeUnknownMimeMultipleRoutesSelectionPersistsOnlyChosenRoutes" classname="de.dennisguse.opentracks.p0.routes.P08RouteImportUiTest" time="6.076" />
+    <testcase name="cancelledStreamingReadNeverCreatesFormalRoutesAndAllowsAnotherFile" classname="de.dennisguse.opentracks.p0.routes.P08RouteImportUiTest" time="4.642" />
+    <testcase name="malformedEmptyInterruptedMissingAndWaypointOnlyFilesCannotCommit" classname="de.dennisguse.opentracks.p0.routes.P08RouteImportUiTest" time="18.181" />
+  </testsuite>
+  <testsuite name="de.dennisguse.opentracks.p0.routes.P08RouteLibraryUiTest" tests="14" failures="0" errors="0" skipped="0" time="132.262" timestamp="2026-12-11T07:40:00" hostname="localhost">
+    <properties>
+      <property name="device" value="_mediumPhoneReproducibleDebugAndroidTest" />
+    </properties>
+    <testcase name="emptyLibraryShowsNativeImportEntryAndNormalChildBack" classname="de.dennisguse.opentracks.p0.routes.P08RouteLibraryUiTest" time="5.011" />
+    <testcase name="rapidLibraryOpenCloseAndRecreateNeverDuplicatesSecondaryInstance" classname="de.dennisguse.opentracks.p0.routes.P08RouteLibraryUiTest" time="11.351" />
+    <testcase name="renameValidatesEmptyNameAndOnlyChangesLocalAlias" classname="de.dennisguse.opentracks.p0.routes.P08RouteLibraryUiTest" time="6.765" />
+    <testcase name="homeLibraryDetailAndInternalBackReturnToExactCaller" classname="de.dennisguse.opentracks.p0.routes.P08RouteLibraryUiTest" time="11.281" />
+    <testcase name="listRecreationRetainsScrolledPosition" classname="de.dennisguse.opentracks.p0.routes.P08RouteLibraryUiTest" time="5.758" />
+    <testcase name="settingsLibraryBackRetainsPrivacyCategoryAndFourRoots" classname="de.dennisguse.opentracks.p0.routes.P08RouteLibraryUiTest" time="4.023" />
+    <testcase name="persistedRowsDetailsMetadataAndReopenRemainIndependent" classname="de.dennisguse.opentracks.p0.routes.P08RouteLibraryUiTest" time="10.601" />
+    <testcase name="listOverflowRenameUsesConfirmedNativeLocalAlias" classname="de.dennisguse.opentracks.p0.routes.P08RouteLibraryUiTest" time="5.911" />
+    <testcase name="nativeVerifyAndRepairShowCorruptionWithoutBlessingChangedBytes" classname="de.dennisguse.opentracks.p0.routes.P08RouteLibraryUiTest" time="7.540" />
+    <testcase name="deleteConfirmationRetainsOnCancelAndDeletesOnlySelectedRoute" classname="de.dennisguse.opentracks.p0.routes.P08RouteLibraryUiTest" time="8.592" />
+    <testcase name="corruptRouteShowsErrorAndCanBeExplicitlyDeleted" classname="de.dennisguse.opentracks.p0.routes.P08RouteLibraryUiTest" time="4.458" />
+    <testcase name="nativeLibraryAndDetailScreensAllFourThemesBothModes" classname="de.dennisguse.opentracks.p0.routes.P08RouteLibraryUiTest" time="44.365" />
+    <testcase name="detailRecreationRetainsLongDescriptionScrollPosition" classname="de.dennisguse.opentracks.p0.routes.P08RouteLibraryUiTest" time="3.288" />
+    <testcase name="unknownOrDeletedUuidIsExplicitAndCannotMutateOtherRoutes" classname="de.dennisguse.opentracks.p0.routes.P08RouteLibraryUiTest" time="3.318" />
+  </testsuite>
+  <testsuite name="de.dennisguse.opentracks.p0.P071NavigationTest" tests="18" failures="0" errors="0" skipped="0" time="138.583" timestamp="2026-12-11T07:40:00" hostname="localhost">
+    <properties>
+      <property name="device" value="_mediumPhoneReproducibleDebugAndroidTest" />
+    </properties>
+    <testcase name="T11_heartDeviceDialogReturnsToHeart" classname="de.dennisguse.opentracks.p0.P071NavigationTest" time="8.237" />
+    <testcase name="T06_rapidSwitchLaunchesOnce" classname="de.dennisguse.opentracks.p0.P071NavigationTest" time="4.156" />
+    <testcase name="T04_fourRootCyclesKeepInstances" classname="de.dennisguse.opentracks.p0.P071NavigationTest" time="14.216" />
+    <testcase name="T03_settingsToHeart" classname="de.dennisguse.opentracks.p0.P071NavigationTest" time="3.571" />
+    <testcase name="T02_historyToSettings" classname="de.dennisguse.opentracks.p0.P071NavigationTest" time="3.377" />
+    <testcase name="T13_activityRecreationRetainsInternalBack" classname="de.dennisguse.opentracks.p0.P071NavigationTest" time="3.749" />
+    <testcase name="T05_reselectionDoesNotLaunch" classname="de.dennisguse.opentracks.p0.P071NavigationTest" time="4.156" />
+    <testcase name="T09_settingsInternalBackSurvivesRootReturn" classname="de.dennisguse.opentracks.p0.P071NavigationTest" time="3.475" />
+    <testcase name="T14_actualRotationRetainsSelectedRoot" classname="de.dennisguse.opentracks.p0.P071NavigationTest" time="3.927" />
+    <testcase name="T17_gpsAndBleInputsPersistWhileSwitching" classname="de.dennisguse.opentracks.p0.P071NavigationTest" time="7.891" />
+    <testcase name="T10_historyDetailThenListThenTaskRoot" classname="de.dennisguse.opentracks.p0.P071NavigationTest" time="5.016" />
+    <testcase name="T08_actualApi35EdgeGestureBackgroundsRoot" classname="de.dennisguse.opentracks.p0.P071NavigationTest" time="5.981" />
+    <testcase name="T15_backgroundAndForegroundKeepDestination" classname="de.dennisguse.opentracks.p0.P071NavigationTest" time="3.299" />
+    <testcase name="T12_bottomSheetDismissedBeforeTaskBack" classname="de.dennisguse.opentracks.p0.P071NavigationTest" time="3.224" />
+    <testcase name="T01_runToHistory" classname="de.dennisguse.opentracks.p0.P071NavigationTest" time="2.556" />
+    <testcase name="T07_systemBackAtEveryRootBackgroundsTask" classname="de.dennisguse.opentracks.p0.P071NavigationTest" time="6.844" />
+    <testcase name="T16_recordingContinuesAcrossTabsAndRootBack" classname="de.dennisguse.opentracks.p0.P071NavigationTest" time="16.030" />
+    <testcase name="T18_eightPalettesKeepNavigationAndBack" classname="de.dennisguse.opentracks.p0.P071NavigationTest" time="38.878" />
+  </testsuite>
+  <testsuite name="de.dennisguse.opentracks.p0.routes.P08RouteMapUiTest" tests="8" failures="0" errors="0" skipped="0" time="41.799" timestamp="2026-12-11T07:40:00" hostname="localhost">
+    <properties>
+      <property name="device" value="_mediumPhoneReproducibleDebugAndroidTest" />
+    </properties>
+    <testcase name="nativeStaticMapEightPalettes" classname="de.dennisguse.opentracks.p0.routes.P08RouteMapUiTest" time="20.353" />
+    <testcase name="detailMapSystemBackReturnsToExactDetail" classname="de.dennisguse.opentracks.p0.routes.P08RouteMapUiTest" time="3.786" />
+    <testcase name="dragZoomRecreateFitAndDestroyReleaseMapResources" classname="de.dennisguse.opentracks.p0.routes.P08RouteMapUiTest" time="5.369" />
+    <testcase name="completelyOutsideMapIsExplicit" classname="de.dennisguse.opentracks.p0.routes.P08RouteMapUiTest" time="2.409" />
+    <testcase name="partialMapCoverageIsExplicit" classname="de.dennisguse.opentracks.p0.routes.P08RouteMapUiTest" time="2.188" />
+    <testcase name="multipleSegmentsAndSinglePointStayDisconnected" classname="de.dennisguse.opentracks.p0.routes.P08RouteMapUiTest" time="2.894" />
+    <testcase name="noMapStillShowsHonestPlannedGeometryWithoutWorkoutOrPosition" classname="de.dennisguse.opentracks.p0.routes.P08RouteMapUiTest" time="2.039" />
+    <testcase name="insideMapRendersActualOfflineTilesAndSeparatePlannedOverlay" classname="de.dennisguse.opentracks.p0.routes.P08RouteMapUiTest" time="2.761" />
+  </testsuite>
+  <testsuite name="de.dennisguse.opentracks.p0.routes.P08RouteFollowUiTest" tests="9" failures="0" errors="0" skipped="0" time="84.502" timestamp="2026-12-11T07:40:00" hostname="localhost">
+    <properties>
+      <property name="device" value="_mediumPhoneReproducibleDebugAndroidTest" />
+    </properties>
+    <testcase name="activityRecreationRetainsFollowingAndGeometryWithoutWorkout" classname="de.dennisguse.opentracks.p0.routes.P08RouteFollowUiTest" time="3.499" />
+    <testcase name="fourRootSwitchesPreserveFollowGpsAndSyntheticBleRecording" classname="de.dennisguse.opentracks.p0.routes.P08RouteFollowUiTest" time="9.706" />
+    <testcase name="followPauseAndEndNeverPauseOrEndFormalWorkout" classname="de.dennisguse.opentracks.p0.routes.P08RouteFollowUiTest" time="4.293" />
+    <testcase name="staticPageWhileFollowingAddsNoMapGpsOwnerAndSharesExistingFreshPosition" classname="de.dennisguse.opentracks.p0.routes.P08RouteFollowUiTest" time="4.252" />
+    <testcase name="deletingSelectedRouteClearsFollowingAndRetainsActiveWorkout" classname="de.dennisguse.opentracks.p0.routes.P08RouteFollowUiTest" time="4.692" />
+    <testcase name="selectAndStartReusePreviewWithoutCreatingTrackOrGpsOwner" classname="de.dennisguse.opentracks.p0.routes.P08RouteFollowUiTest" time="3.138" />
+    <testcase name="pauseFreezesProgressResumeUsesFreshGpsAndEndRetainsRoute" classname="de.dennisguse.opentracks.p0.routes.P08RouteFollowUiTest" time="5.797" />
+    <testcase name="nativeFollowingHomeAndDetailsEightPalettes" classname="de.dennisguse.opentracks.p0.routes.P08RouteFollowUiTest" time="40.958" />
+    <testcase name="gpsLossHoldsReliableProgressAndRemovesStaleDeviation" classname="de.dennisguse.opentracks.p0.routes.P08RouteFollowUiTest" time="8.167" />
+  </testsuite>
+  <testsuite name="de.dennisguse.opentracks.p0.routes.P08RealMapUiTest" tests="14" failures="0" errors="0" skipped="0" time="216.606" timestamp="2026-12-11T07:40:00" hostname="localhost">
+    <properties>
+      <property name="device" value="_mediumPhoneReproducibleDebugAndroidTest" />
+    </properties>
+    <testcase name="originalSingleSegmentDateLineAndProjectionLimitsUseHonestViewport" classname="de.dennisguse.opentracks.p0.routes.P08RealMapUiTest" time="10.726" />
+    <testcase name="currentPositionOutsideRealMapIsExplicit" classname="de.dennisguse.opentracks.p0.routes.P08RealMapUiTest" time="6.505" />
+    <testcase name="originalReaderMetadataBoundsFeaturesReleaseAndReopen" classname="de.dennisguse.opentracks.p0.routes.P08RealMapUiTest" time="2.287" />
+    <testcase name="missingAndUnreadableMapDoNotFabricateBasemapOrPosition" classname="de.dennisguse.opentracks.p0.routes.P08RealMapUiTest" time="8.410" />
+    <testcase name="originalMapFormalWorkoutFinishesWithoutDeletingOrEndingPlannedFollowing" classname="de.dennisguse.opentracks.p0.routes.P08RealMapUiTest" time="11.300" />
+    <testcase name="passiveFreshPositionExplicitRecenterPreservesManualCameraAndExpires" classname="de.dennisguse.opentracks.p0.routes.P08RealMapUiTest" time="15.987" />
+    <testcase name="originalMapFollowingOffRoutePauseResumeAndEndScreenshots" classname="de.dennisguse.opentracks.p0.routes.P08RealMapUiTest" time="30.948" />
+    <testcase name="originalMapFollowingHomeEightPalettes" classname="de.dennisguse.opentracks.p0.routes.P08RealMapUiTest" time="35.657" />
+    <testcase name="originalMapStaticEightPalettes" classname="de.dennisguse.opentracks.p0.routes.P08RealMapUiTest" time="27.965" />
+    <testcase name="realPartialAndOutsideRouteCoverageRemainHonest" classname="de.dennisguse.opentracks.p0.routes.P08RealMapUiTest" time="8.915" />
+    <testcase name="realMapRecreationRetainsCameraAndReleasesOldRenderer" classname="de.dennisguse.opentracks.p0.routes.P08RealMapUiTest" time="8.525" />
+    <testcase name="actualControllerCrossingAndSharedLoopEndpointRemainExplicitlyAmbiguous" classname="de.dennisguse.opentracks.p0.routes.P08RealMapUiTest" time="8.694" />
+    <testcase name="originalRenderingDisconnectedSegmentsZoomPanFitAndReopen" classname="de.dennisguse.opentracks.p0.routes.P08RealMapUiTest" time="12.620" />
+    <testcase name="actualControllerAfterLongGpsLossRequiresThreeDistinctFreshFixes" classname="de.dennisguse.opentracks.p0.routes.P08RealMapUiTest" time="28.067" />
+  </testsuite>
+  <testsuite name="de.dennisguse.opentracks.p0.routes.follow.P08RouteMatcherPlatformTest" tests="29" failures="0" errors="0" skipped="0" time="0.412" timestamp="2026-12-11T07:40:00" hostname="localhost">
+    <properties>
+      <property name="device" value="_mediumPhoneReproducibleDebugAndroidTest" />
+    </properties>
+    <testcase name="recoveryAfterLongGapNeedsThreeConsistentUniqueFixes" classname="de.dennisguse.opentracks.p0.routes.follow.P08RouteMatcherPlatformTest" time="0.003" />
+    <testcase name="nonmonotonicObservationIsRejected" classname="de.dennisguse.opentracks.p0.routes.follow.P08RouteMatcherPlatformTest" time="0.005" />
+    <testcase name="antipodalAmbiguousArcCannotOfferReliableFollowing" classname="de.dennisguse.opentracks.p0.routes.follow.P08RouteMatcherPlatformTest" time="0.016" />
+    <testcase name="implausiblePositionJumpPreservesLastProgress" classname="de.dennisguse.opentracks.p0.routes.follow.P08RouteMatcherPlatformTest" time="0.005" />
+    <testcase name="highLatitudeProjectionRemainsOnGreatCircle" classname="de.dennisguse.opentracks.p0.routes.follow.P08RouteMatcherPlatformTest" time="0.026" />
+    <testcase name="firstFixMayStartOnUniqueMiddleOfRoute" classname="de.dennisguse.opentracks.p0.routes.follow.P08RouteMatcherPlatformTest" time="0.002" />
+    <testcase name="duplicateFixDoesNotAdvanceOrSupplyFakeMovement" classname="de.dennisguse.opentracks.p0.routes.follow.P08RouteMatcherPlatformTest" time="0.001" />
+    <testcase name="returnAfterSustainedOffRouteCanReacquireWithoutGpsTimeGap" classname="de.dennisguse.opentracks.p0.routes.follow.P08RouteMatcherPlatformTest" time="0.002" />
+    <testcase name="offRouteDistanceRemainsRealWhileProgressIsHeld" classname="de.dennisguse.opentracks.p0.routes.follow.P08RouteMatcherPlatformTest" time="0.003" />
+    <testcase name="accuracyBoundaryAccepts30AndRejectsAboveWithoutProgress" classname="de.dennisguse.opentracks.p0.routes.follow.P08RouteMatcherPlatformTest" time="0.001" />
+    <testcase name="nearestDoesNotBridgeDisconnectedSegments" classname="de.dennisguse.opentracks.p0.routes.follow.P08RouteMatcherPlatformTest" time="0.005" />
+    <testcase name="loopSharedStartEndIsExplicitlyAmbiguousUntilAwayFromCrossing" classname="de.dennisguse.opentracks.p0.routes.follow.P08RouteMatcherPlatformTest" time="0.015" />
+    <testcase name="singlePointHasUnavailableDistanceAndProgress" classname="de.dennisguse.opentracks.p0.routes.follow.P08RouteMatcherPlatformTest" time="0.001" />
+    <testcase name="emptySegmentsRetainOriginalSegmentIdentity" classname="de.dennisguse.opentracks.p0.routes.follow.P08RouteMatcherPlatformTest" time="0.016" />
+    <testcase name="resetRequiresNewFixAndDropsOldProgress" classname="de.dennisguse.opentracks.p0.routes.follow.P08RouteMatcherPlatformTest" time="0.009" />
+    <testcase name="nearestUsesSegmentInteriorRatherThanNearestVertex" classname="de.dennisguse.opentracks.p0.routes.follow.P08RouteMatcherPlatformTest" time="0.009" />
+    <testcase name="rawFixIsNeverSnappedOrMutated" classname="de.dennisguse.opentracks.p0.routes.follow.P08RouteMatcherPlatformTest" time="0.004" />
+    <testcase name="sphereProjectionHandlesDateLineWithoutWorldSpanningEdge" classname="de.dennisguse.opentracks.p0.routes.follow.P08RouteMatcherPlatformTest" time="0.002" />
+    <testcase name="backwardJitterNeverIncreasesRemainingOrDecreasesProgress" classname="de.dennisguse.opentracks.p0.routes.follow.P08RouteMatcherPlatformTest" time="0.003" />
+    <testcase name="projectionIsClampedBeforeStartAndAfterEnd" classname="de.dennisguse.opentracks.p0.routes.follow.P08RouteMatcherPlatformTest" time="0.003" />
+    <testcase name="lossKeepsLastReliableProgressButRemovesStaleDeviation" classname="de.dennisguse.opentracks.p0.routes.follow.P08RouteMatcherPlatformTest" time="0.003" />
+    <testcase name="crossingWithoutContextDoesNotInventHalfOrFullProgress" classname="de.dennisguse.opentracks.p0.routes.follow.P08RouteMatcherPlatformTest" time="0.004" />
+    <testcase name="zeroLengthGeometryHasKnownZeroButNoInventedCompletion" classname="de.dennisguse.opentracks.p0.routes.follow.P08RouteMatcherPlatformTest" time="0.001" />
+    <testcase name="actual20000PointRouteIndexIsBoundedAndNearestStillUsesInterior" classname="de.dennisguse.opentracks.p0.routes.follow.P08RouteMatcherPlatformTest" time="0.256" />
+    <testcase name="endOfRouteIsClampedToKnownLength" classname="de.dennisguse.opentracks.p0.routes.follow.P08RouteMatcherPlatformTest" time="0.003" />
+    <testcase name="exactAgeBoundaryAndFutureAllowanceAreBounded" classname="de.dennisguse.opentracks.p0.routes.follow.P08RouteMatcherPlatformTest" time="0.002" />
+    <testcase name="totalCompletedRemainingAndFractionAreConsistent" classname="de.dennisguse.opentracks.p0.routes.follow.P08RouteMatcherPlatformTest" time="0.001" />
+    <testcase name="invalidCoordinatesAndNonfiniteAccuracyAreRejected" classname="de.dennisguse.opentracks.p0.routes.follow.P08RouteMatcherPlatformTest" time="0.003" />
+    <testcase name="continuityAvoidsJumpToFutureCrossingBranch" classname="de.dennisguse.opentracks.p0.routes.follow.P08RouteMatcherPlatformTest" time="0.008" />
+  </testsuite>
+</testsuites>

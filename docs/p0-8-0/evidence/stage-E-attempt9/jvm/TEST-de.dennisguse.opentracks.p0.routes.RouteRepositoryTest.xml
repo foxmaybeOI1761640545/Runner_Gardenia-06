@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="de.dennisguse.opentracks.p0.routes.RouteRepositoryTest" tests="34" skipped="0" failures="0" errors="0" timestamp="2026-12-11T06:24:49.262Z" hostname="runnervmdxvd2" time="5.538">
+  <properties/>
+  <testcase name="bothCorruptIndexesRebuildStableIdsAndReportLostAlias" classname="de.dennisguse.opentracks.p0.routes.RouteRepositoryTest" time="0.136"/>
+  <testcase name="corruptRouteCanStillBeDeletedAndRollbackRestoresIdenticalCorruptBytes" classname="de.dennisguse.opentracks.p0.routes.RouteRepositoryTest" time="0.074"/>
+  <testcase name="repairCannotBlessUnexpectedValidReplacementGeometry" classname="de.dennisguse.opentracks.p0.routes.RouteRepositoryTest" time="0.036"/>
+  <testcase name="oneRouteRoundTripsWithStableUuidAndMetadata" classname="de.dennisguse.opentracks.p0.routes.RouteRepositoryTest" time="0.018"/>
+  <testcase name="unknownFutureRouteBlocksRebuildRatherThanDroppingIt" classname="de.dennisguse.opentracks.p0.routes.RouteRepositoryTest" time="0.027"/>
+  <testcase name="missingUuidNeverDeletesOtherRoutes" classname="de.dennisguse.opentracks.p0.routes.RouteRepositoryTest" time="0.037"/>
+  <testcase name="killedDeleteRestoresBeforeCommitAndNeverResurrectsAfterCommit" classname="de.dennisguse.opentracks.p0.routes.RouteRepositoryTest" time="0.563"/>
+  <testcase name="deleteCleansOnlySelectedRouteAndRetainsSiblingStores" classname="de.dennisguse.opentracks.p0.routes.RouteRepositoryTest" time="0.03"/>
+  <testcase name="invalidBatchEncodingLeavesEveryPreviousRouteIntact" classname="de.dennisguse.opentracks.p0.routes.RouteRepositoryTest" time="0.018"/>
+  <testcase name="symbolicRouteFileCannotReadOrDeleteOutsideStorage" classname="de.dennisguse.opentracks.p0.routes.RouteRepositoryTest" time="0.024"/>
+  <testcase name="corruptFileIsVisibleAndCannotReturnFakeGeometry" classname="de.dennisguse.opentracks.p0.routes.RouteRepositoryTest" time="0.02"/>
+  <testcase name="duplicateSourceIsExplicitAndExtraCopyNeverOverwrites" classname="de.dennisguse.opentracks.p0.routes.RouteRepositoryTest" time="0.052"/>
+  <testcase name="explicitRepairAdoptsOnlyValidOrphansAndKeepsLocalAliases" classname="de.dennisguse.opentracks.p0.routes.RouteRepositoryTest" time="0.071"/>
+  <testcase name="newRepositoryInstanceReopensPersistentRoute" classname="de.dennisguse.opentracks.p0.routes.RouteRepositoryTest" time="0.043"/>
+  <testcase name="invalidOrMalformedAliasCannotChangeOriginalIndex" classname="de.dennisguse.opentracks.p0.routes.RouteRepositoryTest" time="0.063"/>
+  <testcase name="unpreparedAndRecognizedAtomicTempsAreCleanedWithoutTouchingUnknownFiles" classname="de.dennisguse.opentracks.p0.routes.RouteRepositoryTest" time="0.026"/>
+  <testcase name="symbolicRootIsRejectedWithoutTouchingTarget" classname="de.dennisguse.opentracks.p0.routes.RouteRepositoryTest" time="0.001"/>
+  <testcase name="concurrentRepositoryInstancesSerializeWholeTransactions" classname="de.dennisguse.opentracks.p0.routes.RouteRepositoryTest" time="0.467"/>
+  <testcase name="actualLibraryCapacity1024AcceptsBoundaryAndRejectsNextWithoutDamage" classname="de.dennisguse.opentracks.p0.routes.RouteRepositoryTest" time="2.978"/>
+  <testcase name="cleanupIoAfterAtomicJournalRetirementReportsCommittedRoutesAndRecovers" classname="de.dennisguse.opentracks.p0.routes.RouteRepositoryTest" time="0.025"/>
+  <testcase name="interruptedOrphanAdoptionNeverDeletesPreexistingOrphan" classname="de.dennisguse.opentracks.p0.routes.RouteRepositoryTest" time="0.116"/>
+  <testcase name="unknownFutureIndexFailsClosedWithoutReplacingAnything" classname="de.dennisguse.opentracks.p0.routes.RouteRepositoryTest" time="0.015"/>
+  <testcase name="primaryIndexRecoveryPreservesRenamedAliasAndPersistentNotice" classname="de.dennisguse.opentracks.p0.routes.RouteRepositoryTest" time="0.031"/>
+  <testcase name="renameChangesOnlyIndexAliasAndSurvivesRestart" classname="de.dennisguse.opentracks.p0.routes.RouteRepositoryTest" time="0.031"/>
+  <testcase name="killedMultiImportIsAllBeforeOrAllAfterCommitAtEveryCheckpoint" classname="de.dennisguse.opentracks.p0.routes.RouteRepositoryTest" time="0.324"/>
+  <testcase name="corruptPreparedJournalFailsClosedWithoutIndexRebuild" classname="de.dennisguse.opentracks.p0.routes.RouteRepositoryTest" time="0.031"/>
+  <testcase name="batchImportRetainsOrderAndSegmentBreaks" classname="de.dennisguse.opentracks.p0.routes.RouteRepositoryTest" time="0.018"/>
+  <testcase name="normalIoFailureRollsBackBeforeIndexAndReportsCommittedAfterIndex" classname="de.dennisguse.opentracks.p0.routes.RouteRepositoryTest" time="0.049"/>
+  <testcase name="transactionRecoveryPrecedesRebuildOfBothCorruptIndexes" classname="de.dennisguse.opentracks.p0.routes.RouteRepositoryTest" time="0.024"/>
+  <testcase name="emptyQueryDoesNotCreateStorageOrData" classname="de.dennisguse.opentracks.p0.routes.RouteRepositoryTest" time="0.001"/>
+  <testcase name="partialRetiredCleanupNeedsNoJournalAndNeverBlocksCommittedRoutes" classname="de.dennisguse.opentracks.p0.routes.RouteRepositoryTest" time="0.034"/>
+  <testcase name="missingFileRetainsVisibleMetadataUntilExplicitDelete" classname="de.dennisguse.opentracks.p0.routes.RouteRepositoryTest" time="0.028"/>
+  <testcase name="killedRenameKeepsOriginalFileAndCorrectAlias" classname="de.dennisguse.opentracks.p0.routes.RouteRepositoryTest" time="0.123"/>
+  <testcase name="repeatedSelectionIdentityIsRejectedBeforeAnyFormalFile" classname="de.dennisguse.opentracks.p0.routes.RouteRepositoryTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

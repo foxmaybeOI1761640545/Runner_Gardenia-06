@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
+    <androidx.appcompat.widget.Toolbar android:id="@+id/p08_map_toolbar" android:layout_width="match_parent" android:layout_height="?attr/actionBarSize" />
+    <ProgressBar android:id="@+id/p08_map_progress" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:indeterminate="true" />
+    <TextView android:id="@+id/p08_map_name" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingHorizontal="12dp" android:paddingVertical="8dp" android:textSize="18sp" />
+    <TextView android:id="@+id/p08_map_status" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingHorizontal="12dp" android:paddingBottom="8dp" android:textSize="14sp" android:accessibilityLiveRegion="polite" />
+    <Button android:id="@+id/p08_map_fit" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginHorizontal="12dp" android:minHeight="48dp" android:text="@string/p08_fit_route" android:enabled="false" />
+    <Button android:id="@+id/p08_map_locate" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginHorizontal="12dp" android:minHeight="48dp" android:text="@string/p06_my_position" android:enabled="false" />
+    <TextView android:id="@+id/p08_map_position_status" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingHorizontal="12dp" android:paddingVertical="4dp" android:text="@string/p08_map_position_unavailable" android:textSize="12sp" android:accessibilityLiveRegion="polite" />
+    <FrameLayout android:id="@+id/p08_map_container" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="8dp" android:text="@string/p08_static_map_legend" android:textSize="12sp" />
+    <TextView android:id="@+id/p08_map_credit" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingHorizontal="8dp" android:paddingBottom="4dp" android:text="@string/p06_map_credit" android:textSize="12sp" />
+</LinearLayout>

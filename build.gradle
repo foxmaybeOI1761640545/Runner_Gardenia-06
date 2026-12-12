@@ -64,15 +64,26 @@ android {
         minSdk = 26
         targetSdk = 37
 
-        // Only the dedicated debug storage probe swaps its test APK runner.
-        // Production APKs and the normal regression runner are unchanged.
+        // Dedicated probes and explicitly requested P08 return synchronization are test-only.
+        // Independent legacy workflows keep their original runner component and assertions.
         testInstrumentationRunner(
-                providers.gradleProperty('p0DurabilityRunner').getOrElse('false') == 'true'
+                providers.gradleProperty('p08FollowEdgeRunner').getOrElse('false') == 'true'
+                        ? 'de.dennisguse.opentracks.p0.routes.P08FollowRecoveryEdgeRunner'
+                        : providers.gradleProperty('p08FollowRunner').getOrElse('false') == 'true'
+                        ? 'de.dennisguse.opentracks.p0.routes.P08RouteFollowStateRunner'
+                        : providers.gradleProperty('p08TransactionRunner').getOrElse('false') == 'true'
+                        ? 'de.dennisguse.opentracks.p0.routes.P08RouteTransactionRunner'
+                        : providers.gradleProperty('p0DurabilityRunner').getOrElse('false') == 'true'
                         ? 'de.dennisguse.opentracks.p0.P0DurabilityRunner'
+                        : providers.gradleProperty('p08SettingsSync').getOrElse('false') == 'true'
+                        ? 'de.dennisguse.opentracks.p0.P08SettingsReturnRunner'
                         : 'de.dennisguse.opentracks.TestRunner')
         testInstrumentationRunnerArguments clearPackageData: 'true'
     }
     testOptions {
+        // Keep native evidence out of OS window-transition intermediate frames.
+        // This affects test devices only; production animations remain unchanged.
+        animationsDisabled = true
         managedDevices {
             localDevices {
                 mediumPhone {
@@ -139,7 +150,19 @@ android {
 
             base.archivesName = "runner-gardenia_${releaseVersion.VERSION_NAME}_${releaseVersion.VERSION_CODE}"
 
-            signingConfig = signingConfigs.release
+            // CI checks compilation/optimization before signing eligibility. An
+            // explicit check produces only an unsigned, nonpublishable APK.
+            if (providers.gradleProperty('p08UnsignedCheck').orNull == 'true') {
+                def signingInputs = ['ANDROID_KEYSTORE_FILE', 'ANDROID_KEYSTORE_BASE64',
+                                     'ANDROID_KEYSTORE_PASSWORD', 'ANDROID_KEY_ALIAS', 'ANDROID_KEY_PASSWORD']
+                if (signingInputs.any { System.getenv(it) } ||
+                        ['release_store_file', 'release_store_password', 'release_key_alias', 'release_key_password'].any { System.getProperty(it) }) {
+                    throw new GradleException('Unsigned checks must not receive signing credentials')
+                }
+                // Leave this check unsigned; do not select a signing configuration.
+            } else {
+                signingConfig = signingConfigs.release
+            }
         }
     }
 
