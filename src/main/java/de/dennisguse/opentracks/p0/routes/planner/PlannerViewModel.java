@@ -34,8 +34,12 @@ public final class PlannerViewModel extends AndroidViewModel {
     private static PlannerDraft.Stop decode(String text){if(text.isEmpty())return null;String[] p=text.split("\n",2);var stop=PlannerDraft.coordinates(p[0]);if(stop==null)throw new IllegalArgumentException("Invalid saved stop");return new PlannerDraft.Stop(stop.point(),p.length>1?p[1]:"");}
     public LiveData<State> state(){return state;}
     public LiveData<Search> search(){return search;}
+    public boolean saving(){return saving;}
     public int target(){Integer value=handle.get("p09.target");return value==null?0:value;}
     public void target(int target){handle.set("p09.target",target);}
+    public boolean wholeMapSearch(){Boolean value=handle.get("p09.wholeMapSearch");return value==null||value;}
+    public void wholeMapSearch(boolean value){handle.set("p09.wholeMapSearch",value);}
+    public void clearSearch(){searchGeneration++;if(lookup!=null)lookup.cancel(true);search.setValue(new Search(List.of(),"",false));}
     public void update(PlannerDraft draft){
         if(saving)return;cancelCalculation();var rows=new ArrayList<String>();rows.add(encode(draft.start()));rows.add(encode(draft.end()));for(var p:draft.vias())rows.add(encode(p));handle.set("p09.stops",rows);
         state.setValue(new State(draft,"Points changed; route needs calculation",false,null,null,null));
@@ -48,7 +52,7 @@ public final class PlannerViewModel extends AndroidViewModel {
         if(f.getMapFileInfo().fileSize!=maps.current().bytes()){f.close();throw new Failure(Reason.CORRUPT_MAP,-1,"Offline map file is truncated");}return f;
     }
     private void cancelCalculation(){generation++;if(calculation!=null){calculation.cancel(true);calculation=null;}}
-    public void cancel(){if(saving)return;cancelCalculation();var old=state.getValue();state.setValue(new State(old.draft(),"Cancelled; selected points retained",false,null,null,null));}
+    public void cancel(){clearSearch();if(saving)return;cancelCalculation();var old=state.getValue();state.setValue(new State(old.draft(),"Cancelled; selected points retained",false,null,null,null));}
     public void calculate(){
         if(saving)return;var draft=state.getValue().draft();if(!draft.complete()){state.setValue(new State(draft,"Select start and destination",false,null,null,null));return;}
         cancelCalculation();long token=generation;state.setValue(new State(draft,"Reading offline roads and calculating…",true,null,null,null));
@@ -83,6 +87,17 @@ public final class PlannerViewModel extends AndroidViewModel {
             MapFile file=null;
             try{file=open();var matches=new MapsforgeRoadReader().search(file,viewport,text,new Budget(Limits.DEFAULT));main.post(()->{if(!cleared&&token==searchGeneration)search.setValue(new Search(matches,matches.isEmpty()?"No matching offline POI in displayed area":"Choose an offline POI",false));});}
             catch(Exception problem){main.post(()->{if(!cleared&&token==searchGeneration)search.setValue(new Search(List.of(),problem.getMessage(),false));});}finally{if(file!=null)file.close();}
+        });
+    }
+    public void searchAll(String text){
+        searchGeneration++;long token=searchGeneration;if(lookup!=null)lookup.cancel(true);search.setValue(new Search(List.of(),"Searching the installed offline map…",true));
+        lookup=searchWorker.submit(()->{
+            MapFile file=null;
+            try{
+                file=open();var result=new MapsforgeRoadReader().searchAll(file,text,new Budget(new Limits(120000,240000,80000,20,45000,150)));
+                String status=result.complete()?(result.places().isEmpty()?"No matching POI in installed offline map":"Choose an installed-map POI"):"Partial offline results · scanned "+result.blocks()+" / "+result.totalBlocks()+" blocks";
+                main.post(()->{if(!cleared&&token==searchGeneration)search.setValue(new Search(result.places(),status,false));});
+            }catch(Exception problem){main.post(()->{if(!cleared&&token==searchGeneration)search.setValue(new Search(List.of(),problem.getMessage(),false));});}finally{if(file!=null)file.close();}
         });
     }
     @Override protected void onCleared(){cleared=true;cancelCalculation();searchGeneration++;worker.shutdownNow();searchWorker.shutdownNow();main.removeCallbacksAndMessages(null);}

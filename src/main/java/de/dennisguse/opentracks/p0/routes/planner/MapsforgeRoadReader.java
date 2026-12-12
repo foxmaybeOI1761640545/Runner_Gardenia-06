@@ -9,6 +9,7 @@ import de.dennisguse.opentracks.p0.routes.planner.RoadGraph.*;
 /** Worker-only adapter. Own MapFile per request; never modifies Mapsforge global read parameters. */
 public final class MapsforgeRoadReader {
     public record Place(String name,Geo position) {}
+    public record PoiSearch(List<Place> places,boolean complete,int blocks,long totalBlocks) { public PoiSearch {places=List.copyOf(places);} }
     public record Extracted(RoadGraph graph,List<Place> places,int tiles,int roadWays,boolean footTagsAvailable) {
         public Extracted { places=List.copyOf(places); }
     }
@@ -19,13 +20,15 @@ public final class MapsforgeRoadReader {
     }
     public Extracted read(MapFile file,List<Geo> stops,Budget budget)throws Failure{
         inside(file,stops);var box=region(file,stops,1500);var builder=new RoadGraph.Builder(budget);var places=new LinkedHashMap<String,Place>();int tiles=0,ways=0;
-        // Query zoom 16 retains minor roads and POIs in the detailed subfile, with bounded tile reads.
+        // Bound the geographic work on a zoom16 grid, but request the map's highest detail
+        // so a writer's min-zoom rule cannot silently hide steps or minor footpaths.
         byte zoom=16;int left=MercatorProjection.longitudeToTileX(box.minLongitude,zoom),right=MercatorProjection.longitudeToTileX(box.maxLongitude,zoom);
         int top=MercatorProjection.latitudeToTileY(box.maxLatitude,zoom),bottom=MercatorProjection.latitudeToTileY(box.minLatitude,zoom);
         if((long)(right-left+1)*(bottom-top+1)>budget.limits.tiles())throw new Failure(Reason.RESOURCE_LIMIT,-1,"Selected area exceeds "+budget.limits.tiles()+" detailed tiles; select closer points");
         try{
             for(int y=top;y<=bottom;y++)for(int x=left;x<=right;x++){
-                budget.check();var data=file.readMapData(new Tile(x,y,zoom,256));tiles++;
+                budget.check();byte detail=(byte)Math.max(zoom,file.getMapFileInfo().zoomLevelMax);int scale=1<<(detail-zoom);
+                var data=file.readMapData(new Tile(x*scale,y*scale,detail,256),new Tile((x+1)*scale-1,(y+1)*scale-1,detail,256));tiles++;
                 if(data==null)throw new Failure(Reason.CORRUPT_MAP,-1,"Offline map tile cannot be read");
                 if(data.ways.size()>100000||data.pois.size()>100000)throw new Failure(Reason.RESOURCE_LIMIT,-1,"Map tile exceeds resource limit");
                 for(var way:data.ways){
@@ -61,6 +64,28 @@ public final class MapsforgeRoadReader {
             }
         }catch(Failure failure){throw failure;}catch(RuntimeException invalid){throw new Failure(Reason.CORRUPT_MAP,-1,"Offline POI data cannot be read");}
         return List.copyOf(result.values());
+    }
+    /** Stream one complete detailed base block at a time. Never allocate a whole-map POI list. */
+    public PoiSearch searchAll(MapFile file,String query,Budget budget)throws Failure{
+        String text=query.strip().toLowerCase(Locale.ROOT);if(text.isEmpty()||text.length()>128)throw new IllegalArgumentException("Enter up to 128 search characters");
+        var info=file.getMapFileInfo();byte zoom=info.zoomLevelMax;var sub=file.getMapFileHeader().getSubFileParameter(zoom);
+        if(sub==null||zoom<sub.baseZoomLevel||zoom-sub.baseZoomLevel>16)throw new Failure(Reason.CORRUPT_MAP,-1,"Unsupported detailed POI subfile");
+        long total=sub.numberOfBlocks;if(total>budget.limits.tiles())throw new Failure(Reason.RESOURCE_LIMIT,-1,"Installed map has too many POI blocks; choose displayed-area search");
+        int scale=1<<(zoom-sub.baseZoomLevel),blocks=0;var matches=new LinkedHashMap<String,Place>();
+        try{
+            for(long y=sub.boundaryTileTop;y<=sub.boundaryTileBottom;y++)for(long x=sub.boundaryTileLeft;x<=sub.boundaryTileRight;x++){
+                budget.check();int left=Math.toIntExact(x*scale),top=Math.toIntExact(y*scale);
+                var data=file.readPoiData(new Tile(left,top,zoom,256),new Tile(left+scale-1,top+scale-1,zoom,256));blocks++;
+                if(data==null)throw new Failure(Reason.CORRUPT_MAP,-1,"Detailed offline POI block cannot be read");
+                if(data.pois.size()>100000)throw new Failure(Reason.RESOURCE_LIMIT,-1,"POI block exceeds memory budget");
+                for(var poi:data.pois){String name=tags(poi.tags).getOrDefault("name","");if(name.toLowerCase(Locale.ROOT).contains(text)){
+                    var p=new Geo(poi.position.latitude,poi.position.longitude);String key=name+":"+Math.round(p.latitude()*1e6)+":"+Math.round(p.longitude()*1e6);
+                    matches.putIfAbsent(key,new Place(name,p));if(matches.size()>=100)return new PoiSearch(List.copyOf(matches.values()),false,blocks,total);
+                }}
+            }
+        }catch(Failure failure){if(failure.reason==Reason.RESOURCE_LIMIT&&!matches.isEmpty())return new PoiSearch(List.copyOf(matches.values()),false,blocks,total);throw failure;}
+        catch(RuntimeException invalid){throw new Failure(Reason.CORRUPT_MAP,-1,"Installed-map POI data cannot be read");}
+        return new PoiSearch(List.copyOf(matches.values()),true,blocks,total);
     }
     private static BoundingBox region(MapFile file,List<Geo> stops,double padding){
         double minLat=90,maxLat=-90,minLon=180,maxLon=-180;

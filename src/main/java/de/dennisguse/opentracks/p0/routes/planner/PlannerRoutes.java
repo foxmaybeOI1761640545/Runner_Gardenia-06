@@ -12,6 +12,7 @@ public final class PlannerRoutes {
     public static Route create(PlannerDraft draft,Plan plan,String name,long now)throws Failure{
         if(!draft.complete()||plan.snaps().size()!=draft.ordered().size())throw new IllegalArgumentException("Draft and plan differ");
         var points=new ArrayList<RoutePoint>();var digest=new StringBuilder("P09 pedestrian\n");
+        for(var stop:draft.ordered())digest.append("STOP:").append(stop.point().latitude()).append(',').append(stop.point().longitude()).append(':').append(stop.name().length()).append(':').append(stop.name()).append('\n');
         int ordinal=0;
         for(int leg=0;leg<plan.legs().size();leg++){
             var line=plan.legs().get(leg).points();
@@ -29,7 +30,8 @@ public final class PlannerRoutes {
         var desc=new StringBuilder("Offline road route. Rendering-map restrictions may be incomplete. Verify local access.\n");
         for(var stop:draft.ordered()){
             String key=ordinal==0?"S":ordinal==draft.ordered().size()-1?"E":"W"+ordinal;
-            meta.put("planner."+key,stop.label());desc.append(key).append(": ").append(stop.coordinates()).append('\n');ordinal++;
+            String label=stop.name();if(label.length()>32)label=label.substring(0,Character.isHighSurrogate(label.charAt(31))?31:32)+"…";
+            meta.put("planner."+key,stop.label());desc.append(key).append(": ");if(!label.isEmpty())desc.append(label).append(" · ");desc.append(stop.coordinates()).append('\n');ordinal++;
         }
         meta.put("desc",desc.toString());
         try{

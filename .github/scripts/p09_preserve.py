@@ -10,11 +10,16 @@ def check():
     for p in paths:
         if p in exceptions:continue
         if not Path(p).is_file() or git('hash-object',p)!=git('rev-parse',BASE+':'+p):raise ValueError('Protected P081 file changed: '+p)
+    library='src/main/java/de/dennisguse/opentracks/p0/routes/ui/RouteLibraryActivity.java'
+    expected=git('show',BASE+':'+library)+'\n'
+    expected=expected.replace('    @Override public boolean onCreateOptionsMenu(Menu menu) {\n','    @Override public boolean onCreateOptionsMenu(Menu menu) {\n        menu.add(0, 9, 0, R.string.p09_title).setShowAsAction(MenuItem.SHOW_AS_ACTION_IF_ROOM);\n')
+    expected=expected.replace('        switch (item.getItemId()) {\n','        switch (item.getItemId()) {\n            case 9 -> startActivity(de.dennisguse.opentracks.p0.routes.planner.RoutePlannerActivity.intent(this));\n')
+    if Path(library).read_text()!=expected:raise ValueError('Route library changed beyond the controlled planner entry')
     for manifest in ('src/main/AndroidManifest.xml','src/release/AndroidManifest.xml'):
         old=git('show',BASE+':'+manifest);current=Path(manifest).read_text()
         added='        <activity android:name="'+('.p0.routes.planner.RoutePlannerActivity' if '/main/' in manifest else 'de.dennisguse.opentracks.p0.routes.planner.RoutePlannerActivity')+'" android:exported="false" />\n'
         if current.replace(added,'',1)!=old+'\n':raise ValueError('Manifest changed beyond the single private planner Activity')
-    for path in ('build.gradle','src/main/java/de/dennisguse/opentracks/p0/app/P0Navigation.java'):
+    for path in ('build.gradle','lint.xml','gradle.properties','proguard-p0.pro','src/main/java/de/dennisguse/opentracks/p0/app/P0Navigation.java'):
         if git('hash-object',path)!=git('rev-parse',BASE+':'+path):raise ValueError('Protected build/navigation changed')
     print('Preserved',len(paths)-len(exceptions),'P081 original tests and protected business files byte for byte')
 if __name__=='__main__':check()

@@ -11,7 +11,7 @@ def main():
         if not p.is_file():continue
         s=p.relative_to(root).as_posix()
         if s.startswith(('build/test-results/','build/outputs/androidTest-results/','work/p09-logs/')) and p.suffix in ('.xml','.log','.txt'):files.append(p)
-        elif s.startswith(('build/reports/p09/','build/reports/p081/')) and p.suffix=='.json':files.append(p)
+        elif s.startswith(('build/reports/p09/','build/reports/p081/','build/reports/p09-upgrade/','dist/','public-verification/')) and p.suffix in ('.json','.xml','.png','.txt','.log'):files.append(p)
         elif p.name in ('lint-results-reproducibleDebug.xml','p09-real-road-native.json'):files.append(p)
         elif p.name.startswith('p09-') and p.suffix=='.png':files.append(p)
     if not files:raise ValueError('Missing all test evidence')
@@ -22,9 +22,11 @@ def main():
         z.writestr('EVIDENCE-MANIFEST.json',json.dumps(manifest,indent=2)+'\n')
     raw=buffer.getvalue()
     if len(raw)>90*1024*1024:raise ValueError('Evidence exceeds the Git blob size budget')
-    api=GitHub();key=os.environ['GITHUB_RUN_ID']+'-'+os.environ['GITHUB_RUN_ATTEMPT'];path='runs/'+key
+    kind=os.environ.get('P09_EVIDENCE_KIND','checks')
+    if kind not in ('checks','signed','public'):raise ValueError('Unknown evidence kind')
+    api=GitHub();key=os.environ['GITHUB_RUN_ID']+'-'+os.environ['GITHUB_RUN_ATTEMPT']+('' if kind=='checks' else '-'+kind);path='runs/'+key
     old=api.request(api.base+'/git/ref/heads/'+REF,optional=True);prior=old['object']['sha'] if old else None
-    receipt={'source':os.environ['GITHUB_SHA'],'runId':os.environ['GITHUB_RUN_ID'],'attempt':os.environ['GITHUB_RUN_ATTEMPT'],'zipSha256':hashlib.sha256(raw).hexdigest(),'zipBytes':len(raw),'files':len(manifest),'containsMap':False,'containsApk':False,'containsSigningMaterial':False}
+    receipt={'source':os.environ['GITHUB_SHA'],'runId':os.environ['GITHUB_RUN_ID'],'attempt':os.environ['GITHUB_RUN_ATTEMPT'],'kind':kind,'zipSha256':hashlib.sha256(raw).hexdigest(),'zipBytes':len(raw),'files':len(manifest),'containsMap':False,'containsApk':False,'containsSigningMaterial':False}
     blob=api.request(api.base+'/git/blobs','POST',{'encoding':'base64','content':base64.b64encode(raw).decode()})
     info=api.request(api.base+'/git/blobs','POST',{'encoding':'utf-8','content':json.dumps(receipt,indent=2)+'\n'})
     tree={'tree':[{'path':path+'/evidence.zip','mode':'100644','type':'blob','sha':blob['sha']},{'path':path+'/receipt.json','mode':'100644','type':'blob','sha':info['sha']}]}

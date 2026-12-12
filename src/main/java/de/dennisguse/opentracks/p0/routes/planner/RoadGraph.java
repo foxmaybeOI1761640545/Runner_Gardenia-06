@@ -60,7 +60,7 @@ public final class RoadGraph {
         boolean explicit=Set.of("yes","designated","permissive","destination").contains(foot);
         if(!explicit&&Set.of("no","private").contains(t.getOrDefault("access","")))return false;
         // Conditional restrictions cannot be evaluated from this static rendering map.
-        if(t.containsKey("foot:conditional")||t.containsKey("access:conditional"))return false;
+        if(t.containsKey("foot:conditional")||t.containsKey("access:conditional")||t.containsKey("foot:forward:conditional")||t.containsKey("foot:backward:conditional"))return false;
         return !h.equals("cycleway")||explicit;
     }
     private static double factor(String highway){return switch(highway){case "footway","pedestrian","living_street"->1;case "path","residential"->1.05;case "steps"->1.8;case "primary","primary_link"->1.6;case "secondary","secondary_link"->1.35;default->1.15;};}
@@ -81,10 +81,11 @@ public final class RoadGraph {
         }
         public void add(Road road)throws Failure{
             budget.check();if(!walkable(road.tags()))return;
-            boolean bridge="yes".equals(road.tags.get("bridge")),tunnel="yes".equals(road.tags.get("tunnel"));
+            boolean bridge=structure(road.tags.get("bridge")),tunnel=structure(road.tags.get("tunnel"));
             String structure=bridge?"bridge":tunnel?"tunnel":"surface";
             String direction=road.tags.getOrDefault("oneway:foot","no");
-            boolean forward=!"-1".equals(direction), backward=!Set.of("yes","1","true").contains(direction);
+            boolean forward=!"-1".equals(direction)&&!Set.of("no","private").contains(road.tags.getOrDefault("foot:forward","")), backward=!Set.of("yes","1","true").contains(direction)&&!Set.of("no","private").contains(road.tags.getOrDefault("foot:backward",""));
+            if(!forward&&!backward)return;
             double f=factor(road.tags.get("highway"));
             for(int i=1;i<road.points.size();i++){
                 if((i&255)==0)budget.check();Geo a=road.points.get(i-1),b=road.points.get(i);
@@ -105,6 +106,7 @@ public final class RoadGraph {
             for(var edge:edges)link(arcs,edge.a,edge.b,edge.meters,edge.factor,edge.forward,edge.backward);
             return new RoadGraph(points,edges,arcs);
         }
+        private boolean structure(String value){return value!=null&&!value.isBlank()&&!Set.of("no","false","0").contains(value);}
     }
     private static void link(List<List<Arc>> arcs,int a,int b,double meters,double factor,boolean forward,boolean backward){
         if(forward)arcs.get(a).add(new Arc(b,meters,meters*factor));if(backward)arcs.get(b).add(new Arc(a,meters,meters*factor));

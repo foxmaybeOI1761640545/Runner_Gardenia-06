@@ -29,7 +29,7 @@ def collect():
     real_native=json.loads(native_receipts[0].read_text())
     source=os.environ['GITHUB_SHA'];result={'source':source,'runId':os.environ.get('GITHUB_RUN_ID'),'unit':unit,'api35':native,'python':helpers,'lint':severities,'historicalSkip':ns,'realMap':real,'realMapAndroid':real_native,'screenshots':screenshots,'visualReview':'PENDING_ACTUAL_PIXEL_REVIEW','physicalDevices':'NEEDS_DEVICE_VALIDATION'}
     Path('build/reports/p09').mkdir(parents=True,exist_ok=True);Path('build/reports/p09/results.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps({k:v for k,v in result.items() if k!='screenshots'},indent=2))
-    if unit['tests']<380 or native['tests']<610:raise ValueError('Original or new tests missing')
+    if unit['tests']<382 or native['tests']<611:raise ValueError('Original or new tests missing')
     for counts in (unit,native,helpers):
         if not counts['tests'] or counts['failures'] or counts['errors'] or counts['passed']!=counts['executed']:raise ValueError('Failed or absent execution')
     if us or ns!=[SKIP] or helpers['skipped']:raise ValueError('New or changed Skip')

@@ -6,7 +6,7 @@ import de.dennisguse.opentracks.p0.routes.planner.RoadGraph.Geo;
 /** Immutable editable stops; their order is the route contract, not a nearest-neighbour tour. */
 public record PlannerDraft(Stop start,Stop end,List<Stop> vias) {
     public record Stop(Geo point,String name) {
-        public Stop { Objects.requireNonNull(point);name=name==null?"":name.strip();if(name.length()>80)name=name.substring(0,80); }
+        public Stop { Objects.requireNonNull(point);name=name==null?"":name.strip();if(name.length()>80)name=name.substring(0,Character.isHighSurrogate(name.charAt(79))?79:80); }
         public String coordinates(){return String.format(Locale.ROOT,"%.6f,%.6f",point.latitude(),point.longitude());}
         public String label(){return name.isEmpty()?coordinates():name+" · "+coordinates();}
     }

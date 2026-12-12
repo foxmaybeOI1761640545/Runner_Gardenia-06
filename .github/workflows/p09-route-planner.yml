@@ -2,7 +2,7 @@ name: P0.9 offline destination and route planner checks
 on:
   push:
     branches: [feature/p0-9-destination-route-planner]
-    paths-ignore: ['docs/**', '.github/p09/release-approval.json', '.github/p09/publication-approval.json']
+    paths-ignore: ['docs/**', '.github/p09/release-approval.json', '.github/p09/publication-approval.json', '.github/p09/delivery-approval.json']
 permissions:
   contents: read
   actions: read
@@ -88,6 +88,20 @@ jobs:
           ./gradlew --no-daemon --no-configuration-cache --no-build-cache assembleReproducibleDebug 2>&1 | tee work/p09-logs/assemble.log
       - name: Every Python helper regression
         run: python3 .github/scripts/p081_helpers.py > work/p09-logs/helpers.log 2>&1
+      - name: Focused P09 native real-map gestures, 20 stops, lifecycle and small-screen themes
+        run: |
+          set -o pipefail
+          ./gradlew --no-daemon --no-configuration-cache --no-build-cache mediumPhoneReproducibleDebugAndroidTest -Pp08SettingsSync=true -Pandroid.testoptions.manageddevices.emulator.gpu=swiftshader_indirect -Pandroid.testInstrumentationRunnerArguments.timezone=Asia/Singapore "-Pandroid.testInstrumentationRunnerArguments.buildCommit=$GITHUB_SHA" -Pandroid.testInstrumentationRunnerArguments.class=de.dennisguse.opentracks.p0.routes.planner.P09PlannerUiTest 2>&1 | tee work/p09-logs/focused.log
+      - name: Preserve focused evidence separately without adding it to full regression totals
+        if: always()
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import shutil
+          out=Path('build/reports/p09-focused');out.mkdir(parents=True,exist_ok=True)
+          for source,name in [('build/outputs/androidTest-results','results'),('build/outputs/managed_device_android_test_additional_output','screenshots')]:
+              if Path(source).exists():shutil.copytree(source,out/name,dirs_exist_ok=True)
+          PY
       - name: Full API35 regression, real-map planner gestures, lifecycle and 32 new theme captures
         run: |
           set -o pipefail
@@ -120,9 +134,14 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: .github
+      - id: select
+        env:
+          GH_TOKEN: ${{ github.token }}
+          P09_ARTIFACT_PREFIX: P09-checks-${{ github.sha }}-${{ github.run_id }}-
+        run: python3 .github/scripts/p09_select_evidence.py
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
-          name: P09-checks-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          name: ${{ steps.select.outputs.name }}
           path: gate
       - name: Append raw XML and actual planner pixels for review without any release or tag
         env:
