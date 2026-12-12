@@ -69,6 +69,7 @@ public final class OfflineMapView extends FrameLayout {
     private List<RouteGeometry.Point> route=List.of();
     private Position position;
     private int segmentCount;
+    private boolean history;
     private final java.util.concurrent.atomic.AtomicInteger renderedTiles=new java.util.concurrent.atomic.AtomicInteger();
     public OfflineMapView(Context context){super(context);setContentDescription(context.getString(de.dennisguse.opentracks.R.string.p06_offline_map));}
     public void load(MapFile file){
@@ -105,6 +106,7 @@ public final class OfflineMapView extends FrameLayout {
         map.setCenter(file.startPosition());map.setZoomLevel(file.startZoomLevel());
         drawPlanned();drawOverlays();
     }
+    public void bindHistory(List<RouteGeometry.Point> points) { history=true;bind(points,null); }
     public void bind(List<RouteGeometry.Point> points,Position current){route=List.copyOf(points);position=current;drawOverlays();}
     public void bindPlanned(de.dennisguse.opentracks.p0.routes.follow.RouteMapGeometry geometry){if(planned==geometry)return;planned=geometry;drawPlanned();}
     private void drawPlanned(){
@@ -137,6 +139,13 @@ public final class OfflineMapView extends FrameLayout {
                 dot.setScaleRadius(false);overlays.add(dot);layers.add(dot,false);
             }
         }
+        if(history && !route.isEmpty()){
+            var valid=route.stream().filter(RouteGeometry.Point::valid).toList();
+            if(!valid.isEmpty()){
+                historyMarker(layers,valid.get(0),0xff16834b,9);
+                if(valid.size()>1)historyMarker(layers,valid.get(valid.size()-1),0xffd35432,6);
+            }
+        }
         if(position!=null&&position.hasValidLocation()&&Double.isFinite(position.latitude())&&Double.isFinite(position.longitude())){
             if(position.hasHorizontalAccuracy()&&Double.isFinite(position.horizontalAccuracy().toM())&&position.horizontalAccuracy().toM()>0){
                 var accuracy=AndroidGraphicFactory.INSTANCE.createPaint();accuracy.setColor(0x339b3dc8);accuracy.setStyle(Style.FILL);
@@ -149,6 +158,12 @@ public final class OfflineMapView extends FrameLayout {
         }
         }
         map.getLayerManager().redrawLayers();
+    }
+    private void historyMarker(org.mapsforge.map.layer.Layers layers,RouteGeometry.Point point,int color,int radius){
+        var fill=AndroidGraphicFactory.INSTANCE.createPaint();fill.setColor(color);fill.setStyle(Style.FILL);
+        var stroke=AndroidGraphicFactory.INSTANCE.createPaint();stroke.setColor(0xffffffff);stroke.setStrokeWidth(2*getResources().getDisplayMetrics().density);stroke.setStyle(Style.STROKE);
+        var dot=new FixedPixelCircle(new LatLong(point.latitude(),point.longitude()),radius*getResources().getDisplayMetrics().density,fill,stroke);
+        dot.setScaleRadius(false);overlays.add(dot);layers.add(dot,false);
     }
     public void fitRoute(){if(map==null||route.isEmpty())return;var v=MapViewport.fit(route,getWidth(),getHeight(),map.getModel().displayModel.getTileSize());map.setCenter(new LatLong(v.latitude(),v.longitude()));map.setZoomLevel(v.zoom());}
     public boolean centerPosition(){if(touching||map==null||position==null||!position.hasValidLocation())return false;map.setCenter(new LatLong(position.latitude(),position.longitude()));return true;}
