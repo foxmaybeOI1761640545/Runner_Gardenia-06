@@ -13,7 +13,7 @@ public class HistorySpeedChartViewTest {
     private void draw(ChartView view){view.layout(0,0,700,400);var bitmap=Bitmap.createBitmap(700,400,Bitmap.Config.ARGB_8888);try{view.draw(new Canvas(bitmap));}finally{bitmap.recycle();}}
     @Test public void speedPanelShowsOnlySpeedAndSplitsEveryMissingInterval(){
         InstrumentationRegistry.getInstrumentation().runOnMainSync(()->{
-            var view=new ChartView(ApplicationProvider.getApplicationContext(),null);view.setSpeedOnly();view.setUnitSystem(UnitSystem.IMPERIAL_FEET);
+            var view=new ChartView(new android.view.ContextThemeWrapper(ApplicationProvider.getApplicationContext(),de.dennisguse.opentracks.R.style.DayNightColorTheme),null);view.setSpeedOnly();view.setUnitSystem(UnitSystem.IMPERIAL_FEET);
             view.addChartPoints(List.of(new ChartPoint(1000,null,5d,null,100d,null,null),new ChartPoint(2000,null,7d,null,110d,null,null),new ChartPoint(3000,null,null,null,null,null,null),new ChartPoint(4000,null,4d,null,120d,null,null),new ChartPoint(5000,null,6d,null,130d,null,null)));
             draw(view);assertTrue(series(view,"speedSeries").isEnabled());assertFalse(series(view,"heartRateSeries").isEnabled());assertFalse(series(view,"elevationSeries").isEnabled());assertFalse(series(view,"paceSeries").isEnabled());
             var measure=new PathMeasure(series(view,"speedSeries").getPath(),false);int contours=0;do{if(measure.getLength()>0)contours++;}while(measure.nextContour());assertEquals(2,contours);assertEquals(UnitSystem.IMPERIAL_FEET,view.getUnitSystem());
@@ -21,8 +21,8 @@ public class HistorySpeedChartViewTest {
     }
     @Test public void separateOriginalHeartPanelKeepsItsOwnSeriesAndRawPoints(){
         InstrumentationRegistry.getInstrumentation().runOnMainSync(()->{
-            var heart=new ChartView(ApplicationProvider.getApplicationContext(),null);heart.setHeartRateOnly();heart.setRawHeartRatePoints(List.of(new HeartRatePlot.Point(1000,80,true),new HeartRatePlot.Point(2000,120,false)));draw(heart);
-            var speed=new ChartView(ApplicationProvider.getApplicationContext(),null);speed.setSpeedOnly();draw(speed);
+            var heart=new ChartView(new android.view.ContextThemeWrapper(ApplicationProvider.getApplicationContext(),de.dennisguse.opentracks.R.style.DayNightColorTheme),null);heart.setHeartRateOnly();heart.setRawHeartRatePoints(List.of(new HeartRatePlot.Point(1000,80,true),new HeartRatePlot.Point(2000,120,false)));draw(heart);
+            var speed=new ChartView(new android.view.ContextThemeWrapper(ApplicationProvider.getApplicationContext(),de.dennisguse.opentracks.R.style.DayNightColorTheme),null);speed.setSpeedOnly();draw(speed);
             assertTrue(series(heart,"heartRateSeries").isEnabled());assertFalse(series(heart,"speedSeries").isEnabled());assertFalse(heart.heartRatePath().isEmpty());assertTrue(heart.heartRateAxisMax()>=120);
         });
     }

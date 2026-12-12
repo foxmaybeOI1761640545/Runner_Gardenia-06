@@ -125,7 +125,8 @@ public class P081HistoryVisualizationTest {
         for(var family:ThemeUtils.Family.values())for(int mode:new int[]{1,2}){
             PreferencesUtils.setGardeniaTheme(family);InstrumentationRegistry.getInstrumentation().runOnMainSync(()->AppCompatDelegate.setDefaultNightMode(mode));
             String prefix="p081-"+family.id+(mode==2?"-dark":"-light");
-            try(var screen=ActivityScenario.launch(P0HistoryActivity.intent(context,id.id()))){loaded(screen);rendered(screen);onView(withId(R.id.p081_route_container)).perform(scrollTo());P0UiCapture.save(prefix+"-map");onView(withId(R.id.p081_speed_chart)).perform(scrollTo());P0UiCapture.save(prefix+"-speed");onView(withId(R.id.p03_history_chart)).perform(scrollTo());P0UiCapture.save(prefix+"-heart");}
+            final int expectedMode=mode;
+            try(var screen=ActivityScenario.launch(P0HistoryActivity.intent(context,id.id()))){loaded(screen);rendered(screen);screen.onActivity(a->{assertEquals(family,PreferencesUtils.getGardeniaTheme());assertEquals(expectedMode==2?android.content.res.Configuration.UI_MODE_NIGHT_YES:android.content.res.Configuration.UI_MODE_NIGHT_NO,a.getResources().getConfiguration().uiMode&android.content.res.Configuration.UI_MODE_NIGHT_MASK);});onView(withId(R.id.p081_route_container)).perform(scrollTo());P0UiCapture.save(prefix+"-map");onView(withId(R.id.p081_speed_chart)).perform(scrollTo());P0UiCapture.save(prefix+"-speed");onView(withId(R.id.p03_history_chart)).perform(scrollTo());P0UiCapture.save(prefix+"-heart");}
             File file=new File(maps,entry.id()+".map"),hidden=new File(maps,entry.id()+".hidden");Files.move(file.toPath(),hidden.toPath());
             try(var screen=ActivityScenario.launch(P0HistoryActivity.intent(context,id.id()))){assertNull(loaded(screen).mapName());onView(withId(R.id.p081_route_container)).perform(scrollTo());P0UiCapture.save(prefix+"-standalone");}finally{Files.move(hidden.toPath(),file.toPath());}
         }
