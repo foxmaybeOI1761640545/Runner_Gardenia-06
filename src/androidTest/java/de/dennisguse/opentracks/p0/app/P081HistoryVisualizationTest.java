@@ -58,17 +58,22 @@ public class P081HistoryVisualizationTest {
             store.insertTrackPoint(new TrackPoint(TrackPoint.Type.TRACKPOINT,new Position(time.plusSeconds(i),1.3+i*.00001,103.8,Distance.of(2),null,null,null,Speed.of(3+i))),id);
             new HeartRateRepository(context).insert(id,new HeartRate(70+i*20,new HeartRateSample(time.plusSeconds(i),"synthetic","P081 synthetic strap",true,null,List.of())));
         }
-        return id;
+        saveStats(id);return id;
     }
     private Track.Id visualWorkout(){
         var id=P05HistoryFixtures.create(context,"P081 eight-theme synthetic",false);var store=new ContentProviderUtils(context);var time=Instant.parse("2026-11-09T02:00:00Z");
         store.insertTrackPoint(TrackPoint.createSegmentStartManualWithTime(time),id);
         for(int i=0;i<80;i++){
             double angle=i*Math.PI*1.7/79;
-            store.insertTrackPoint(new TrackPoint(TrackPoint.Type.TRACKPOINT,new Position(time.plusSeconds(i),1.3+.0008*Math.sin(angle),103.8+.0008*Math.cos(angle),Distance.of(2),null,null,null,Speed.of(3+2*Math.sin(i*.2)))),id);
+            store.insertTrackPoint(new TrackPoint(TrackPoint.Type.TRACKPOINT,new Position(time.plusSeconds(i),1.3+.0004*Math.sin(angle),103.8+.0004*Math.cos(angle),Distance.of(2),null,null,null,Speed.of(3+2*Math.sin(i*.2)))),id);
             new HeartRateRepository(context).insert(id,new HeartRate(90+i%60,new HeartRateSample(time.plusSeconds(i),"synthetic","P081 synthetic strap",true,null,List.of())));
         }
-        store.insertTrackPoint(new TrackPoint(TrackPoint.Type.SEGMENT_END_MANUAL,time.plusSeconds(80)),id);return id;
+        store.insertTrackPoint(new TrackPoint(TrackPoint.Type.SEGMENT_END_MANUAL,time.plusSeconds(80)),id);saveStats(id);return id;
+    }
+    private void saveStats(Track.Id id){
+        var store=new ContentProviderUtils(context);var points=new ArrayList<TrackPoint>();new WorkoutRepository(context).forEachPoint(id,points::add);
+        var saved=store.getTrack(id);var stats=new de.dennisguse.opentracks.data.statistics.TrackStatisticsUpdater(points).getTrackStatistics();
+        store.updateTrack(new Track(saved.id(),saved.uuid(),saved.name(),saved.description(),saved.activityTypeLocalized(),saved.activityType(),saved.zoneOffset(),stats));
     }
     private P0HistoryViewModel.Visualization loaded(ActivityScenario<P0HistoryActivity> screen){
         AtomicReference<P0HistoryViewModel.Visualization> value=new AtomicReference<>();

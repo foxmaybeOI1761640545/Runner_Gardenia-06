@@ -15,7 +15,7 @@ public class HistorySpeedChartViewTest {
         InstrumentationRegistry.getInstrumentation().runOnMainSync(()->{
             var view=new ChartView(new android.view.ContextThemeWrapper(ApplicationProvider.getApplicationContext(),de.dennisguse.opentracks.R.style.DayNightColorTheme),null);view.setSpeedOnly();view.setUnitSystem(UnitSystem.IMPERIAL_FEET);
             view.addChartPoints(List.of(new ChartPoint(1000,null,5d,null,100d,null,null),new ChartPoint(2000,null,7d,null,110d,null,null),new ChartPoint(3000,null,null,null,null,null,null),new ChartPoint(4000,null,4d,null,120d,null,null),new ChartPoint(5000,null,6d,null,130d,null,null)));
-            draw(view);assertTrue(series(view,"speedSeries").isEnabled());assertFalse(series(view,"heartRateSeries").isEnabled());assertFalse(series(view,"elevationSeries").isEnabled());assertFalse(series(view,"paceSeries").isEnabled());
+            draw(view);assertEquals(de.dennisguse.opentracks.ui.util.ThemeUtils.colorOr(view.getContext(),de.dennisguse.opentracks.R.attr.gardeniaChart,de.dennisguse.opentracks.ui.util.ThemeUtils.getTextColorPrimary(view.getContext())),series(view,"speedSeries").getMarkerPaint().getColor());assertTrue(series(view,"speedSeries").isEnabled());assertFalse(series(view,"heartRateSeries").isEnabled());assertFalse(series(view,"elevationSeries").isEnabled());assertFalse(series(view,"paceSeries").isEnabled());
             var measure=new PathMeasure(series(view,"speedSeries").getPath(),false);int contours=0;do{if(measure.getLength()>0)contours++;}while(measure.nextContour());assertEquals(2,contours);assertEquals(UnitSystem.IMPERIAL_FEET,view.getUnitSystem());
         });
     }

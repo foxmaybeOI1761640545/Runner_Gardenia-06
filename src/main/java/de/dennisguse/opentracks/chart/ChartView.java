@@ -449,6 +449,7 @@ public class ChartView extends View {
     public void setSpeedOnly() {
         speedOnly=true;heartRateOnly=false;showPaceOrSpeed=true;reportSpeed=true;chartByDistance=false;
         seriesList.forEach(series->series.setEnabled(series==speedSeries));
+        speedSeries.setColor(ThemeUtils.colorOr(getContext(),R.attr.gardeniaChart,ThemeUtils.getTextColorPrimary(getContext())));
     }
 
     public void setRawHeartRatePoints(List<HeartRatePlot.Point> values) {
