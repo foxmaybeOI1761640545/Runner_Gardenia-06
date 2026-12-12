@@ -88,7 +88,10 @@ def run():
         for attempt in range(36):
             tree=dump();nodes=list(tree.iter('node'))
             n=next((n for n in nodes if ('40 GPS points' in n.get('content-desc','') if identity=='p081_route_container' else n.get('resource-id')==PACKAGE+':id/'+identity)),None)
-            pane=next((n for n in nodes if n.get('resource-id')==PACKAGE+':id/p0_workout_pane'),None)
+            # Planner controls use their actual native ScrollView viewport.
+            # Historical fixed fallback bounds do not describe this new page.
+            pane_id='p09_panel' if identity.startswith('p09_') else 'p0_workout_pane'
+            pane=next((n for n in nodes if n.get('resource-id')==PACKAGE+':id/'+pane_id),None)
             top_limit,bottom_limit=(bounds(pane)[1],bounds(pane)[3]) if pane is not None else (370,2092)
             upward=(identity!='p0_workout_details') if attempt<18 else (identity=='p0_workout_details')
             if n is not None:
