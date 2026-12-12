@@ -23,12 +23,13 @@ public final class HistoryMapCoverage {
                 MercatorProjection.latitudeToTileY(p.latitude(), ZOOM), ZOOM, 256));
         if (tiles.size() > MAX_TILES) uncertain = true;
     }
-    public boolean covers(MapFile map) {
+    public boolean covers(MapFile map) { return covers(map, () -> false); }
+    public boolean covers(MapFile map, java.util.function.BooleanSupplier cancelled) {
         if (uncertain || tiles.isEmpty()) return false;
         var box = map.boundingBox();
         if (box.minLatitude > minLat || box.maxLatitude < maxLat || box.minLongitude > minLon || box.maxLongitude < maxLon) return false;
         for (Tile tile : tiles) {
-            if (Thread.currentThread().isInterrupted()) return false;
+            if (cancelled.getAsBoolean() || Thread.currentThread().isInterrupted()) return false;
             if (!map.supportsTile(tile)) return false;
             var data = map.readMapData(tile);
             // In 0.25 supportsTile is only an intersection test, and readMapData may

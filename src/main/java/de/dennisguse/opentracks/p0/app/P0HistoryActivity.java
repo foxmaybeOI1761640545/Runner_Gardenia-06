@@ -55,6 +55,7 @@ public class P0HistoryActivity extends AbstractActivity {
                 binding.p081Route.setVisibility(View.GONE);mapped=true;
             }catch(RuntimeException unavailable){clearHistoryMap();map.close();}
         }
+        binding.p081MapCredit.setVisibility(mapped?View.VISIBLE:View.GONE);
         binding.p081RouteStatus.setText(value.loading()?getString(R.string.p0_loading):value.failed()?getString(R.string.p081_route_failed):empty?getString(R.string.p081_route_empty):mapped?getString(R.string.p081_route_map,value.mapName()):getString(R.string.p081_route_standalone));
         binding.p081SpeedChart.reset();binding.p081SpeedChart.resetScroll();binding.p081SpeedChart.setSpeedOnly();
         binding.p081SpeedChart.setUnitSystem(de.dennisguse.opentracks.settings.PreferencesUtils.getUnitSystem());

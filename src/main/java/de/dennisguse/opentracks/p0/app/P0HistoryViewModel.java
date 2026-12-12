@@ -98,7 +98,7 @@ public class P0HistoryViewModel extends AndroidViewModel {
                             var match=de.dennisguse.opentracks.p0.map.HistoryMapSelector.select(maps.entries(),maps.current(),
                                 new de.dennisguse.opentracks.p0.map.HistoryMapSelector.Source<de.dennisguse.opentracks.p0.map.OfflineMapRepository.Entry,org.mapsforge.map.reader.MapFile>(){
                                     public org.mapsforge.map.reader.MapFile open(de.dennisguse.opentracks.p0.map.OfflineMapRepository.Entry entry)throws java.io.IOException{return mapRepository.open(entry);}
-                                    public boolean covers(org.mapsforge.map.reader.MapFile handle){checkGeneration(token);return coverage.covers(handle);}
+                                    public boolean covers(org.mapsforge.map.reader.MapFile handle){checkGeneration(token);return coverage.covers(handle,()->closed||generation!=token);}
                                     public void close(org.mapsforge.map.reader.MapFile handle){handle.close();}
                                 },()->closed||generation!=token);
                             if(match!=null){map=match.handle();mapName=match.entry().name();}

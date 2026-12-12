@@ -25,6 +25,7 @@
       <FrameLayout android:id="@+id/p081_route_container" android:layout_width="match_parent" android:layout_height="250dp">
         <de.dennisguse.opentracks.p0.app.HistoryRouteView android:id="@+id/p081_route" android:layout_width="match_parent" android:layout_height="match_parent" />
       </FrameLayout>
+      <TextView android:id="@+id/p081_map_credit" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="4dp" android:text="@string/p06_map_credit" android:visibility="gone" />
       <TextView android:id="@+id/p081_route_legend" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/p081_route_markers" android:paddingVertical="8dp" />
       <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:text="@string/p081_speed_title" android:textAppearance="?attr/textAppearanceTitleMedium" android:accessibilityHeading="true" />
       <TextView android:id="@+id/p081_speed_status" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="8dp" android:accessibilityLiveRegion="polite" />
