@@ -25,6 +25,14 @@ ROUTE_ID='08108108-1081-4081-8081-081081081081'
 TITLE='P081 retained Guangzhou history'
 FALLBACK='P081 retained standalone history'
 
+def history_surface(tree):
+    """Recognize list/retained known detail; never dismiss an unknown dialog."""
+    nodes=list(tree.iter('node'))
+    if any(n.get('resource-id')==PACKAGE+':id/p0_history_list' for n in nodes):return 'list'
+    if any(n.get('resource-id')==PACKAGE+':id/p0_workout_details' and
+           any(title in n.get('text','') for title in (TITLE,FALLBACK)) for n in nodes):return 'detail'
+    return 'unknown'
+
 def validate(before,after,code):
     require(before['versionCode']==6782 and after['versionCode']==code and code>6782,'Incorrect actual installed upgrade versions')
     for key in ('database','privateFiles','preferences','preferencesSha256','map','routeSelection','publicGpx'):
@@ -52,7 +60,9 @@ def run():
         device('shell','rm','-f','/sdcard/p081-window.xml')
         status=device('shell','CLASSPATH=/data/local/tmp/p081-native-window.jar','app_process','/system/bin','NativeWindowDump','/sdcard/p081-window.xml')
         require('FRESH_NATIVE_WINDOW' in status,'Fresh native accessibility window missing')
-        return ET.fromstring(device('shell','cat','/sdcard/p081-window.xml'))
+        raw=device('shell','cat','/sdcard/p081-window.xml')
+        (output/'last-window.xml').write_text(raw)
+        return ET.fromstring(raw)
     def wait(predicate,label,seconds=35):
         until=time.monotonic()+seconds
         while time.monotonic()<until:
@@ -74,17 +84,26 @@ def run():
         click(wait(lambda:next((n for n in dump().iter('node') if n.get('text')==label),None),label))
     def reveal(identity):
         # Native history content scrolls; keep target clear of fixed navigation bars.
-        for attempt in range(16):
-            n=node(identity)
+        minimum={'p081_route_container':688,'p081_route':688,'p081_speed_chart':550,'p03_history_chart':605}.get(identity,40)
+        for attempt in range(36):
+            tree=dump();nodes=list(tree.iter('node'))
+            n=next((n for n in nodes if ('40 GPS points' in n.get('content-desc','') if identity=='p081_route_container' else n.get('resource-id')==PACKAGE+':id/'+identity)),None)
+            pane=next((n for n in nodes if n.get('resource-id')==PACKAGE+':id/p0_workout_pane'),None)
+            top_limit,bottom_limit=(bounds(pane)[1],bounds(pane)[3]) if pane is not None else (370,2092)
+            upward=(identity!='p0_workout_details') if attempt<18 else (identity=='p0_workout_details')
             if n is not None:
                 l,t,r,b=bounds(n)
                 # Fixed bottom navigation sits below the scrollable content on
                 # 1080x2400. It must not be treated as an off-screen chart.
-                bottom=2350 if identity in ('p0_all_history','p04_nav_run','p04_nav_heart','p03_settings') else 2110
-                if b-t>=40 and t>=100 and b<=bottom:return n
+                nav=identity in ('p0_all_history','p04_nav_run','p04_nav_heart','p03_settings')
+                bottom=2350 if nav else bottom_limit
+                if b-t>=minimum-1 and t>=(100 if nav else top_limit) and b<=bottom:return n
+                # Accessibility bounds are clipped to the ScrollView. A sliver
+                # is not a complete map/chart suitable for pixel inspection.
+                upward=not (t<=top_limit+2 and b<bottom_limit-2)
             # The unchanged map correctly consumes gestures that start inside
-            # it. Scroll through the history layout's 20dp padding instead.
-            device('shell','input','swipe','30','1850' if attempt<10 else '650','30','650' if attempt<10 else '1850','250')
+            # it. Small gutter swipes avoid jumping over an entire chart.
+            device('shell','input','swipe','30','1850' if upward else '650','30','1400' if upward else '1100','250')
         raise ValueError('Scrollable native control missing: '+identity)
     def tap(identity):click(reveal(identity))
     def photo(label):
@@ -136,7 +155,17 @@ def run():
                'publicGpx':device('shell','sha256sum','/sdcard/Download/P081-retained.gpx').split()[0]}
         (output/(label+'.json')).write_text(json.dumps(proof,indent=2)+'\n');return proof
     def history(title):
-        start();tap('p0_all_history');wait(lambda:node('p0_history_list'),'history list');text(title)
+        start();tap('p0_all_history');left_detail=False
+        def list_ready():
+            nonlocal left_detail
+            surface=history_surface(dump())
+            if surface=='list':return True
+            if surface=='detail' and not left_detail:
+                # Tab reselection deliberately retains its existing detail.
+                # Exercise the original normal Back-to-list flow explicitly.
+                device('shell','input','keyevent','4');left_detail=True
+            return False
+        wait(list_ready,'history list after explicit detail Back');text(title)
         def loaded():
             n=node('p081_route_status')
             return n if n is not None and n.get('text','').startswith(('Offline map:','Recorded GPS track')) else None
@@ -168,7 +197,7 @@ def run():
         with sqlite3.connect(db) as con:
             require(con.execute('PRAGMA user_version').fetchone()[0]==43 and con.execute('SELECT COUNT(*) FROM tracks').fetchone()[0]==0,'Fresh baseline database expected')
             for track_id,title,lat,lon in [(991081,TITLE,23.1291,113.2644),(991082,FALLBACK,1.3,103.8)]:
-                con.execute('INSERT INTO tracks (_id,uuid,name,description,activity_type,activity_type_localized,time_offset,time_start,time_stop,duration_total,duration_moving,distance,speed_max) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)',(track_id,uuid.uuid4().bytes,title,'Controlled retained API35 fixture','running','Running',28800,stamp,stamp+143000,43000,43000,237,5))
+                con.execute('INSERT INTO tracks (_id,uuid,name,description,activity_type,activity_type_localized,time_offset,time_start,time_stop,duration_total,duration_moving,distance,speed_max) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)',(track_id,uuid.uuid4().bytes,title,'Controlled retained API35 fixture','running','Running',28800,stamp,stamp+143000,44000,40000,174,5))
                 for section in range(2):
                     offset=section*120
                     con.execute('INSERT INTO trackpoints(trackid,type,time) VALUES(?,?,?)',(track_id,-2,stamp+offset*1000))
@@ -209,11 +238,11 @@ def run():
             for mode in ('light','dark'):
                 stop();write_pref({'gardenia_theme_family':family});device('shell','cmd','uimode','night','yes' if mode=='dark' else 'no')
                 history(TITLE)
-                require(node('p0_workout_details').get('text','')==baseline_stats,'Saved history statistics/raw HR changed after upgrade')
+                require(reveal('p0_workout_details').get('text','')==baseline_stats,'Saved history statistics/raw HR changed after upgrade')
                 status=wait(lambda:node('p081_route_status') if node('p081_route_status') is not None and node('p081_route_status').get('text','').startswith('Offline map:') else None,'complete real offline history map',60)
                 reveal('p081_route_container');time.sleep(3);photo(f'{family}-{mode}-map')
                 reveal('p081_speed_chart');photo(f'{family}-{mode}-speed')
-                require(node('p081_speed_status') is not None and 'GPS estimates' in node('p081_speed_status').get('text',''),'Estimated speed explanation missing')
+                require('GPS estimates' in node('p081_speed_chart').get('content-desc',''),'Estimated speed accessibility explanation missing')
                 reveal('p03_history_chart');heart=photo(f'{family}-{mode}-heart')
                 require(any(n.get('resource-id')==PACKAGE+':id/p03_history_chart' and '40' in n.get('content-desc','') for n in heart.iter('node')),'Original saved raw HR chart missing')
                 stop();history(FALLBACK)
@@ -237,6 +266,16 @@ def run():
                'actualSignedHistoryMap':True,'actualSignedStandaloneCanvas':True,'actualSignedSpeedAndOriginalHeart':True,
                'actualGpxShareChooserAndExport':True,'themeCombinations':photos_by_theme,'screenshots':photos,'physicalDevices':'NEEDS_DEVICE_VALIDATION'}
         Path('dist/p081-upgrade-retention.json').write_text(json.dumps(proof,indent=2)+'\n');(output/'result.json').write_text(json.dumps(proof,indent=2)+'\n')
+    except BaseException as failure:
+        (output/'failure.json').write_text(json.dumps({'passed':False,'source':info['commit'],'apkSha256':info['apkSha256'],'exceptionType':type(failure).__name__,'message':str(failure)},indent=2)+'\n')
+        if process is not None and process.poll() is None:
+            for name,args in [('failure-window.txt',('shell','dumpsys','window')),('failure-activities.txt',('shell','dumpsys','activity','activities')),('failure-logcat.txt',('logcat','-d','-t','3000','-v','threadtime'))]:
+                try:(output/name).write_text(device(*args,check=False))
+                except Exception as diagnostic:(output/(name+'.error')).write_text(str(diagnostic))
+            try:
+                with (output/'failure.png').open('wb') as f:subprocess.run([str(adb),'-s',serial,'exec-out','screencap','-p'],stdout=f,timeout=30)
+            except Exception:pass
+        raise
     finally:
         if process is not None:
             if process.poll() is None:

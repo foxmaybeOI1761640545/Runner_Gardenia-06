@@ -130,6 +130,17 @@ jobs:
         run: |
           rm -rf "$RUNNER_TEMP/runner-gardenia-p081-signing"
           rm -f "$RUNNER_TEMP/p081-release-gradle.log"
+      - name: Quarantine verified signed bytes before runtime acceptance
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: P081-UNACCEPTED-signed-candidate-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            dist/RunnerGardenia-P0-Release.apk
+            dist/build-info.json
+            dist/signature-verification.txt
+            dist/zipalign-verification.txt
+          if-no-files-found: error
+          retention-days: 90
       - name: Original offline map fixture
         env:
           GH_TOKEN: ${{ github.token }}
