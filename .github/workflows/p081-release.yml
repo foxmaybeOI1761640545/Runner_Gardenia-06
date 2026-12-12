@@ -109,6 +109,7 @@ jobs:
         run: python3 .github/scripts/p081_signing.py baseline
       - name: Fixed-key optimized Release, exact approved source
         env:
+          GH_TOKEN: ${{ github.token }}
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
@@ -136,6 +137,8 @@ jobs:
       - name: Actual signed P080 to P081 API35 install-r, data and native history validation
         run: python3 .github/scripts/p081_upgrade.py
       - name: Freeze only fully verified signed upgrade payload
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: python3 .github/scripts/p081_signing.py finalize
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
