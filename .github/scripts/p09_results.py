@@ -24,7 +24,10 @@ def collect():
         screenshots[p.name]={'file':str(p),'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}
     expected={f'p09-{family}-{mode}-{screen}.png' for family in ('precision','quiet','explorer','neon') for mode in ('light','dark') for screen in ('selection','waypoints','preview','saved-detail')}
     real=json.loads(Path('build/reports/p09/real-map-jvm.json').read_text())
-    source=os.environ['GITHUB_SHA'];result={'source':source,'runId':os.environ.get('GITHUB_RUN_ID'),'unit':unit,'api35':native,'python':helpers,'lint':severities,'historicalSkip':ns,'realMap':real,'screenshots':screenshots,'visualReview':'PENDING_ACTUAL_PIXEL_REVIEW','physicalDevices':'NEEDS_DEVICE_VALIDATION'}
+    native_receipts=list(Path('build/outputs/managed_device_android_test_additional_output').rglob('p09-real-road-native.json'))
+    if len(native_receipts)!=1:raise ValueError('Missing/ambiguous actual Android road receipt')
+    real_native=json.loads(native_receipts[0].read_text())
+    source=os.environ['GITHUB_SHA'];result={'source':source,'runId':os.environ.get('GITHUB_RUN_ID'),'unit':unit,'api35':native,'python':helpers,'lint':severities,'historicalSkip':ns,'realMap':real,'realMapAndroid':real_native,'screenshots':screenshots,'visualReview':'PENDING_ACTUAL_PIXEL_REVIEW','physicalDevices':'NEEDS_DEVICE_VALIDATION'}
     Path('build/reports/p09').mkdir(parents=True,exist_ok=True);Path('build/reports/p09/results.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps({k:v for k,v in result.items() if k!='screenshots'},indent=2))
     if unit['tests']<380 or native['tests']<610:raise ValueError('Original or new tests missing')
     for counts in (unit,native,helpers):
@@ -33,4 +36,12 @@ def collect():
     if severities.get('Error',0) or severities.get('Fatal',0):raise ValueError('Lint errors')
     if set(screenshots)!=expected:raise ValueError('Missing/extra native P09 theme screenshots')
     if real['source']!=source or real['pathPoints']<20 or real['roadMeters']<1000 or real['mapSha256Before']!=real['mapSha256After'] or real['mapSha256Before']!='5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e' or not real['namedPoiVerified']:raise ValueError('Real map route proof missing')
-if __name__=='__main__':collect()
+    if real_native['source']!=source or real_native['pathPoints']<20 or real_native['roadMeters']<1000 or real_native['mapSha256Before']!=real['mapSha256Before'] or real_native['mapSha256After']!=real['mapSha256After'] or real_native['recordingStarted'] or real_native['legs']!=2:raise ValueError('Android real map road/retention proof failed')
+if __name__=='__main__':
+    try:
+        collect()
+        p=Path('build/reports/p09/results.json');result=json.loads(p.read_text());result['passed']=True;p.write_text(json.dumps(result,indent=2)+'\n')
+    except Exception as error:
+        p=Path('build/reports/p09/results.json');p.parent.mkdir(parents=True,exist_ok=True)
+        result=json.loads(p.read_text()) if p.exists() else {'source':os.environ.get('GITHUB_SHA'),'unit':junit('build/test-results/testReproducibleDebugUnitTest')[0],'api35':junit('build/outputs/androidTest-results')[0]}
+        result.update(passed=False,error=type(error).__name__+': '+str(error));p.write_text(json.dumps(result,indent=2)+'\n');raise

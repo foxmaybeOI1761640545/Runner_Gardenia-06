@@ -47,7 +47,7 @@ public final class RoutePlannerActivity extends AbstractActivity {
                 if(closed){if(file!=null)file.close();return;}
                 if(file==null){binding.p09Status.setText(problem);return;}
                 try{
-                    map.load(file);int color=com.google.android.material.color.MaterialColors.getColor(binding.getRoot(),com.google.android.material.R.attr.colorPrimary);
+                    map.load(file);int color=com.google.android.material.color.MaterialColors.getColor(binding.getRoot(),androidx.appcompat.R.attr.colorPrimary);
                     overlay=new PlannerPointsLayer(getResources().getDisplayMetrics().density,color,(p,longPress)->{if(longPress)context(p);else select(p,model.target(),"");});
                     map.mapView().getLayerManager().getLayers().add(overlay);render(model.state().getValue());
                     if(viewport!=null&&viewport.containsKey("p09.zoom")){map.mapView().setCenter(new LatLong(viewport.getDouble("p09.lat"),viewport.getDouble("p09.lon")));map.mapView().setZoomLevel(viewport.getByte("p09.zoom"));viewport=null;}
