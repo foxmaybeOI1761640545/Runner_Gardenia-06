@@ -122,7 +122,7 @@ def finalize():
     Path('dist/build-info.json').write_text(json.dumps(info,indent=2)+'\n')
     raw=json.loads(Path('gate/build/reports/p09/results.json').read_text())
     mapping=Path('build/outputs/mapping/reproducibleRelease/mapping.txt');require(mapping.is_file(),'Actual R8 mapping missing');shutil.copy2(mapping,'dist/mapping-reproducibleRelease.txt')
-    Path('dist/real-map-route-receipt.json').write_text(json.dumps({'source':a['source'],'jvm':raw['realMap'],'android':raw['realMapAndroid']},indent=2)+'\n')
+    Path('dist/real-map-route-receipt.json').write_text(json.dumps({'source':a['source'],'jvm':raw['realMap'],'android':raw['realMapAndroid'],'poiAndroid':raw['realPoiAndroid']},indent=2)+'\n')
     Path('dist/data-retention.json').write_text(json.dumps({k:runtime[k] for k in ('source','apkSha256','before','after','afterNativeHistory','afterSignedPlanner','uninstalled','dataCleared')},indent=2)+'\n')
     with zipfile.ZipFile('dist/raw-test-evidence.zip','w',zipfile.ZIP_DEFLATED) as z:
         for root in ('gate/build/test-results','gate/build/outputs/androidTest-results','gate/build/reports','gate/work/p09-logs'):

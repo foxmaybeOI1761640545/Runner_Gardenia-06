@@ -32,7 +32,7 @@ public final class RoadGraph {
         public Budget(Limits limits){this.limits=limits;}
         public void check() throws Failure {
             if(Thread.currentThread().isInterrupted())throw new Failure(Reason.CANCELLED,-1,"Route calculation cancelled");
-            if((System.nanoTime()-started)/1000000>=limits.millis())throw new Failure(Reason.RESOURCE_LIMIT,-1,"Route calculation time limit reached; select closer points");
+            if((System.nanoTime()-started)/1000000>=limits.millis())throw new Failure(Reason.RESOURCE_LIMIT,-1,"Offline calculation time limit reached; reduce the selected area");
         }
     }
     public record Road(List<Geo> points,Map<String,String> tags,int layer) {

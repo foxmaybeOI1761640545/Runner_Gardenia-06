@@ -12,7 +12,7 @@ def main():
         s=p.relative_to(root).as_posix()
         if s.startswith(('build/test-results/','build/outputs/androidTest-results/','work/p09-logs/')) and p.suffix in ('.xml','.log','.txt'):files.append(p)
         elif s.startswith(('build/reports/p09/','build/reports/p081/','build/reports/p09-upgrade/','dist/','public-verification/')) and p.suffix in ('.json','.xml','.png','.txt','.log'):files.append(p)
-        elif p.name in ('lint-results-reproducibleDebug.xml','p09-real-road-native.json'):files.append(p)
+        elif p.name in ('lint-results-reproducibleDebug.xml','p09-real-road-native.json','p09-poi-native.json'):files.append(p)
         elif p.name.startswith('p09-') and p.suffix=='.png':files.append(p)
     if not files:raise ValueError('Missing all test evidence')
     buffer=io.BytesIO();manifest={}

@@ -110,6 +110,7 @@ public final class RoutePlannerActivity extends AbstractActivity {
         if(map.mapView()==null){message("No readable offline map");return;}if(model.wholeMapSearch())model.searchAll(text);else model.search(text,map.mapView().getBoundingBox());
     }
     private void showSearch(PlannerViewModel.Search result){
+        if(searchDialog!=null&&(result.busy()||result.places().isEmpty())){searchDialog.dismiss();searchDialog=null;}
         binding.p09Search.setEnabled(!model.saving()&&!result.busy());binding.p09Cancel.setEnabled(!model.saving()&&(result.busy()||model.state().getValue().busy()));if(result.busy()){binding.p09Status.setText(result.status());return;}if(result.status().isEmpty())return;
         if(result.places().isEmpty()){binding.p09Status.setText(result.status());return;}
         if(searchDialog!=null)searchDialog.dismiss();searchDialog=new AlertDialog.Builder(this).setTitle(result.status()).setItems(result.places().stream().map(p->p.name()+" · "+new PlannerDraft.Stop(p.position(),"").coordinates()).toArray(String[]::new),(d,index)->{var p=result.places().get(index);model.clearSearch();select(p.position(),model.target(),p.name());if(map.mapView()!=null){map.mapView().setCenter(new LatLong(p.position().latitude(),p.position().longitude()));map.mapView().setZoomLevel((byte)16);}}).setNegativeButton(android.R.string.cancel,(d,w)->model.clearSearch()).create();searchDialog.setOnCancelListener(d->model.clearSearch());searchDialog.show();

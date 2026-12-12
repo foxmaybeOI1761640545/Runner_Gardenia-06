@@ -116,6 +116,7 @@ def evidence(folder, a):
     real=result['realMap'];native_real=result['realMapAndroid']
     for proof in (real,native_real):
         require(proof['source']==a['source'] and proof['mapSha256Before']==proof['mapSha256After']=='5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e' and proof['pathPoints']>=20 and proof['roadMeters']>=1000,'Exact-source real-map road evidence missing')
+    poi=result['realPoiAndroid'];require(poi['source']==a['source'] and poi['mapSha256Before']==poi['mapSha256After']=='5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e' and poi['completeNoMatchVerified'] and poi['cachedQueryVerified'] and poi['indexedPlaces']>100000 and poi['scannedBlocks']==67808 and poi['cachedQueryMillis']<5000,'Actual whole-map indexed POI/no-match/cache proof missing')
     require(real['namedPoiVerified'] and not native_real['recordingStarted'] and native_real['legs']==2,'Actual POI/native planner proof missing')
     lint = Counter(i.get('severity') for i in ET.parse(folder/'build/reports/lint-results-reproducibleDebug.xml').getroot().findall('issue'))
     require(not lint['Error'] and not lint['Fatal'], 'Lint results/configuration changed')
