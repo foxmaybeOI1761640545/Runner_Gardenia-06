@@ -2,7 +2,7 @@ name: P0.8.1 history visualization checks
 on:
   push:
     branches: [feature/p0-8-1-history-visualization]
-    paths-ignore: ['docs/**']
+    paths-ignore: ['docs/**', '.github/p081/release-approval.json', '.github/p081/publication-approval.json']
 permissions:
   contents: read
   actions: read
@@ -85,7 +85,7 @@ jobs:
           set -o pipefail
           ./gradlew --no-daemon --no-configuration-cache --no-build-cache assembleReproducibleDebug 2>&1 | tee work/p081-logs/assemble.log
       - name: Every original helper regression
-        run: python3 -m unittest discover -s .github/tests -v > work/p081-logs/helpers.log 2>&1
+        run: python3 .github/scripts/p081_helpers.py > work/p081-logs/helpers.log 2>&1
       - name: Focused P081 native data, path gaps, lifecycle and eight-theme captures
         run: |
           set -o pipefail

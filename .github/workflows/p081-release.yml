@@ -1,0 +1,232 @@
+name: P0.8.1 reviewed fixed-key delivery
+on:
+  push:
+    branches: [feature/p0-8-1-history-visualization]
+    paths:
+      - '.github/p081/release-approval.json'
+      - '.github/p081/publication-approval.json'
+      - '.github/workflows/p081-release.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: p081-fixed-key-delivery
+  cancel-in-progress: false
+defaults:
+  run:
+    shell: bash
+env:
+  TZ: Asia/Singapore
+  JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+  ANDROID_HOME: /usr/local/lib/android/sdk
+  ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+jobs:
+  scope:
+    if: github.repository == 'foxmaybeOI1761640545/Runner_Gardenia-06' && github.event_name == 'push' && github.ref == 'refs/heads/feature/p0-8-1-history-visualization'
+    runs-on: ubuntu-24.04
+    outputs:
+      mode: ${{ steps.route.outputs.mode }}
+      source: ${{ steps.route.outputs.source }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          sparse-checkout: |
+            .github
+            src
+            gradle
+            docs/p0-8-1
+      - id: route
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git fetch --no-tags --filter=blob:none origin feature/p0-8-1-history-visualization
+          python3 .github/scripts/p081_release.py context
+  approved-tests:
+    needs: scope
+    if: needs.scope.outputs.mode == 'sign' || needs.scope.outputs.mode == 'publish'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          sparse-checkout: |
+            .github
+            src
+            gradle
+            docs/p0-8-1
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/p081_release.py context
+      - run: git checkout --detach '${{ needs.scope.outputs.source }}'
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/p081_release.py inputs
+  signed:
+    needs: [scope, approved-tests]
+    if: needs.scope.outputs.mode == 'sign'
+    environment: android-release
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          sparse-checkout: |
+            .github
+            src
+            gradle
+            tools
+            docs/p0-8-1
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/p081_release.py context
+      - run: git checkout --detach '${{ needs.scope.outputs.source }}'
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/p081_release.py inputs
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407
+        with:
+          cmdline-tools-version: '16111833'
+          packages: platform-tools
+      - run: |
+          sudo timedatectl set-timezone Asia/Singapore
+          sdkmanager 'platform-tools' 'platforms;android-37.0' 'build-tools;36.0.0' 'emulator' 'system-images;android-35;default;x86_64'
+          test -c /dev/kvm
+          sudo chmod a+rw /dev/kvm
+      - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a
+        with:
+          cache-read-only: true
+      - name: Independently redownload and verify original public P080 APK
+        run: python3 .github/scripts/p081_signing.py baseline
+      - name: Fixed-key optimized Release, exact approved source
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          ANDROID_SIGNING_CERT_SHA256: ${{ secrets.ANDROID_SIGNING_CERT_SHA256 || vars.ANDROID_SIGNING_CERT_SHA256 }}
+        run: |
+          set -euo pipefail
+          umask 077
+          export ANDROID_KEYSTORE_FILE="$RUNNER_TEMP/runner-gardenia-p081-signing/release.jks"
+          mkdir -p "$(dirname "$ANDROID_KEYSTORE_FILE")"
+          trap 'rm -rf "$RUNNER_TEMP/runner-gardenia-p081-signing"; rm -f "$RUNNER_TEMP/p081-release-gradle.log"' EXIT
+          python3 .github/scripts/restore_keystore.py
+          unset ANDROID_KEYSTORE_BASE64
+          ./gradlew --no-daemon --no-configuration-cache --no-build-cache assembleReproducibleRelease 2>&1 | tee "$RUNNER_TEMP/p081-release-gradle.log"
+          python3 .github/scripts/p081_signing.py verify
+      - name: Clean temporary fixed key on every outcome
+        if: always()
+        run: |
+          rm -rf "$RUNNER_TEMP/runner-gardenia-p081-signing"
+          rm -f "$RUNNER_TEMP/p081-release-gradle.log"
+      - name: Original offline map fixture
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/p08_map_fixture.py download work/real-map
+      - name: Actual signed P080 to P081 API35 install-r, data and native history validation
+        run: python3 .github/scripts/p081_upgrade.py
+      - name: Freeze only fully verified signed upgrade payload
+        run: python3 .github/scripts/p081_signing.py finalize
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: RunnerGardenia-P081-Release-${{ github.run_id }}-${{ github.run_attempt }}
+          path: dist/
+          if-no-files-found: error
+          retention-days: 90
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: P081-signed-reports-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/reports/
+            build/outputs/mapping/reproducibleRelease/
+            dist/build-info.json
+            dist/p080-public-baseline.json
+          if-no-files-found: warn
+          retention-days: 90
+  publish:
+    needs: [scope, approved-tests]
+    if: needs.scope.outputs.mode == 'publish'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          sparse-checkout: |
+            .github
+            src
+            gradle
+            docs/p0-8-1
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/p081_release.py context
+      - run: git checkout --detach '${{ needs.scope.outputs.source }}'
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407
+        with:
+          cmdline-tools-version: '16111833'
+          packages: platform-tools
+      - run: sdkmanager 'build-tools;36.0.0'
+      - name: Publish only reviewed immutable signed bytes after normal PR merge
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 .github/scripts/p081_release.py inputs
+          python3 .github/scripts/p081_publish.py publish
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: P081-publication-${{ github.run_id }}
+          path: |
+            dist/publication.json
+            dist/build-info.json
+          if-no-files-found: error
+          retention-days: 90
+  independent-public-verification:
+    needs: publish
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: .github
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: P081-publication-${{ github.run_id }}
+          path: receipt
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407
+        with:
+          cmdline-tools-version: '16111833'
+          packages: platform-tools
+      - run: |
+          sdkmanager 'build-tools;36.0.0'
+          python3 .github/scripts/p081_publish.py public
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: P081-independent-public-verification-${{ github.run_id }}
+          path: public-verification/
+          if-no-files-found: error
+          retention-days: 90

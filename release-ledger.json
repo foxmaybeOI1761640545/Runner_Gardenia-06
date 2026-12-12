@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "codeHighWater": 6782,
+  "codeHighWater": 6783,
   "seriesHighWater": {
     "v0.1.0-rc1.": 6,
     "v0.1.0-p0.": 6,
     "v0.1.0-p0.5.": 1,
     "v0.1.0-p0.6.": 1,
     "v0.1.0-p0.7.": 1,
-    "v0.1.0-p0.8.": 0
+    "v0.1.0-p0.8.": 1
   },
   "allocations": [
     {
@@ -163,6 +163,15 @@
       "classification": "reserved-p08-test",
       "tag": "test-p0-v0.1.0-p0.8.0",
       "sourceEvidence": "Re-read all16 remote branch ledgers/properties,13 Tags and13 published build-info assets after P071 complete independent delivery; highest6781. See docs/p0-8-0/evidence/baseline/version-audit.json. Final source/APK only bound after exact-source tests, signed upgrade, native review and immutable publication."
+    },
+    {
+      "versionName": "v0.1.0-p0.8.1",
+      "versionCode": 6783,
+      "commit": null,
+      "allocationBasisCommit": "825c14335835e599cbf10659faa0095effc074da",
+      "classification": "reserved-p081-test",
+      "tag": "test-p0-v0.1.0-p0.8.1",
+      "sourceEvidence": "2026-12-12 audit of all18 remote branches,15 Tags,15 Releases/14 APK build-info assets and24 historical version/ledger revisions: high-water6782. See docs/p0-8-1/evidence/final/version-audit.json and historical-allocations.json. Actual build source is bound only by final exact-source JUnit gates, fixed-key APK and immutable Tag."
     }
   ]
 }

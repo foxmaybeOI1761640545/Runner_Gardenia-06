@@ -1,0 +1,46 @@
+# P0.8.1 最终交付记录
+
+当前状态：发布准备已实现，最终版本源码的 Actions 门禁尚待执行。**未签名、未进行覆盖升级、未合并、未创建 Tag、未发布**。每个阶段完成后以实际收据更新本文件；任何必要门禁失败均停止后续发布。
+
+## A. 已核对的源码与版本
+
+- 仓库：`foxmaybeOI1761640545/Runner_Gardenia-06`。
+- 分支：`feature/p0-8-1-history-visualization`，开始 HEAD `825c14335835e599cbf10659faa0095effc074da`，工作区干净。
+- [PR #8](https://github.com/foxmaybeOI1761640545/Runner_Gardenia-06/pull/8) Open/Draft/Mergeable；原目标 `feature/p0-8-0-gpx-route-follow`，HEAD `94029ec806985b0bdf0b7b88173a437931bb5b4c`。没有 Review、评论或未解决 Thread；不绕过任何审核/保护。
+- `3caa61e` → `825c143` 的完整 Diff 只有 README、verification 和四张联系表；两者 `src/main` Tree 均为 `c4e0087aaa3aaa2800291333f2cf8e030b198b86`。产品代码和主题资源相同。
+- 新分配：Application ID `com.fox.runner`，Version Name / Full `v0.1.0-p0.8.1`，Version Code `6783`。
+- 审计所有18远程分支、15 Tag、15 Release（14个产品 build-info），及24次历史版本/台账变更，最大分配6782；6783没有占用。[远程审计](evidence/final/version-audit.json)、[历史分配](evidence/final/historical-allocations.json)。
+- `version.properties` 与 ledger 同步；严格检查名称、唯一性、单调增长、原分配逐项不变和 high-water 一致性。`p081_preserve.py` 仅对这一审计版本变更例外；373个其他原测试/受保护文件逐字节不变。
+- 产品源码/APK 构建/Tag 解引用/PR 合并/最终文档 HEAD：待最终执行，不将文档提交冒充 APK 源码。
+
+## B. 功能冻结与最终审查
+
+保留原两项功能：历史离线地图和独立 Canvas 轨迹、速度曲线；端点和断点、GPS估算说明、原心率/统计/GPX均保留。已阅读全部产品 Diff、新增测试和开发说明；不修改服务/GPS/BLE、数据库 schema43、WorkoutRepository、GPX、路线跟随业务、权限、在线依赖或签名身份。本轮没有产品代码修改。
+
+现有 P080 工作流和批准文件原样保留。新增独立 `p081-release.yml` 和 P081 专用 admission/signing/upgrade/publication 脚本。流程只接受本仓库、开发分支 push 和精确源码批准，重新读取原始 JUnit 与并发版本分配后才允许 `android-release` 原 Secrets 签名。JKS 仅恢复于 RUNNER_TEMP，trap 和 always 双重清理，不归档密钥。
+
+## C. 测试与视觉证据
+
+已重新核验开发阶段 [48944309674](https://github.com/foxmaybeOI1761640545/Runner_Gardenia-06/actions/runs/48944309674) 的成功身份、Artifact大小/SHA/全部ZIP CRC，重放原始 XML：JVM343/343；API35 Tests600、Executed/Passed599、Failures0、Errors0、Skipped1。唯一 Skip 为原 `TrackRecordingServiceStateMachineTest.recording_stopGPS_noop`。专项9项不重复累计。开发阶段 Python231、Lint0 Error/Fatal/1125 Warning/191 Hint。
+
+原32张PNG逐一重核摘要，实际打开四张联系表（八种主题、地图/回退/速度/心率）再次检查，未见布局或对比度阻断问题。最终版本配置后将重新运行既有完整门禁；当前不把旧结果计为本轮执行。
+
+本地发布脚本预检：Python247/247（原231全部保留 +16项新发布保护测试）；保护检查通过。最终 Actions JVM/API35/Python/Lint/编译/Debug：**待执行**。固定签名 APK 原生八主题截图：**待执行、待实际检查**。
+
+## D. 已发布 P080 基线与固定签名
+
+重新匿名下载公开 `test-p0-v0.1.0-p0.8.0/RunnerGardenia-P0-Release.apk`：3350432 bytes，SHA-256 `ba9ff8a514f694b884e65490c9312eb3b9fc97e1fb4317a6599f94ccacbc0c6e`；ZIP CRC正确，二进制 Manifest 身份 `com.fox.runner / v0.1.0-p0.8.0 / 6782`；APK v2签名块证书摘要与固定证书一致。该本地提取不冒充 apksigner 的密码学验签，最终 Actions 会独立重下载并执行 apksigner/aapt/zipalign。
+
+固定证书：`E3E7D46BFCB869F5A521A7FBA6FD1BA5790D7DBCAF37F722DDC69D7BB1439A22`。新 APK/SHA/大小/实际签名/ZIP alignment：**待执行**。Secrets 列表 API 对 integration 返回403；没有读取秘密、改变凭据或推断密钥不可用，实际受保护 signing job 将验证其可用性。
+
+## E. 覆盖升级与公开发布
+
+升级脚本已准备：全新可丢弃 API35 装公开固定签名P080，受控夹具包含2条历史/88个TrackPoint/80个原始心率样本、设置、选择主题、原始100MB地图、有效路线库和已选路线、GPX；先原APK打开历史，再 force-stop 做摘要，`adb install -r`，比较数据/文件/设置/版本，再打开新签名 APK 检查地图、Canvas、速度、心率、统计、GPX Share。禁止卸载、pm clear 或清空应用数据。
+
+原地图固定105834033 bytes / SHA-256 `5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e`，单独测试资源下载，前后验证，不打包 APK。
+
+实际升级：**待执行**。PR正常合并：**待执行**。独立 Tag `test-p0-v0.1.0-p0.8.1`、Pre-release（非 Latest）、公开匿名下载核验：**待执行**。不会修改P080历史发布资产。
+
+## F. 尚需真实设备
+
+`NEEDS_DEVICE_VALIDATION`：真实GNSS、BLE心率带射频、OEM后台、真实手机返回手势、长期运行稳定性和真实接收应用分享。模拟器不替代硬件验收；全部自动化、原证书和实际签名覆盖升级门禁通过后才可发布测试 Pre-release。
