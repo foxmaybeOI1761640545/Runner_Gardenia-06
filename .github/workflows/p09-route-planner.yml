@@ -64,6 +64,7 @@ jobs:
         run: |
           git fetch --no-tags --filter=blob:none --depth=1 origin 89d5f80b766ec53e79bd2a30212ca37ece697889
           python3 .github/scripts/p09_preserve.py
+          python3 .github/scripts/p09_version.py
       - name: Verify original real map and inject into test APK only
         env:
           GH_TOKEN: ${{ github.token }}

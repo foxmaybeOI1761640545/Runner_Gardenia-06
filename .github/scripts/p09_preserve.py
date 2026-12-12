@@ -6,10 +6,14 @@ def git(*args):return subprocess.check_output(['git',*args],text=True).strip()
 def check():
     roots=['src/test','src/androidTest','.github/tests','src/main/java/de/dennisguse/opentracks/services','src/main/java/de/dennisguse/opentracks/sensors','src/main/java/de/dennisguse/opentracks/data','src/main/java/de/dennisguse/opentracks/p0/data','src/main/java/de/dennisguse/opentracks/p0/gps','src/main/java/de/dennisguse/opentracks/p0/ble','src/main/java/de/dennisguse/opentracks/p0/recording','src/main/java/de/dennisguse/opentracks/p0/export','src/main/java/de/dennisguse/opentracks/p0/map','src/main/java/de/dennisguse/opentracks/p0/routes']
     paths=git('ls-tree','-r','--name-only',BASE,'--',*roots).splitlines()
-    exceptions={'src/main/java/de/dennisguse/opentracks/p0/routes/ui/RouteLibraryActivity.java'}
+    exceptions={'src/main/java/de/dennisguse/opentracks/p0/routes/ui/RouteLibraryActivity.java','.github/tests/test_p081_release_gates.py'}
     for p in paths:
         if p in exceptions:continue
         if not Path(p).is_file() or git('hash-object',p)!=git('rev-parse',BASE+':'+p):raise ValueError('Protected P081 file changed: '+p)
+    historical='.github/tests/test_p081_release_gates.py'
+    frozen=git('show',BASE+':'+historical)+'\n'
+    frozen=frozen.replace("self.text=Path('version.properties').read_text();self.ledger=json.loads(Path('release-ledger.json').read_text())","self.text=version.git('show','89d5f80b766ec53e79bd2a30212ca37ece697889:version.properties')+'\\n';self.ledger=json.loads(version.git('show','89d5f80b766ec53e79bd2a30212ca37ece697889:release-ledger.json'))")
+    if Path(historical).read_text()!=frozen:raise ValueError('P081 tests changed beyond pinning their immutable historical input fixture')
     library='src/main/java/de/dennisguse/opentracks/p0/routes/ui/RouteLibraryActivity.java'
     expected=git('show',BASE+':'+library)+'\n'
     expected=expected.replace('    @Override public boolean onCreateOptionsMenu(Menu menu) {\n','    @Override public boolean onCreateOptionsMenu(Menu menu) {\n        menu.add(0, 9, 0, R.string.p09_title).setShowAsAction(MenuItem.SHOW_AS_ACTION_IF_ROOM);\n')

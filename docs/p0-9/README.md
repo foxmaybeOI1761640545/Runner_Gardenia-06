@@ -1,6 +1,6 @@
 # P0.9.0 — Offline Destination & Route Planner
 
-当前状态：开发候选。尚未签名、覆盖升级、合并、创建 Tag 或发布；以精确源码 Actions 收据为准。
+本目录随产品源码冻结；正式发布状态以 GitHub Pre-release 的精确源码、签名、覆盖升级及匿名公开验证收据为准。Version Name `v0.1.0-p0.9.0`，Version Code `6784`，Application ID `com.fox.runner`。全远程审计见 `evidence/final-version-audit.json`，所有历史版本分配保留。
 
 产品基线是 P0.8.1 APK 的真实源码 `89d5f80b766ec53e79bd2a30212ca37ece697889`，开发使用已有 `feature/p0-9-destination-route-planner`，目标仍为 `feature/p0-8-0-gpx-route-follow`。
 

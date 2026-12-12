@@ -17,10 +17,17 @@ def main():
         codes=[int(x) for x in re.findall(r'(?:VERSION_CODE\s*=\s*|"(?:versionCode|codeHighWater)"\s*:\s*)(\d+)',text)]
         if not codes:raise ValueError('Version evidence cannot be interpreted: '+ref+':'+path)
         evidence.append({'ref':ref,'path':path,'blob':oid,'codes':codes,'content':text})
+    source_trees=set()
+    def scan_source(sha):
+        available=subprocess.run(['git','cat-file','-e',sha],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL).returncode==0
+        if not available:subprocess.run(['git','fetch','--filter=blob:none','--no-tags','--depth=1','origin',sha],check=True)
+        commit=git('rev-parse',sha+'^{commit}')
+        if commit in source_trees:return
+        for path in git('ls-tree','-r','--name-only',commit).splitlines():
+            if path.endswith(('version.properties','release-ledger.json')):read(commit,path)
+        source_trees.add(commit)
     for ref,sha in remote.items():
-        if ref.endswith('^{}'):continue
-        for path in git('ls-tree','-r','--name-only',sha).splitlines():
-            if path.endswith(('version.properties','release-ledger.json')):read(sha,path)
+        if not ref.endswith('^{}'):scan_source(sha)
     history=git('log','--all','--format=%H','--','version.properties','release-ledger.json').splitlines()
     for commit in history:
         read(commit,'version.properties');read(commit,'release-ledger.json')
@@ -48,10 +55,12 @@ def main():
         batch=api.request(api.base+f'/actions/artifacts?per_page=100&page={page}')['artifacts']
         artifacts.extend({k:a.get(k) for k in ('id','name','size_in_bytes','digest','expired','created_at','workflow_run')} for a in batch)
         if len(batch)<100:break
+    build_sources={r['head_sha'] for r in runs if r.get('head_sha')}|{(a.get('workflow_run') or {}).get('head_sha') for a in artifacts if (a.get('workflow_run') or {}).get('head_sha')}
+    for sha in sorted(build_sources):scan_source(sha)
     maximum=max([c for row in evidence for c in row['codes']]+[r['buildInfo']['versionCode'] for r in build_info]);candidate=maximum+1
     if any(r['buildInfo']['versionName']==VERSION for r in build_info):raise ValueError('P09 already published')
     if any(VERSION in row['content'] for row in evidence):raise ValueError('P09 already reserved; do not allocate it twice')
-    result={'observedAt':datetime.datetime.now(datetime.timezone.utc).isoformat(),'maximumObservedCode':maximum,'candidate':candidate,'candidateInUse':False,'tagExists':False,'remoteRefs':remote,'versionFilesAndHistoricalAllocations':evidence,'historicalVersionCommits':history,'releases':releases,'releaseBuildIdentities':build_info,'workflowRuns':runs,'actionsArtifacts':artifacts,'historicalPlanBasis':'Persisted allocation ledgers, all historical version-file revisions, annotated/published version identities and all currently retained build metadata; expired artifacts are not claimed as downloaded evidence.'}
+    result={'observedAt':datetime.datetime.now(datetime.timezone.utc).isoformat(),'maximumObservedCode':maximum,'candidate':candidate,'candidateInUse':False,'tagExists':False,'remoteRefs':remote,'versionFilesAndHistoricalAllocations':evidence,'historicalVersionCommits':history,'releases':releases,'releaseBuildIdentities':build_info,'workflowRuns':runs,'actionsArtifacts':artifacts,'retainedBuildSourceCommitsAudited':sorted(build_sources),'allAuditedSourceTrees':sorted(source_trees),'historicalPlanBasis':'Persisted allocation ledgers, all historical version-file revisions, annotated/published version identities and all currently retained build metadata; expired artifacts are not claimed as downloaded evidence.'}
     destination=Path('docs/p0-9/evidence/final-version-audit.json');destination.parent.mkdir(parents=True,exist_ok=True);destination.write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps({'maximumObservedCode':maximum,'candidate':candidate,'refs':len(remote),'releaseBuildIdentities':len(build_info),'workflowRuns':len(runs),'artifactMetadata':len(artifacts)},indent=2))
 if __name__=='__main__':main()

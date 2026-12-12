@@ -63,6 +63,7 @@ public final class RoutePlannerActivity extends AbstractActivity {
     }
     private void render(PlannerViewModel.State value){
         if(value==null)return;binding.p09Status.setText(value.status());binding.p09Cancel.setEnabled(!model.saving()&&(value.busy()||model.search().getValue().busy()));binding.p09Save.setEnabled(!value.busy()&&value.plan()!=null&&value.saved()==null);binding.p09Segments.setEnabled(value.plan()!=null);binding.p09Calculate.setEnabled(!model.saving()&&value.draft().complete());binding.p09Manage.setEnabled(!model.saving());binding.p09Target.setEnabled(!model.saving());binding.p09Input.setEnabled(!model.saving());binding.p09Search.setEnabled(!model.saving()&&!model.search().getValue().busy());
+        buttonStates();
         if(overlay!=null)overlay.bind(value.draft(),value.plan());
         invalidateOptionsMenu();
         var labels=new ArrayList<String>(List.of(getString(R.string.p09_start),getString(R.string.p09_end),getString(R.string.p09_via)));var values=new ArrayList<Integer>(List.of(0,1,2));
@@ -72,6 +73,7 @@ public final class RoutePlannerActivity extends AbstractActivity {
             bindingTarget=true;targetValues=List.copyOf(values);var adapter=new ArrayAdapter<>(this,android.R.layout.simple_spinner_item,labels);adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);binding.p09Target.setAdapter(adapter);binding.p09Target.setSelection(Math.max(0,targetValues.indexOf(model.target())));bindingTarget=false;
         }else{int selected=values.indexOf(model.target());if(selected>=0&&binding.p09Target.getSelectedItemPosition()!=selected)binding.p09Target.setSelection(selected);}
     }
+    private void buttonStates(){for(var button:List.of(binding.p09Calculate,binding.p09Cancel,binding.p09Save,binding.p09Manage,binding.p09Search,binding.p09Segments))button.setAlpha(button.isEnabled()?1f:.45f);}
     private void select(Geo point,int target,String name){
         if(model.saving())return;
         var draft=model.state().getValue().draft();var stop=new PlannerDraft.Stop(point,name);
@@ -84,7 +86,12 @@ public final class RoutePlannerActivity extends AbstractActivity {
             render(model.state().getValue());
         }catch(IllegalArgumentException|IndexOutOfBoundsException invalid){message(invalid.getMessage());}
     }
-    private void context(Geo point){new AlertDialog.Builder(this).setTitle(String.format(Locale.ROOT,"%.6f, %.6f",point.latitude(),point.longitude())).setItems(new String[]{getString(R.string.p09_start),getString(R.string.p09_end),getString(R.string.p09_via),getString(R.string.p09_replace)},(d,index)->select(point,index<3?index:model.target(),"")).show();}
+    private void context(Geo point){if(model.saving())return;new AlertDialog.Builder(this).setTitle(String.format(Locale.ROOT,"%.6f, %.6f",point.latitude(),point.longitude())).setItems(new String[]{getString(R.string.p09_start),getString(R.string.p09_end),getString(R.string.p09_via),getString(R.string.p09_replace)},(d,index)->{if(index<3)select(point,index,"");else replaceSelected(point);}).show();}
+    private void replaceSelected(Geo point){
+        var draft=model.state().getValue().draft();int target=model.target();
+        boolean existing=target==0&&draft.start()!=null||target==1&&draft.end()!=null||target>=3&&target<3+draft.vias().size();
+        if(!existing){message("Choose an existing route point to replace in Stops.");return;}select(point,target,"");
+    }
     private void showStops(){
         var draft=model.state().getValue().draft();var rows=new ArrayList<String>();rows.add("S · "+(draft.start()==null?"Select start":draft.start().label()));
         for(int i=0;i<draft.vias().size();i++)rows.add("W"+(i+1)+" · "+draft.vias().get(i).label());rows.add("E · "+(draft.end()==null?"Select destination":draft.end().label()));
@@ -111,7 +118,7 @@ public final class RoutePlannerActivity extends AbstractActivity {
     }
     private void showSearch(PlannerViewModel.Search result){
         if(searchDialog!=null&&(result.busy()||result.places().isEmpty())){searchDialog.dismiss();searchDialog=null;}
-        binding.p09Search.setEnabled(!model.saving()&&!result.busy());binding.p09Cancel.setEnabled(!model.saving()&&(result.busy()||model.state().getValue().busy()));if(result.busy()){binding.p09Status.setText(result.status());return;}if(result.status().isEmpty())return;
+        binding.p09Search.setEnabled(!model.saving()&&!result.busy());binding.p09Cancel.setEnabled(!model.saving()&&(result.busy()||model.state().getValue().busy()));buttonStates();if(result.busy()){binding.p09Status.setText(result.status());return;}if(result.status().isEmpty())return;
         if(result.places().isEmpty()){binding.p09Status.setText(result.status());return;}
         if(searchDialog!=null)searchDialog.dismiss();searchDialog=new AlertDialog.Builder(this).setTitle(result.status()).setItems(result.places().stream().map(p->p.name()+" · "+new PlannerDraft.Stop(p.position(),"").coordinates()).toArray(String[]::new),(d,index)->{var p=result.places().get(index);model.clearSearch();select(p.position(),model.target(),p.name());if(map.mapView()!=null){map.mapView().setCenter(new LatLong(p.position().latitude(),p.position().longitude()));map.mapView().setZoomLevel((byte)16);}}).setNegativeButton(android.R.string.cancel,(d,w)->model.clearSearch()).create();searchDialog.setOnCancelListener(d->model.clearSearch());searchDialog.show();
     }
