@@ -116,7 +116,7 @@ This independent test Pre-release is not stable or Latest. No automatic route pl
     with zipfile.ZipFile('dist/raw-test-evidence.zip','w',zipfile.ZIP_DEFLATED) as z:
         for root in (Path('gate/build/test-results'),Path('gate/build/outputs/androidTest-results'),Path('gate/build/reports/p081-focused/results'),Path('build/reports/p081-upgrade')):
             for p in sorted(root.rglob('*')):
-                if p.is_file() and p.suffix in ('.xml','.json','.png','.txt','.log'):z.write(p,str(p))
+                if p.is_file() and p.suffix in ('.xml','.json','.png','.txt','.log','.gpx'):z.write(p,str(p))
         for p in sorted(Path('gate/work/p081-logs').glob('*.log')):z.write(p,str(p))
     with zipfile.ZipFile('dist/history-theme-screenshots.zip','w',zipfile.ZIP_DEFLATED) as z:
         for row in a['reviewedScreenshots']:

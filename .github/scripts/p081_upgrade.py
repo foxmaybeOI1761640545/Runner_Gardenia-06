@@ -78,7 +78,10 @@ def run():
             n=node(identity)
             if n is not None:
                 l,t,r,b=bounds(n)
-                if b-t>=40 and t>=100 and b<=2200:return n
+                # Fixed bottom navigation sits below the scrollable content on
+                # 1080x2400. It must not be treated as an off-screen chart.
+                bottom=2350 if identity in ('p0_all_history','p04_nav_run','p04_nav_heart','p03_settings') else 2110
+                if b-t>=40 and t>=100 and b<=bottom:return n
             device('shell','input','swipe','540','1850' if attempt<10 else '650','540','650' if attempt<10 else '1850','250')
         raise ValueError('Scrollable native control missing: '+identity)
     def tap(identity):click(reveal(identity))
