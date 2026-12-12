@@ -82,7 +82,9 @@ def run():
                 # 1080x2400. It must not be treated as an off-screen chart.
                 bottom=2350 if identity in ('p0_all_history','p04_nav_run','p04_nav_heart','p03_settings') else 2110
                 if b-t>=40 and t>=100 and b<=bottom:return n
-            device('shell','input','swipe','540','1850' if attempt<10 else '650','540','650' if attempt<10 else '1850','250')
+            # The unchanged map correctly consumes gestures that start inside
+            # it. Scroll through the history layout's 20dp padding instead.
+            device('shell','input','swipe','30','1850' if attempt<10 else '650','30','650' if attempt<10 else '1850','250')
         raise ValueError('Scrollable native control missing: '+identity)
     def tap(identity):click(reveal(identity))
     def photo(label):
