@@ -23,6 +23,11 @@ def collect():
         if not p.read_bytes().startswith(b'\x89PNG\r\n\x1a\n'):raise ValueError('Invalid native PNG')
         screenshots[p.name]={'file':str(p),'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}
     expected={f'p09-{family}-{mode}-{screen}.png' for family in ('precision','quiet','explorer','neon') for mode in ('light','dark') for screen in ('selection','waypoints','preview','saved-detail')}
+    frames={}
+    for p in Path('build/outputs/managed_device_android_test_additional_output').rglob('p09-*-rendered.json'):
+        row=json.loads(p.read_text());name=row['screenshot']
+        if name in frames:raise ValueError('Duplicate rendered-frame proof')
+        frames[name]=row
     real=json.loads(Path('build/reports/p09/real-map-jvm.json').read_text())
     native_receipts=list(Path('build/outputs/managed_device_android_test_additional_output').rglob('p09-real-road-native.json'))
     if len(native_receipts)!=1:raise ValueError('Missing/ambiguous actual Android road receipt')
@@ -30,7 +35,7 @@ def collect():
     poi_receipts=list(Path('build/outputs/managed_device_android_test_additional_output').rglob('p09-poi-native.json'))
     if len(poi_receipts)!=1:raise ValueError('Missing/ambiguous actual complete POI index receipt')
     poi_native=json.loads(poi_receipts[0].read_text())
-    source=os.environ['GITHUB_SHA'];result={'source':source,'runId':os.environ.get('GITHUB_RUN_ID'),'unit':unit,'api35':native,'python':helpers,'lint':severities,'historicalSkip':ns,'realMap':real,'realMapAndroid':real_native,'realPoiAndroid':poi_native,'screenshots':screenshots,'visualReview':'PENDING_ACTUAL_PIXEL_REVIEW','physicalDevices':'NEEDS_DEVICE_VALIDATION'}
+    source=os.environ['GITHUB_SHA'];result={'source':source,'runId':os.environ.get('GITHUB_RUN_ID'),'unit':unit,'api35':native,'python':helpers,'lint':severities,'historicalSkip':ns,'realMap':real,'realMapAndroid':real_native,'realPoiAndroid':poi_native,'screenshots':screenshots,'renderedMapFrames':frames,'visualReview':'PENDING_ACTUAL_PIXEL_REVIEW','physicalDevices':'NEEDS_DEVICE_VALIDATION'}
     Path('build/reports/p09').mkdir(parents=True,exist_ok=True);Path('build/reports/p09/results.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps({k:v for k,v in result.items() if k!='screenshots'},indent=2))
     if unit['tests']<382 or native['tests']<611:raise ValueError('Original or new tests missing')
     for counts in (unit,native,helpers):
@@ -38,6 +43,10 @@ def collect():
     if us or ns!=[SKIP] or helpers['skipped']:raise ValueError('New or changed Skip')
     if severities.get('Error',0) or severities.get('Fatal',0):raise ValueError('Lint errors')
     if set(screenshots)!=expected:raise ValueError('Missing/extra native P09 theme screenshots')
+    expected_frames={name for name in expected if name.endswith(('-selection.png','-preview.png'))}
+    if set(frames)!=expected_frames:raise ValueError('Actual rendered map framebuffer evidence missing')
+    for name,row in frames.items():
+        if row['source']!=source or row['ready'] is not True or row['tileCacheComplete'] is not True or row['screenshotSha256']!=screenshots[name]['sha256']:raise ValueError('Unrendered, stale or changed native map pixels')
     if real['source']!=source or real['pathPoints']<20 or real['roadMeters']<1000 or real['mapSha256Before']!=real['mapSha256After'] or real['mapSha256Before']!='5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e' or not real['namedPoiVerified']:raise ValueError('Real map route proof missing')
     if poi_native['source']!=source or poi_native['mapSha256Before']!=real['mapSha256Before'] or poi_native['mapSha256After']!=real['mapSha256After'] or not poi_native['completeNoMatchVerified'] or not poi_native['cachedQueryVerified'] or poi_native['indexedPlaces']<100000 or poi_native['scannedBlocks']!=67808 or poi_native['cachedQueryMillis']>=5000:raise ValueError('Actual complete indexed offline POI search proof missing')
     if real_native['source']!=source or real_native['pathPoints']<20 or real_native['roadMeters']<1000 or real_native['mapSha256Before']!=real['mapSha256Before'] or real_native['mapSha256After']!=real['mapSha256After'] or real_native['recordingStarted'] or real_native['legs']!=2:raise ValueError('Android real map road/retention proof failed')

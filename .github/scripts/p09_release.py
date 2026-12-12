@@ -113,6 +113,10 @@ def evidence(folder, a):
     native, skipped = counts(folder/'build/outputs/androidTest-results'); validate_counts(unit,native,skipped)
     result = json.loads((folder/'build/reports/p09/results.json').read_text())
     require(result['source'] == a['source'] and str(result['runId']) == str(a['testRunId']), 'Stale test results')
+    frames=result['renderedMapFrames'];expected_frames={f'p09-{family}-{mode}-{area}.png' for family in ('precision','quiet','explorer','neon') for mode in ('light','dark') for area in ('selection','preview')}
+    require(set(frames)==expected_frames,'Actual visible map/marker/route framebuffer proofs missing')
+    for name,row in frames.items():
+        require(row['source']==a['source'] and row['ready'] is True and row['tileCacheComplete'] is True and row['screenshotSha256']==result['screenshots'][name]['sha256'],'Actual reviewed native map frame differs')
     real=result['realMap'];native_real=result['realMapAndroid']
     for proof in (real,native_real):
         require(proof['source']==a['source'] and proof['mapSha256Before']==proof['mapSha256After']=='5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e' and proof['pathPoints']>=20 and proof['roadMeters']>=1000,'Exact-source real-map road evidence missing')

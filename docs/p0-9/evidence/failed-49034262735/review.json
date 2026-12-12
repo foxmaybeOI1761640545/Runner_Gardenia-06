@@ -1,0 +1,49 @@
+{
+  "source": "9e40093cf39fd8ef9684aafb5e40bdf0425835b4",
+  "runId": 49034262735,
+  "artifactId": 16643734405,
+  "artifactSha256": "13f487fec042d32347b53e1242334e067cf553ed314b1bd8ff966c96d21eb7d8",
+  "originalExportFilesCompared": 721,
+  "unit": {
+    "tests": 382,
+    "executed": 382,
+    "passed": 382,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "api35": {
+    "tests": 611,
+    "executed": 610,
+    "passed": 610,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 1
+  },
+  "python": {
+    "source": "9e40093cf39fd8ef9684aafb5e40bdf0425835b4",
+    "tests": 261,
+    "executed": 261,
+    "passed": 261,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "lint": {
+    "Warning": 1150,
+    "Hint": 191
+  },
+  "visualReview": {
+    "opened": 32,
+    "passed": false,
+    "blocking": [
+      {
+        "file": "p09-quiet-light-selection.png",
+        "sha256": "6f117bcf46fabf6ef8c1c209a19d3715d0000179ccb25511070f342f3f0ef5cc",
+        "reason": "Captured transient grey map frame, no visible S marker or roads. Other31 captures visually valid. Tile cache completion did not imply the displayed framebuffer was ready."
+      }
+    ]
+  },
+  "signingApproved": false,
+  "fix": "Wait for and atomically save actual on-screen map pixels with start/end/via markers, raster map colours, road detail and preview route tint. Retain all original assertions; full exact-source rerun required."
+}
