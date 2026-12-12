@@ -81,26 +81,26 @@ public class P081HistoryVisualizationTest {
     private OfflineMapRepository.Entry installMap()throws Exception{var repository=new OfflineMapRepository(context);try(var input=InstrumentationRegistry.getInstrumentation().getContext().getAssets().open("p06/gardenia-synthetic.map")){return repository.importMap(input,"P081 synthetic offline map").current();}}
     @Test public void standaloneRouteSpeedAndOriginalHeartSurviveRotationWithoutGps(){
         var id=workout("P081 standalone synthetic");var before=new WorkoutRepository(context).find(id);
-        try(var screen=ActivityScenario.launch(P0HistoryActivity.intent(context,id.id()))){var data=loaded(screen);assertEquals(2,data.route().size());assertFalse(data.speed().isEmpty());assertNull(data.mapName());
+        try(ActivityScenario<P0HistoryActivity> screen=ActivityScenario.launch(P0HistoryActivity.intent(context,id.id()))){var data=loaded(screen);assertEquals(2,data.route().size());assertFalse(data.speed().isEmpty());assertNull(data.mapName());
             screen.onActivity(a->{assertNull(mapView(a));assertEquals(View.VISIBLE,a.findViewById(R.id.p081_route).getVisibility());assertFalse(new ViewModelProvider(a).get(P0HistoryViewModel.class).chartPoints().getValue().isEmpty());});
             screen.recreate();assertEquals(data.route(),loaded(screen).route());assertEquals(before,new WorkoutRepository(context).find(id));assertNull(TrackRecordingService.activeTrackId(context));
         }
     }
     @Test public void fullMapAndOtherInstalledCandidateDoNotChangeGlobalSelection()throws Exception{
         var good=installMap();var bad=installMap();Files.write(new File(maps,bad.id()+".map").toPath(),new byte[]{0,1,2});
-        var id=workout("P081 map synthetic");try(var screen=ActivityScenario.launch(P0HistoryActivity.intent(context,id.id()))){assertNotNull(loaded(screen).mapName());rendered(screen);assertEquals(bad.id(),new OfflineMapRepository(context).read().selected());screen.onActivity(a->assertEquals(1,mapView(a).segmentCount()));assertNull(TrackRecordingService.activeTrackId(context));}
+        var id=workout("P081 map synthetic");try(ActivityScenario<P0HistoryActivity> screen=ActivityScenario.launch(P0HistoryActivity.intent(context,id.id()))){assertNotNull(loaded(screen).mapName());rendered(screen);assertEquals(bad.id(),new OfflineMapRepository(context).read().selected());screen.onActivity(a->assertEquals(1,mapView(a).segmentCount()));assertNull(TrackRecordingService.activeTrackId(context));}
         assertTrue(new File(maps,good.id()+".map").isFile());
     }
     @Test public void partialMapUsesCompleteStandaloneRoute()throws Exception{
         installMap();var id=workout("P081 partial map synthetic");var store=new ContentProviderUtils(context);
         store.insertTrackPoint(new TrackPoint(TrackPoint.Type.SEGMENT_START_AUTOMATIC,new Position(Instant.parse("2026-11-09T02:01:00Z"),40d,20d,Distance.of(2),null,null,null,null)),id);
-        try(var screen=ActivityScenario.launch(P0HistoryActivity.intent(context,id.id()))){var data=loaded(screen);assertNull(data.mapName());assertEquals(3,data.route().size());assertTrue(data.route().get(2).breakBefore());screen.onActivity(a->assertNull(mapView(a)));}
+        try(ActivityScenario<P0HistoryActivity> screen=ActivityScenario.launch(P0HistoryActivity.intent(context,id.id()))){var data=loaded(screen);assertNull(data.mapName());assertEquals(3,data.route().size());assertTrue(data.route().get(2).breakBefore());screen.onActivity(a->assertNull(mapView(a)));}
     }
     @Test public void emptyGpsWithBleSpeedAndUnitChangeStillShowsSpeed(){
         var id=P05HistoryFixtures.create(context,"P081 indoor BLE synthetic",false);var store=new ContentProviderUtils(context);
         for(int i=0;i<3;i++)store.insertTrackPoint(new TrackPoint(TrackPoint.Type.TRACKPOINT,Position.of(Instant.EPOCH.plusSeconds(i)).with(Speed.of(5))),id);
         PreferencesUtils.setUnit(UnitSystem.METRIC);
-        try(var screen=ActivityScenario.launch(P0HistoryActivity.intent(context,id.id()))){var metric=loaded(screen);assertTrue(metric.route().isEmpty());assertEquals(18,metric.speed().get(1).speed(),0);
+        try(ActivityScenario<P0HistoryActivity> screen=ActivityScenario.launch(P0HistoryActivity.intent(context,id.id()))){var metric=loaded(screen);assertTrue(metric.route().isEmpty());assertEquals(18,metric.speed().get(1).speed(),0);
             screen.onActivity(a->assertEquals(context.getString(R.string.p081_route_empty),((TextView)a.findViewById(R.id.p081_route_status)).getText().toString()));
             PreferencesUtils.setUnit(UnitSystem.IMPERIAL_FEET);screen.recreate();var imperial=loaded(screen);assertEquals(Speed.of(5).to(UnitSystem.IMPERIAL_FEET),imperial.speed().get(1).speed(),0);
         }
@@ -114,11 +114,11 @@ public class P081HistoryVisualizationTest {
         store.insertTrackPoint(new TrackPoint(TrackPoint.Type.SEGMENT_START_MANUAL,Instant.EPOCH.plusSeconds(100)),id);
         store.insertTrackPoint(new TrackPoint(TrackPoint.Type.TRACKPOINT,new Position(Instant.EPOCH.plusSeconds(101),.00002,0d,null,null,null,null,null)),id);
         store.insertTrackPoint(new TrackPoint(TrackPoint.Type.TRACKPOINT,new Position(Instant.EPOCH.plusSeconds(102),.00003,0d,null,null,null,null,null)),id);
-        try(var screen=ActivityScenario.launch(P0HistoryActivity.intent(context,id.id()))){var data=loaded(screen);assertTrue(data.estimated());assertEquals(5000,data.speed().get(data.speed().size()-1).timeOrDistance(),0);assertTrue(data.route().get(2).breakBefore());assertEquals(4,data.speed().size());assertNull(data.speed().get(2).speed());}
+        try(ActivityScenario<P0HistoryActivity> screen=ActivityScenario.launch(P0HistoryActivity.intent(context,id.id()))){var data=loaded(screen);assertTrue(data.estimated());assertEquals(5000,data.speed().get(data.speed().size()-1).timeOrDistance(),0);assertTrue(data.route().get(2).breakBefore());assertEquals(4,data.speed().size());assertNull(data.speed().get(2).speed());}
     }
     @Test public void rapidSelectionCannotPublishOldGeometryOrHeartData(){
         var first=workout("P081 first synthetic");var second=P05HistoryFixtures.create(context,"P081 second empty synthetic",false);
-        try(var screen=ActivityScenario.launch(P0HistoryActivity.intent(context,first.id()))){screen.onActivity(a->{var m=new ViewModelProvider(a).get(P0HistoryViewModel.class);for(int i=0;i<10;i++){m.open(first.id());m.open(second.id());}});var result=loaded(screen);assertTrue(result.route().isEmpty());assertTrue(result.speed().isEmpty());screen.onActivity(a->{var m=new ViewModelProvider(a).get(P0HistoryViewModel.class);assertEquals(second,m.state().getValue().selected().track().id());assertTrue(m.chartPoints().getValue().isEmpty());});}
+        try(ActivityScenario<P0HistoryActivity> screen=ActivityScenario.launch(P0HistoryActivity.intent(context,first.id()))){screen.onActivity(a->{var m=new ViewModelProvider(a).get(P0HistoryViewModel.class);for(int i=0;i<10;i++){m.open(first.id());m.open(second.id());}});var result=loaded(screen);assertTrue(result.route().isEmpty());assertTrue(result.speed().isEmpty());screen.onActivity(a->{var m=new ViewModelProvider(a).get(P0HistoryViewModel.class);assertEquals(second,m.state().getValue().selected().track().id());assertTrue(m.chartPoints().getValue().isEmpty());});}
     }
     @Test public void allEightThemesCaptureActualMapFallbackSpeedAndHeart()throws Exception{
         var id=visualWorkout();var entry=installMap();
@@ -126,9 +126,9 @@ public class P081HistoryVisualizationTest {
             PreferencesUtils.setGardeniaTheme(family);InstrumentationRegistry.getInstrumentation().runOnMainSync(()->AppCompatDelegate.setDefaultNightMode(mode));
             String prefix="p081-"+family.id+(mode==2?"-dark":"-light");
             final int expectedMode=mode;
-            try(var screen=ActivityScenario.launch(P0HistoryActivity.intent(context,id.id()))){loaded(screen);rendered(screen);screen.onActivity(a->{assertEquals(family,PreferencesUtils.getGardeniaTheme());assertEquals(expectedMode==2?android.content.res.Configuration.UI_MODE_NIGHT_YES:android.content.res.Configuration.UI_MODE_NIGHT_NO,a.getResources().getConfiguration().uiMode&android.content.res.Configuration.UI_MODE_NIGHT_MASK);});onView(withId(R.id.p081_route_container)).perform(scrollTo());P0UiCapture.save(prefix+"-map");onView(withId(R.id.p081_speed_chart)).perform(scrollTo());P0UiCapture.save(prefix+"-speed");onView(withId(R.id.p03_history_chart)).perform(scrollTo());P0UiCapture.save(prefix+"-heart");}
+            try(ActivityScenario<P0HistoryActivity> screen=ActivityScenario.launch(P0HistoryActivity.intent(context,id.id()))){loaded(screen);rendered(screen);screen.onActivity(a->{assertEquals(family,PreferencesUtils.getGardeniaTheme());assertEquals(expectedMode==2?android.content.res.Configuration.UI_MODE_NIGHT_YES:android.content.res.Configuration.UI_MODE_NIGHT_NO,a.getResources().getConfiguration().uiMode&android.content.res.Configuration.UI_MODE_NIGHT_MASK);});onView(withId(R.id.p081_route_container)).perform(scrollTo());P0UiCapture.save(prefix+"-map");onView(withId(R.id.p081_speed_chart)).perform(scrollTo());P0UiCapture.save(prefix+"-speed");onView(withId(R.id.p03_history_chart)).perform(scrollTo());P0UiCapture.save(prefix+"-heart");}
             File file=new File(maps,entry.id()+".map"),hidden=new File(maps,entry.id()+".hidden");Files.move(file.toPath(),hidden.toPath());
-            try(var screen=ActivityScenario.launch(P0HistoryActivity.intent(context,id.id()))){assertNull(loaded(screen).mapName());onView(withId(R.id.p081_route_container)).perform(scrollTo());P0UiCapture.save(prefix+"-standalone");}finally{Files.move(hidden.toPath(),file.toPath());}
+            try(ActivityScenario<P0HistoryActivity> screen=ActivityScenario.launch(P0HistoryActivity.intent(context,id.id()))){assertNull(loaded(screen).mapName());onView(withId(R.id.p081_route_container)).perform(scrollTo());P0UiCapture.save(prefix+"-standalone");}finally{Files.move(hidden.toPath(),file.toPath());}
         }
     }
 }
