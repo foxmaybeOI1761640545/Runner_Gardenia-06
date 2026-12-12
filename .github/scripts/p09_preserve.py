@@ -19,6 +19,11 @@ def check():
     expected=expected.replace('    @Override public boolean onCreateOptionsMenu(Menu menu) {\n','    @Override public boolean onCreateOptionsMenu(Menu menu) {\n        menu.add(0, 9, 0, R.string.p09_title).setShowAsAction(MenuItem.SHOW_AS_ACTION_IF_ROOM);\n')
     expected=expected.replace('        switch (item.getItemId()) {\n','        switch (item.getItemId()) {\n            case 9 -> startActivity(de.dennisguse.opentracks.p0.routes.planner.RoutePlannerActivity.intent(this));\n')
     if Path(library).read_text()!=expected:raise ValueError('Route library changed beyond the controlled planner entry')
+    generic='.github/workflows/android-build.yml'
+    previous=git('show',BASE+':'+generic)+'\n'
+    original_scope="github.head_ref != 'feature/p0-8-1-history-visualization'"
+    expected_scope=original_scope+" && github.head_ref != 'feature/p0-9-destination-route-planner'"
+    if previous.count(original_scope)!=1 or Path(generic).read_text()!=previous.replace(original_scope,expected_scope):raise ValueError('Generic RC pipeline changed beyond exact P09 milestone routing')
     for manifest in ('src/main/AndroidManifest.xml','src/release/AndroidManifest.xml'):
         old=git('show',BASE+':'+manifest);current=Path(manifest).read_text()
         added='        <activity android:name="'+('.p0.routes.planner.RoutePlannerActivity' if '/main/' in manifest else 'de.dennisguse.opentracks.p0.routes.planner.RoutePlannerActivity')+'" android:exported="false" />\n'
