@@ -1,0 +1,35 @@
+name: P0.8.1 append immutable delivery reports
+on:
+  push:
+    branches: [delivery/p0-8-1-final-evidence]
+    paths: ['.github/workflows/p081-delivery-evidence.yml', '.github/scripts/p081_delivery_evidence.py']
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: p081-final-report-transfer
+  cancel-in-progress: false
+jobs:
+  append-reports:
+    if: github.repository == 'foxmaybeOI1761640545/Runner_Gardenia-06' && contains(github.event.head_commit.message, '[p081-deliver-reviewed-reports]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          sparse-checkout: |
+            .github
+            docs/p0-8-1
+      - name: Append only final reports to exact accepted Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/p081_delivery_evidence.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: P081-final-report-transfer-${{ github.run_id }}-${{ github.run_attempt }}
+          path: delivery-dist/
+          if-no-files-found: error
+          retention-days: 90

@@ -9,7 +9,8 @@ P0.8.1 已完成固定证书签名、API35 实际 P0.8.0 覆盖升级、正常 P
 |产品版本 / Application ID|P0.8.1 History Visualization / `com.fox.runner`|
 |Version Name / Full|`v0.1.0-p0.8.1`|
 |Version Code|`6783`|
-|开发分支|`feature/p0-8-1-history-visualization`|
+|开发分支|`feature/p0-8-1-history-visualization`，已冻结|
+|最终报告传输分支|`delivery/p0-8-1-final-evidence`，仅报告/受限附件工作流，APK源码仍为89d5f80b|
 |PR|[正常合并的 #8](https://github.com/foxmaybeOI1761640545/Runner_Gardenia-06/pull/8)，目标保持 `feature/p0-8-0-gpx-route-follow`|
 |原功能验收提交|`3caa61e0a3280b91d45c02962b6b4868e0dbb839`|
 |本次产品源码提交|`89d5f80b766ec53e79bd2a30212ca37ece697889`|
@@ -120,6 +121,8 @@ Lint：0 Error/Fatal、1125 Warning、191 Hint；检查配置未屏蔽。新字�
 - 完整报告为 Release 的 `30-final-delivery.md`；`FINAL_VALIDATION_EVIDENCE.zip` 补充真实Lint XML、辅助测试收据、公开验证、原生联系表和历史失败记录。原 `ARTIFACT-MANIFEST.json` 固定绑定15项签名阶段资产；新增 `DELIVERY-MANIFEST.json` 绑定这些原资产与最终报告/验证补充，不替换已发布APK或原清单。
 - 最后重新检查全部原 Tag/ref 和原 Release/资产身份；P080 的19个资产与发布身份保持不变。下载计数正常增加不视为资产字节修改。
 
+本地CLI追加附件的uploads接口返回401，未上传或替换任何已有资产。改用独立报告分支Actions自带令牌，只准追加五个固定报告名；重新检查精确已成功的全量/签名/公开验证运行、原Tag对象、所有产品/版本树、公开APK摘要和全部原资产身份。同名附件只接受完全相同字节，绝不覆盖；不访问签名Environment/Secrets，不构建APK。最终文档HEAD由此报告工作流的实际提交展开，原开发分支8a86ae10保持冻结。此脚本语法编译和工作流YAML解析已在本地通过，不将附件操作另计为Android测试。
+
 ## H. 实际修改文件
 
 以下是本开发分支相对实际 PR merge-base / 固定产品基线 c14512c 的完整新增和修改文件清单。初始目标94029ec8的后续P080交付文档在普通合并990f02dd中保留，不把开发分支未继承的目标文档误列为删除；最终文档/收据追加由最终 delivery identity 绑定。
@@ -128,6 +131,7 @@ Lint：0 Error/Fatal、1125 Warning、191 Hint；检查配置未屏蔽。新字�
 .github/p081/publication-approval.json
 .github/p081/release-approval.json
 .github/scripts/P081RouteFixture.java
+.github/scripts/p081_delivery_evidence.py
 .github/scripts/p081_helpers.py
 .github/scripts/p081_preserve.py
 .github/scripts/p081_publish.py
@@ -140,6 +144,7 @@ Lint：0 Error/Fatal、1125 Warning、191 Hint；检查配置未屏蔽。新字�
 .github/tests/test_p081_release_gates.py
 .github/tests/test_p081_upgrade_navigation.py
 .github/workflows/android-build.yml
+.github/workflows/p081-delivery-evidence.yml
 .github/workflows/p081-history.yml
 .github/workflows/p081-release.yml
 docs/p0-8-1/30-final-delivery.md
@@ -169,6 +174,7 @@ docs/p0-8-1/evidence/final/product-tree-identities.json
 docs/p0-8-1/evidence/final/public-verification.json
 docs/p0-8-1/evidence/final/publication-artifacts.json
 docs/p0-8-1/evidence/final/publication.json
+docs/p0-8-1/evidence/final/raw-lint-helpers.zip
 docs/p0-8-1/evidence/final/second-anonymous-apk-identity.json
 docs/p0-8-1/evidence/final/second-anonymous-public-status.json
 docs/p0-8-1/evidence/final/signed-payload-inspection.json
