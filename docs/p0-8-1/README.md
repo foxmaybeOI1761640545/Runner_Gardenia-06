@@ -1,6 +1,10 @@
 # P0.8.1 — History Visualization
 
-开发阶段的实现、Debug 构建、完整 Gradle/JUnit 回归与八主题视觉检查已完成，以下保留当时的原始验收记录。2026-12-12 新一轮用户授权独立固定签名测试预发布：已审计并分配 `v0.1.0-p0.8.1 / 6783`，最终测试、签名、覆盖升级、合并和公开下载的真实状态见 [最终交付报告](30-final-delivery.md)。本轮不增加产品功能。最终精确源码 `89d5f80b766ec53e79bd2a30212ca37ece697889` 的 [完整门禁48971744233](https://github.com/foxmaybeOI1761640545/Runner_Gardenia-06/actions/runs/48971744233) 已重新通过：343 JVM、599 API35通过/1原Skip、250 Python、Lint0 Error/1125 Warning/191 Hint；32张本轮图已实际检查。固定签名及完整API35覆盖升级48976540285、签名APK另32图实际审查均已通过，PR #8正常合并提交990f02dd；独立Tag/Pre-release/公开下载正在执行，未提前宣称发布通过。
+P0.8.1 最终交付已完成：`v0.1.0-p0.8.1 / 6783`，固定JKS签名，公开正式P0.8.0实际install-r升级，原目标PR #8普通合并，独立Tag和非Latest [GitHub Pre-release](https://github.com/foxmaybeOI1761640545/Runner_Gardenia-06/releases/tag/test-p0-v0.1.0-p0.8.1)，独立Runner及交付端两次匿名下载验证通过。产品源码/构建/Tag为 `89d5f80b766ec53e79bd2a30212ca37ece697889`，合并为 `990f02dd7ae1d9b92874d6cd4780c61975ebec0d`。完整身份、文件清单、真实测试、失败历史和签名升级收据见 [最终交付报告](30-final-delivery.md)。
+
+本轮最终测试：JVM343/343，API35 599通过/1原Skip，专项9/9独立执行不重复累计，Python250/250（原231+19发布保护/驱动回归），Lint0 Error/Fatal、1125 Warning、191 Hint；Debug32图及升级后的实际签名APK另32图均实际检查八主题通过。APK3365272字节，SHA-256 `ae0e25be34d9aa8bc70aa8f75b9082640c6d118f0d30d2eae428ce7780027ae2`。原P080专用工作流合并后按6782身份拒绝P081，保留真实失败、未执行JUnit，不计为通过；独立P081必要门禁全部通过，原保护不变。
+
+`NEEDS_DEVICE_VALIDATION`：真实GNSS、BLE心率带射频、OEM后台、真实手机返回手势、长期稳定性及真实接收应用。全部设备证据为API35模拟器/受控数据。本版本开发冻结，不启动P0.9或增加功能。以下保留开发阶段原始验收记录，不将旧结果冒充本轮执行。
 
 - 指定基线：`c14512c1f13b12a884923007a45c87a8214e31c6`，不是旧 main。
 - 验证源码：`3caa61e0a3280b91d45c02962b6b4868e0dbb839`。

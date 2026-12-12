@@ -1,0 +1,363 @@
+stage-validation	Set up job	﻿2026-12-12T13:07:05.2472235Z Current runner version: '2.338.2'
+stage-validation	Set up job	2026-12-12T13:07:05.2490854Z ##[group]Runner Image Provisioner
+stage-validation	Set up job	2026-12-12T13:07:05.2491617Z Hosted Compute Agent
+stage-validation	Set up job	2026-12-12T13:07:05.2492041Z Version: 20261111.635
+stage-validation	Set up job	2026-12-12T13:07:05.2492542Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+stage-validation	Set up job	2026-12-12T13:07:05.2493111Z Build Date: 2026-11-11T01:49:01Z
+stage-validation	Set up job	2026-12-12T13:07:05.2493629Z Worker ID: {c8507739-6cea-4897-b6d8-7afef0e01818}
+stage-validation	Set up job	2026-12-12T13:07:05.2494231Z Region: us-west-2
+stage-validation	Set up job	2026-12-12T13:07:05.2494629Z Cloud: AWS
+stage-validation	Set up job	2026-12-12T13:07:05.2495038Z ##[endgroup]
+stage-validation	Set up job	2026-12-12T13:07:05.2495952Z ##[group]Operating System
+stage-validation	Set up job	2026-12-12T13:07:05.2496416Z Ubuntu
+stage-validation	Set up job	2026-12-12T13:07:05.2496827Z 24.04.5
+stage-validation	Set up job	2026-12-12T13:07:05.2497201Z LTS
+stage-validation	Set up job	2026-12-12T13:07:05.2497585Z ##[endgroup]
+stage-validation	Set up job	2026-12-12T13:07:05.2497985Z ##[group]Runner Image
+stage-validation	Set up job	2026-12-12T13:07:05.2498421Z Image: ubuntu-24.04
+stage-validation	Set up job	2026-12-12T13:07:05.2498910Z Version: 20261129.29.1
+stage-validation	Set up job	2026-12-12T13:07:05.2499984Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+stage-validation	Set up job	2026-12-12T13:07:05.2501367Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+stage-validation	Set up job	2026-12-12T13:07:05.2502147Z ##[endgroup]
+stage-validation	Set up job	2026-12-12T13:07:05.2503062Z ##[group]GITHUB_TOKEN Permissions
+stage-validation	Set up job	2026-12-12T13:07:05.2504773Z Actions: read
+stage-validation	Set up job	2026-12-12T13:07:05.2505187Z Contents: read
+stage-validation	Set up job	2026-12-12T13:07:05.2505589Z Metadata: read
+stage-validation	Set up job	2026-12-12T13:07:05.2505996Z ##[endgroup]
+stage-validation	Set up job	2026-12-12T13:07:05.2507486Z Secret source: Actions
+stage-validation	Set up job	2026-12-12T13:07:05.2508164Z Cache mode: write
+stage-validation	Set up job	2026-12-12T13:07:05.2508768Z Prepare workflow directory
+stage-validation	Set up job	2026-12-12T13:07:05.2787384Z Prepare all required actions
+stage-validation	Set up job	2026-12-12T13:07:05.2823306Z Getting action download info
+stage-validation	Set up job	2026-12-12T13:07:05.7715587Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+stage-validation	Set up job	2026-12-12T13:07:07.1991227Z Download action repository 'actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3' (SHA:cf277c60eb25467037889841efdb72551f06f6c3)
+stage-validation	Set up job	2026-12-12T13:07:07.6724662Z Download action repository 'android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407' (SHA:9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407)
+stage-validation	Set up job	2026-12-12T13:07:07.9458934Z Download action repository 'gradle/actions@ed408507eac070d1f99cc633dbcf757c94c7933a' (SHA:ed408507eac070d1f99cc633dbcf757c94c7933a)
+stage-validation	Set up job	2026-12-12T13:07:08.7241124Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+stage-validation	Set up job	2026-12-12T13:07:09.0375695Z Complete job name: stage-validation
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	﻿2026-12-12T13:07:09.1005698Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:09.1006321Z with:
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:09.1006533Z   fetch-depth: 0
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:09.1006801Z   persist-credentials: false
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:09.1007100Z   repository: foxmaybeOI1761640545/Runner_Gardenia-06
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:09.1009125Z   token: ***
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:09.1009601Z   ssh-strict: true
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:09.1009832Z   ssh-user: git
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:09.1010097Z   clean: true
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:09.1010344Z   sparse-checkout-cone-mode: true
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:09.1010620Z   fetch-tags: false
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:09.1010850Z   show-progress: true
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:09.1011094Z   lfs: false
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:09.1011316Z   submodules: false
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:09.1011541Z   set-safe-directory: true
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:09.1011780Z   allow-unsafe-pr-checkout: false
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:09.1012233Z env:
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:09.1012436Z   TZ: Asia/Singapore
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:09.1012739Z   JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:09.1013125Z   ANDROID_HOME: /usr/local/lib/android/sdk
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:09.1013429Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:09.1013690Z ##[endgroup]
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:12.7172392Z Syncing repository: foxmaybeOI1761640545/Runner_Gardenia-06
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:12.7173801Z ##[group]Getting Git version info
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:12.7174175Z Working directory is '/home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06'
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:12.7175069Z [command]/usr/bin/git version
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:12.9904610Z git version 2.56.1
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:12.9918654Z ##[endgroup]
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:12.9930166Z Temporarily overriding HOME='/home/runner/work/_temp/939b2468-0851-45dc-8b3e-ad6b8488e515' before making global git config changes
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:12.9930926Z Adding repository directory to the temporary git global config as a safe directory
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:12.9934112Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:13.0341770Z Deleting the contents of '/home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06'
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:13.0346045Z ##[group]Initializing the repository
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:13.0348724Z [command]/usr/bin/git init /home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:13.1138654Z hint: Using 'master' as the name for the initial branch. This default branch name
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:13.1139191Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:13.1139808Z hint: to use in all of your new repositories, which will suppress this warning,
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:13.1140171Z hint: call:
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:13.1140328Z hint:
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:13.1140598Z hint: 	git config --global init.defaultBranch <name>
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:13.1140823Z hint:
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:13.1141070Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:13.1141423Z hint: 'development'. The just-created branch can be renamed via this command:
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:13.1141690Z hint:
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:13.1141862Z hint: 	git branch -m <name>
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:13.1142038Z hint:
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:13.1142274Z hint: Disable this message with "git config set advice.defaultBranchName false"
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:13.1145036Z Initialized empty Git repository in /home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/.git/
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:13.1154756Z [command]/usr/bin/git remote add origin https://github.com/foxmaybeOI1761640545/Runner_Gardenia-06
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:13.1208355Z ##[endgroup]
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:13.1208841Z ##[group]Disabling automatic garbage collection
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:13.1211544Z [command]/usr/bin/git config --local gc.auto 0
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:13.1234901Z ##[endgroup]
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:13.1235305Z ##[group]Setting up auth
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:13.1240349Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:13.1267756Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:13.4385228Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:13.4412351Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:13.4565717Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:13.4591690Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:13.4742545Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:13.4769725Z ##[endgroup]
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:13.4770305Z ##[group]Fetching the repository
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:13.4783727Z [command]/usr/bin/git -c protocol.version=2 fetch --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:48.0082252Z From https://github.com/foxmaybeOI1761640545/Runner_Gardenia-06
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:48.0082973Z  * [new branch]        data/region-map-gd-prd-east-fujian -> origin/data/region-map-gd-prd-east-fujian
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:48.0083638Z  * [new branch]        design/p0-ui-lab      -> origin/design/p0-ui-lab
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:48.0084309Z  * [new branch]        feature/heart-rate-monitoring -> origin/feature/heart-rate-monitoring
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:48.0084792Z  * [new branch]        feature/p0-2-gps-ui   -> origin/feature/p0-2-gps-ui
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:48.0085263Z  * [new branch]        feature/p0-5-1-gps-motion-quality -> origin/feature/p0-5-1-gps-motion-quality
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:48.0086162Z  * [new branch]        feature/p0-5-dashboard-settings-history -> origin/feature/p0-5-dashboard-settings-history
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:48.0086834Z  * [new branch]        feature/p0-6-map-real-validation -> origin/feature/p0-6-map-real-validation
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:48.0087407Z  * [new branch]        feature/p0-6-offline-map -> origin/feature/p0-6-offline-map
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:48.0088065Z  * [new branch]        feature/p0-7-to-p1-0-offline-navigation -> origin/feature/p0-7-to-p1-0-offline-navigation
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:48.0089210Z  * [new branch]        feature/p0-7-to-p1-0-offline-navigation-clean -> origin/feature/p0-7-to-p1-0-offline-navigation-clean
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:48.0090417Z  * [new branch]        feature/p0-8-0-gpx-route-follow -> origin/feature/p0-8-0-gpx-route-follow
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:48.0091141Z  * [new branch]        feature/p0-8-1-history-visualization -> origin/feature/p0-8-1-history-visualization
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:48.0091861Z  * [new branch]        feature/p0-core-migration -> origin/feature/p0-core-migration
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:48.0092498Z  * [new branch]        feature/theme-system-p0-3 -> origin/feature/theme-system-p0-3
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:48.0093237Z  * [new branch]        feature/theme-system-p0-3-ui-refinement -> origin/feature/theme-system-p0-3-ui-refinement
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:48.0094162Z  * [new branch]        fix/p0-7-1-navigation-backstack -> origin/fix/p0-7-1-navigation-backstack
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:48.0094780Z  * [new branch]        main                  -> origin/main
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:48.0095916Z  * [new branch]        tools/offline-map-custom-area-build -> origin/tools/offline-map-custom-area-build
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:48.0096626Z  * [new tag]           test-data-mapsforge-5412067262da -> test-data-mapsforge-5412067262da
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:48.0097174Z  * [new tag]           test-p0-v0.1.0-p0.1   -> test-p0-v0.1.0-p0.1
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:48.0097569Z  * [new tag]           test-p0-v0.1.0-p0.2   -> test-p0-v0.1.0-p0.2
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:48.0097937Z  * [new tag]           test-p0-v0.1.0-p0.3   -> test-p0-v0.1.0-p0.3
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:48.0098348Z  * [new tag]           test-p0-v0.1.0-p0.4   -> test-p0-v0.1.0-p0.4
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:48.0098780Z  * [new tag]           test-p0-v0.1.0-p0.5   -> test-p0-v0.1.0-p0.5
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:48.0099170Z  * [new tag]           test-p0-v0.1.0-p0.5.1 -> test-p0-v0.1.0-p0.5.1
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:48.0100348Z  * [new tag]           test-p0-v0.1.0-p0.6   -> test-p0-v0.1.0-p0.6
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:48.0100770Z  * [new tag]           test-p0-v0.1.0-p0.6.1 -> test-p0-v0.1.0-p0.6.1
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:48.0101167Z  * [new tag]           test-p0-v0.1.0-p0.7.0 -> test-p0-v0.1.0-p0.7.0
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:48.0101643Z  * [new tag]           test-p0-v0.1.0-p0.7.1 -> test-p0-v0.1.0-p0.7.1
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:48.0102148Z  * [new tag]           test-p0-v0.1.0-p0.8.0 -> test-p0-v0.1.0-p0.8.0
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:48.0102481Z  * [new tag]           v0.1.0-rc1.4          -> v0.1.0-rc1.4
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:48.0102841Z  * [new tag]           v0.1.0-rc1.5          -> v0.1.0-rc1.5
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:48.0103526Z  * [new tag]           v0.1.0-rc1.6          -> v0.1.0-rc1.6
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:48.0104512Z [command]/usr/bin/git branch --list --remote origin/feature/p0-8-0-gpx-route-follow
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:48.0132691Z   origin/feature/p0-8-0-gpx-route-follow
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:48.0138419Z [command]/usr/bin/git rev-parse refs/remotes/origin/feature/p0-8-0-gpx-route-follow
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:48.0168648Z 990f02dd7ae1d9b92874d6cd4780c61975ebec0d
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:48.0172243Z ##[endgroup]
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:48.0172811Z ##[group]Determining the checkout info
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:48.0173333Z ##[endgroup]
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:48.0175709Z [command]/usr/bin/git sparse-checkout disable
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:48.0206253Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:48.0230222Z ##[group]Checking out the ref
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:48.0233220Z [command]/usr/bin/git checkout --progress --force -B feature/p0-8-0-gpx-route-follow refs/remotes/origin/feature/p0-8-0-gpx-route-follow
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:49.0702056Z Updating files:  24% (2956/12101)
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:49.2043518Z Updating files:  25% (3026/12101)
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:49.3027662Z Updating files:  26% (3147/12101)
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:49.7221440Z Updating files:  27% (3268/12101)
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:49.7319376Z Updating files:  28% (3389/12101)
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:49.9750237Z Updating files:  29% (3510/12101)
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:50.0321121Z Updating files:  30% (3631/12101)
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:50.0365600Z Updating files:  31% (3752/12101)
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:50.0963399Z Updating files:  31% (3760/12101)
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:50.1572926Z Updating files:  32% (3873/12101)
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:50.3064733Z Updating files:  33% (3994/12101)
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:50.3994349Z Updating files:  34% (4115/12101)
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:50.7830050Z Updating files:  35% (4236/12101)
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:50.7882392Z Updating files:  36% (4357/12101)
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:51.0823554Z Updating files:  37% (4478/12101)
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:51.2149175Z Updating files:  37% (4575/12101)
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:51.2841604Z Updating files:  38% (4599/12101)
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:51.4763916Z Updating files:  39% (4720/12101)
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:51.5021396Z Updating files:  40% (4841/12101)
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:51.5487154Z Updating files:  41% (4962/12101)
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:51.8568464Z Updating files:  42% (5083/12101)
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:51.8614686Z Updating files:  43% (5204/12101)
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:51.8884112Z Updating files:  44% (5325/12101)
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:51.9337108Z Updating files:  45% (5446/12101)
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:52.0003751Z Updating files:  46% (5567/12101)
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:52.0365877Z Updating files:  47% (5688/12101)
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:52.0590223Z Updating files:  47% (5762/12101)
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:52.1907965Z Updating files:  48% (5809/12101)
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:52.2915933Z Updating files:  49% (5930/12101)
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:52.7018015Z Updating files:  50% (6051/12101)
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:52.8751328Z Updating files:  51% (6172/12101)
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:53.0632824Z Updating files:  52% (6293/12101)
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:53.1190277Z Updating files:  52% (6394/12101)
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:53.1816290Z Updating files:  53% (6414/12101)
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:53.2222042Z Updating files:  54% (6535/12101)
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:53.3775501Z Updating files:  55% (6656/12101)
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:53.4577447Z Updating files:  56% (6777/12101)
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:53.5599209Z Updating files:  57% (6898/12101)
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:53.6918470Z Updating files:  58% (7019/12101)
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:53.7159253Z Updating files:  59% (7140/12101)
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:53.7360631Z Updating files:  60% (7261/12101)
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:53.7576393Z Updating files:  61% (7382/12101)
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:53.7915867Z Updating files:  62% (7503/12101)
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:53.8306735Z Updating files:  63% (7624/12101)
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:53.8688143Z Updating files:  64% (7745/12101)
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:53.9085832Z Updating files:  65% (7866/12101)
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:53.9436465Z Updating files:  66% (7987/12101)
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:53.9771276Z Updating files:  67% (8108/12101)
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:54.0165296Z Updating files:  68% (8229/12101)
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:54.0365887Z Updating files:  69% (8350/12101)
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:54.0507502Z Updating files:  69% (8418/12101)
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:54.0903133Z Updating files:  70% (8471/12101)
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:54.1286623Z Updating files:  71% (8592/12101)
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:54.1647494Z Updating files:  72% (8713/12101)
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:54.2024790Z Updating files:  73% (8834/12101)
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:54.2332252Z Updating files:  74% (8955/12101)
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:54.2558963Z Updating files:  75% (9076/12101)
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:54.2950616Z Updating files:  76% (9197/12101)
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:54.3360420Z Updating files:  77% (9318/12101)
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:54.3757230Z Updating files:  78% (9439/12101)
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:54.4418687Z Updating files:  79% (9560/12101)
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:54.4838195Z Updating files:  80% (9681/12101)
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:54.4855312Z Updating files:  81% (9802/12101)
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:54.4874002Z Updating files:  82% (9923/12101)
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:54.4890482Z Updating files:  83% (10044/12101)
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:54.5127412Z Updating files:  84% (10165/12101)
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:54.5143913Z Updating files:  85% (10286/12101)
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:54.5161364Z Updating files:  86% (10407/12101)
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:54.5178936Z Updating files:  87% (10528/12101)
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:54.5196185Z Updating files:  88% (10649/12101)
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:54.5214265Z Updating files:  89% (10770/12101)
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:54.5234504Z Updating files:  90% (10891/12101)
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:54.5253986Z Updating files:  91% (11012/12101)
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:54.5271028Z Updating files:  92% (11133/12101)
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:54.5581172Z Updating files:  93% (11254/12101)
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:54.5626775Z Updating files:  94% (11375/12101)
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:54.5662680Z Updating files:  95% (11496/12101)
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:54.5697145Z Updating files:  96% (11617/12101)
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:54.5725978Z Updating files:  97% (11738/12101)
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:54.5797270Z Updating files:  98% (11859/12101)
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:54.5840594Z Updating files:  99% (11980/12101)
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:54.5840913Z Updating files: 100% (12101/12101)
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:54.5841138Z Updating files: 100% (12101/12101), done.
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:54.6468477Z Switched to a new branch 'feature/p0-8-0-gpx-route-follow'
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:54.6469338Z branch 'feature/p0-8-0-gpx-route-follow' set up to track 'origin/feature/p0-8-0-gpx-route-follow'.
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:54.6705156Z ##[endgroup]
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:54.6740104Z [command]/usr/bin/git log -1 --format=%H
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:54.6765590Z 990f02dd7ae1d9b92874d6cd4780c61975ebec0d
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:54.6769823Z ##[group]Removing auth
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:54.6772521Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:54.6796539Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:54.6969227Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:54.6987749Z http.https://github.com/.extraheader
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:54.6993294Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:54.7031963Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:54.7198816Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:54.7221262Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+stage-validation	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:07:54.7384534Z ##[endgroup]
+stage-validation	Verify accepted P071 ancestry, all protected evidence and unique P08 allocation	﻿2026-12-12T13:07:54.7553317Z ##[group]Run python3 .github/scripts/p08_stage.py prepare
+stage-validation	Verify accepted P071 ancestry, all protected evidence and unique P08 allocation	2026-12-12T13:07:54.7553686Z [36;1mpython3 .github/scripts/p08_stage.py prepare[0m
+stage-validation	Verify accepted P071 ancestry, all protected evidence and unique P08 allocation	2026-12-12T13:07:55.3236195Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+stage-validation	Verify accepted P071 ancestry, all protected evidence and unique P08 allocation	2026-12-12T13:07:55.3236659Z env:
+stage-validation	Verify accepted P071 ancestry, all protected evidence and unique P08 allocation	2026-12-12T13:07:55.3236908Z   TZ: Asia/Singapore
+stage-validation	Verify accepted P071 ancestry, all protected evidence and unique P08 allocation	2026-12-12T13:07:55.3237387Z   JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+stage-validation	Verify accepted P071 ancestry, all protected evidence and unique P08 allocation	2026-12-12T13:07:55.3237761Z   ANDROID_HOME: /usr/local/lib/android/sdk
+stage-validation	Verify accepted P071 ancestry, all protected evidence and unique P08 allocation	2026-12-12T13:07:55.3238094Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+stage-validation	Verify accepted P071 ancestry, all protected evidence and unique P08 allocation	2026-12-12T13:07:55.3242297Z   GH_TOKEN: ***
+stage-validation	Verify accepted P071 ancestry, all protected evidence and unique P08 allocation	2026-12-12T13:07:55.3242554Z ##[endgroup]
+stage-validation	Verify accepted P071 ancestry, all protected evidence and unique P08 allocation	2026-12-12T13:08:09.8795537Z Traceback (most recent call last):
+stage-validation	Verify accepted P071 ancestry, all protected evidence and unique P08 allocation	2026-12-12T13:08:09.8796211Z   File "/home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/.github/scripts/p08_stage.py", line 140, in <module>
+stage-validation	Verify accepted P071 ancestry, all protected evidence and unique P08 allocation	2026-12-12T13:08:09.8796844Z     if __name__=='__main__':{'prepare':prepare,'helpers':helpers,'gate':gate}[sys.argv[1]]()
+stage-validation	Verify accepted P071 ancestry, all protected evidence and unique P08 allocation	2026-12-12T13:08:09.8797680Z                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage-validation	Verify accepted P071 ancestry, all protected evidence and unique P08 allocation	2026-12-12T13:08:09.8798160Z   File "/home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/.github/scripts/p08_stage.py", line 39, in prepare
+stage-validation	Verify accepted P071 ancestry, all protected evidence and unique P08 allocation	2026-12-12T13:08:09.8798789Z     plan={'predecessor':predecessor,'commit':source,**phase,'branch':BRANCH,'runId':os.environ['GITHUB_RUN_ID'],'versionName':VERSION,'versionCode':check(source)}
+stage-validation	Verify accepted P071 ancestry, all protected evidence and unique P08 allocation	2026-12-12T13:08:09.8799394Z                                                                                                                                                     ^^^^^^^^^^^^^
+stage-validation	Verify accepted P071 ancestry, all protected evidence and unique P08 allocation	2026-12-12T13:08:09.8800051Z   File "/home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/.github/scripts/p08_version.py", line 62, in check
+stage-validation	Verify accepted P071 ancestry, all protected evidence and unique P08 allocation	2026-12-12T13:08:09.8800618Z     if p['VERSION_NAME']!=VERSION or int(p['VERSION_CODE'])!=row['versionCode']:raise ValueError('Version properties differ from reservation')
+stage-validation	Verify accepted P071 ancestry, all protected evidence and unique P08 allocation	2026-12-12T13:08:09.8801091Z                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage-validation	Verify accepted P071 ancestry, all protected evidence and unique P08 allocation	2026-12-12T13:08:09.8801424Z ValueError: Version properties differ from reservation
+stage-validation	Verify accepted P071 ancestry, all protected evidence and unique P08 allocation	2026-12-12T13:08:09.8976383Z ##[error]Process completed with exit code 1.
+stage-validation	Reject missing, stale, zero-execution, skipped or failed source-bound evidence	﻿2026-12-12T13:08:09.9083242Z ##[group]Run python3 .github/scripts/p08_stage.py gate
+stage-validation	Reject missing, stale, zero-execution, skipped or failed source-bound evidence	2026-12-12T13:08:09.9083553Z [36;1mpython3 .github/scripts/p08_stage.py gate[0m
+stage-validation	Reject missing, stale, zero-execution, skipped or failed source-bound evidence	2026-12-12T13:08:09.9112253Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+stage-validation	Reject missing, stale, zero-execution, skipped or failed source-bound evidence	2026-12-12T13:08:09.9112513Z env:
+stage-validation	Reject missing, stale, zero-execution, skipped or failed source-bound evidence	2026-12-12T13:08:09.9112683Z   TZ: Asia/Singapore
+stage-validation	Reject missing, stale, zero-execution, skipped or failed source-bound evidence	2026-12-12T13:08:09.9112878Z   JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+stage-validation	Reject missing, stale, zero-execution, skipped or failed source-bound evidence	2026-12-12T13:08:09.9113118Z   ANDROID_HOME: /usr/local/lib/android/sdk
+stage-validation	Reject missing, stale, zero-execution, skipped or failed source-bound evidence	2026-12-12T13:08:09.9113341Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+stage-validation	Reject missing, stale, zero-execution, skipped or failed source-bound evidence	2026-12-12T13:08:09.9113544Z ##[endgroup]
+stage-validation	Reject missing, stale, zero-execution, skipped or failed source-bound evidence	2026-12-12T13:08:09.9680654Z P08 phase acceptance blocked
+stage-validation	Reject missing, stale, zero-execution, skipped or failed source-bound evidence	2026-12-12T13:08:09.9680932Z {
+stage-validation	Reject missing, stale, zero-execution, skipped or failed source-bound evidence	2026-12-12T13:08:09.9681087Z   "passed": false,
+stage-validation	Reject missing, stale, zero-execution, skipped or failed source-bound evidence	2026-12-12T13:08:09.9681327Z   "error": "FileNotFoundError(2, 'No such file or directory')"
+stage-validation	Reject missing, stale, zero-execution, skipped or failed source-bound evidence	2026-12-12T13:08:09.9681580Z }
+stage-validation	Reject missing, stale, zero-execution, skipped or failed source-bound evidence	2026-12-12T13:08:09.9768703Z ##[error]Process completed with exit code 1.
+stage-validation	Verify original map bytes again after tests	﻿2026-12-12T13:08:09.9789968Z ##[group]Run python3 .github/scripts/p08_map_fixture.py verify work/real-map
+stage-validation	Verify original map bytes again after tests	2026-12-12T13:08:09.9790407Z [36;1mpython3 .github/scripts/p08_map_fixture.py verify work/real-map[0m
+stage-validation	Verify original map bytes again after tests	2026-12-12T13:08:09.9815859Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+stage-validation	Verify original map bytes again after tests	2026-12-12T13:08:09.9816122Z env:
+stage-validation	Verify original map bytes again after tests	2026-12-12T13:08:09.9816281Z   TZ: Asia/Singapore
+stage-validation	Verify original map bytes again after tests	2026-12-12T13:08:09.9816486Z   JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+stage-validation	Verify original map bytes again after tests	2026-12-12T13:08:09.9816738Z   ANDROID_HOME: /usr/local/lib/android/sdk
+stage-validation	Verify original map bytes again after tests	2026-12-12T13:08:09.9816954Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+stage-validation	Verify original map bytes again after tests	2026-12-12T13:08:09.9817159Z ##[endgroup]
+stage-validation	Verify original map bytes again after tests	2026-12-12T13:08:10.0532854Z Traceback (most recent call last):
+stage-validation	Verify original map bytes again after tests	2026-12-12T13:08:10.0533399Z   File "/home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/.github/scripts/p08_map_fixture.py", line 143, in <module>
+stage-validation	Verify original map bytes again after tests	2026-12-12T13:08:10.0533858Z     print(json.dumps(verify_local(args.directory)))
+stage-validation	Verify original map bytes again after tests	2026-12-12T13:08:10.0534098Z                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage-validation	Verify original map bytes again after tests	2026-12-12T13:08:10.0534562Z   File "/home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/.github/scripts/p08_map_fixture.py", line 90, in verify_local
+stage-validation	Verify original map bytes again after tests	2026-12-12T13:08:10.0535008Z     if path.stat().st_size != row['bytes'] or sha(path) != row['sha256']:
+stage-validation	Verify original map bytes again after tests	2026-12-12T13:08:10.0535260Z        ^^^^^^^^^^^
+stage-validation	Verify original map bytes again after tests	2026-12-12T13:08:10.0535461Z   File "/usr/lib/python3.12/pathlib.py", line 842, in stat
+stage-validation	Verify original map bytes again after tests	2026-12-12T13:08:10.0947809Z     return os.stat(self, follow_symlinks=follow_symlinks)
+stage-validation	Verify original map bytes again after tests	2026-12-12T13:08:10.0948493Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+stage-validation	Verify original map bytes again after tests	2026-12-12T13:08:10.0949245Z FileNotFoundError: [Errno 2] No such file or directory: 'work/real-map/ATTRIBUTION.txt'
+stage-validation	Verify original map bytes again after tests	2026-12-12T13:08:10.1086194Z ##[error]Process completed with exit code 1.
+stage-validation	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	﻿2026-12-12T13:08:10.1144858Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+stage-validation	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-12-12T13:08:10.1145368Z with:
+stage-validation	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-12-12T13:08:10.1145594Z   name: P08-phase--48977841532-1
+stage-validation	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-12-12T13:08:10.1146723Z   path: release-plan.json
+stage-validation	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	build/reports/
+stage-validation	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	build/test-results/
+stage-validation	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	build/outputs/androidTest-results/
+stage-validation	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	build/outputs/**/p08-capture/
+stage-validation	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	build/outputs/**/p08-parser/
+stage-validation	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	build/outputs/**/p08-repository/
+stage-validation	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	build/outputs/**/p08-import/
+stage-validation	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	build/outputs/**/p08-library/
+stage-validation	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	build/outputs/**/p08-map/
+stage-validation	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	build/outputs/**/p08-follow/
+stage-validation	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	build/outputs/**/p08-real-map/
+stage-validation	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	build/outputs/**/p0-ui/
+stage-validation	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	build/outputs/**/p0-gpx/
+stage-validation	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	build/outputs/**/p05-share/
+stage-validation	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	work/p08-logs/
+stage-validation	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+stage-validation	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-12-12T13:08:10.1147831Z   if-no-files-found: error
+stage-validation	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-12-12T13:08:10.1148069Z   retention-days: 90
+stage-validation	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-12-12T13:08:10.1148327Z   compression-level: 6
+stage-validation	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-12-12T13:08:10.1148555Z   overwrite: false
+stage-validation	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-12-12T13:08:10.1148784Z   include-hidden-files: false
+stage-validation	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-12-12T13:08:10.1149016Z env:
+stage-validation	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-12-12T13:08:10.1149208Z   TZ: Asia/Singapore
+stage-validation	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-12-12T13:08:10.1149942Z   JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+stage-validation	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-12-12T13:08:10.1150342Z   ANDROID_HOME: /usr/local/lib/android/sdk
+stage-validation	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-12-12T13:08:10.1150682Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+stage-validation	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-12-12T13:08:10.1150955Z ##[endgroup]
+stage-validation	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-12-12T13:08:10.2456344Z (node:2685) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+stage-validation	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-12-12T13:08:10.2456982Z (Use `node --trace-deprecation ...` to show where the warning was created)
+stage-validation	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-12-12T13:08:10.2500296Z Multiple search paths detected. Calculating the least common ancestor of all paths
+stage-validation	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-12-12T13:08:10.2503348Z The least common ancestor is /home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06. This will be the root directory of the artifact
+stage-validation	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-12-12T13:08:10.2504195Z With the provided path, there will be 1 file uploaded
+stage-validation	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-12-12T13:08:10.2505205Z Artifact name is valid!
+stage-validation	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-12-12T13:08:10.2505777Z Root directory input is valid!
+stage-validation	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-12-12T13:08:10.9080520Z Beginning upload of artifact content to blob storage
+stage-validation	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-12-12T13:08:10.9203282Z (node:2685) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+stage-validation	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-12-12T13:08:11.2476221Z Uploaded bytes 262
+stage-validation	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-12-12T13:08:11.3363866Z Finished uploading artifact content to blob storage!
+stage-validation	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-12-12T13:08:11.3364662Z SHA256 digest of uploaded artifact zip is 423fd9e80708de99c00eab34d0af78b6d78cbc9b8ca8852468336d50b77deea8
+stage-validation	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-12-12T13:08:11.3370690Z Finalizing artifact upload
+stage-validation	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-12-12T13:08:11.6955455Z Artifact P08-phase--48977841532-1.zip successfully finalized. Artifact ID 16617934525
+stage-validation	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-12-12T13:08:11.6956355Z Artifact P08-phase--48977841532-1 has been successfully uploaded! Final size is 262 bytes. Artifact ID is 16617934525
+stage-validation	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-12-12T13:08:11.6961454Z Artifact download URL: https://github.com/foxmaybeOI1761640545/Runner_Gardenia-06/actions/runs/48977841532/artifacts/16617934525
+stage-validation	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	﻿2026-12-12T13:08:11.7130470Z Post job cleanup.
+stage-validation	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:08:11.7798387Z [command]/usr/bin/git version
+stage-validation	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:08:11.7835202Z git version 2.56.1
+stage-validation	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:08:11.7866813Z Temporarily overriding HOME='/home/runner/work/_temp/201b2127-1017-4696-b0c7-5690bae8321e' before making global git config changes
+stage-validation	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:08:11.7867730Z Adding repository directory to the temporary git global config as a safe directory
+stage-validation	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:08:11.7871941Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06
+stage-validation	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:08:11.7903192Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+stage-validation	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:08:11.7928586Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+stage-validation	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:08:11.8116805Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+stage-validation	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:08:11.8144039Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+stage-validation	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:08:11.8339983Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+stage-validation	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-12-12T13:08:11.8365406Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+stage-validation	Complete job	﻿2026-12-12T13:08:11.8658715Z Cleaning up orphan processes
+stage-validation	Complete job	2026-12-12T13:08:11.8859182Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
