@@ -30,6 +30,40 @@ public class P0HistoryActivity extends AbstractActivity {
     private static final String MANAGEMENT="p05.management",CHOSEN="p05.chosen",MODE="p05.mode",PENDING="p05.pending",PENDING_ZIP="p05.pendingZip";
     private long[] pendingIds;
     private boolean pendingZip;
+    private boolean firstStart=true;
+    private de.dennisguse.opentracks.p0.map.OfflineMapView historyMap;
+    private P0HistoryViewModel.Visualization renderedVisualization;
+    private void clearHistoryMap(){if(historyMap!=null){historyMap.clear();binding.p081RouteContainer.removeView(historyMap);historyMap=null;}}
+    private void renderVisualization(P0HistoryViewModel.Visualization value){
+        if(value==renderedVisualization)return;renderedVisualization=value;clearHistoryMap();
+        var route=value.route();boolean empty=route.isEmpty();
+        binding.p081Route.bind(route);
+        binding.p081RouteContainer.setVisibility(empty?View.GONE:View.VISIBLE);
+        binding.p081RouteLegend.setVisibility(empty?View.GONE:View.VISIBLE);
+        String description=empty?getString(R.string.p081_route_empty):route.size()==1?
+            getString(R.string.p081_route_single,route.get(0).latitude(),route.get(0).longitude()):
+            getString(R.string.p081_route_description,route.size(),route.get(0).latitude(),route.get(0).longitude(),route.get(route.size()-1).latitude(),route.get(route.size()-1).longitude());
+        binding.p081Route.setContentDescription(description);
+        binding.p081Route.setVisibility(View.VISIBLE);
+        var map=model.takeMap(value);boolean mapped=false;
+        if(map!=null){
+            try{
+                historyMap=new de.dennisguse.opentracks.p0.map.OfflineMapView(this);
+                binding.p081RouteContainer.addView(historyMap,new android.widget.FrameLayout.LayoutParams(-1,-1));
+                historyMap.load(map);historyMap.bindHistory(route);historyMap.setContentDescription(description);
+                var loaded=historyMap;loaded.post(()->{if(historyMap==loaded)loaded.fitRoute();});
+                binding.p081Route.setVisibility(View.GONE);mapped=true;
+            }catch(RuntimeException unavailable){clearHistoryMap();map.close();}
+        }
+        binding.p081MapCredit.setVisibility(mapped?View.VISIBLE:View.GONE);
+        binding.p081RouteStatus.setText(value.loading()?getString(R.string.p0_loading):value.failed()?getString(R.string.p081_route_failed):empty?getString(R.string.p081_route_empty):mapped?getString(R.string.p081_route_map,value.mapName()):getString(R.string.p081_route_standalone));
+        binding.p081SpeedChart.reset();binding.p081SpeedChart.resetScroll();binding.p081SpeedChart.setSpeedOnly();
+        binding.p081SpeedChart.setUnitSystem(de.dennisguse.opentracks.settings.PreferencesUtils.getUnitSystem());
+        binding.p081SpeedChart.addChartPoints(value.speed());binding.p081SpeedChart.invalidate();
+        binding.p081SpeedChart.setVisibility(value.speed().isEmpty()?View.GONE:View.VISIBLE);
+        String note=getString(value.loading()?R.string.p0_loading:value.speed().isEmpty()?R.string.p081_speed_empty:value.estimated()?R.string.p081_speed_estimated:R.string.p081_speed_note);
+        binding.p081SpeedStatus.setText(note);binding.p081SpeedChart.setContentDescription(note);
+    }
     private final androidx.activity.result.ActivityResultLauncher<String> document=registerForActivityResult(
             new androidx.activity.result.contract.ActivityResultContracts.CreateDocument("application/gpx+xml") {
                 @NonNull @Override public Intent createIntent(@NonNull Context context,@NonNull String name){return super.createIntent(context,name).addCategory(Intent.CATEGORY_OPENABLE);}
@@ -77,6 +111,7 @@ public class P0HistoryActivity extends AbstractActivity {
         binding.p03ExportOptions.setOnClickListener(view->new GpxExportDialog().show(getSupportFragmentManager(),"gardenia-gpx-export"));
         getSupportFragmentManager().setFragmentResultListener("gardenia-gpx-action",this,(key,result)->{if(result.getInt("action")==0)saveGpx();else model.exportSelected(null);});
         model.chartPoints().observe(this,points->{binding.p03HistoryChart.setHeartRateOnly();binding.p03HistoryChart.setChartByDistance(false);binding.p03HistoryChart.setRawHeartRatePoints(points);binding.p03HistoryChart.setContentDescription(getString(points.isEmpty()?R.string.gardenia_chart_empty:R.string.gardenia_chart_summary,points.size()));});
+        model.visualization().observe(this,this::renderVisualization);
         binding.p0ShareGpx.setOnClickListener(view->model.exportSelected(null));
         binding.p0DeleteWorkout.setOnClickListener(view->{if(model.selectedId()!=null)P05BatchDialog.create(new long[]{model.selectedId()},true).show(getSupportFragmentManager(),"p05-batch-dialog");});
         getOnBackPressedDispatcher().addCallback(this,new OnBackPressedCallback(true) {
@@ -108,7 +143,8 @@ public class P0HistoryActivity extends AbstractActivity {
         // tab reselection keeps its detail/selection, and active batch work wins.
         if(intent.getBooleanExtra(MANAGEMENT,false)&&!model.busy()){model.open(null);model.manage();}
     }
-    @Override protected void onStart(){super.onStart();model.refresh();}
+    @Override protected void onStart(){super.onStart();if(firstStart)firstStart=false;else model.refresh();}
+    @Override protected void onDestroy(){clearHistoryMap();super.onDestroy();}
     @Override protected void onSaveInstanceState(@NonNull Bundle out){out.putLong(WORKOUT_ID,model.selectedId()==null?0:model.selectedId());out.putBoolean(MODE,model.selection().getValue().active());out.putLongArray(CHOSEN,array(model.selection().getValue().ids()));out.putLongArray(PENDING,pendingIds);out.putBoolean(PENDING_ZIP,pendingZip);super.onSaveInstanceState(out);}
     private void saveGpx(){if(model.selectedId()!=null)saveSelection(java.util.List.of(model.selectedId()));}
     private void saveSelection(java.util.List<Long> ids){if(ids.isEmpty()||pendingIds!=null||model.busy())return;pendingIds=array(ids);pendingZip=ids.size()>1;if(pendingZip)zipDocument.launch("RunnerGardenia-Export.zip");else document.launch("RunnerGardenia-"+ids.get(0)+".gpx");render(model.state().getValue());}

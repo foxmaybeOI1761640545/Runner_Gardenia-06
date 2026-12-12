@@ -92,6 +92,12 @@ abstract class ChartValueSeries {
         strokePaint.setStrokeWidth(STROKE_WIDTH);
     }
 
+    /** Explicit single-series panels may use the existing themed chart palette. */
+    void setColor(int color) {
+        fillPaint.setColor((color & 0x00ffffff) | 0x28000000);
+        strokePaint.setColor(color);titlePaint.setColor(color);markerPaint.setColor(color);
+    }
+
     /**
      * Returns true if the series is enabled.
      */
