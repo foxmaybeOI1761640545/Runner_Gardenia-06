@@ -39,7 +39,8 @@
 - 基线保护脚本实际通过：374 原测试/受保护业务文件逐字节不变。
 - 本地 `./gradlew --no-daemon --no-configuration-cache --no-build-cache testReproducibleDebugUnitTest`：**失败于配置阶段**，AGP9.5.0 Google Maven 网络不可达，没有执行任何 Gradle 单元测试。
 - 环境没有 Android SDK/emulator；按 AGENTS.md 不在 Cloud 安装 SDK，使用 Actions。
-- Android 编译、Lint、Debug APK、API35 全套回归及新增原生 UI 测试：待 CI 实际运行。八种主题截图：待运行及实际像素检查，不能据文件存在宣布通过。
+- CI 48941304480（d8d75e06）：产品 Java 编译成功；Gradle 单元 340 tests / 339 passed / 1 failure / 0 errors/skips。失败为原 RealMapFileTest 缺失 RG_REAL_MAP 测试输入，后续步骤未执行；已按原 P0.8.0 流程将固定真实地图准备提前到单元测试之前，不修改测试。首次 48941138058 在检出历史大文件阶段取消，0测试，改用稀疏检出。
+- Android 编译、Lint、Debug APK、API35 全套回归及新增原生 UI 测试：待当前源码 CI 实际运行。八种主题截图：待运行及实际像素检查，不能据文件存在宣布通过。
 
 新增 JVM 覆盖：正常/空/单点/多段/暂停恢复/IDLE/GPS 缺口/非法坐标/跳点/跨日期线/十万点；GPS/BLE/旧 SENSORPOINT/室内速度、GPS 估算、传感器优先、零/逆序时间、非法速度/长缺口、极值和断点降采样；无地图/优先当前/部分覆盖/其他候选/损坏/读取异常/取消/句柄所有权；真实固定小地图矢量瓦片、包络不足、空路径和极区保守回退。
 

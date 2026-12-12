@@ -59,6 +59,12 @@ jobs:
         run: |
           git fetch --no-tags --filter=blob:none --depth=1 origin c14512c1f13b12a884923007a45c87a8214e31c6
           python3 .github/scripts/p081_preserve.py
+      - name: Verify original map fixture
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/p08_map_fixture.py download work/real-map
+      - name: Install verified fixture into test APK only and set RG_REAL_MAP
+        run: python3 .github/scripts/p061_real_map.py fixture
       - name: Unit tests
         run: |
           set -o pipefail
@@ -77,10 +83,6 @@ jobs:
           ./gradlew --no-daemon --no-configuration-cache --no-build-cache assembleReproducibleDebug 2>&1 | tee work/p081-logs/assemble.log
       - name: Every original helper regression
         run: python3 -m unittest discover -s .github/tests -v > work/p081-logs/helpers.log 2>&1
-      - name: Verify original map fixture
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python3 .github/scripts/p08_map_fixture.py download work/real-map
       - name: Complete API35 regression including P081 native theme captures
         run: |
           set -o pipefail
