@@ -16,7 +16,7 @@ public final class HistoryRouteView extends View {
     private List<RouteGeometry.ScreenPoint> projected = List.of();
     public HistoryRouteView(Context context, AttributeSet attrs) {
         super(context, attrs);
-        line.setColor(ThemeUtils.colorOr(context, com.google.android.material.R.attr.colorPrimary, ThemeUtils.getTextColorPrimary(context)));
+        line.setColor(ThemeUtils.colorOr(context, R.attr.gardeniaAccent, ThemeUtils.getTextColorPrimary(context)));
         line.setStrokeWidth(3 * getResources().getDisplayMetrics().density);
         line.setStrokeCap(Paint.Cap.ROUND);
         setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_YES);
