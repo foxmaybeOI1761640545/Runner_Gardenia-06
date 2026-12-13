@@ -74,6 +74,7 @@ def context():
             allowed(a['source'], c['workflowCommit'], APPROVAL)
         else:
             p = json.loads(Path(PUBLICATION).read_text()); c['publication'] = p
+            require(p.get('approvedBy') and p.get('userAuthorization'), 'Independent publication reviewer and explicit authorization required')
             require(p.get('approved') is True and p['source'] == a['source'] and p['signedVisualReviewPassed'] is True, 'Signed review missing')
             accepted_run(api, p['buildRunId'], p['buildWorkflowCommit'], '.github/workflows/p091-release.yml', 'signed')
             allowed(p['buildWorkflowCommit'], c['workflowCommit'], PUBLICATION)
