@@ -17,3 +17,7 @@
 ad3a22e2原始完整Artifact16671402403实际下载，178681013 bytes，SHA-256 d726d697c0d22ff5de983401b79ae63860f1a5eac5419323b4193df67d83bb33。其XML重新统计为JVM382执行382通过、API35共618/执行617通过617/指定历史Skip1、专项18执行18通过，均0失败/错误。857份导出文件与原始Artifact逐一哈希一致。此为历史精确源码证据，不能替代本轮发布脚本修复后的新源码全量回归。
 
 产品src、version.properties、release-ledger、Wrapper/AGP/JDK配置未修改；6785仍为本轮已预留版本，未创建P091 Tag/Release。脚本和工作流标签明确使用P090→P091；P081字样仅保留于原数据夹具标识，不是升级基线。
+
+## 用户最新审核授权
+
+用户明确回复：「参考之前的版本，由你完成审核。」据此增加独立的user-delegated-agent-technical-review模式，如实标明执行Agent审核和independentHumanReview=false，不再冒称真人独立审核。源码审查绑定确切测试Artifact哈希，签名产物审查绑定实际APK哈希；各阶段需有实际技术审核证据，不能仅凭reviewed字段批准。原未授权自称独立审核的13a审批和失败候选不因此恢复。测试、覆盖升级、数据保护及固定密钥要求全部保持；签名和publication approval仍分阶段填写。审核授权文件本身不激活签名或发布。

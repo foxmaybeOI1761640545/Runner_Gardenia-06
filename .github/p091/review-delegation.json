@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "mode": "user-delegated-agent-technical-review",
+  "authorizer": "User in the current Runner Gardenia delivery conversation",
+  "instruction": "参考之前的版本，由你完成审核。",
+  "branch": "feature/p0-9-1-route-library-entry-localization",
+  "versionName": "v0.1.0-p0.9.1",
+  "versionCode": 6785,
+  "scope": ["source", "signed-artifact"],
+  "independentHumanReview": false,
+  "constraints": "This delegates review to the execution agent and does not claim human independence. All exact-source tests, real upgrade/data retention, fixed-key identity and artifact hash checks remain mandatory. Signing and publication approvals remain separate and may be recorded only after the corresponding evidence has actually passed. The rejected run 49108472678 and its UNACCEPTED artifact remain excluded."
+}

@@ -51,6 +51,33 @@ def human_review(record,signed=False):
                 and re.fullmatch('[0-9a-f]{64}',review.get('reportsSha256','')),
                 'Human review must bind the exact original test Artifact SHA256')
 
+def review_admission(record,signed=False):
+    if record.get('reviewerType')!='agent':
+        return human_review(record,signed)
+    # The user explicitly delegated this task's review to the execution agent.
+    # Keep this distinct from independent human review, including in every receipt.
+    delegation_path=Path('.github/p091/review-delegation.json')
+    raw=delegation_path.read_bytes();delegation=json.loads(raw)
+    require(record.get('reviewDelegationSha256')==digest(raw)
+            and delegation.get('schema')==1 and delegation.get('mode')=='user-delegated-agent-technical-review'
+            and delegation.get('instruction')=='参考之前的版本，由你完成审核。'
+            and delegation.get('branch')==BRANCH and delegation.get('versionName')==VERSION
+            and delegation.get('versionCode')==record.get('versionCode')
+            and ('signed-artifact' if signed else 'source') in delegation.get('scope',[]),
+            'Explicit task-specific user review delegation missing or changed')
+    require(record.get('approvedBy')=='Codex — user-delegated technical reviewer'
+            and record.get('independentHumanReview') is False and record.get('userAuthorization'),
+            'Agent review must disclose its identity and must not claim independent human review')
+    review=record.get('technicalReview')
+    require(isinstance(review,dict) and review.get('reviewer')==record['approvedBy']
+            and review.get('source')==record.get('source') and isinstance(review.get('statement'),str)
+            and review['statement'].strip() and isinstance(review.get('evidence'),str) and review['evidence'].strip(),
+            'Actual source-specific technical review evidence required')
+    expected=record.get('apkSha256') if signed else record.get('reportsArtifact',{}).get('sha256')
+    key='apkSha256' if signed else 'reportsSha256'
+    require(isinstance(expected,str) and re.fullmatch('[0-9a-f]{64}',expected)
+            and review.get(key)==expected,'Delegated review does not bind exact artifact bytes')
+
 def trusted():
     require(os.environ.get('GITHUB_REPOSITORY') == REPO and os.environ.get('GITHUB_EVENT_NAME') == 'push'
             and os.environ.get('GITHUB_REF') == 'refs/heads/' + BRANCH, 'Only the dedicated P09 branch push may release')
@@ -89,7 +116,7 @@ def context():
     c = {'mode': 'sign' if sign else 'publish' if publish else 'inactive', 'workflowCommit': os.environ['GITHUB_SHA']}
     if c['mode'] != 'inactive':
         a = json.loads(Path(APPROVAL).read_text()); c['approval'] = a
-        human_review(a)
+        review_admission(a)
         require(a.get('approved') is True and re.fullmatch('[0-9a-f]{40}', a['source']) and a['versionName'] == VERSION and a['versionCode'] == check()
                 and a['rawJUnitVerified'] is True and a['visualReviewPassed'] is True, 'Unapproved/invalid exact version/source')
         require(git('rev-parse', a['source'] + ':src/main') == a['mainTree'] == git('rev-parse', 'HEAD:src/main'), 'Reviewed product tree changed')
@@ -99,7 +126,7 @@ def context():
             allowed(a['source'], c['workflowCommit'], APPROVAL)
         else:
             p = json.loads(Path(PUBLICATION).read_text()); c['publication'] = p
-            human_review(p,signed=True)
+            review_admission(p,signed=True)
             require(p.get('approved') is True and p['source'] == a['source'] and p['signedVisualReviewPassed'] is True, 'Signed review missing')
             accepted_run(api, p['buildRunId'], p['buildWorkflowCommit'], '.github/workflows/p091-release.yml', 'signed')
             allowed(p['buildWorkflowCommit'], c['workflowCommit'], PUBLICATION)

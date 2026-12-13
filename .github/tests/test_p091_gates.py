@@ -3,7 +3,7 @@ from pathlib import Path
 from unittest.mock import patch
 sys.path.insert(0,str(Path('.github/scripts').resolve()))
 import release_policy
-from p091_release import allowed,validate_counts,human_review
+from p091_release import allowed,validate_counts,human_review,review_admission,digest
 from p091_upgrade import validate,library_action,PACKAGE
 
 class P091Gates(unittest.TestCase):
@@ -56,3 +56,17 @@ class P091Gates(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'Execution agent'):human_review(forged)
         technical=copy.deepcopy(forged);technical['approvedBy']='Human reviewer test fixture'
         with self.assertRaisesRegex(ValueError,'statement and evidence'):human_review(technical)
+
+    def test_explicit_user_delegation_is_bound_to_source_artifact_and_honest_agent_identity(self):
+        raw=Path('.github/p091/review-delegation.json').read_bytes()
+        reviewer='Codex — user-delegated technical reviewer'
+        fixture={'source':'a'*40,'versionCode':6785,'reviewerType':'agent','approvedBy':reviewer,'independentHumanReview':False,'userAuthorization':'Synthetic unit fixture; no real approval','reviewDelegationSha256':digest(raw),'reportsArtifact':{'sha256':'b'*64},'technicalReview':{'reviewer':reviewer,'source':'a'*40,'statement':'Synthetic unit review fixture','evidence':'test fixture only','reportsSha256':'b'*64}}
+        review_admission(fixture)
+        for field,value in [('independentHumanReview',True),('reviewDelegationSha256','0'*64),('approvedBy','Independent human reviewer')]:
+            bad=copy.deepcopy(fixture);bad[field]=value
+            with self.subTest(field=field),self.assertRaises(ValueError):review_admission(bad)
+    def test_delegated_signed_review_requires_actual_apk_digest(self):
+        raw=Path('.github/p091/review-delegation.json').read_bytes();reviewer='Codex — user-delegated technical reviewer'
+        fixture={'source':'a'*40,'versionCode':6785,'reviewerType':'agent','approvedBy':reviewer,'independentHumanReview':False,'userAuthorization':'Synthetic unit fixture; no real approval','reviewDelegationSha256':digest(raw),'apkSha256':'c'*64,'technicalReview':{'reviewer':reviewer,'source':'a'*40,'statement':'Synthetic signed review fixture','evidence':'test fixture only','apkSha256':'d'*64}}
+        with self.assertRaisesRegex(ValueError,'exact artifact bytes'):review_admission(fixture,True)
+        fixture['technicalReview']['apkSha256']='c'*64;review_admission(fixture,True)
