@@ -131,7 +131,7 @@ def finalize():
     with zipfile.ZipFile('dist/p09-route-planner-screenshots.zip','w',zipfile.ZIP_DEFLATED) as z:
         for row in a['reviewedScreenshots']+a['reviewedP091Screenshots']:
             p=Path('gate')/row['file'];require(digest(p.read_bytes())==row['sha256'],'Reviewed planner PNG changed');z.write(p,p.name)
-        z.writestr('review.json',json.dumps({'source':a['source'],'reviewedScreenshots':a['reviewedScreenshots']},indent=2)+'\n')
+        z.writestr('review.json',json.dumps({'source':a['source'],'reviewedScreenshots':a['reviewedScreenshots']+a['reviewedP091Screenshots']},indent=2)+'\n')
     with zipfile.ZipFile('dist/API35-evidence.zip','w',zipfile.ZIP_DEFLATED) as z:
         for p in sorted(Path('gate/build/outputs/managed_device_android_test_additional_output').rglob('*.json')):z.write(p,p.relative_to('gate').as_posix())
     with zipfile.ZipFile('dist/SIGNED_UPGRADE_EVIDENCE.zip','w',zipfile.ZIP_DEFLATED) as z:
@@ -147,7 +147,7 @@ def finalize():
 - APK SHA-256: `{info['apkSha256']}`
 - Fixed certificate: `{CERT}`
 - JVM: {summary['jvm']['passed']}/{summary['jvm']['tests']}; API35: {summary['api35']['passed']} passed / {summary['api35']['tests']} total, 1 verified original Skip; Python: {summary['python']['passed']}/{summary['python']['tests']}.
-- 原始105MB地图道路路径和POI实测、32张新UI截图审查、实际固定签名P081覆盖升级及新旧路线跟随已通过。所有原数据和schema43按收据比较。
+- 原始105MB地图道路路径和POI实测、原有规划及本轮入口/中文/尺寸的全部UI截图审查、实际固定签名P090→P091覆盖升级及新旧路线跟随已通过。所有原数据和schema43按收据比较。
 - 地图缺少foot标签；存在的通行限制被遵守，无法从渲染地图恢复的现实限制需现场核实。仅相交的几何线不推断立交连接。
 - `NEEDS_DEVICE_VALIDATION`: 真机GNSS、BLE心率带、OEM后台、真机手势、长时间稳定性及户外规划。
 - 独立Pre-release，保持P081为Latest Stable。最终公开验证和文档身份将以独立追加收据交付，不重建或替换本APK。
