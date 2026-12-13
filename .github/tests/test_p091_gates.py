@@ -70,3 +70,10 @@ class P091Gates(unittest.TestCase):
         fixture={'source':'a'*40,'versionCode':6785,'reviewerType':'agent','approvedBy':reviewer,'independentHumanReview':False,'userAuthorization':'Synthetic unit fixture; no real approval','reviewDelegationSha256':digest(raw),'apkSha256':'c'*64,'technicalReview':{'reviewer':reviewer,'source':'a'*40,'statement':'Synthetic signed review fixture','evidence':'test fixture only','apkSha256':'d'*64}}
         with self.assertRaisesRegex(ValueError,'exact artifact bytes'):review_admission(fixture,True)
         fixture['technicalReview']['apkSha256']='c'*64;review_admission(fixture,True)
+
+    def test_original_navigation_assertions_survive_only_nullable_wait_guard_change(self):
+        from p091_preserve import navigation_waiter_contract,git,BASE,NAVIGATION_PATH
+        previous=git('show',BASE+':'+NAVIGATION_PATH)+'\n';current=Path(NAVIGATION_PATH).read_text()
+        navigation_waiter_contract(previous,current)
+        for bad in (current.replace('getCount()==1','getCount()>=0'),current.replace('assertNotNull(new WorkoutRepository(context).find(id));',''),current.replace('15000','30000')):
+            with self.assertRaisesRegex(ValueError,'assertions/actions'):navigation_waiter_contract(previous,bad)

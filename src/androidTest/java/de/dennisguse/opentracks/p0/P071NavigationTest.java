@@ -143,10 +143,10 @@ public class P071NavigationTest {
     }
     @Test public void T10_historyDetailThenListThenTaskRoot()throws Exception{
         var id=P05HistoryFixtures.create(context,"Synthetic P071 retained history",true);select(1);
-        waitUntil("History fixture not loaded",()->{AtomicReference<Boolean> v=new AtomicReference<>(false);main(()->v.set(((android.widget.ListView)current().findViewById(R.id.p0_history_list)).getAdapter().getCount()==1));return v.get();});
+        waitUntil("History fixture not loaded",()->{AtomicReference<Boolean> v=new AtomicReference<>(false);main(()->{Activity a=current();if(a instanceof P0HistoryActivity)v.set(((android.widget.ListView)a.findViewById(R.id.p0_history_list)).getAdapter().getCount()==1);});return v.get();});
         // Select the actual visible native row rather than using a private ViewModel command.
         androidx.test.espresso.Espresso.onData(org.hamcrest.Matchers.anything()).inAdapterView(withId(R.id.p0_history_list)).atPosition(0).perform(click());
-        waitUntil("History detail not shown",()->{AtomicReference<Boolean> v=new AtomicReference<>(false);main(()->v.set(current().findViewById(R.id.p0_workout_pane).isShown()));return v.get();});
+        waitUntil("History detail not shown",()->{AtomicReference<Boolean> v=new AtomicReference<>(false);main(()->{Activity a=current();if(a instanceof P0HistoryActivity)v.set(a.findViewById(R.id.p0_workout_pane).isShown());});return v.get();});
         capture("T10-history-detail");osBack();await(1);main(()->assertTrue(current().findViewById(R.id.p0_history_list).isShown()));assertNotNull(new WorkoutRepository(context).find(id));osBack();background();reopen(1);
         Activity history=current();select(3);settingsCategory("history");main(()->settings().findPreference("p05_manage_history").performClick());await(1);assertSame(history,current());uniqueRoots();
         main(()->assertTrue(current().findViewById(R.id.p05_selected_count).isShown()));osBack();await(1);main(()->assertFalse(current().findViewById(R.id.p05_selected_count).isShown()));assertNotNull(new WorkoutRepository(context).find(id));
