@@ -70,6 +70,7 @@ public final class RouteLibraryActivity extends AbstractActivity {
         if (value.problems().size() > 3) status += "\n" + getString(R.string.p08_more_problems, value.problems().size() - 3);
         binding.p08LibraryStatus.setText(status); binding.p08RouteList.setEnabled(!value.loading());
         binding.p08RouteList.setVisibility(value.entries().isEmpty() ? View.GONE : View.VISIBLE); binding.p08LibraryEmpty.setVisibility(value.entries().isEmpty() ? View.VISIBLE : View.GONE);
+        binding.p08LibraryEmptyPanel.setVisibility(value.entries().isEmpty() ? View.VISIBLE : View.GONE);
         binding.p08LibraryEmpty.setText(value.loading() ? R.string.p08_library_loading : value.error() != null ? R.string.p08_library_retry_hint : R.string.p08_library_empty);
         rows.entries = value.entries(); rows.problems = value.problems(); rows.busy = value.loading(); rows.notifyDataSetChanged();
         if(restorePending&&loadRequested&&!value.loading()){restorePending=false;binding.p08RouteList.setSelectionFromTop(Math.max(0,Math.min(restoredPosition,rows.getCount()-1)),restoredTop);}
