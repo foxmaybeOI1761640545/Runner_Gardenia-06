@@ -1,6 +1,6 @@
 # P0.9.1 临时APK交付执行报告
 
-当前状态：精确源码982b2afc的完整回归、原始Artifact、68张原生图，以及全新固定签名APK、实际P090覆盖升级和35张签名原图技术审查均通过。PR #10待正常合并，发布审批仍关闭，尚未公开发布。
+当前状态：精确源码982b2afc的完整回归、原始Artifact、68张原生图，以及全新固定签名APK、实际P090覆盖升级和35张签名原图技术审查均通过。PR #10已正常合并为bb26095ebf081af8dab3c6ef9994e1d2c6b4048b；合并后逐树核验通过，已单独绑定正式Artifact/APK完成发布审批，待激活预发布和匿名下载核验，尚未宣称公开完成。
 
 ## 身份与精确源码测试
 
@@ -49,7 +49,7 @@
 
 20:17UTC重新核验24分支、17Tag，6785无外部分配；历史Release/Tag/资产不变，P081保持Latest Stable，PR7仍Open Draft，目标集成头fb04。历史P08专用流程在P090合并时已因旧版号约束拒绝新版本，记录在[旧流程审计](evidence/release-redo/legacy-p08-integration-ci.json)；不将其当作本轮测试执行，也不修改其历史约束。
 
-待实际完成：正常合并PR #10、单独发布审批、独立Draft资产核对后公开Pre-release、全新环境匿名下载核验。真实GNSS/BLE/OEM/户外手势/长期稳定性仍NEEDS_DEVICE_VALIDATION。
+待实际完成：独立Draft资产核对后公开Pre-release、全新环境匿名下载核验。真实GNSS/BLE/OEM/户外手势/长期稳定性仍NEEDS_DEVICE_VALIDATION。
 
 ## 全新固定签名APK与实际覆盖升级
 
@@ -80,3 +80,19 @@
 ![实际签名保存后重开](evidence/release-redo/signed-ui-49158848771/p091-signed-saved-route.png)
 
 所有数据为独立模拟器受控历史GPS/HR/GPX/路线/偏好夹具；不把它写成真实用户手机数据或真实GNSS/BLE/OEM证明。真机清单所有物理项目继续NEEDS_DEVICE_VALIDATION。正式APK只取上述全新已通过Artifact，所有旧UNACCEPTED/失败/取消资产排除。接下来正常PR10合并及独立发布审批，尚未创建Tag/Release。
+
+## 正常合并与独立发布审批
+
+用户委托Agent技术审查以COMMENT提交，Review6322075157，不伪装GitHub人工APPROVE。PR #10从Draft转Ready，锁定已审查头da688c8caf313ee283ea01f1a012de9ec8d617f7，正常merge commit为bb26095ebf081af8dab3c6ef9994e1d2c6b4048b，两个父提交为原fb04集成头和该审查头。完整src、version.properties、release-ledger、build.gradle、Proguard与Wrapper逐树相同于实际签名源码982b2afc；保留开发分支，不推main、不强推、不删分支。
+
+[合并及逐树核验](evidence/release-redo/normal-merge-and-tree-verification.json)、[合并后远程审计](evidence/release-redo/post-merge-publication-preflight.json)。24分支、17Tag、17历史Release/资产身份无未授权变化，6785仅为本轮同源码预留；P081仍Latest Stable。PR #7仍Open Draft，其head随它使用的已授权集成分支自然前进，未手动编辑/合并/关闭PR7。
+
+独立发布审批只绑定实际已审查APK SHA65c018a8...、正式Artifact16694628780/整ZIP SHA199b9339...、源982b2afc、构建Run49158848771、流程fd180316、正常合并bb26095e及35个实际原图哈希。发布只能复用这些字节，不重建/重签、不覆盖历史Tag或资产。此处批准为用户明确委托的Agent，independentHumanReview=false，未声称独立人工。执行激活后才按p091_publish.py先新Tag/Draft上传校验，再draft=false/prerelease=true/make_latest=false；匿名核验尚待实际执行。
+
+### 遗留P08流程，保留失败而不计通过
+
+集成分支合并后自动触发旧P0.8专用阶段流程Run49161244942，作业151230403251。原始错误为Original test/phase/receipt modified: P071NavigationTest.java，发生于构建和测试前；后续always收据又因未下载fixture缺ATTRIBUTION.txt报错。本轮只在该原测试两个既有等待谓词中保护Activity根重建时的空值，所有原断言/动作/超时逐字节保留，P091保护脚本负例拒绝删断言/放宽超时，完整618测试中原P071实际执行通过。旧P08字节锁仍按其历史契约拒绝，未修改、屏蔽或转计通过。该旧流程在P090集成时也已因固定P08版号拒绝新版本；它不是P091测试执行证据。
+
+[本次旧流程完整日志与处置](test-results/legacy-p08-after-merge-49161244942/disposition.json)。当前独立P091精确源测试、固定签名、真实升级和原图门禁均通过；不宣称所有历史代际工作流为绿色。遗留CI代际路由仍保留为配置限制。
+
+本地读取合并Git对象时产生空间不足，已确认无活动Git进程后只移除未索引的失败tmp_pack，并核对合并/头/实际构建源三个Git对象哈希；没有删除任何索引pack、历史提交或原始Artifact。部分已核验的重复展开副本按其仍保留的完整ZIP重建，所有原始归档和仓库证据仍保留。该本地临时问题未影响签名APK、CI或用户数据。
