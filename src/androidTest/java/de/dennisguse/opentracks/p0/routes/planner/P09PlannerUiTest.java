@@ -170,7 +170,25 @@ public class P09PlannerUiTest {
     private void orientation(ActivityScenario<RoutePlannerActivity> screen,int expected){long end=SystemClock.elapsedRealtime()+15000;int[] actual={0};do{screen.onActivity(a->actual[0]=a.getResources().getConfiguration().orientation);if(actual[0]==expected){SystemClock.sleep(250);return;}SystemClock.sleep(50);}while(SystemClock.elapsedRealtime()<end);assertEquals("Actual native orientation",expected,actual[0]);}
     private String override(String text,String kind){var matcher=java.util.regex.Pattern.compile("Override "+kind+": ([0-9x]+)").matcher(text);return matcher.find()?matcher.group(1):"reset";}
     private void expectedNight(ActivityScenario<RoutePlannerActivity> screen,boolean dark){int expected=dark?android.content.res.Configuration.UI_MODE_NIGHT_YES:android.content.res.Configuration.UI_MODE_NIGHT_NO;int[] mode={0};long until=SystemClock.elapsedRealtime()+10000;do{screen.onActivity(a->mode[0]=a.getResources().getConfiguration().uiMode&android.content.res.Configuration.UI_MODE_NIGHT_MASK);if(mode[0]==expected)return;SystemClock.sleep(50);}while(SystemClock.elapsedRealtime()<until);assertEquals("Actual system-followed night mode",expected,mode[0]);}
-    private void awaitLibrary(ActivityScenario<RouteLibraryActivity> screen,int expected){long until=SystemClock.elapsedRealtime()+15000;var result=new AtomicReference<RouteLibraryViewModel.State>();do{screen.onActivity(a->result.set(new ViewModelProvider(a).get(RouteLibraryViewModel.class).state().getValue()));if(!result.get().loading()&&result.get().entries().size()==expected)return;SystemClock.sleep(50);}while(SystemClock.elapsedRealtime()<until);assertEquals(expected,result.get().entries().size());assertFalse(result.get().loading());}
+    private void awaitLibrary(ActivityScenario<RouteLibraryActivity> screen,int expected){
+        long until=SystemClock.elapsedRealtime()+15000;int stable=0;String previous="";var diagnostic=new AtomicReference<String>();boolean[] ready={false};
+        do{
+            screen.onActivity(a->{
+                var value=new ViewModelProvider(a).get(RouteLibraryViewModel.class).state().getValue();
+                var root=a.findViewById(android.R.id.content);var panel=a.findViewById(R.id.p08_library_empty_panel);var list=(android.widget.ListView)a.findViewById(R.id.p08_route_list);
+                var visible=expected==0?panel:list;
+                ready[0]=value!=null&&!value.loading()&&value.entries().size()==expected&&list.getCount()==expected
+                        &&root.isLaidOut()&&!root.isLayoutRequested()&&visible.isShown()&&visible.isLaidOut()&&!visible.isLayoutRequested()&&visible.getHeight()>0
+                        &&a.findViewById(R.id.p08_library_progress).getVisibility()==View.GONE;
+                diagnostic.set("state="+value+", root="+root.getWidth()+"x"+root.getHeight()+", viewport="+visible.getWidth()+"x"+visible.getHeight()+", layoutRequested="+visible.isLayoutRequested()+", config="+a.getResources().getConfiguration());
+            });
+            // LiveData completion precedes the layout traversal after resizing or hiding progress.
+            // Require the same measured native layout on consecutive frames, not a fixed sleep.
+            String current=diagnostic.get();stable=ready[0]&&current.equals(previous)?stable+1:0;previous=current;
+            if(stable>=2)return;SystemClock.sleep(50);
+        }while(SystemClock.elapsedRealtime()<until);
+        fail("Library model and native layout did not settle: "+diagnostic.get());
+    }
     private <T extends android.app.Activity> T resumed(Class<T> type) {
         var found=new AtomicReference<T>();long until=SystemClock.elapsedRealtime()+30000;
         do{main(()->{for(var activity:androidx.test.runner.lifecycle.ActivityLifecycleMonitorRegistry.getInstance().getActivitiesInStage(androidx.test.runner.lifecycle.Stage.RESUMED))if(type.isInstance(activity))found.set(type.cast(activity));});if(found.get()!=null)return found.get();SystemClock.sleep(50);}while(SystemClock.elapsedRealtime()<until);
@@ -241,13 +259,13 @@ public class P09PlannerUiTest {
         var original=app.getSystemService(android.app.LocaleManager.class).getApplicationLocales();String oldSize=SystemThemeTestUtils.shell("wm size"),oldDensity=SystemThemeTestUtils.shell("wm density"),oldFont=SystemThemeTestUtils.shell("settings get system font_scale");
         try{locale("zh-CN");SystemThemeTestUtils.shell("wm size 960x1920");SystemThemeTestUtils.shell("wm density 480");SystemThemeTestUtils.shell("settings put system font_scale 1.3");
         for(var family:ThemeUtils.Family.values())for(boolean dark:new boolean[]{false,true}){PreferencesUtils.setGardeniaTheme(family);SystemThemeTestUtils.night(dark);main(()->AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM));String key="p091-"+family.name().toLowerCase(Locale.ROOT)+"-"+(dark?"dark":"light");
-            try(var library=ActivityScenario.<RouteLibraryActivity>launch(RouteLibraryActivity.intent(app))){SystemClock.sleep(400);library.onActivity(this::assertActions);P0UiCapture.save(key+"-library-empty");}
-            var route=seedRoute(key);try(var library=ActivityScenario.<RouteLibraryActivity>launch(RouteLibraryActivity.intent(app))){SystemClock.sleep(400);library.onActivity(this::assertActions);P0UiCapture.save(key+"-library-saved");}new RouteRepository(new File(app.getFilesDir(),"route-library")).delete(route.id());
+            try(var library=ActivityScenario.<RouteLibraryActivity>launch(RouteLibraryActivity.intent(app))){awaitLibrary(library,0);library.onActivity(this::assertActions);P0UiCapture.save(key+"-library-empty");}
+            var route=seedRoute(key);try(var library=ActivityScenario.<RouteLibraryActivity>launch(RouteLibraryActivity.intent(app))){awaitLibrary(library,1);library.onActivity(this::assertActions);P0UiCapture.save(key+"-library-saved");}new RouteRepository(new File(app.getFilesDir(),"route-library")).delete(route.id());
         }
         for(String size:List.of("960x1920","1080x1920","1920x960")){
             SystemThemeTestUtils.shell("wm size "+size);String key="p091-zh-large-"+size;UUID savedId;
             try(var library=ActivityScenario.<RouteLibraryActivity>launch(RouteLibraryActivity.intent(app))){
-                awaitLibrary(library,0);library.onActivity(a->{assertActions(a);var panel=a.findViewById(R.id.p08_library_empty_panel);assertTrue("Empty guidance needs a readable scrolling viewport",panel.isShown()&&panel.getHeight()>24*a.getResources().getDisplayMetrics().density);});P0UiCapture.save(key+"-library");
+                awaitLibrary(library,0);P0UiCapture.save(key+"-library");library.onActivity(a->{assertActions(a);var panel=a.findViewById(R.id.p08_library_empty_panel);assertTrue("Empty guidance needs a readable scrolling viewport: shown="+panel.isShown()+", height="+panel.getHeight()+", density="+a.getResources().getDisplayMetrics().density+", config="+a.getResources().getConfiguration(),panel.isShown()&&panel.getHeight()>24*a.getResources().getDisplayMetrics().density);});
                 onView(withId(R.id.p08_library_create)).perform(click());var planner=resumed(RoutePlannerActivity.class);awaitMap(planner);onView(withId(R.id.p09_manage)).perform(scrollTo(),click());P0UiCapture.save(key+"-stops");onView(withId(android.R.id.button2)).inRoot(isDialog()).perform(click());
                 main(()->{model(planner).update(draft);planner.fit();});assertNotNull(awaitPlan(planner).plan());main(planner::fit);awaitRaster(planner);if(size.equals("1920x960"))main(()->assertTrue("Landscape map must retain room for real road geometry and controls",planner.findViewById(R.id.p09_map).getHeight()>160*planner.getResources().getDisplayMetrics().density));P0UiCapture.save(key+"-preview");
                 onView(withId(R.id.p09_save)).perform(scrollTo(),click());onView(withId(R.id.p09_name_input)).perform(replaceText(key),closeSoftKeyboard());onView(withId(android.R.id.button1)).inRoot(isDialog()).perform(click());resumed(RouteLibraryActivity.class);awaitLibrary(library,1);library.onActivity(this::assertActions);SystemClock.sleep(4000);P0UiCapture.save(key+"-library-saved");
