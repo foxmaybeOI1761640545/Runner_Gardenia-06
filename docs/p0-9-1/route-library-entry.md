@@ -8,4 +8,10 @@ P0.9.1 在列表下方固定放置 p08_library_create，保留独立的 p08_libr
 
 Instrumentation 从 RouteLibraryActivity 实际按钮进入，覆盖空/非空、真实 Activity 和参数、返回、导入、快速两次点击，以及真实地图点击起终点、道路规划、输入名称、保存返回、详情、静态地图和原跟随选择。道路来自校验过的原 105834033 字节地图，不使用直线伪造。
 
-修复前界面证据可在历史源码布局和 P0.9.0 资产中核对；本轮实际新截图及审查在 test-results、evidence 中记录，未取得截图前不宣称视觉通过。
+修复前依据为[实际P0.9.0布局](https://github.com/foxmaybeOI1761640545/Runner_Gardenia-06/blob/57bcab439ae46e302ab4b3dd2798b4b500055529/src/main/res/layout/p08_route_library.xml)及同提交RouteLibraryActivity：原布局底部仅p08_library_import，新建只在menu item 9。本轮修复后的实际原生图见evidence/final-ui，全部68图及逐张技术审查见evidence/final-visual-review.json；原始报告见test-results。
+
+## 实际验收发现的响应式修复
+
+大中文字体和横屏的原始失败截图保留在证据分支。路线库空状态改用可滚动区域，避免短屏完全挤掉创建/导入说明。备用菜单放入 overflow，为页面标题留空间。规划横屏使用原生左右分栏：左侧地图、右侧滚动控件，避免原上下布局仅剩约100dp地图导致整条路线缩放失去可读性；竖屏继续沿用原布局。路线详情新增横屏布局，将全部原操作放进原滚动容器，保证短屏可以逐项访问，未修改任何跟随命令。
+
+测试实际点击可见路线名称进入详情，保留完整路线行及其可滚动元数据；并要求横屏地图可见高度大于160dp。保存截图等待系统成功提示自然退出后采集，不删除成功提示。是否最终通过以确切候选的原始报告和像素审查为准。

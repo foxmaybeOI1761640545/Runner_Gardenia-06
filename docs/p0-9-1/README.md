@@ -6,7 +6,10 @@
 
 - [入口实现](route-library-entry.md)
 - [本地化范围](localization.md)
+- [代码审查](code-review.md)
 - [交付状态及证据](30-final-delivery.md)
 - [真机清单](40-device-test-checklist.md)
 
 检查工作流为 `.github/workflows/p091-checks.yml`，签名/发布工作流为独立的 `p091-release.yml`，仅接受 `.github/p091/` 中的本里程碑审批。旧批准记录不适用。签名与发布批准初始均为 false。禁止把 Debug APK 作为固定签名升级包。
+
+最终未签名验收源码为ad3a22e25500854dafd61d0d114c86d2eb64ff34，CI 49097334784：JVM382通过、API35执行617通过617/历史Skip1、专项18通过、Python269通过、Lint0错误，68张实际PNG技术审查完成。固定签名、P090覆盖升级及合并/发布尚待独立审批。
