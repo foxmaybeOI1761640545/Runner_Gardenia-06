@@ -23,7 +23,7 @@
 | 旧版 | com.fox.runner / v0.1.0-p0.9.0 / 6784 |
 | 旧APK SHA-256 | 308135d3aa297ba88c13e8c4ff55ae73d3debdad3908ba4372a12e5ce889796b |
 | 固定证书 SHA-256 | E3E7D46BFCB869F5A521A7FBA6FD1BA5790D7DBCAF37F722DDC69D7BB1439A22 |
-| P0.9.1 候选 | v0.1.0-p0.9.1 / 6785；固定签名3437533 bytes，API35已验证，真机待验 |
+| P0.9.1 已发布测试包 | v0.1.0-p0.9.1 / 6785；固定签名3437533 bytes，API35已验证，真机待验 |
 | 新APK SHA-256、来源、测试提交 | 65c018a8ff4a5aa44283b50292f4d2c5e455b454945bee2d8062b897b3d59a0a；源码982b2afc；实际签名/升级Run49158848771 |
 | 本表结论 | NEEDS_DEVICE_VALIDATION |
 
@@ -43,3 +43,8 @@
 - 户外实际点击、长按、拖动和缩放，检查真实POI名称、坐标输入、整图索引/缓存/取消，以及道路吸附和实际通行条件。
 - 实际GNSS采集时进入/退出规划，核对记录服务所有权、轨迹连续性、暂停/恢复和历史数据；实际BLE心率带检查连接、重连和数据曲线。
 - 记录OEM后台/电源管理、锁屏恢复、长时间运行及户外跟随结果。每项附设备和APK身份，不将模拟器注入GPS/心率样本写成硬件实测。
+
+
+## 已公开的同一测试包
+
+[APK直接下载](https://github.com/foxmaybeOI1761640545/Runner_Gardenia-06/releases/download/test-p0-v0.1.0-p0.9.1/RunnerGardenia-P0-Release.apk)，Pre-release且非Latest。独立API35实际6784→6785 install-r和受控数据保留通过，匿名公开下载也通过；这不勾选上方任何真实手机项目。本清单为发布后文档记录，Release/源码ZIP内同名文件是冻结源码时的验收模板；当前APK身份与最终公开收据见30-final-delivery.md。

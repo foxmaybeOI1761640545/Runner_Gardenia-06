@@ -8,7 +8,7 @@ P0.9.1 在列表下方固定放置 p08_library_create，保留独立的 p08_libr
 
 Instrumentation 从 RouteLibraryActivity 实际按钮进入，覆盖空/非空、真实 Activity 和参数、返回、导入、快速两次点击，以及真实地图点击起终点、道路规划、输入名称、保存返回、详情、静态地图和原跟随选择。道路来自校验过的原 105834033 字节地图，不使用直线伪造。
 
-修复前依据为[实际P0.9.0布局](https://github.com/foxmaybeOI1761640545/Runner_Gardenia-06/blob/57bcab439ae46e302ab4b3dd2798b4b500055529/src/main/res/layout/p08_route_library.xml)及同提交RouteLibraryActivity：原布局底部仅p08_library_import，新建只在menu item 9。本轮修复后的实际原生图见evidence/final-ui，全部68图及逐张技术审查见evidence/final-visual-review.json；原始报告见test-results。
+修复前依据为[实际P0.9.0布局](https://github.com/foxmaybeOI1761640545/Runner_Gardenia-06/blob/57bcab439ae46e302ab4b3dd2798b4b500055529/src/main/res/layout/p08_route_library.xml)及同提交RouteLibraryActivity：原布局底部仅p08_library_import，新建只在menu item 9。最终982b2afc的实际原生图见evidence/release-redo/ui-982b2afc，68图逐张审查见evidence/release-redo/visual-review-982b2afc.json，原始报告见test-results/accepted-49152138329。旧ad3/7cb/05e9材料保留为历史。
 
 ## 实际验收发现的响应式修复
 
@@ -16,6 +16,5 @@ Instrumentation 从 RouteLibraryActivity 实际按钮进入，覆盖空/非空�
 
 测试实际点击可见路线名称进入详情，保留完整路线行及其可滚动元数据；并要求横屏地图可见高度大于160dp。保存截图等待系统成功提示自然退出后采集，不删除成功提示。是否最终通过以确切候选的原始报告和像素审查为准。
 
-当前重新验收见 [7cb原生图](evidence/release-redo/ui-7cb5d338/) 和 [68图审查](evidence/release-redo/visual-review-7cb5d338.json)，原ad3图保留为历史。真正P090修复前原生图与来源记录已补入 [p090-before-ui](evidence/release-redo/p090-before-ui/)。横屏库新增并排底部操作，避免系统48dp导航栏下空状态说明被挤压；横屏规划工具栏为56dp，原大于160dp地图断言未放宽。
 
-最新精确源码05e9cd5f的68图实际审查见[evidence/release-redo/visual-review-05e9cd5f.json](evidence/release-redo/visual-review-05e9cd5f.json)，完整Run49142724535原生入口案例包含地图点击以及精确坐标替换/途经点，再保存返回和重开；187个真实道路点、约5145米、2段。旧ad3/7cb证据保留为历史，不代替本候选。
+最终源码982b2afc的原生入口专项和完整Run49152138329实际通过。入口E2E从真实按钮开始，地图点击及精确坐标替换/途经点后规划187点、5145.366908米、2道路段，保存返回/重开/静态地图/原跟随选择成功。实际固定签名Run49158848771又从原库Create完整规划、保存返回、重开并跟随/暂停；覆盖升级保留原路线。35张签名原图已实际审查，最终公开APK身份和匿名下载见[交付报告](30-final-delivery.md)。横屏库底部两入口并排，原>160dp地图断言未放宽。

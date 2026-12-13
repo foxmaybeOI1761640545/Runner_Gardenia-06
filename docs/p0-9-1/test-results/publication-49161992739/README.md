@@ -1,0 +1,7 @@
+# 原始公开发布与匿名下载证据
+
+Run49161992739，流程bc879f62e192006d4458c9566c59a1ebf2202bed，实际产品源码982b2afc37b01d98be4808d42e6841f33bbc5bae。完整原始publication/public-verification ZIP及API元数据保留，分别SHA-256 2e7083f21f1fb3b73ab2784fbda4129eb5a00ce46e77d2df5589c8ce1553df3e / e4c84270e101c479f2e25f0c6b7160dd5df0d3e3fd171df84c223db6a0c87606。
+
+独立Runner只接收预期JSON，实际APK/自定义源码ZIP/自动Tag源码ZIP从公开URL匿名下载。当前Cloud另行匿名下载相同APK并实际V2/Manifest核验，未用认证Artifact下载冒充匿名APK。原Artifact收据的获取用于原始证据留存，和实际匿名下载是两种分别记录的操作。
+
+永久导出ZIP哈希、manifest和原公共收据逐字节核对；其可选originalArtifact字段本身为null，未伪造引用，关联通过真实字节一致性及源码/Run建立。22个公开资产的API大小/digest与整个封存正式Artifact全部成员一致。最终报告见../../30-final-delivery.md。硬件项仍NEEDS_DEVICE_VALIDATION。

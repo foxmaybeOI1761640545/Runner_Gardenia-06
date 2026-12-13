@@ -37,3 +37,6 @@
 正常合并PR10至原P08目标后逐树核对，独立新Tag/Draft上传校验再公开Pre-release、make_latest=false，并由全新环境匿名下载核验。P081 Latest Stable及所有历史Tag/Release资产保持不变。真实GNSS、BLE、OEM、户外手势和长期稳定性始终NEEDS_DEVICE_VALIDATION。
 
 精确Run、原始Artifact身份、测试和像素结论、实际APK/升级/合并/公开结果统一见[交付报告](30-final-delivery.md)；原始报告内的PENDING字段保留其生成时语义，不篡改原收据。
+
+
+最终落地：完整Run49152138329及原始XML/真实地图/68图通过；固定签名与实际P090 install-r Run49158848771、实际APK字节/35图审查通过；正常PR10合并bb26095e逐树相同；独立发布/全新匿名验证Run49161992739及额外Cloud匿名下载通过。正式APK SHA-256为65c018a8ff4a5aa44283b50292f4d2c5e455b454945bee2d8062b897b3d59a0a。所有旧无效候选排除。遗留P08字节锁在任何测试前拒绝本轮两个原断言不变的等待保护，原日志保留而不计通过；硬件限制及完整身份见最终报告。
