@@ -50,3 +50,5 @@
 19:01UTC重新审计24分支、17Tag，6785无外部占用；原所有历史Release/Tag/资产不变，P081保持Latest Stable，PR7仍Open Draft，集成头仍fb04。
 
 待实际完成：重新固定签名与完整P090 install-r验收、实际新签名APK/35PNG审查、正常PR10合并、独立Draft上传后Pre-release公开、全新环境匿名APK/源码下载核验。未完成不计通过。真实手机GNSS/BLE/OEM/户外手势/长期稳定性仍 **NEEDS_DEVICE_VALIDATION**，见[真机清单](40-device-test-checklist.md)。
+
+最新状态：签名Run49150873395因技术审核复现验收脚本跨语言舍入差异而主动取消；密钥清理成功，无正式候选/合并/发布。只修正验收显示格式匹配，原始坐标、原生精确回读、道路/段数/距离及全部原测试保留，新增实际项目Java格式器对照回归。源审批已关闭，修正后重新执行完整精确源码测试。取消证据见[test-results/cancelled-signing-49150873395](test-results/cancelled-signing-49150873395/README.md)。

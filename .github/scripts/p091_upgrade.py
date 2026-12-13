@@ -1,5 +1,6 @@
 """Disposable rooted API35: public P090 -> exact fixed-key P091 (retains historical fixture labels), no uninstall/clear."""
 import hashlib
+from decimal import Decimal, ROUND_HALF_UP
 import json
 import math
 import os
@@ -25,6 +26,16 @@ ROUTE_ID='08108108-1081-4081-8081-081081081081'
 TITLE='P081 retained Guangzhou history'
 FALLBACK='P081 retained standalone history'
 LIBRARY_ACTIONS=frozenset(('p08_library_create','p08_library_import'))
+
+def coordinate_label(label,value):
+    """Match PlannerDraft.Stop.coordinates() / Java Locale.ROOT half-up display rounding.
+
+    Raw input coordinates remain unchanged; Python float formatting rounds a
+    boundary such as 117.4233515 differently from the app's Java formatter.
+    """
+    parts=[str(Decimal(part).quantize(Decimal('0.000001'),rounding=ROUND_HALF_UP)) for part in value.split(',')]
+    require(len(parts)==2,'Coordinate label requires latitude,longitude')
+    return label+' · '+','.join(parts)
 
 def exact_editor(tree,identity,expected):
     """Read back the complete native EditText, including any wrapped suffix."""
@@ -364,8 +375,7 @@ def run():
         stops=wait(signed_stops,'actual signed stops dialog')
         labels={n.get('text') for n in stops.iter('node')}
         for key,label in (('start','S'),('via','W1'),('end','E')):
-            latitude,longitude=map(float,fixture[key].split(','))
-            require(f'{label} · {latitude:.6f},{longitude:.6f}' in labels,'Signed native stop differs from tested coordinate '+key)
+            require(coordinate_label(label,fixture[key]) in labels,'Signed native stop differs from tested coordinate '+key)
         (output/'signed-coordinate-stops.xml').write_bytes(ET.tostring(stops,encoding='utf-8'))
         device('shell','input','keyevent','4')
         menu_text('Show entire route');time.sleep(3)

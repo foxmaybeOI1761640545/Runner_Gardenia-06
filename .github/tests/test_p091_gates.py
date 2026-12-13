@@ -1,10 +1,10 @@
-import copy,json,os,sys,tempfile,unittest,xml.etree.ElementTree as E
+import copy,json,os,sys,tempfile,unittest,xml.etree.ElementTree as E,subprocess
 from pathlib import Path
 from unittest.mock import patch
 sys.path.insert(0,str(Path('.github/scripts').resolve()))
 import release_policy
 from p091_release import allowed,validate_counts,human_review,review_admission,digest
-from p091_upgrade import validate,library_action,PACKAGE,exact_editor,coordinate_fixture
+from p091_upgrade import validate,library_action,PACKAGE,exact_editor,coordinate_fixture,coordinate_label
 
 class P091Gates(unittest.TestCase):
     def test_catalog_has_chinese_for_every_planner_resource(self):
@@ -93,3 +93,16 @@ class P091Gates(unittest.TestCase):
         self.assertEqual(proof['coordinateFixture'],coordinate_fixture(proof,source))
         for key,value in [('source','b'*40),('mapSha256','0'*64),('roadPoints',20),('roadMeters',1000),('coordinateEntryVerified',False),('coordinateRoadLegs',1),('coordinateFixture',{'start':'91,1','end':'1,2','via':'1,3'})]:
             with self.subTest(key=key),self.assertRaises(ValueError):coordinate_fixture({**proof,key:value},source)
+
+    def test_signed_stop_labels_match_actual_project_java_rounding_at_boundaries(self):
+        values=['23.698590002324906,117.4233515','23.71268345920268,117.41249309991282',
+                '1.0000005,2.0000005','-1.0000005,-2.0000005','-0.0000005,0.0000005']
+        Path('work').mkdir(exist_ok=True)
+        with tempfile.TemporaryDirectory(prefix='p091-java-coordinate-reference-',dir='work') as directory:
+            subprocess.run(['java','-m','jdk.compiler/com.sun.tools.javac.Main','-source','17','-target','17','-sourcepath','src/main/java','-d',directory,
+                            '.github/tests/fixtures/P091CoordinateLabelReference.java'],check=True,text=True)
+            native=subprocess.check_output(['java','-cp',directory,'P091CoordinateLabelReference',*values],text=True).splitlines()
+        self.assertEqual(len(values),len(native))
+        for value,expected in zip(values,native):
+            with self.subTest(value=value):self.assertEqual('W1 · '+expected,coordinate_label('W1',value))
+        self.assertEqual('W1 · 23.698590,117.423352',coordinate_label('W1',values[0]))
