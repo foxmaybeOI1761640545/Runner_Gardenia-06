@@ -1,46 +1,52 @@
-# P0.9.1 重新交付执行报告
+# P0.9.1 完整临时APK交付执行报告
 
-状态：7cb源码的完整回归及68图审核通过，但实际签名规划验收失败；正式候选、合并、Tag及发布均未生成。源码审批已重新关闭，修复验收脚本和新增坐标证据后需要新的完整源码回归。
+状态：精确源码 `05e9cd5fc65349a508b90c65d43d9145e8885839` 的完整回归和68张原生PNG实际审查已通过，现单独批准重新执行固定密钥构建与P090覆盖升级。尚未宣称新签名包、完整升级验收、PR合并或公开发布完成。
 
-源码 `7cb5d338b5f5e60ddde65f952fd73aa5dd76ea6d`，产品树 `815670d6ab0a5c231f3f84c21faebb72b3493730`。版本 `com.fox.runner` / `v0.1.0-p0.9.1` / `6785`，独立Tag `test-p0-v0.1.0-p0.9.1` 尚未创建。[PR #10](https://github.com/foxmaybeOI1761640545/Runner_Gardenia-06/pull/10) 当前Draft，目标分支仍为 feature/p0-8-0-gpx-route-follow。P090集成基线fb04、实际APK源码57bc不变。
+## 源码、版本与原始报告
 
-## 精确源码验证
+`com.fox.runner` / `v0.1.0-p0.9.1` / `6785`，产品树 `815670d6ab0a5c231f3f84c21faebb72b3493730`。[PR #10](https://github.com/foxmaybeOI1761640545/Runner_Gardenia-06/pull/10)仍为Draft，目标feature/p0-8-0-gpx-route-follow，基线fb04；P090实际APK源码57bc不变。P091 Tag尚未创建。
 
-[完整Run 49133320740](https://github.com/foxmaybeOI1761640545/Runner_Gardenia-06/actions/runs/49133320740) 的 complete-regression 与 export-review-evidence 成功，以下独立重算原始XML，专项不与完整回归相加。
+[完整回归 Run49142724535](https://github.com/foxmaybeOI1761640545/Runner_Gardenia-06/actions/runs/49142724535)，complete-regression作业151171148260和export-review-evidence作业151194246173均成功。以下实际重算原始XML及helper收据；专项与完整总数不相加。
 
 | 范围 | Tests | Executed | Passed | Failures | Errors | Skipped |
 |---|---:|---:|---:|---:|---:|---:|
-| JVM / 真实道路 / A* | 382 | 382 | 382 | 0 | 0 | 0 |
-| API35 完整 | 618 | 617 | 617 | 0 | 0 | 1 |
-| P09/P091 专项 | 18 | 18 | 18 | 0 | 0 | 0 |
-| Python helper | 275 | 275 | 275 | 0 | 0 | 0 |
+| JVM / 原真实地图 / A* | 382 | 382 | 382 | 0 | 0 | 0 |
+| API35完整回归 | 618 | 617 | 617 | 0 | 0 | 1 |
+| P09/P091原生专项 | 18 | 18 | 18 | 0 | 0 | 0 |
+| Python helper | 277 | 277 | 277 | 0 | 0 | 0 |
 
-唯一历史Skip仍为 TrackRecordingServiceStateMachineTest.recording_stopGPS_noop，不计通过。Lint 0 Error/Fatal，1220 Warning及191 Hint完整保留。Debug构建及原Android测试编译通过；所有Android工作由原Wrapper/JDK21/source17/原SDK配置/API35/AsiaSingapore的Actions执行，本地未安装SDK。
+唯一历史Skip：TrackRecordingServiceStateMachineTest.recording_stopGPS_noop，未计通过。Lint0 Error/Fatal，保留1220 Warning与191 Hint。原Wrapper/AGP、JDK21/source17、API35及Asia/Singapore环境下的测试编译和Debug构建均执行通过；本地未安装Android SDK。实际命令在[精确源码工作流](https://github.com/foxmaybeOI1761640545/Runner_Gardenia-06/blob/05e9cd5fc65349a508b90c65d43d9145e8885839/.github/workflows/p091-checks.yml)。
 
-原始Artifact ID16687025894，180217838 bytes，SHA-256 `735c56b7727a0b11af1adf781220a9429a083b921945f77e5aae487616b9e0fe`，完整下载并核对API digest、字节数、ZIP CRC及路径。永久筛选导出ZIP另有身份 SHA-256 `b4bed02a61c2393f1eaaa53cd34e72c1294f1a5db2a841a695f7acbc965e351c`，857文件逐一校验；不得混用两者。[原始XML/Lint/helper](test-results/accepted-49133320740/raw-test-reports.zip)、[独立重算](test-results/accepted-49133320740/independent-summary.json)、[完整Artifact元数据](test-results/accepted-49133320740/reports-artifact.json)。原始完整报告和PNG可从[追加式证据分支](https://github.com/foxmaybeOI1761640545/Runner_Gardenia-06/blob/delivery/p0-9-1-ci-evidence/runs/49133320740-1/evidence.zip)取得。
+原始完整Artifact ID16691625297，179447453 bytes，SHA-256 `04dfa233d33219c85e0a47eceb136b79f517a11a6b7640e48e18ce531ba252b6`。整个ZIP已实际下载，核对API digest、源码、Run、大小、CRC及路径；选择性展开不改变或删除原始ZIP。永久筛选导出另有身份 SHA-256 `7d066060b29f8bf0a3567c1acf2f14d4c2ab80628ca536afeae7d6c9ae2470c1`，857文件逐一核验，两种ZIP身份不混用。
 
-105834033字节原地图 SHA-256 `5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e` 在JVM及Android前后均一致。真实UI从路线库点击新建，经地图原生点击、道路规划、保存返回、重开详情、静态地图及原跟随选择成功，186点、5145.366908米。全图POI索引/67808块/缓存/无匹配及原取消、资源保护通过。16项地图帧证据连续两帧完整，最大空白比率0.0026029153，低于原0.01门限。
+[原始XML/Lint/helper归档](test-results/accepted-49142724535/raw-test-reports.zip)、[独立统计](test-results/accepted-49142724535/independent-summary.json)、[Artifact元数据](test-results/accepted-49142724535/reports-artifact.json)、[P09真实地图门禁](test-results/accepted-49142724535/results-p09.json)、[P091入口及坐标门禁](test-results/accepted-49142724535/results-p091.json)、[永久原始报告与PNG导出](https://github.com/foxmaybeOI1761640545/Runner_Gardenia-06/blob/delivery/p0-9-1-ci-evidence/runs/49142724535-1/evidence.zip)。
 
-## 实际视觉审查与源码保护
+## 产品、真实道路与实际视觉审查
 
-[逐张68PNG审核](evidence/release-redo/visual-review-7cb5d338.json)通过，含四主题×明暗、空/有路线、规划选点/途经点/预览/详情、320dp/360dp/横屏、中文1.3字体及中英保存对话框。实际打开20张联系表、8张原始全尺寸道路预览、横屏关键原图及额外英文P08路线库；每条批准绑定原PNG哈希。小屏规划控件通过原生滚动访问，横屏地图左右分栏、库底部两操作并排；无按钮相互覆盖。API35 Debug图不冒充签名Release或真机证据。
+路线库固定显示「新建路线」及独立「导入 GPX 路线」，空库/有路线均可用，48dp触摸目标、无覆盖，创建与备用菜单共用opening保护和fromLibrary返回栈。原导入、重命名、删除、静态地图、跟随继续复用。76对中英资源覆盖菜单、状态、POI、坐标、八类稳定错误、保存和P09详情；仅显示层翻译P09描述，用户/POI名称、坐标、GPX和存储不改写。实现说明见[入口](route-library-entry.md)、[本地化](localization.md)。
 
-![中文空库两个独立入口](evidence/release-redo/ui-7cb5d338/p091-precision-light-library-empty.png)
+地图105834033 bytes，SHA-256 `5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e`，JVM/Android前后均一致。全图POI67808块、真实索引/缓存/无匹配及取消/资源保护执行通过。原P09道路案例与截图使用186点/约5249米；本轮实际路线库入口案例先通过地图原生点击规划，再通过编辑器精确替换三点，得到187点/5145.366908米/2段，保存返回、重开详情、静态地图和原跟随选择成功。两个不同案例的距离分别保留原收据。
 
-[真实P090修复前截图及来源](evidence/release-redo/p090-before-ui/provenance.json)表明底部原来只有Import planned routes；该宽度工具栏快捷入口可见且挤压标题，并非所有屏幕都藏在三点菜单。P091底部独立Create route和Import GPX route，标题完整。产品依据仅为本仓库源码和原生截图。
+[68原图逐张审核](evidence/release-redo/visual-review-05e9cd5f.json)：实际打开20张联系表覆盖全部原图，并另行打开8张全尺寸道路预览、3张横屏关键原图及额外英文P08库图。四主题明暗、空/有路线、320dp/360dp/横屏、中文1.3字号及中英对话框通过应用界面技术审查。小屏规划/详情用原生滚动访问；横屏库两操作并排、规划左右分栏，地图保持原大于160dp断言。没有把视口外的可滚动内容误报成控件重叠，也没有仅凭文件存在批准。
 
-15个业务/引擎/构建关键文件与P090逐字节一致，见[保护核对](evidence/release-redo/source-protection-7cb5d338.json)。保留Mapsforge0.25、原算法及全部上限、schema43、GPS/BLE/运动记录/GPX/仓库/跟随、权限及固定密钥。76对中英资源，错误按稳定代码在presentation层翻译，路线详情按planner=p09显示转换，不改用户名称、真实POI、坐标、GPX或存储格式。
+![中文空库入口](evidence/release-redo/ui-05e9cd5f/p091-precision-light-library-empty.png)
 
-## 失败处置和阶段批准
+![横屏道路预览](evidence/release-redo/ui-05e9cd5f/p091-zh-large-1920x960-preview.png)
 
-错误审批13a11及run49108472678已撤回，该run当时已失败，不存在可取消的运行；其UNACCEPTED16674037330永不作为正式产物。原始证据保留。此次重新执行中，真实横屏视口不足已修复；P071重建窗口两个轮询条件仅增加空/Activity类型判断，所有原点击、断言和超时保留并有精确文件契约；新入口Espresso单击的GC时序失败改为实际原生MotionEvent成对注入，不使用私有选点，不重试整个测试。失败XML/日志均保留在test-results/failed-*，最终新源码重新跑完整回归。
+[本仓库P090实际修复前图及来源](evidence/release-redo/p090-before-ui/provenance.json)：底部只有Import planned routes；该宽度Toolbar规划快捷入口可见但挤压标题。新图标题完整且两底部操作独立。产品依据只有Runner Gardenia自己的源码和原生证据。
 
-依据用户「参考之前的版本，由你完成审核。」进行用户委托Agent技术审核，明确 `independentHumanReview=false`。本次源码批准只覆盖固定密钥候选和真实install-r验收；具体记录见[绑定源码/Artifact的审核](evidence/release-redo/source-and-test-review-7cb5d338.json)。签名APK和实际截图产生后必须另行审查、批准发布，不复用旧P090或错误审批。
+[15项源码逐字节保护](evidence/release-redo/source-protection-05e9cd5f.json)：Mapsforge0.25、道路/桥隧/层/步行/A*/吸附/多段、POI/取消/草稿、原子仓库、schema43、记录/GPS/BLE/GPX/跟随及构建/权限关键文件与P090相同。20途经点、120000节点、240000边、20秒、150米、90秒、100结果及原路线点数限制未放宽。
 
-当前待执行：固定签名、实际P0906784→P0916785覆盖升级、升级前后数据库/私有文件保留、35张实际签名原生截图审查、正常PR合并、独立Draft上传后公开Pre-release和新环境匿名验证。未完成不计通过。P081 Latest Stable及P090所有资产在17:23UTC重新审计保持不变；6785无其他占用，PR7仍Open Draft。
+## 签名失败保留与此次修复
 
-真实手机GNSS、BLE、OEM后台、户外手势、长期稳定性：**NEEDS_DEVICE_VALIDATION**，见[真机清单](40-device-test-checklist.md)。
+错误原审批13a11/run49108472678已撤回；当时运行已完成失败，无需取消，UNACCEPTED16674037330永不交付。第一次有效委托审查后的签名Run49140366399也在最终规划门禁失败，未冻结正式候选、未合并或发布。该运行即时P0906784→P0916785 install-r、原始数据库/行摘要/私有文件/地图/偏好/已选路线保留，以及32张历史原生图和40点实际GPX导出属于部分通过，整轮仍为失败。
 
-## 最新签名失败处置
+[完整原始报告ZIP、失败PNG/XML/日志及处置](test-results/failed-signing-49140366399/README.md)均保留；32图已实际打开作诊断，不作为新候选的签名产物批准。原多行MOVE_END/删除命令遗留坐标尾部，且硬编码路口未绑定已验证UI道路片段。修复采用原生Ctrl+A/Delete和完整文本回读；保留原地图点击断言，追加编辑器三点输入、精确点位、真实道路长度/点数及两段断言，签名验收只能重放该精确源码UI成功的三点，并再核对原生途经点XML。两个新增Python负例拒绝残留尾部、错误控件、错误源码/地图和缺失道路执行证明。无算法重写、假直线、断言删除、Skip新增或超时放宽。
 
-Run49140366399：固定签名构建与P0906784→P0916785即时覆盖比对通过，原数据库原始文件及行摘要一致；32张历史原生图和实际GPX导出已产生。但规划阶段 DISCONNECTED 导致最终门禁失败，完整报告ZIP、实际失败PNG/XML/日志和数据库摘要保留于[失败记录](test-results/failed-signing-49140366399/README.md)。验收脚本多行输入遗留旧文本尾部，硬编码路口坐标也未绑定已验证UI道路片段。修复采用原生Ctrl+A/Delete与完整文本回读；保留现有地图点击端到端断言，增加真实坐标替换、道路途经点、点位一致/两段/长度/道路点数断言并导出精确坐标，签名流程只能重放精确源码真实UI已通过的三点。新源码将完整重跑，旧隔离APK不作为交付物。
+## 分阶段批准和待完成事项
+
+用户明确委托「参考之前的版本，由你完成审核。」本轮是用户委托Agent技术审查，`independentHumanReview=false`，不冒充独立人工。新的[源码/原始Artifact审查](evidence/release-redo/source-and-test-review-05e9cd5f.json)仅激活固定密钥构建及真实升级重跑。发布审批仍为false，实际签名APK、完整升级及35张新签名PNG产生后另行审查并批准。
+
+19:01UTC重新审计24分支、17Tag，6785无外部占用；原所有历史Release/Tag/资产不变，P081保持Latest Stable，PR7仍Open Draft，集成头仍fb04。
+
+待实际完成：重新固定签名与完整P090 install-r验收、实际新签名APK/35PNG审查、正常PR10合并、独立Draft上传后Pre-release公开、全新环境匿名APK/源码下载核验。未完成不计通过。真实手机GNSS/BLE/OEM/户外手势/长期稳定性仍 **NEEDS_DEVICE_VALIDATION**，见[真机清单](40-device-test-checklist.md)。

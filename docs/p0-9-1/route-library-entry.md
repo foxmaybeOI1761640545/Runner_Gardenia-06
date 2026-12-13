@@ -17,3 +17,5 @@ Instrumentation 从 RouteLibraryActivity 实际按钮进入，覆盖空/非空�
 测试实际点击可见路线名称进入详情，保留完整路线行及其可滚动元数据；并要求横屏地图可见高度大于160dp。保存截图等待系统成功提示自然退出后采集，不删除成功提示。是否最终通过以确切候选的原始报告和像素审查为准。
 
 当前重新验收见 [7cb原生图](evidence/release-redo/ui-7cb5d338/) 和 [68图审查](evidence/release-redo/visual-review-7cb5d338.json)，原ad3图保留为历史。真正P090修复前原生图与来源记录已补入 [p090-before-ui](evidence/release-redo/p090-before-ui/)。横屏库新增并排底部操作，避免系统48dp导航栏下空状态说明被挤压；横屏规划工具栏为56dp，原大于160dp地图断言未放宽。
+
+最新精确源码05e9cd5f的68图实际审查见[evidence/release-redo/visual-review-05e9cd5f.json](evidence/release-redo/visual-review-05e9cd5f.json)，完整Run49142724535原生入口案例包含地图点击以及精确坐标替换/途经点，再保存返回和重开；187个真实道路点、约5145米、2段。旧ad3/7cb证据保留为历史，不代替本候选。
