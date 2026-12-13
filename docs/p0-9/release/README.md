@@ -11,3 +11,14 @@ P0.9 使用独立检查、固定签名发布和最终文档追加工作流。历
 公开验证由另一个新Runner无认证重新下载APK、Source ZIP和GitHub自动Tag源码ZIP，比较固定签名字节、身份及完整性，并检查P0.8.1未变。最后以文档提交身份独立追加最终交付文档和公共验证收据；不重建或替换已验收APK。
 
 最终必须分别记录产品源码、测试、APK构建、Tag、PR合并、最终文档提交和激活工作流提交，不能混用。所有真实链接、版本分配、哈希与执行统计见最终 `30-final-delivery.md` 和 `final-delivery-identity.json`。
+
+## 已交付身份
+
+- 产品/测试/APK/Tag：`57bcab439ae46e302ab4b3dd2798b4b500055529`。
+- 签名控制提交：`d4d820bab8f209d756887a905e0c51445b3e60e3`；签名/实际升级运行：`49058082656`。
+- 正常PR #9合并：`fb04f33c02095aa0467c5feee5164635f4c14f2e`；所有产品/版本/构建Tree相同。
+- Tag对象：`133c8015e521880ab7494693877f82457c5ed6f4`；实际指向产品源码，不移动旧Tag。
+- [Pre-release](https://github.com/foxmaybeOI1761640545/Runner_Gardenia-06/releases/tag/test-p0-v0.1.0-p0.9.0)：ID`480047009`，非Draft、Pre-release、非Latest。
+- 匿名公开验证运行：`49060065574`，新Runner无签名密钥、无下载认证，APK及Source ZIP字节相同，GitHub自动源码ZIP有效，P0.8.1未变。
+- APK SHA-256：`308135d3aa297ba88c13e8c4ff55ae73d3debdad3908ba4372a12e5ce889796b`；证书：`E3E7D46BFCB869F5A521A7FBA6FD1BA5790D7DBCAF37F722DDC69D7BB1439A22`。
+- 最终文档提交与blob：由Release的`final-delivery-identity.json`独立绑定；`DELIVERY-MANIFEST.json`补充最终追加文档的完整资产身份，不替换APK或初始构建资产。

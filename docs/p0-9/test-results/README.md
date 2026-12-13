@@ -9,3 +9,17 @@
 失败尝试保存在 `../evidence/failed-*`，包括精确源码、原始结果和修复原因；它们不是成功门禁。最终计数和原始证据下载地址由最终交付文档及 Release `test-summary.json`、`raw-test-evidence.zip` 给出。物理手机项目单独标记 NEEDS_DEVICE_VALIDATION。
 
 地图选点/路线预览的16份同帧收据还必须满足整幅地图采样（仅排除边缘及内置缩放控件）空白底色占比不超过1%、连续两帧达到要求；地图View的#eeeeee空白底色与实际#f8f8f8陆地底图区分。原始PNG保持不变，最终仍需32图人工审查。部分底图即使有道路和标记，也不能进入签名门禁。
+
+## 最终实际结果
+
+精确源码`57bcab439ae46e302ab4b3dd2798b4b500055529`；完整[运行49052692010](https://github.com/foxmaybeOI1761640545/Runner_Gardenia-06/actions/runs/49052692010)。
+
+| 范围 | Tests | Executed | Passed | Failures | Errors | Skipped |
+|---|---:|---:|---:|---:|---:|---:|
+| JVM | 382 | 382 | 382 | 0 | 0 | 0 |
+| API35 | 611 | 610 | 610 | 0 | 0 | 1 |
+| Python | 263 | 263 | 263 | 0 | 0 | 0 |
+
+Lint：0Error、1150Warning、191Hint，未屏蔽规则。JVM/API35来自完整JUnit XML；Python来自实际unittest日志、helpers.json和发现用例数。50个新增JVM/API35用例对应原始XML的索引见[coverage.md](coverage.md)。
+
+32张新UI已实际检查，8张原始路线预览另行重新打开；16张原始PNG独立重数与原生收据完全一致，空白底色最高约0.2603%，每份收据要求≤1%及连续两帧完整。签名运行49058082656实际P081覆盖升级和新旧功能通过，35张签名APK截图均已实际审查。失败/遗漏和旧P0.8专用版本门禁失败在最终报告单列，不计为通过。

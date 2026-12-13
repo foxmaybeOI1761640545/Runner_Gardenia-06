@@ -1,6 +1,12 @@
 # P0.9.0 — Offline Destination & Route Planner
 
-本目录随产品源码冻结；正式发布状态以 GitHub Pre-release 的精确源码、签名、覆盖升级及匿名公开验证收据为准。Version Name `v0.1.0-p0.9.0`，Version Code `6784`，Application ID `com.fox.runner`。全远程审计见 `evidence/final-version-audit.json`，所有历史版本分配保留。
+P0.9.0已作为独立[测试Pre-release](https://github.com/foxmaybeOI1761640545/Runner_Gardenia-06/releases/tag/test-p0-v0.1.0-p0.9.0)发布：Draft=false、Prerelease=true、Latest=false。`NEEDS_DEVICE_VALIDATION`：真实手机GNSS、BLE心率带、OEM后台、地图手势、长期稳定性及户外体验尚未执行；P0.8.1继续为Latest Stable。
+
+Version Name `v0.1.0-p0.9.0`，Version Code `6784`，Application ID `com.fox.runner`。产品/测试/APK/Tag源码为`57bcab439ae46e302ab4b3dd2798b4b500055529`；[PR #9](https://github.com/foxmaybeOI1761640545/Runner_Gardenia-06/pull/9)正常合并提交`fb04f33c02095aa0467c5feee5164635f4c14f2e`。签名、公开验证和最终文档提交独立记录，不能替代APK实际源码；Source ZIP对应源码冻结点，后续最终收据见Release资产。
+
+[固定签名APK](https://github.com/foxmaybeOI1761640545/Runner_Gardenia-06/releases/download/test-p0-v0.1.0-p0.9.0/RunnerGardenia-P0-Release.apk)，3399948字节，SHA-256 `308135d3aa297ba88c13e8c4ff55ae73d3debdad3908ba4372a12e5ce889796b`；[完整应用源码ZIP](https://github.com/foxmaybeOI1761640545/Runner_Gardenia-06/releases/download/test-p0-v0.1.0-p0.9.0/RunnerGardenia-P0.9.0-source.zip)，SHA-256 `0924ff44e9ae0bc1174dd96d625996624bbbb3180a704c4713e8dbaa0d786afe`。独立匿名重下载与签名/身份/CRC/alignment/无地图、自动Tag源码ZIP及原P0.8.1未变检查均已通过。
+
+完整实际结果：JVM382/382；API35共611项、610通过和1项经核实的原Skip；Python263/263；Lint0Error、1150Warning、191Hint。真实原图、32张新UI及16份完整地图帧收据、35张签名升级截图已审查；API35实际覆盖安装及数据保留通过。全远程版本审计见`evidence/final-version-audit.json`，所有历史版本分配保留。
 
 产品基线是 P0.8.1 APK 的真实源码 `89d5f80b766ec53e79bd2a30212ca37ece697889`，开发使用已有 `feature/p0-9-destination-route-planner`，目标仍为 `feature/p0-8-0-gpx-route-follow`。
 
