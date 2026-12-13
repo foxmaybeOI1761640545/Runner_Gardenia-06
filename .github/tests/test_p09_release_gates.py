@@ -34,6 +34,15 @@ class P09VersionTests(unittest.TestCase):
             with self.assertRaises(ValueError):version.validate(text,self.ledger,self.previous,self.audit)
 
 class P09ExecutionTests(unittest.TestCase):
+    def test_android_action_menu_title_uppercase_and_accessibility_label(self):
+        from p09_upgrade import menu_item
+        label='Offline route planner'
+        for attrs in ({'text':label},{'text':label.upper()},{'content-desc':label}):
+            root=E.Element('hierarchy');expected=E.SubElement(root,'node',dict(attrs,enabled='true'))
+            self.assertIs(menu_item(root,label),expected)
+        for attrs in ({'text':'Refresh'},{'text':'Offline route planner extra'},{'text':label,'enabled':'false'}):
+            root=E.Element('hierarchy');E.SubElement(root,'node',{'enabled':'true',**attrs})
+            self.assertIsNone(menu_item(root,label))
     def test_nonzero_original_plus_new_results_and_only_historical_skip(self):
         release.validate_counts({'tests':382,'executed':382,'passed':382,'failures':0,'errors':0,'skipped':0},{'tests':611,'executed':610,'passed':610,'failures':0,'errors':0,'skipped':1},[('de.dennisguse.opentracks.services.TrackRecordingServiceStateMachineTest','recording_stopGPS_noop')])
     def test_absent_or_partial_execution_is_rejected(self):

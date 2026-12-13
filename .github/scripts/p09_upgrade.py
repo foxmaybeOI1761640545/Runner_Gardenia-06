@@ -33,6 +33,12 @@ def history_surface(tree):
            any(title in n.get('text','') for title in (TITLE,FALLBACK)) for n in nodes):return 'detail'
     return 'unknown'
 
+def menu_item(tree,label):
+    """Android ActionMenuItemView may uppercase text while preserving its title."""
+    expected=label.casefold()
+    return next((n for n in tree.iter('node') if n.get('enabled')=='true' and
+                 any(n.get(key,'').casefold()==expected for key in ('text','content-desc'))),None)
+
 def validate(before,after,code):
     require(before['versionCode']==6783 and after['versionCode']==code and code>6783,'Incorrect actual installed upgrade versions')
     for key in ('database','privateFiles','preferences','preferencesSha256','map','routeSelection','publicGpx'):
@@ -266,11 +272,12 @@ def run():
         # The immediate before/after receipt above preserves the original selected route exactly.
         def visible_text(label):return next((n for n in dump().iter('node') if n.get('text')==label),None)
         def menu_text(label):
-            n=visible_text(label)
+            n=menu_item(dump(),label)
             if n is None:
                 more=next((n for n in dump().iter('node') if n.get('content-desc')=='More options'),None)
                 require(more is not None,'Native toolbar menu unavailable: '+label);click(more)
-            text(label)
+                n=wait(lambda:menu_item(dump(),label),'enabled native menu item '+label)
+            click(n)
         def fill(identity,value):
             click(wait(lambda:node(identity),identity));device('shell','input','keyevent','123')
             device('shell','input','keyevent',*(['67']*128));device('shell','input','text',value)
