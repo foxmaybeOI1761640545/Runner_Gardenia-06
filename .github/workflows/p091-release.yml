@@ -108,7 +108,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a
         with:
           cache-read-only: true
-      - name: Independently redownload and verify original public P081 APK
+      - name: Independently redownload and verify original public P090 APK
         run: python3 .github/scripts/p091_signing.py baseline
       - name: Fixed-key optimized Release, exact approved source
         env:
@@ -148,7 +148,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 .github/scripts/p08_map_fixture.py download work/real-map
-      - name: Actual signed P081 to P09 API35 install-r, data and native history validation
+      - name: Actual signed P090 to P091 API35 install-r, data and native history validation
         run: python3 .github/scripts/p091_upgrade.py
       - name: Freeze only fully verified signed upgrade payload
         env:

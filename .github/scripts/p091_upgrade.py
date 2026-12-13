@@ -24,6 +24,24 @@ MAP_ID='06106106-1061-4061-8061-061061061061'
 ROUTE_ID='08108108-1081-4081-8081-081081081081'
 TITLE='P081 retained Guangzhou history'
 FALLBACK='P081 retained standalone history'
+LIBRARY_ACTIONS=frozenset(('p08_library_create','p08_library_import'))
+
+def library_action(tree,identity):
+    """Fixed library actions use their real app window, never history-chart bounds."""
+    if identity not in LIBRARY_ACTIONS:return None
+    nodes=list(tree.iter('node'))
+    if not any(n.get('resource-id')==PACKAGE+':id/p08_library_toolbar' for n in nodes):return None
+    content=next((n for n in nodes if n.get('resource-id')=='android:id/content'),None)
+    action=next((n for n in nodes if n.get('resource-id')==PACKAGE+':id/'+identity),None)
+    if content is None or action is None or action.get('enabled')!='true' or action.get('clickable')!='true':return None
+    def rectangle(node):
+        match=re.fullmatch(r'\[(\d+),(\d+)\]\[(\d+),(\d+)\]',node.get('bounds',''))
+        return tuple(map(int,match.groups())) if match else None
+    viewport=rectangle(content);button=rectangle(action)
+    if viewport is None or button is None:return None
+    l,t,r,b=button;left,top,right,bottom=viewport
+    # Preserve the existing default action height threshold and reject clipped controls.
+    return action if r>l and b-t>=40 and left<=l and top<=t and r<=right and b<=bottom else None
 
 def history_surface(tree):
     """Recognize list/retained known detail; never dismiss an unknown dialog."""
@@ -89,6 +107,8 @@ def run():
     def text(label):
         click(wait(lambda:next((n for n in dump().iter('node') if n.get('text')==label),None),label))
     def reveal(identity):
+        if identity in LIBRARY_ACTIONS:
+            return wait(lambda:library_action(dump(),identity),'fully visible fixed library action '+identity)
         # Native history content scrolls; keep target clear of fixed navigation bars.
         minimum={'p081_route_container':688,'p081_route':688,'p081_speed_chart':550,'p03_history_chart':605}.get(identity,40)
         for attempt in range(36):

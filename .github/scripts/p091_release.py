@@ -26,6 +26,31 @@ def require(value, message):
 def digest(raw):
     return hashlib.sha256(raw).hexdigest()
 
+def human_review(record,signed=False):
+    """Validate a human review record; technical reviewed flags alone never authorize release.
+
+    This validates provenance fields, not whether a person really performed a review.
+    The operator must obtain the named authorized person's actual statement/evidence.
+    """
+    reviewer=record.get('approvedBy','')
+    require(isinstance(reviewer,str) and reviewer.strip() and record.get('userAuthorization'),
+            'Named independent human reviewer and explicit authorization required')
+    require(not re.search(r'chatgpt|codex|\bagent\b|\bassistant\b|\bbot\b|\bautomation\b|人工智能|执行代理',reviewer,re.I),
+            'Execution agent cannot act as independent human reviewer')
+    review=record.get('humanReview')
+    require(record.get('reviewerType')=='human' and isinstance(review,dict)
+            and review.get('reviewer')==reviewer and review.get('source')==record.get('source')
+            and isinstance(review.get('statement'),str) and review['statement'].strip()
+            and isinstance(review.get('evidence'),str) and review['evidence'].strip(),
+            'Actual named human review statement and evidence required; reviewed flags are insufficient')
+    if signed:
+        require(review.get('apkSha256')==record.get('apkSha256') and re.fullmatch('[0-9a-f]{64}',review.get('apkSha256','')),
+                'Human review must bind the actual signed APK SHA256')
+    else:
+        require(review.get('reportsSha256')==record.get('reportsArtifact',{}).get('sha256')
+                and re.fullmatch('[0-9a-f]{64}',review.get('reportsSha256','')),
+                'Human review must bind the exact original test Artifact SHA256')
+
 def trusted():
     require(os.environ.get('GITHUB_REPOSITORY') == REPO and os.environ.get('GITHUB_EVENT_NAME') == 'push'
             and os.environ.get('GITHUB_REF') == 'refs/heads/' + BRANCH, 'Only the dedicated P09 branch push may release')
@@ -64,7 +89,7 @@ def context():
     c = {'mode': 'sign' if sign else 'publish' if publish else 'inactive', 'workflowCommit': os.environ['GITHUB_SHA']}
     if c['mode'] != 'inactive':
         a = json.loads(Path(APPROVAL).read_text()); c['approval'] = a
-        require(a.get('approvedBy') and a.get('userAuthorization'), 'Independent reviewer and explicit signing authorization required')
+        human_review(a)
         require(a.get('approved') is True and re.fullmatch('[0-9a-f]{40}', a['source']) and a['versionName'] == VERSION and a['versionCode'] == check()
                 and a['rawJUnitVerified'] is True and a['visualReviewPassed'] is True, 'Unapproved/invalid exact version/source')
         require(git('rev-parse', a['source'] + ':src/main') == a['mainTree'] == git('rev-parse', 'HEAD:src/main'), 'Reviewed product tree changed')
@@ -74,7 +99,7 @@ def context():
             allowed(a['source'], c['workflowCommit'], APPROVAL)
         else:
             p = json.loads(Path(PUBLICATION).read_text()); c['publication'] = p
-            require(p.get('approvedBy') and p.get('userAuthorization'), 'Independent publication reviewer and explicit authorization required')
+            human_review(p,signed=True)
             require(p.get('approved') is True and p['source'] == a['source'] and p['signedVisualReviewPassed'] is True, 'Signed review missing')
             accepted_run(api, p['buildRunId'], p['buildWorkflowCommit'], '.github/workflows/p091-release.yml', 'signed')
             allowed(p['buildWorkflowCommit'], c['workflowCommit'], PUBLICATION)

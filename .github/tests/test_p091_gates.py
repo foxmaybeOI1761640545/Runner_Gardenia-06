@@ -3,8 +3,8 @@ from pathlib import Path
 from unittest.mock import patch
 sys.path.insert(0,str(Path('.github/scripts').resolve()))
 import release_policy
-from p091_release import allowed,validate_counts
-from p091_upgrade import validate
+from p091_release import allowed,validate_counts,human_review
+from p091_upgrade import validate,library_action,PACKAGE
 
 class P091Gates(unittest.TestCase):
     def test_catalog_has_chinese_for_every_planner_resource(self):
@@ -35,3 +35,24 @@ class P091Gates(unittest.TestCase):
     def test_activation_cannot_sneak_product_or_workflow_changes(self):
         for path in ['src/main/a.java','.github/workflows/p091-release.yml','version.properties','release-ledger.json']:
             with patch('p091_release.git',return_value=path),self.assertRaises(ValueError):allowed('a'*40,'b'*40,'.github/p091/release-approval.json')
+
+    def test_actual_signed_library_fixed_actions_use_real_window(self):
+        tree=E.parse('.github/tests/fixtures/p091-library-window.xml').getroot()
+        create=library_action(tree,'p08_library_create');importer=library_action(tree,'p08_library_import')
+        self.assertIsNotNone(create);self.assertIsNotNone(importer)
+        self.assertEqual('[33,1982][1047,2114]',create.get('bounds'))
+        self.assertGreater(2114,2092)  # Exact old failure: visible button below historical chart cutoff.
+    def test_fixed_action_still_rejects_clipping_disabled_and_unknown_page(self):
+        original=E.parse('.github/tests/fixtures/p091-library-window.xml').getroot()
+        for change in ('clipped','disabled','unknown'):
+            tree=copy.deepcopy(original)
+            for n in tree.iter('node'):
+                if change=='clipped' and n.get('resource-id')=='android:id/content':n.set('bounds','[0,0][1080,2092]')
+                if change=='disabled' and n.get('resource-id')==PACKAGE+':id/p08_library_create':n.set('enabled','false')
+                if change=='unknown' and n.get('resource-id')==PACKAGE+':id/p08_library_toolbar':n.set('resource-id','unrelated-toolbar')
+            with self.subTest(change=change):self.assertIsNone(library_action(tree,'p08_library_create'))
+    def test_agent_self_approval_and_reviewed_flags_cannot_replace_human_review(self):
+        forged={'approvedBy':'ChatGPT — independent exact-source review','userAuthorization':'test fixture only','reviewerType':'human','source':'a'*40,'reportsArtifact':{'sha256':'b'*64},'rawJUnitVerified':True,'visualReviewPassed':True,'reviewedScreenshots':[{'reviewed':True}]}
+        with self.assertRaisesRegex(ValueError,'Execution agent'):human_review(forged)
+        technical=copy.deepcopy(forged);technical['approvedBy']='Human reviewer test fixture'
+        with self.assertRaisesRegex(ValueError,'statement and evidence'):human_review(technical)
