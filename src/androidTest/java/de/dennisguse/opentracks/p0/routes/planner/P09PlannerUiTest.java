@@ -221,11 +221,43 @@ public class P09PlannerUiTest {
     private Geo roadSegmentMiddle(int index){var a=fixture.geometry().get(index);var b=fixture.geometry().get(index+1);return new Geo((a.latitude()+b.latitude())/2,(a.longitude()+b.longitude())/2);}
     private void awaitMap(RoutePlannerActivity planner){long until=SystemClock.elapsedRealtime()+30000;boolean[] ready={false};do{main(()->ready[0]=planner.offlineMap().mapView()!=null);if(ready[0])return;SystemClock.sleep(50);}while(SystemClock.elapsedRealtime()<until);fail("No real planner map");}
     private PlannerViewModel.State awaitPlan(RoutePlannerActivity planner){long until=SystemClock.elapsedRealtime()+30000;var value=new AtomicReference<PlannerViewModel.State>();do{main(()->value.set(model(planner).state().getValue()));if(!value.get().busy())return value.get();SystemClock.sleep(50);}while(SystemClock.elapsedRealtime()<until);throw new AssertionError(value.get().status());}
+    private void awaitTapViewport(RoutePlannerActivity planner,Geo point){
+        long until=SystemClock.elapsedRealtime()+30000;int stable=0;boolean[] ready={false};var observed=new AtomicReference<String>();
+        do{main(()->{
+            var view=planner.offlineMap().mapView();var d=planner.offlineMap().diagnosticViewport();
+            var frame=view==null?null:view.getModel().frameBufferModel.getMapPosition();
+            ready[0]=view!=null&&view.isLaidOut()&&!view.isLayoutRequested()&&view.hasWindowFocus()&&d!=null&&d.viewWidth()>0&&d.viewHeight()>0&&d.frameWidth()>0&&d.frameHeight()>0
+                    &&d.zoom()==20&&new Geo(d.center().latitude,d.center().longitude).distance(point)<.5
+                    &&frame!=null&&frame.zoomLevel==20&&new Geo(frame.latLong.latitude,frame.latLong.longitude).distance(point)<.5
+                    &&!d.tiles().isEmpty()&&d.tiles().stream().allMatch(OfflineMapView.TileState::cached);
+            observed.set("viewport="+d+", frame="+frame);
+        });stable=ready[0]?stable+1:0;if(stable>=2)return;SystemClock.sleep(100);}while(SystemClock.elapsedRealtime()<until);
+        fail("Actual native tap viewport did not settle: "+observed.get());
+    }
+    private androidx.test.espresso.ViewAction nativeMapTap(){return new androidx.test.espresso.ViewAction(){
+        public org.hamcrest.Matcher<View> getConstraints(){return isDisplayingAtLeast(90);}
+        public String getDescription(){return "One native touchscreen DOWN/UP sequence on the actual map";}
+        public void perform(androidx.test.espresso.UiController ui,View view){
+            var coordinates=androidx.test.espresso.action.GeneralLocation.CENTER.calculateCoordinates(view);long now=SystemClock.uptimeMillis();
+            var down=android.view.MotionEvent.obtain(now,now,android.view.MotionEvent.ACTION_DOWN,coordinates[0],coordinates[1],0);
+            var up=android.view.MotionEvent.obtain(now,now+30,android.view.MotionEvent.ACTION_UP,coordinates[0],coordinates[1],0);
+            down.setSource(android.view.InputDevice.SOURCE_TOUCHSCREEN);up.setSource(android.view.InputDevice.SOURCE_TOUCHSCREEN);
+            try{
+                // Espresso SINGLE waits for UI idle after DOWN; a GC/render pause can turn it into LONG.
+                // The existing native sequence API queues the pair without that inter-event idle wait.
+                assertTrue("Actual touchscreen event pair must be injected",ui.injectMotionEventSequence(List.of(down,up)));
+                System.out.println("P091 native map pointer sequence x="+coordinates[0]+", y="+coordinates[1]+", durationMillis=30");
+            }catch(androidx.test.espresso.InjectEventSecurityException failure){throw new AssertionError("Native map input injection failed",failure);}
+            finally{down.recycle();up.recycle();}
+            ui.loopMainThreadUntilIdle();
+        }
+    };}
     private void mapPoint(RoutePlannerActivity planner,Geo point){
-        int[] target={0};main(()->{target[0]=model(planner).target();planner.offlineMap().mapView().setCenter(new LatLong(point.latitude(),point.longitude()));planner.offlineMap().mapView().setZoomLevel((byte)20);});SystemClock.sleep(500);onView(withId(R.id.p09_map)).perform(click());
+        int[] target={0};main(()->{target[0]=model(planner).target();planner.offlineMap().mapView().setCenter(new LatLong(point.latitude(),point.longitude()));planner.offlineMap().mapView().setZoomLevel((byte)20);});awaitTapViewport(planner,point);onView(withId(R.id.p09_map)).perform(nativeMapTap());
         // Mapsforge confirms a single tap after its double-tap window; Espresso idle is earlier.
         long until=SystemClock.elapsedRealtime()+5000;var selected=new AtomicReference<PlannerDraft.Stop>();
         do{main(()->{var value=model(planner).state().getValue().draft();selected.set(target[0]==0?value.start():value.end());});if(selected.get()!=null){assertTrue("Native map tap must select the displayed road point",selected.get().point().distance(point)<5);return;}SystemClock.sleep(50);}while(SystemClock.elapsedRealtime()<until);
+        try{P0UiCapture.save("p091-native-selection-failure-target-"+target[0]);}catch(Exception capture){throw new AssertionError("Could not retain actual native selection failure",capture);}
         fail("Native map selection callback was not delivered for target "+target[0]);
     }
     @Test public void createPlanSaveReturnAndReopenFromLibrary()throws Exception {
