@@ -1,0 +1,16 @@
+{
+  "observedAt": "2026-12-13T19:37:23.005637+00:00",
+  "historicalRunId": 49059812819,
+  "historicalJobId": 150908465191,
+  "source": "fb04f33c02095aa0467c5feee5164635f4c14f2e",
+  "workflow": ".github/workflows/p08-stage.yml",
+  "conclusion": "failure",
+  "actualPreTestFailure": "P08-specific p08_version.py requires v0.1.0-p0.8.0 and its old allocation; P090 integration already rejects Version properties differ from reservation before running Android tests.",
+  "decodedJobLogBytes": 30233,
+  "decodedJobLogSha256": "29660cd99aa1de0b47c22ccb4cccb8ec5e4e297e2ddab0e8267d18febdeb6c8e",
+  "oldWorkflowAndAssertionsPreserved": true,
+  "currentP091MandatoryWorkflow": ".github/workflows/p091-checks.yml",
+  "currentP091RunId": 49152138329,
+  "currentFullTestStatus": "PENDING",
+  "interpretation": "Do not count the legacy version-guard failure as any P091 test execution. After authorized merge, inspect and disclose any newly triggered legacy workflow separately; do not weaken or suppress its historical constraints."
+}
