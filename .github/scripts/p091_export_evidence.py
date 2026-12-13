@@ -26,7 +26,7 @@ def main():
     if kind not in ('checks','signed','public'):raise ValueError('Unknown evidence kind')
     api=GitHub();key=os.environ['GITHUB_RUN_ID']+'-'+os.environ['GITHUB_RUN_ATTEMPT']+('' if kind=='checks' else '-'+kind);path='runs/'+key
     old=api.request(api.base+'/git/ref/heads/'+REF,optional=True);prior=old['object']['sha'] if old else None
-    receipt={'source':os.environ['GITHUB_SHA'],'runId':os.environ['GITHUB_RUN_ID'],'attempt':os.environ['GITHUB_RUN_ATTEMPT'],'kind':kind,'zipSha256':hashlib.sha256(raw).hexdigest(),'zipBytes':len(raw),'files':len(manifest),'containsMap':False,'containsApk':False,'containsSigningMaterial':False}
+    receipt={'source':os.environ['GITHUB_SHA'],'runId':os.environ['GITHUB_RUN_ID'],'attempt':os.environ['GITHUB_RUN_ATTEMPT'],'kind':kind,'zipSha256':hashlib.sha256(raw).hexdigest(),'zipBytes':len(raw),'files':len(manifest),'containsMap':False,'containsApk':False,'containsSigningMaterial':False,'exportWorkflowSource':os.environ.get('P091_EXPORT_WORKFLOW_SOURCE',os.environ['GITHUB_SHA']),'originalArtifact':json.loads(os.environ['P091_ORIGINAL_ARTIFACT']) if os.environ.get('P091_ORIGINAL_ARTIFACT') else None}
     blob=api.request(api.base+'/git/blobs','POST',{'encoding':'base64','content':base64.b64encode(raw).decode()})
     info=api.request(api.base+'/git/blobs','POST',{'encoding':'utf-8','content':json.dumps(receipt,indent=2)+'\n'})
     tree={'tree':[{'path':path+'/evidence.zip','mode':'100644','type':'blob','sha':blob['sha']},{'path':path+'/receipt.json','mode':'100644','type':'blob','sha':info['sha']}]}
