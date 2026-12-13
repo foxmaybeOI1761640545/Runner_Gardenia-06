@@ -1,0 +1,369 @@
+﻿2026-12-13T03:06:36.7761398Z Current runner version: '2.338.2'
+2026-12-13T03:06:36.7788254Z ##[group]Runner Image Provisioner
+2026-12-13T03:06:36.7789113Z Hosted Compute Agent
+2026-12-13T03:06:36.7789779Z Version: 20261111.635
+2026-12-13T03:06:36.7790397Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-13T03:06:36.7791166Z Build Date: 2026-11-11T01:49:01Z
+2026-12-13T03:06:36.7791904Z Worker ID: {e976cdac-75f9-4744-a8ac-d8c677ea1374}
+2026-12-13T03:06:36.7792652Z Region: us-east-1
+2026-12-13T03:06:36.7793186Z Cloud: AWS
+2026-12-13T03:06:36.7793712Z ##[endgroup]
+2026-12-13T03:06:36.7795223Z ##[group]Operating System
+2026-12-13T03:06:36.7795841Z Ubuntu
+2026-12-13T03:06:36.7796361Z 24.04.5
+2026-12-13T03:06:36.7797117Z LTS
+2026-12-13T03:06:36.7797631Z ##[endgroup]
+2026-12-13T03:06:36.7798256Z ##[group]Runner Image
+2026-12-13T03:06:36.7798885Z Image: ubuntu-24.04
+2026-12-13T03:06:36.7799462Z Version: 20261129.29.1
+2026-12-13T03:06:36.7800811Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-13T03:06:36.7802479Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-13T03:06:36.7803556Z ##[endgroup]
+2026-12-13T03:06:36.7804809Z ##[group]GITHUB_TOKEN Permissions
+2026-12-13T03:06:36.7807493Z Actions: read
+2026-12-13T03:06:36.7808130Z Contents: read
+2026-12-13T03:06:36.7808688Z Metadata: read
+2026-12-13T03:06:36.7809245Z ##[endgroup]
+2026-12-13T03:06:36.7811570Z Secret source: Actions
+2026-12-13T03:06:36.7812500Z Cache mode: write
+2026-12-13T03:06:36.7813420Z Prepare workflow directory
+2026-12-13T03:06:36.8222621Z Prepare all required actions
+2026-12-13T03:06:36.8275841Z Getting action download info
+2026-12-13T03:06:37.1118611Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-13T03:06:38.5209024Z Download action repository 'actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3' (SHA:cf277c60eb25467037889841efdb72551f06f6c3)
+2026-12-13T03:06:38.7156526Z Download action repository 'android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407' (SHA:9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407)
+2026-12-13T03:06:38.8243440Z Download action repository 'gradle/actions@ed408507eac070d1f99cc633dbcf757c94c7933a' (SHA:ed408507eac070d1f99cc633dbcf757c94c7933a)
+2026-12-13T03:06:39.3545366Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-13T03:06:39.7032392Z Complete job name: stage-validation
+2026-12-13T03:06:39.7739955Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-13T03:06:39.7740771Z with:
+2026-12-13T03:06:39.7741223Z   fetch-depth: 0
+2026-12-13T03:06:39.7741621Z   persist-credentials: false
+2026-12-13T03:06:39.7742079Z   repository: foxmaybeOI1761640545/Runner_Gardenia-06
+2026-12-13T03:06:39.7745420Z   token: ***
+2026-12-13T03:06:39.7745897Z   ssh-strict: true
+2026-12-13T03:06:39.7746356Z   ssh-user: git
+2026-12-13T03:06:39.7746778Z   clean: true
+2026-12-13T03:06:39.7747355Z   sparse-checkout-cone-mode: true
+2026-12-13T03:06:39.7747856Z   fetch-tags: false
+2026-12-13T03:06:39.7748241Z   show-progress: true
+2026-12-13T03:06:39.7748676Z   lfs: false
+2026-12-13T03:06:39.7749004Z   submodules: false
+2026-12-13T03:06:39.7749349Z   set-safe-directory: true
+2026-12-13T03:06:39.7749932Z   allow-unsafe-pr-checkout: false
+2026-12-13T03:06:39.7750832Z env:
+2026-12-13T03:06:39.7751205Z   TZ: Asia/Singapore
+2026-12-13T03:06:39.7751780Z   JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+2026-12-13T03:06:39.7752283Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2026-12-13T03:06:39.7752767Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2026-12-13T03:06:39.7753240Z ##[endgroup]
+2026-12-13T03:06:43.2886524Z Syncing repository: foxmaybeOI1761640545/Runner_Gardenia-06
+2026-12-13T03:06:43.2887837Z ##[group]Getting Git version info
+2026-12-13T03:06:43.2888196Z Working directory is '/home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06'
+2026-12-13T03:06:43.2889195Z [command]/usr/bin/git version
+2026-12-13T03:06:43.5105809Z git version 2.56.1
+2026-12-13T03:06:43.5127709Z ##[endgroup]
+2026-12-13T03:06:43.5138683Z Temporarily overriding HOME='/home/runner/work/_temp/820f21d7-ee39-41fa-9fc7-5926807fa940' before making global git config changes
+2026-12-13T03:06:43.5139425Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-13T03:06:43.5142654Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06
+2026-12-13T03:06:43.5521978Z Deleting the contents of '/home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06'
+2026-12-13T03:06:43.5524989Z ##[group]Initializing the repository
+2026-12-13T03:06:43.5528573Z [command]/usr/bin/git init /home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06
+2026-12-13T03:06:43.6563256Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-13T03:06:43.6563753Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-13T03:06:43.6564300Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-13T03:06:43.6564720Z hint: call:
+2026-12-13T03:06:43.6564889Z hint:
+2026-12-13T03:06:43.6565136Z hint: 	git config --global init.defaultBranch <name>
+2026-12-13T03:06:43.6565363Z hint:
+2026-12-13T03:06:43.6565611Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-13T03:06:43.6566116Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-13T03:06:43.6566471Z hint:
+2026-12-13T03:06:43.6566662Z hint: 	git branch -m <name>
+2026-12-13T03:06:43.6567019Z hint:
+2026-12-13T03:06:43.6567367Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-13T03:06:43.6579549Z Initialized empty Git repository in /home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/.git/
+2026-12-13T03:06:43.6589137Z [command]/usr/bin/git remote add origin https://github.com/foxmaybeOI1761640545/Runner_Gardenia-06
+2026-12-13T03:06:43.6640489Z ##[endgroup]
+2026-12-13T03:06:43.6640830Z ##[group]Disabling automatic garbage collection
+2026-12-13T03:06:43.6641165Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-13T03:06:43.6664120Z ##[endgroup]
+2026-12-13T03:06:43.6664536Z ##[group]Setting up auth
+2026-12-13T03:06:43.6669837Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-13T03:06:43.6700162Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-13T03:06:44.0263643Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-13T03:06:44.0289285Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-13T03:06:44.0442437Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-13T03:06:44.0465414Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-13T03:06:44.0616395Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-13T03:06:44.0644416Z ##[endgroup]
+2026-12-13T03:06:44.0644846Z ##[group]Fetching the repository
+2026-12-13T03:06:44.0659344Z [command]/usr/bin/git -c protocol.version=2 fetch --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+2026-12-13T03:07:09.3087926Z From https://github.com/foxmaybeOI1761640545/Runner_Gardenia-06
+2026-12-13T03:07:09.3088660Z  * [new branch]        data/region-map-gd-prd-east-fujian -> origin/data/region-map-gd-prd-east-fujian
+2026-12-13T03:07:09.3089316Z  * [new branch]        delivery/p0-8-1-final-evidence -> origin/delivery/p0-8-1-final-evidence
+2026-12-13T03:07:09.3090150Z  * [new branch]        delivery/p0-9-ci-evidence -> origin/delivery/p0-9-ci-evidence
+2026-12-13T03:07:09.3090616Z  * [new branch]        design/p0-ui-lab      -> origin/design/p0-ui-lab
+2026-12-13T03:07:09.3091079Z  * [new branch]        feature/heart-rate-monitoring -> origin/feature/heart-rate-monitoring
+2026-12-13T03:07:09.3091548Z  * [new branch]        feature/p0-2-gps-ui   -> origin/feature/p0-2-gps-ui
+2026-12-13T03:07:09.3092059Z  * [new branch]        feature/p0-5-1-gps-motion-quality -> origin/feature/p0-5-1-gps-motion-quality
+2026-12-13T03:07:09.3092557Z  * [new branch]        feature/p0-5-dashboard-settings-history -> origin/feature/p0-5-dashboard-settings-history
+2026-12-13T03:07:09.3093226Z  * [new branch]        feature/p0-6-map-real-validation -> origin/feature/p0-6-map-real-validation
+2026-12-13T03:07:09.3109913Z  * [new branch]        feature/p0-6-offline-map -> origin/feature/p0-6-offline-map
+2026-12-13T03:07:09.3110629Z  * [new branch]        feature/p0-7-to-p1-0-offline-navigation -> origin/feature/p0-7-to-p1-0-offline-navigation
+2026-12-13T03:07:09.3111339Z  * [new branch]        feature/p0-7-to-p1-0-offline-navigation-clean -> origin/feature/p0-7-to-p1-0-offline-navigation-clean
+2026-12-13T03:07:09.3111946Z  * [new branch]        feature/p0-8-0-gpx-route-follow -> origin/feature/p0-8-0-gpx-route-follow
+2026-12-13T03:07:09.3112510Z  * [new branch]        feature/p0-8-1-history-visualization -> origin/feature/p0-8-1-history-visualization
+2026-12-13T03:07:09.3113157Z  * [new branch]        feature/p0-9-destination-route-planner -> origin/feature/p0-9-destination-route-planner
+2026-12-13T03:07:09.3113711Z  * [new branch]        feature/p0-core-migration -> origin/feature/p0-core-migration
+2026-12-13T03:07:09.3114246Z  * [new branch]        feature/theme-system-p0-3 -> origin/feature/theme-system-p0-3
+2026-12-13T03:07:09.3114948Z  * [new branch]        feature/theme-system-p0-3-ui-refinement -> origin/feature/theme-system-p0-3-ui-refinement
+2026-12-13T03:07:09.3115676Z  * [new branch]        fix/p0-7-1-navigation-backstack -> origin/fix/p0-7-1-navigation-backstack
+2026-12-13T03:07:09.3116200Z  * [new branch]        main                  -> origin/main
+2026-12-13T03:07:09.3116763Z  * [new branch]        release/p0-8-1-stable-publication -> origin/release/p0-8-1-stable-publication
+2026-12-13T03:07:09.3117629Z  * [new branch]        tools/offline-map-custom-area-build -> origin/tools/offline-map-custom-area-build
+2026-12-13T03:07:09.3118464Z  * [new tag]           test-data-mapsforge-5412067262da -> test-data-mapsforge-5412067262da
+2026-12-13T03:07:09.3119028Z  * [new tag]           test-p0-v0.1.0-p0.1   -> test-p0-v0.1.0-p0.1
+2026-12-13T03:07:09.3119601Z  * [new tag]           test-p0-v0.1.0-p0.2   -> test-p0-v0.1.0-p0.2
+2026-12-13T03:07:09.3120034Z  * [new tag]           test-p0-v0.1.0-p0.3   -> test-p0-v0.1.0-p0.3
+2026-12-13T03:07:09.3120517Z  * [new tag]           test-p0-v0.1.0-p0.4   -> test-p0-v0.1.0-p0.4
+2026-12-13T03:07:09.3120940Z  * [new tag]           test-p0-v0.1.0-p0.5   -> test-p0-v0.1.0-p0.5
+2026-12-13T03:07:09.3121423Z  * [new tag]           test-p0-v0.1.0-p0.5.1 -> test-p0-v0.1.0-p0.5.1
+2026-12-13T03:07:09.3121858Z  * [new tag]           test-p0-v0.1.0-p0.6   -> test-p0-v0.1.0-p0.6
+2026-12-13T03:07:09.3122280Z  * [new tag]           test-p0-v0.1.0-p0.6.1 -> test-p0-v0.1.0-p0.6.1
+2026-12-13T03:07:09.3122751Z  * [new tag]           test-p0-v0.1.0-p0.7.0 -> test-p0-v0.1.0-p0.7.0
+2026-12-13T03:07:09.3123529Z  * [new tag]           test-p0-v0.1.0-p0.7.1 -> test-p0-v0.1.0-p0.7.1
+2026-12-13T03:07:09.3124059Z  * [new tag]           test-p0-v0.1.0-p0.8.0 -> test-p0-v0.1.0-p0.8.0
+2026-12-13T03:07:09.3124478Z  * [new tag]           test-p0-v0.1.0-p0.8.1 -> test-p0-v0.1.0-p0.8.1
+2026-12-13T03:07:09.3124839Z  * [new tag]           v0.1.0-rc1.4          -> v0.1.0-rc1.4
+2026-12-13T03:07:09.3125165Z  * [new tag]           v0.1.0-rc1.5          -> v0.1.0-rc1.5
+2026-12-13T03:07:09.3125480Z  * [new tag]           v0.1.0-rc1.6          -> v0.1.0-rc1.6
+2026-12-13T03:07:09.3128498Z [command]/usr/bin/git branch --list --remote origin/feature/p0-8-0-gpx-route-follow
+2026-12-13T03:07:09.3148771Z   origin/feature/p0-8-0-gpx-route-follow
+2026-12-13T03:07:09.3161610Z [command]/usr/bin/git rev-parse refs/remotes/origin/feature/p0-8-0-gpx-route-follow
+2026-12-13T03:07:09.3197668Z fb04f33c02095aa0467c5feee5164635f4c14f2e
+2026-12-13T03:07:09.3211683Z ##[endgroup]
+2026-12-13T03:07:09.3212164Z ##[group]Determining the checkout info
+2026-12-13T03:07:09.3212654Z ##[endgroup]
+2026-12-13T03:07:09.3213067Z [command]/usr/bin/git sparse-checkout disable
+2026-12-13T03:07:09.3215463Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-13T03:07:09.3248080Z ##[group]Checking out the ref
+2026-12-13T03:07:09.3248979Z [command]/usr/bin/git checkout --progress --force -B feature/p0-8-0-gpx-route-follow refs/remotes/origin/feature/p0-8-0-gpx-route-follow
+2026-12-13T03:07:10.3798519Z Updating files:  24% (2957/12175)
+2026-12-13T03:07:10.5180080Z Updating files:  25% (3044/12175)
+2026-12-13T03:07:10.6146455Z Updating files:  26% (3166/12175)
+2026-12-13T03:07:11.0316228Z Updating files:  27% (3288/12175)
+2026-12-13T03:07:11.0420014Z Updating files:  28% (3409/12175)
+2026-12-13T03:07:11.2852230Z Updating files:  29% (3531/12175)
+2026-12-13T03:07:11.3379805Z Updating files:  30% (3653/12175)
+2026-12-13T03:07:11.3448759Z Updating files:  30% (3762/12175)
+2026-12-13T03:07:11.4094779Z Updating files:  31% (3775/12175)
+2026-12-13T03:07:11.4709873Z Updating files:  32% (3896/12175)
+2026-12-13T03:07:11.6221163Z Updating files:  33% (4018/12175)
+2026-12-13T03:07:11.7200237Z Updating files:  34% (4140/12175)
+2026-12-13T03:07:12.0926100Z Updating files:  35% (4262/12175)
+2026-12-13T03:07:12.0993948Z Updating files:  36% (4383/12175)
+2026-12-13T03:07:12.3911129Z Updating files:  37% (4505/12175)
+2026-12-13T03:07:12.5193960Z Updating files:  37% (4593/12175)
+2026-12-13T03:07:12.5785158Z Updating files:  38% (4627/12175)
+2026-12-13T03:07:12.7680141Z Updating files:  39% (4749/12175)
+2026-12-13T03:07:12.8023550Z Updating files:  40% (4870/12175)
+2026-12-13T03:07:12.8472940Z Updating files:  41% (4992/12175)
+2026-12-13T03:07:13.1538265Z Updating files:  42% (5114/12175)
+2026-12-13T03:07:13.1587934Z Updating files:  43% (5236/12175)
+2026-12-13T03:07:13.1861423Z Updating files:  44% (5357/12175)
+2026-12-13T03:07:13.2394114Z Updating files:  45% (5479/12175)
+2026-12-13T03:07:13.3054286Z Updating files:  46% (5601/12175)
+2026-12-13T03:07:13.3376814Z Updating files:  47% (5723/12175)
+2026-12-13T03:07:13.3655013Z Updating files:  47% (5791/12175)
+2026-12-13T03:07:13.5136353Z Updating files:  48% (5844/12175)
+2026-12-13T03:07:13.6028744Z Updating files:  49% (5966/12175)
+2026-12-13T03:07:14.0267303Z Updating files:  50% (6088/12175)
+2026-12-13T03:07:14.2549427Z Updating files:  51% (6210/12175)
+2026-12-13T03:07:14.3674478Z Updating files:  52% (6331/12175)
+2026-12-13T03:07:14.4594654Z Updating files:  52% (6412/12175)
+2026-12-13T03:07:14.4917907Z Updating files:  53% (6453/12175)
+2026-12-13T03:07:14.5378240Z Updating files:  54% (6575/12175)
+2026-12-13T03:07:14.6984188Z Updating files:  55% (6697/12175)
+2026-12-13T03:07:14.7682984Z Updating files:  56% (6818/12175)
+2026-12-13T03:07:14.9128663Z Updating files:  57% (6940/12175)
+2026-12-13T03:07:15.0171903Z Updating files:  58% (7062/12175)
+2026-12-13T03:07:15.1066628Z Updating files:  59% (7184/12175)
+2026-12-13T03:07:15.1285427Z Updating files:  60% (7305/12175)
+2026-12-13T03:07:15.1469035Z Updating files:  61% (7427/12175)
+2026-12-13T03:07:15.1816791Z Updating files:  62% (7549/12175)
+2026-12-13T03:07:15.2184370Z Updating files:  63% (7671/12175)
+2026-12-13T03:07:15.2569063Z Updating files:  64% (7792/12175)
+2026-12-13T03:07:15.2962107Z Updating files:  65% (7914/12175)
+2026-12-13T03:07:15.3324368Z Updating files:  66% (8036/12175)
+2026-12-13T03:07:15.3377016Z Updating files:  67% (8158/12175)
+2026-12-13T03:07:15.3706717Z Updating files:  67% (8174/12175)
+2026-12-13T03:07:15.4111709Z Updating files:  68% (8279/12175)
+2026-12-13T03:07:15.4421144Z Updating files:  69% (8401/12175)
+2026-12-13T03:07:15.4828470Z Updating files:  70% (8523/12175)
+2026-12-13T03:07:15.5222644Z Updating files:  71% (8645/12175)
+2026-12-13T03:07:15.5579844Z Updating files:  72% (8766/12175)
+2026-12-13T03:07:15.5973418Z Updating files:  73% (8888/12175)
+2026-12-13T03:07:15.6293628Z Updating files:  74% (9010/12175)
+2026-12-13T03:07:15.6528588Z Updating files:  75% (9132/12175)
+2026-12-13T03:07:15.6911016Z Updating files:  76% (9253/12175)
+2026-12-13T03:07:15.7315565Z Updating files:  77% (9375/12175)
+2026-12-13T03:07:15.7710435Z Updating files:  78% (9497/12175)
+2026-12-13T03:07:15.8372656Z Updating files:  79% (9619/12175)
+2026-12-13T03:07:15.8805129Z Updating files:  80% (9740/12175)
+2026-12-13T03:07:15.8822279Z Updating files:  81% (9862/12175)
+2026-12-13T03:07:15.8840056Z Updating files:  82% (9984/12175)
+2026-12-13T03:07:15.8857318Z Updating files:  83% (10106/12175)
+2026-12-13T03:07:15.9093337Z Updating files:  84% (10227/12175)
+2026-12-13T03:07:15.9110535Z Updating files:  85% (10349/12175)
+2026-12-13T03:07:15.9132334Z Updating files:  86% (10471/12175)
+2026-12-13T03:07:15.9146969Z Updating files:  87% (10593/12175)
+2026-12-13T03:07:15.9162771Z Updating files:  88% (10714/12175)
+2026-12-13T03:07:15.9182260Z Updating files:  89% (10836/12175)
+2026-12-13T03:07:15.9202367Z Updating files:  90% (10958/12175)
+2026-12-13T03:07:15.9222683Z Updating files:  91% (11080/12175)
+2026-12-13T03:07:15.9238851Z Updating files:  92% (11201/12175)
+2026-12-13T03:07:15.9551051Z Updating files:  93% (11323/12175)
+2026-12-13T03:07:15.9597555Z Updating files:  94% (11445/12175)
+2026-12-13T03:07:15.9634819Z Updating files:  95% (11567/12175)
+2026-12-13T03:07:15.9672455Z Updating files:  96% (11688/12175)
+2026-12-13T03:07:15.9700287Z Updating files:  97% (11810/12175)
+2026-12-13T03:07:15.9776730Z Updating files:  98% (11932/12175)
+2026-12-13T03:07:15.9821767Z Updating files:  99% (12054/12175)
+2026-12-13T03:07:15.9822124Z Updating files: 100% (12175/12175)
+2026-12-13T03:07:15.9822416Z Updating files: 100% (12175/12175), done.
+2026-12-13T03:07:16.0384150Z Switched to a new branch 'feature/p0-8-0-gpx-route-follow'
+2026-12-13T03:07:16.0384966Z branch 'feature/p0-8-0-gpx-route-follow' set up to track 'origin/feature/p0-8-0-gpx-route-follow'.
+2026-12-13T03:07:16.0594938Z ##[endgroup]
+2026-12-13T03:07:16.0630021Z [command]/usr/bin/git log -1 --format=%H
+2026-12-13T03:07:16.0660557Z fb04f33c02095aa0467c5feee5164635f4c14f2e
+2026-12-13T03:07:16.0662578Z ##[group]Removing auth
+2026-12-13T03:07:16.0666418Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-13T03:07:16.0689830Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-13T03:07:16.0887725Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-13T03:07:16.0888230Z http.https://github.com/.extraheader
+2026-12-13T03:07:16.0888874Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-13T03:07:16.0928966Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-13T03:07:16.1084381Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-13T03:07:16.1105282Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-13T03:07:16.1265085Z ##[endgroup]
+2026-12-13T03:07:16.1442985Z ##[group]Run python3 .github/scripts/p08_stage.py prepare
+2026-12-13T03:07:16.1443493Z [36;1mpython3 .github/scripts/p08_stage.py prepare[0m
+2026-12-13T03:07:16.7935960Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-13T03:07:16.7936240Z env:
+2026-12-13T03:07:16.7936396Z   TZ: Asia/Singapore
+2026-12-13T03:07:16.7936593Z   JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+2026-12-13T03:07:16.7937197Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2026-12-13T03:07:16.7937419Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2026-12-13T03:07:16.7939653Z   GH_TOKEN: ***
+2026-12-13T03:07:16.7939812Z ##[endgroup]
+2026-12-13T03:07:28.3839055Z Traceback (most recent call last):
+2026-12-13T03:07:28.3839581Z   File "/home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/.github/scripts/p08_stage.py", line 140, in <module>
+2026-12-13T03:07:28.3847636Z     if __name__=='__main__':{'prepare':prepare,'helpers':helpers,'gate':gate}[sys.argv[1]]()
+2026-12-13T03:07:28.3848183Z                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-13T03:07:28.3848599Z   File "/home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/.github/scripts/p08_stage.py", line 39, in prepare
+2026-12-13T03:07:28.3849240Z     plan={'predecessor':predecessor,'commit':source,**phase,'branch':BRANCH,'runId':os.environ['GITHUB_RUN_ID'],'versionName':VERSION,'versionCode':check(source)}
+2026-12-13T03:07:28.3849793Z                                                                                                                                                     ^^^^^^^^^^^^^
+2026-12-13T03:07:28.3850239Z   File "/home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/.github/scripts/p08_version.py", line 62, in check
+2026-12-13T03:07:28.3850831Z     if p['VERSION_NAME']!=VERSION or int(p['VERSION_CODE'])!=row['versionCode']:raise ValueError('Version properties differ from reservation')
+2026-12-13T03:07:28.3851316Z                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-13T03:07:28.3851632Z ValueError: Version properties differ from reservation
+2026-12-13T03:07:28.4029424Z ##[error]Process completed with exit code 1.
+2026-12-13T03:07:28.4201334Z ##[group]Run python3 .github/scripts/p08_stage.py gate
+2026-12-13T03:07:28.4201708Z [36;1mpython3 .github/scripts/p08_stage.py gate[0m
+2026-12-13T03:07:28.4230162Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-13T03:07:28.4230427Z env:
+2026-12-13T03:07:28.4230599Z   TZ: Asia/Singapore
+2026-12-13T03:07:28.4230804Z   JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+2026-12-13T03:07:28.4231056Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2026-12-13T03:07:28.4231294Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2026-12-13T03:07:28.4231512Z ##[endgroup]
+2026-12-13T03:07:28.4870493Z P08 phase acceptance blocked
+2026-12-13T03:07:28.4871008Z {
+2026-12-13T03:07:28.4871336Z   "passed": false,
+2026-12-13T03:07:28.4872022Z   "error": "FileNotFoundError(2, 'No such file or directory')"
+2026-12-13T03:07:28.4872615Z }
+2026-12-13T03:07:28.4965314Z ##[error]Process completed with exit code 1.
+2026-12-13T03:07:28.5014296Z ##[group]Run python3 .github/scripts/p08_map_fixture.py verify work/real-map
+2026-12-13T03:07:28.5014846Z [36;1mpython3 .github/scripts/p08_map_fixture.py verify work/real-map[0m
+2026-12-13T03:07:28.5048116Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-13T03:07:28.5048379Z env:
+2026-12-13T03:07:28.5048533Z   TZ: Asia/Singapore
+2026-12-13T03:07:28.5048731Z   JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+2026-12-13T03:07:28.5048973Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2026-12-13T03:07:28.5049194Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2026-12-13T03:07:28.5049400Z ##[endgroup]
+2026-12-13T03:07:28.5946295Z Traceback (most recent call last):
+2026-12-13T03:07:28.5947020Z   File "/home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/.github/scripts/p08_map_fixture.py", line 143, in <module>
+2026-12-13T03:07:28.5947698Z     print(json.dumps(verify_local(args.directory)))
+2026-12-13T03:07:28.5948197Z                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-13T03:07:28.5948606Z   File "/home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/.github/scripts/p08_map_fixture.py", line 90, in verify_local
+2026-12-13T03:07:28.5949078Z     if path.stat().st_size != row['bytes'] or sha(path) != row['sha256']:
+2026-12-13T03:07:28.5949584Z        ^^^^^^^^^^^
+2026-12-13T03:07:28.5949788Z   File "/usr/lib/python3.12/pathlib.py", line 842, in stat
+2026-12-13T03:07:28.6287372Z     return os.stat(self, follow_symlinks=follow_symlinks)
+2026-12-13T03:07:28.6288193Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-13T03:07:28.6288860Z FileNotFoundError: [Errno 2] No such file or directory: 'work/real-map/ATTRIBUTION.txt'
+2026-12-13T03:07:28.6439493Z ##[error]Process completed with exit code 1.
+2026-12-13T03:07:28.6531844Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-13T03:07:28.6532219Z with:
+2026-12-13T03:07:28.6532439Z   name: P08-phase--49059812819-1
+2026-12-13T03:07:28.6533569Z   path: release-plan.json
+build/reports/
+build/test-results/
+build/outputs/androidTest-results/
+build/outputs/**/p08-capture/
+build/outputs/**/p08-parser/
+build/outputs/**/p08-repository/
+build/outputs/**/p08-import/
+build/outputs/**/p08-library/
+build/outputs/**/p08-map/
+build/outputs/**/p08-follow/
+build/outputs/**/p08-real-map/
+build/outputs/**/p0-ui/
+build/outputs/**/p0-gpx/
+build/outputs/**/p05-share/
+work/p08-logs/
+
+2026-12-13T03:07:28.6534785Z   if-no-files-found: error
+2026-12-13T03:07:28.6535029Z   retention-days: 90
+2026-12-13T03:07:28.6535264Z   compression-level: 6
+2026-12-13T03:07:28.6535490Z   overwrite: false
+2026-12-13T03:07:28.6535729Z   include-hidden-files: false
+2026-12-13T03:07:28.6536027Z env:
+2026-12-13T03:07:28.6536225Z   TZ: Asia/Singapore
+2026-12-13T03:07:28.6536578Z   JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+2026-12-13T03:07:28.6537048Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2026-12-13T03:07:28.6537372Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2026-12-13T03:07:28.6537659Z ##[endgroup]
+2026-12-13T03:07:28.7886776Z (node:2682) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-13T03:07:28.7887757Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-13T03:07:28.7928445Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-13T03:07:28.7930961Z The least common ancestor is /home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06. This will be the root directory of the artifact
+2026-12-13T03:07:28.7931844Z With the provided path, there will be 1 file uploaded
+2026-12-13T03:07:28.7933814Z Artifact name is valid!
+2026-12-13T03:07:28.7934457Z Root directory input is valid!
+2026-12-13T03:07:29.2176607Z Beginning upload of artifact content to blob storage
+2026-12-13T03:07:29.2321798Z (node:2682) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-13T03:07:29.2958033Z Uploaded bytes 262
+2026-12-13T03:07:29.3127838Z Finished uploading artifact content to blob storage!
+2026-12-13T03:07:29.3128566Z SHA256 digest of uploaded artifact zip is 79f9386b8ccc8cd4ed3e1cd6257596591193eca4ff4c1666072b71817029e8d8
+2026-12-13T03:07:29.3129789Z Finalizing artifact upload
+2026-12-13T03:07:29.6091697Z Artifact P08-phase--49059812819-1.zip successfully finalized. Artifact ID 16653112163
+2026-12-13T03:07:29.6092502Z Artifact P08-phase--49059812819-1 has been successfully uploaded! Final size is 262 bytes. Artifact ID is 16653112163
+2026-12-13T03:07:29.6097291Z Artifact download URL: https://github.com/foxmaybeOI1761640545/Runner_Gardenia-06/actions/runs/49059812819/artifacts/16653112163
+2026-12-13T03:07:29.6291686Z Post job cleanup.
+2026-12-13T03:07:29.6960724Z [command]/usr/bin/git version
+2026-12-13T03:07:29.6993006Z git version 2.56.1
+2026-12-13T03:07:29.7020789Z Temporarily overriding HOME='/home/runner/work/_temp/2122352a-34bf-4c3c-9d54-385c31cf1f6b' before making global git config changes
+2026-12-13T03:07:29.7021817Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-13T03:07:29.7023808Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06
+2026-12-13T03:07:29.7054609Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-13T03:07:29.7081077Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-13T03:07:29.7267933Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-13T03:07:29.7292950Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-13T03:07:29.7481402Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-13T03:07:29.7498330Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-13T03:07:29.7805849Z Cleaning up orphan processes
+2026-12-13T03:07:29.8070717Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+

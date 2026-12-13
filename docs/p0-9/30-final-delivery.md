@@ -107,3 +107,5 @@ Success`。未卸载、未pm clear、未清空应用数据。升级前后比较�
 `NEEDS_DEVICE_VALIDATION`：真实手机覆盖升级及原数据检查、真实GNSS、真实BLE心率带、OEM后台行为、真机地图单击/长按/缩放与返回、长时间使用、户外道路规划与通行条件。自动化和模拟器结果不替代这些项目。
 
 完整逐项清单：[40-device-test-checklist.md](https://github.com/foxmaybeOI1761640545/Runner_Gardenia-06/releases/download/test-p0-v0.1.0-p0.9.0/40-device-test-checklist.md)。每项包含目的、前置条件、操作、预期、实际结果填写、截图与失败处理；不要求卸载旧版或清除数据。P0.9保持独立测试Pre-release，供这些真实手机项目继续验收。
+
+旧里程碑失败的完整原始日志已保存在[文档归档](https://github.com/foxmaybeOI1761640545/Runner_Gardenia-06/blob/feature/p0-9-destination-route-planner/docs/p0-9/evidence/legacy-after-merge/raw-job.log)，SHA-256 `5962bce09154d6c615002b182970401f3ddbaa812792f73b22f0988561e2ca11`；日志中的失败按前述分类保留，未计作通过。
