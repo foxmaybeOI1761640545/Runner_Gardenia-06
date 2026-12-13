@@ -10,7 +10,7 @@
                 <Button android:id="@+id/p09_manage" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minHeight="48dp" android:text="@string/p09_waypoints" />
             </LinearLayout>
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
-                <EditText android:id="@+id/p09_input" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:minHeight="48dp" android:inputType="text" android:imeOptions="actionSearch" android:singleLine="false" android:maxLines="3" android:maxLength="128" android:hint="@string/p09_input_hint" />
+                <EditText android:id="@+id/p09_input" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:minHeight="48dp" android:inputType="textMultiLine" android:scrollHorizontally="false" android:imeOptions="actionSearch" android:singleLine="false" android:maxLines="3" android:maxLength="128" android:hint="@string/p09_input_hint" />
                 <Button android:id="@+id/p09_search" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minHeight="48dp" android:text="@string/p09_search" />
             </LinearLayout>
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">

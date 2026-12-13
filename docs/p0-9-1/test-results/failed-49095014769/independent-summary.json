@@ -1,0 +1,1037 @@
+{
+  "source": "fa9fd9b12490222901d97552924bd12f182ecacb",
+  "archiveSha256": "de80d394d704d5cb3cc416ab5ddcd7f5dd1ae31ba63be09cdca9dd3d89194682",
+  "filesVerified": 249,
+  "jvm": {
+    "tests": 382,
+    "executed": 382,
+    "passed": 382,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "skipNames": [],
+    "failuresDetail": []
+  },
+  "api35": {
+    "tests": 18,
+    "executed": 18,
+    "passed": 16,
+    "failures": 2,
+    "errors": 0,
+    "skipped": 0,
+    "skipNames": [],
+    "failuresDetail": [
+      {
+        "class": "de.dennisguse.opentracks.p0.routes.planner.P09PlannerUiTest",
+        "name": "createPlanSaveReturnAndReopenFromLibrary",
+        "text": "\n      java.lang.AssertionError: DISCONNECTED · Point 2 · No connected pedestrian road route. Selected points are retained; adjust the points.\n\tat org.junit.Assert.fail(Assert.java:89)\n\tat org.junit.Assert.assertTrue(Assert.java:42)\n\tat org.junit.Assert.assertNotNull(Assert.java:713)\n\tat de.dennisguse.opentracks.p0.routes.planner.P09PlannerUiTest.createPlanSaveReturnAndReopenFromLibrary(P09PlannerUiTest.java:214)\n\n    "
+      },
+      {
+        "class": "de.dennisguse.opentracks.p0.routes.planner.P09PlannerUiTest",
+        "name": "eightThemeLibraryActionsAndLargeChineseSmallScreens",
+        "text": "\n      androidx.test.espresso.PerformException: Error performing 'single click' on view ' displaying data matching: ANYTHING within adapter view matching: view.getId() is <2131296969/com.fox.runner.debug:id/p08_route_list>'.\n\tat androidx.test.espresso.PerformException$Builder.build(PerformException.java:86)\n\tat androidx.test.espresso.base.PerformExceptionHandler.handleSafely(PerformExceptionHandler.java:56)\n\tat androidx.test.espresso.base.PerformExceptionHandler.handleSafely(PerformExceptionHandler.java:31)\n\tat androidx.test.espresso.base.DefaultFailureHandler$TypedFailureHandler.handle(DefaultFailureHandler.java:158)\n\tat androidx.test.espresso.base.DefaultFailureHandler.handle(DefaultFailureHandler.java:120)\n\tat androidx.test.espresso.ViewInteraction.waitForAndHandleInteractionResults(ViewInteraction.java:385)\n\tat androidx.test.espresso.ViewInteraction.desugaredPerform(ViewInteraction.java:212)\n\tat androidx.test.espresso.ViewInteraction.perform(ViewInteraction.java:140)\n\tat androidx.test.espresso.DataInteraction.perform(DataInteraction.java:137)\n\tat de.dennisguse.opentracks.p0.routes.planner.P09PlannerUiTest.eightThemeLibraryActionsAndLargeChineseSmallScreens(P09PlannerUiTest.java:252)\n\t... 36 trimmed\nCaused by: java.lang.RuntimeException: Action will not be performed because the target view does not match one or more of the following constraints:\n(view has effective visibility <VISIBLE> and view.getGlobalVisibleRect() covers at least <90> percent of the view's area)\nTarget view: \"LinearLayout{id=-1, visibility=VISIBLE, width=1872, height=403, has-focus=false, has-focusable=false, has-window-focus=true, is-clickable=false, is-enabled=true, is-focused=false, is-focusable=false, is-layout-requested=false, is-selected=false, layout-params=android.widget.AbsListView$LayoutParams@YYYYYY, tag=null, root-is-layout-requested=false, has-input-connection=false, x=24.0, y=0.0, child-count=2}\"\n\tat androidx.test.espresso.ViewInteraction.doPerform(ViewInteraction.java:287)\n\tat androidx.test.espresso.ViewInteraction.-$$Nest$mdoPerform(Unknown Source:0)\n\tat androidx.test.espresso.ViewInteraction$1.call(ViewInteraction.java:193)\n\tat androidx.test.espresso.ViewInteraction$1.call(ViewInteraction.java:182)\n\tat java.util.concurrent.FutureTask.run(FutureTask.java:264)\n\tat android.os.Handler.handleCallback(Handler.java:959)\n\tat android.os.Handler.dispatchMessage(Handler.java:100)\n\tat android.os.Looper.loopOnce(Looper.java:232)\n\tat android.os.Looper.loop(Looper.java:317)\n\tat android.app.ActivityThread.main(ActivityThread.java:8705)\n\tat java.lang.reflect.Method.invoke(Native Method)\n\tat com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:580)\n\tat com.android.internal.os.ZygoteInit.main(ZygoteInit.java:886)\n\n    "
+      }
+    ]
+  },
+  "focused": {
+    "tests": 18,
+    "executed": 18,
+    "passed": 16,
+    "failures": 2,
+    "errors": 0,
+    "skipped": 0,
+    "skipNames": [],
+    "failuresDetail": [
+      {
+        "class": "de.dennisguse.opentracks.p0.routes.planner.P09PlannerUiTest",
+        "name": "createPlanSaveReturnAndReopenFromLibrary",
+        "text": "\n      java.lang.AssertionError: DISCONNECTED · Point 2 · No connected pedestrian road route. Selected points are retained; adjust the points.\n\tat org.junit.Assert.fail(Assert.java:89)\n\tat org.junit.Assert.assertTrue(Assert.java:42)\n\tat org.junit.Assert.assertNotNull(Assert.java:713)\n\tat de.dennisguse.opentracks.p0.routes.planner.P09PlannerUiTest.createPlanSaveReturnAndReopenFromLibrary(P09PlannerUiTest.java:214)\n\n    "
+      },
+      {
+        "class": "de.dennisguse.opentracks.p0.routes.planner.P09PlannerUiTest",
+        "name": "eightThemeLibraryActionsAndLargeChineseSmallScreens",
+        "text": "\n      androidx.test.espresso.PerformException: Error performing 'single click' on view ' displaying data matching: ANYTHING within adapter view matching: view.getId() is <2131296969/com.fox.runner.debug:id/p08_route_list>'.\n\tat androidx.test.espresso.PerformException$Builder.build(PerformException.java:86)\n\tat androidx.test.espresso.base.PerformExceptionHandler.handleSafely(PerformExceptionHandler.java:56)\n\tat androidx.test.espresso.base.PerformExceptionHandler.handleSafely(PerformExceptionHandler.java:31)\n\tat androidx.test.espresso.base.DefaultFailureHandler$TypedFailureHandler.handle(DefaultFailureHandler.java:158)\n\tat androidx.test.espresso.base.DefaultFailureHandler.handle(DefaultFailureHandler.java:120)\n\tat androidx.test.espresso.ViewInteraction.waitForAndHandleInteractionResults(ViewInteraction.java:385)\n\tat androidx.test.espresso.ViewInteraction.desugaredPerform(ViewInteraction.java:212)\n\tat androidx.test.espresso.ViewInteraction.perform(ViewInteraction.java:140)\n\tat androidx.test.espresso.DataInteraction.perform(DataInteraction.java:137)\n\tat de.dennisguse.opentracks.p0.routes.planner.P09PlannerUiTest.eightThemeLibraryActionsAndLargeChineseSmallScreens(P09PlannerUiTest.java:252)\n\t... 36 trimmed\nCaused by: java.lang.RuntimeException: Action will not be performed because the target view does not match one or more of the following constraints:\n(view has effective visibility <VISIBLE> and view.getGlobalVisibleRect() covers at least <90> percent of the view's area)\nTarget view: \"LinearLayout{id=-1, visibility=VISIBLE, width=1872, height=403, has-focus=false, has-focusable=false, has-window-focus=true, is-clickable=false, is-enabled=true, is-focused=false, is-focusable=false, is-layout-requested=false, is-selected=false, layout-params=android.widget.AbsListView$LayoutParams@YYYYYY, tag=null, root-is-layout-requested=false, has-input-connection=false, x=24.0, y=0.0, child-count=2}\"\n\tat androidx.test.espresso.ViewInteraction.doPerform(ViewInteraction.java:287)\n\tat androidx.test.espresso.ViewInteraction.-$$Nest$mdoPerform(Unknown Source:0)\n\tat androidx.test.espresso.ViewInteraction$1.call(ViewInteraction.java:193)\n\tat androidx.test.espresso.ViewInteraction$1.call(ViewInteraction.java:182)\n\tat java.util.concurrent.FutureTask.run(FutureTask.java:264)\n\tat android.os.Handler.handleCallback(Handler.java:959)\n\tat android.os.Handler.dispatchMessage(Handler.java:100)\n\tat android.os.Looper.loopOnce(Looper.java:232)\n\tat android.os.Looper.loop(Looper.java:317)\n\tat android.app.ActivityThread.main(ActivityThread.java:8705)\n\tat java.lang.reflect.Method.invoke(Native Method)\n\tat com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:580)\n\tat com.android.internal.os.ZygoteInit.main(ZygoteInit.java:886)\n\n    "
+      }
+    ]
+  },
+  "python": {
+    "source": "fa9fd9b12490222901d97552924bd12f182ecacb",
+    "tests": 269,
+    "executed": 269,
+    "passed": 269,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "lint": {
+    "Warning": 1212,
+    "Hint": 191
+  },
+  "pngs": [
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-explorer-dark-preview.png",
+      "sha256": "50ad0fe45070f19c759df6546b6c50dc51c772c03b98a2774ce635f0604ef03d"
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-explorer-dark-saved-detail.png",
+      "sha256": "937cd6585f7041b9f16c3dbb7f47ed9916cbdc7085c01d2431e25cb9c148b105"
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-explorer-dark-selection.png",
+      "sha256": "e75d113cf88b3989e9059b7495895d552484b3ae614300617ff291fc1dba37d2"
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-explorer-dark-waypoints.png",
+      "sha256": "cb9f5ddae79d1d34b8017e0a1a756b9a4015270fe132d0b8b963687d2498a64a"
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-explorer-light-preview.png",
+      "sha256": "ba07b9c6ca0fdb9297566b855aceb8e47ad5e6788c5f048672cc59013bd2864e"
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-explorer-light-saved-detail.png",
+      "sha256": "bd27560e8891a2ac6e28b867e5886f0df0c1ebe5a6ab5f150722c1171d04a85d"
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-explorer-light-selection.png",
+      "sha256": "a53ba53e9c6dbc65b35473b41001236fa76260fcf890b1fa1c9b93733c79b84d"
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-explorer-light-waypoints.png",
+      "sha256": "02a40fc3071722b3e77ae758eb5d2e6a11420a9717e11864ba837a77bf3d6007"
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-neon-dark-preview.png",
+      "sha256": "c48c772ff4f832fefadbbbb453d63b8f8ce1d05f22d0c00d8abd92ec057530ce"
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-neon-dark-saved-detail.png",
+      "sha256": "c8ec787f4e13679c49402c4737f08214a983de8ae3d84038160c7fef33c94374"
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-neon-dark-selection.png",
+      "sha256": "4f818adb67697f7dc543d55b45334514f095b8998c6c5d4b57d9ee8b90955435"
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-neon-dark-waypoints.png",
+      "sha256": "763e8a27a54c75e6a2e308a50226027798eba0d94600a2e7bdf2622aa0c500f2"
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-neon-light-preview.png",
+      "sha256": "a0edaf6cea42c9c8194b5ad4e519d734ac8bf7079a63bc809337cfa73eda7246"
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-neon-light-saved-detail.png",
+      "sha256": "a607449cae64bd4e9a2d02392e67f5542bfa187250593cef2300640d53117c3f"
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-neon-light-selection.png",
+      "sha256": "53a50e51f5004ec0bcc76b6baec2c5fa90744c69dea245e5706f3ca8199b70bd"
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-neon-light-waypoints.png",
+      "sha256": "c60f4b1290daf29908d4f737b993e61df098a3809d90a5c921c94bf6a873c883"
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-precision-dark-preview.png",
+      "sha256": "47e8e154cd785dc97bec1bc93840fad2e0a95d025e144ad852f94716c4ee76b5"
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-precision-dark-saved-detail.png",
+      "sha256": "55b3dbb3504adcc0ffe7497ddabe40732ad56fb711a3bf28ec5c2084365813e4"
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-precision-dark-selection.png",
+      "sha256": "07b7d55f13c4a43e85baf81c6ca91d7c89ade7425e4e250a01cf02a28a556c2e"
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-precision-dark-waypoints.png",
+      "sha256": "f5f8ea8eedd4043b2e7f7fcead6cf415f112d2df15ebda1324f2ab94b0c1c50e"
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-precision-light-preview.png",
+      "sha256": "8d03bcd79b36af4ad3f845481953e328e1e969829c29fcc28c24676a82e2af43"
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-precision-light-saved-detail.png",
+      "sha256": "63c1dc6b0b499a83886156bd79cb8e5d6612b6d53d6bb3430fb7e97cb8c7fee5"
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-precision-light-selection.png",
+      "sha256": "ebb7174552dbd0de2e9fe3483b012be5ddeb2022b62c4160e97ba04836281175"
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-precision-light-waypoints.png",
+      "sha256": "833d4179461051bf57c32115bd75bc7be842466ad39dd558653491a1f52857ec"
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-quiet-dark-preview.png",
+      "sha256": "02da22c1e7484f73d07b6813a8a43d9dd57f0aba9c32eb46ed772a46e126362f"
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-quiet-dark-saved-detail.png",
+      "sha256": "1079c0681f087096289141702b33ff8c72993b48ddf0c65d8d6680e61339c63f"
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-quiet-dark-selection.png",
+      "sha256": "f603ebff8ba7847982ad3b02beaa48859efe13e3cd929fcf67b2fbe7cc86ad62"
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-quiet-dark-waypoints.png",
+      "sha256": "4a991ea35ab24e404f839997372b36090083c1bfc3eede7c7541a798842114ec"
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-quiet-light-preview.png",
+      "sha256": "16f23dea7a1762fb76eb886fc87ec329267f01a5230f550562666e4bd2dd3b58"
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-quiet-light-saved-detail.png",
+      "sha256": "91de11049a42928c8a36684e57a9f9c5eebb479db5096c4c767d7e8f100da509"
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-quiet-light-selection.png",
+      "sha256": "e500a27074e7758b18be8990a6e717452020c7f242fba630b1d8eea6ddbf1dd8"
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-quiet-light-waypoints.png",
+      "sha256": "14563e4b8eb496e3a306a3faf10d64e59da3fa9aae3839a8a9406ea25af58dcc"
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p091-en-save-dialog.png",
+      "sha256": "fcd7d47ebc53a007a7a80721af281d61a977cc3a6d2b1016b28c318b2038372a"
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p091-explorer-dark-library-empty.png",
+      "sha256": "1fa9fd05f518ac35ef8c5bf59ccd282e2a30a94c45dbcc4e7fa440b0f12940e1"
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p091-explorer-dark-library-saved.png",
+      "sha256": "a9b39982dd8e3ffac1e944bc45cbb230a9fba081c5dc2028e67977ada897eb6b"
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p091-explorer-light-library-empty.png",
+      "sha256": "c5e6a501e9a511a1918163a563cf4050a7f8d0150430fdd8242ab3bc3328a8d5"
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p091-explorer-light-library-saved.png",
+      "sha256": "7fe26cf7dead2fc71d70fc5238f4826367a9c9e41b4be0ed9c0925675557af9b"
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p091-neon-dark-library-empty.png",
+      "sha256": "b8fe32fce49a1fb410c850ba61e5981126c67a33dc5cca737fe3abadb26af88d"
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p091-neon-dark-library-saved.png",
+      "sha256": "a33e21da15148853f7c274ff0a3b77dbb791ffe95b082395e813200bcfa5f59a"
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p091-neon-light-library-empty.png",
+      "sha256": "78e5f906ac5ab6efec8c8e9297036c1eb8652470b4440d2221feb40c0474ef49"
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p091-neon-light-library-saved.png",
+      "sha256": "a74feb4abdf309c4a92f3473b83a764e5aac20c051748f68a97e4c0bde6d6a34"
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p091-precision-dark-library-empty.png",
+      "sha256": "871a07a402c2e506e8c5e0d128434b800d6ef065274b8db6b659235f14482d7c"
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p091-precision-dark-library-saved.png",
+      "sha256": "b5d3c419fd94cc71ee796df196b8dbcc481b69d9b21e53c317588b1f8656f1be"
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p091-precision-light-library-empty.png",
+      "sha256": "f251d5d17a5dff23f491c0e2b25550bc23870cad00bca8cf30e5fdbf73d1f938"
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p091-precision-light-library-saved.png",
+      "sha256": "470122dbf1464cc225038734ca283a26a4ce31491d1d04daed5cc2d2d5d8dae1"
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p091-quiet-dark-library-empty.png",
+      "sha256": "0402c08e45f17273754291dabf0a55f276d4575a77ad988008532f13dd5170e1"
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p091-quiet-dark-library-saved.png",
+      "sha256": "c64725d5ec1d3871473f0bc3bcff512ad4499e9dbfcf34d0ecb316c21a6b2786"
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p091-quiet-light-library-empty.png",
+      "sha256": "5778b64c8d6cfb6fde79303acacdfacd555b4490742d1051a95bdba17bef13f0"
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p091-quiet-light-library-saved.png",
+      "sha256": "c1440e9690b3eb0357c5ca38addead0d72327bf7db50d34a39e003559c41dce0"
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p091-zh-CN-save-dialog.png",
+      "sha256": "adc89c29898451710016c6c9d0e4cb58a9c1d4881e317f24609ebb3eb4d89e16"
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p091-zh-large-1080x1920-detail-actions.png",
+      "sha256": "d2a5bf07a6d37b1312f9942c28287efec0e204e2d0e25f24894b6c517aa3333b"
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p091-zh-large-1080x1920-library-saved.png",
+      "sha256": "4b54114846e641ae54adbb694a0fcea695854444a95e0b998ec5b18f423e6204"
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p091-zh-large-1080x1920-library.png",
+      "sha256": "30ad6a23dc9d039fe6b0bf1e67c83c6021507c2b978b45679d095241bc0bdab1"
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p091-zh-large-1080x1920-preview.png",
+      "sha256": "948c63233ddd32da9220de1ec556d7f61d1951219182100b2aa7136f407ca5c6"
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p091-zh-large-1080x1920-saved-detail.png",
+      "sha256": "d2a5bf07a6d37b1312f9942c28287efec0e204e2d0e25f24894b6c517aa3333b"
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p091-zh-large-1080x1920-stops.png",
+      "sha256": "09d0281549133dd868dae172a998bf0512a7a3f0db9add953841c6fbaa71c2a8"
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p091-zh-large-1920x960-library-saved.png",
+      "sha256": "b31972a4145b09ad4321d8c87b590e7cab801bc80db5404e2723d34bf6d25685"
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p091-zh-large-1920x960-library.png",
+      "sha256": "e93d559268668233782b1c8fb95040feed19526e9eca10d7778abf1ff2d8e19d"
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p091-zh-large-1920x960-preview.png",
+      "sha256": "67e84b2b0ee67e3a04a01f21a3d8166b2238b39f4747a49cc5853ab5a28cad62"
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p091-zh-large-1920x960-stops.png",
+      "sha256": "76b4ac7510101f5fa64c0dfa572a5ead9b0f84b3f1b9c4015cf841379c50fb46"
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p091-zh-large-960x1920-detail-actions.png",
+      "sha256": "6af6285a4d628791dcf7c4eac33c129ac402857eb01ba0673dbb7b6df3023a5f"
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p091-zh-large-960x1920-library-saved.png",
+      "sha256": "5f4897c2a67ecac37502a4143f371fbb6495b65cb3e9ee2a5979052147e4a96a"
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p091-zh-large-960x1920-library.png",
+      "sha256": "b8fe32fce49a1fb410c850ba61e5981126c67a33dc5cca737fe3abadb26af88d"
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p091-zh-large-960x1920-preview.png",
+      "sha256": "aae8574be98b7bb7308a2a628b456cf63a70d48109db94109dfcb4f537495572"
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p091-zh-large-960x1920-saved-detail.png",
+      "sha256": "6af6285a4d628791dcf7c4eac33c129ac402857eb01ba0673dbb7b6df3023a5f"
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p091-zh-large-960x1920-stops.png",
+      "sha256": "dc1be70250c7d4a5a9d1b960ec73b0e3d314c3aa1de7b68e882989bbc53e76cd"
+    }
+  ],
+  "originalGate": {
+    "source": "fa9fd9b12490222901d97552924bd12f182ecacb",
+    "runId": "49095014769",
+    "unit": {
+      "tests": 382,
+      "executed": 382,
+      "passed": 382,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "api35": {
+      "tests": 18,
+      "executed": 18,
+      "passed": 16,
+      "failures": 2,
+      "errors": 0,
+      "skipped": 0
+    },
+    "python": {
+      "source": "fa9fd9b12490222901d97552924bd12f182ecacb",
+      "tests": 269,
+      "executed": 269,
+      "passed": 269,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "lint": {
+      "Warning": 1212,
+      "Hint": 191
+    },
+    "historicalSkip": [],
+    "realMap": {
+      "source": "fa9fd9b12490222901d97552924bd12f182ecacb",
+      "mapBytes": 105834033,
+      "mapSha256Before": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+      "mapSha256After": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+      "nodes": 2385,
+      "segments": 2620,
+      "roadWays": 641,
+      "tiles": 36,
+      "pathPoints": 186,
+      "roadMeters": 5249.3711105367975,
+      "namedPoiVerified": true,
+      "footTagsAvailable": false
+    },
+    "realMapAndroid": {
+      "source": "fa9fd9b12490222901d97552924bd12f182ecacb",
+      "mapBytes": 105834033,
+      "mapSha256Before": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+      "mapSha256After": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+      "roadMeters": 5249.371110536795,
+      "pathPoints": 186,
+      "legs": 2,
+      "recordingStarted": false
+    },
+    "realPoiAndroid": {
+      "source": "fa9fd9b12490222901d97552924bd12f182ecacb",
+      "mapSha256Before": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+      "mapSha256After": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+      "indexedPlaces": 101504,
+      "scannedBlocks": 67808,
+      "completeNoMatchVerified": true,
+      "cachedQueryVerified": true,
+      "coldIndexMillis": 43144,
+      "cachedQueryMillis": 305
+    },
+    "screenshots": {
+      "p09-quiet-light-selection.png": {
+        "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-quiet-light-selection.png",
+        "sha256": "e500a27074e7758b18be8990a6e717452020c7f242fba630b1d8eea6ddbf1dd8"
+      },
+      "p09-neon-dark-saved-detail.png": {
+        "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-neon-dark-saved-detail.png",
+        "sha256": "c8ec787f4e13679c49402c4737f08214a983de8ae3d84038160c7fef33c94374"
+      },
+      "p09-neon-light-preview.png": {
+        "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-neon-light-preview.png",
+        "sha256": "a0edaf6cea42c9c8194b5ad4e519d734ac8bf7079a63bc809337cfa73eda7246"
+      },
+      "p09-precision-dark-selection.png": {
+        "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-precision-dark-selection.png",
+        "sha256": "07b7d55f13c4a43e85baf81c6ca91d7c89ade7425e4e250a01cf02a28a556c2e"
+      },
+      "p09-quiet-dark-preview.png": {
+        "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-quiet-dark-preview.png",
+        "sha256": "02da22c1e7484f73d07b6813a8a43d9dd57f0aba9c32eb46ed772a46e126362f"
+      },
+      "p09-quiet-light-preview.png": {
+        "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-quiet-light-preview.png",
+        "sha256": "16f23dea7a1762fb76eb886fc87ec329267f01a5230f550562666e4bd2dd3b58"
+      },
+      "p09-explorer-light-preview.png": {
+        "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-explorer-light-preview.png",
+        "sha256": "ba07b9c6ca0fdb9297566b855aceb8e47ad5e6788c5f048672cc59013bd2864e"
+      },
+      "p09-explorer-light-waypoints.png": {
+        "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-explorer-light-waypoints.png",
+        "sha256": "02a40fc3071722b3e77ae758eb5d2e6a11420a9717e11864ba837a77bf3d6007"
+      },
+      "p09-quiet-dark-selection.png": {
+        "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-quiet-dark-selection.png",
+        "sha256": "f603ebff8ba7847982ad3b02beaa48859efe13e3cd929fcf67b2fbe7cc86ad62"
+      },
+      "p09-precision-dark-preview.png": {
+        "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-precision-dark-preview.png",
+        "sha256": "47e8e154cd785dc97bec1bc93840fad2e0a95d025e144ad852f94716c4ee76b5"
+      },
+      "p09-explorer-dark-waypoints.png": {
+        "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-explorer-dark-waypoints.png",
+        "sha256": "cb9f5ddae79d1d34b8017e0a1a756b9a4015270fe132d0b8b963687d2498a64a"
+      },
+      "p09-precision-dark-saved-detail.png": {
+        "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-precision-dark-saved-detail.png",
+        "sha256": "55b3dbb3504adcc0ffe7497ddabe40732ad56fb711a3bf28ec5c2084365813e4"
+      },
+      "p09-neon-dark-selection.png": {
+        "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-neon-dark-selection.png",
+        "sha256": "4f818adb67697f7dc543d55b45334514f095b8998c6c5d4b57d9ee8b90955435"
+      },
+      "p09-precision-light-selection.png": {
+        "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-precision-light-selection.png",
+        "sha256": "ebb7174552dbd0de2e9fe3483b012be5ddeb2022b62c4160e97ba04836281175"
+      },
+      "p09-precision-light-waypoints.png": {
+        "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-precision-light-waypoints.png",
+        "sha256": "833d4179461051bf57c32115bd75bc7be842466ad39dd558653491a1f52857ec"
+      },
+      "p09-precision-light-preview.png": {
+        "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-precision-light-preview.png",
+        "sha256": "8d03bcd79b36af4ad3f845481953e328e1e969829c29fcc28c24676a82e2af43"
+      },
+      "p09-explorer-light-saved-detail.png": {
+        "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-explorer-light-saved-detail.png",
+        "sha256": "bd27560e8891a2ac6e28b867e5886f0df0c1ebe5a6ab5f150722c1171d04a85d"
+      },
+      "p09-explorer-dark-saved-detail.png": {
+        "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-explorer-dark-saved-detail.png",
+        "sha256": "937cd6585f7041b9f16c3dbb7f47ed9916cbdc7085c01d2431e25cb9c148b105"
+      },
+      "p09-explorer-light-selection.png": {
+        "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-explorer-light-selection.png",
+        "sha256": "a53ba53e9c6dbc65b35473b41001236fa76260fcf890b1fa1c9b93733c79b84d"
+      },
+      "p09-neon-dark-preview.png": {
+        "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-neon-dark-preview.png",
+        "sha256": "c48c772ff4f832fefadbbbb453d63b8f8ce1d05f22d0c00d8abd92ec057530ce"
+      },
+      "p09-precision-dark-waypoints.png": {
+        "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-precision-dark-waypoints.png",
+        "sha256": "f5f8ea8eedd4043b2e7f7fcead6cf415f112d2df15ebda1324f2ab94b0c1c50e"
+      },
+      "p09-quiet-dark-waypoints.png": {
+        "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-quiet-dark-waypoints.png",
+        "sha256": "4a991ea35ab24e404f839997372b36090083c1bfc3eede7c7541a798842114ec"
+      },
+      "p09-neon-light-saved-detail.png": {
+        "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-neon-light-saved-detail.png",
+        "sha256": "a607449cae64bd4e9a2d02392e67f5542bfa187250593cef2300640d53117c3f"
+      },
+      "p09-explorer-dark-preview.png": {
+        "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-explorer-dark-preview.png",
+        "sha256": "50ad0fe45070f19c759df6546b6c50dc51c772c03b98a2774ce635f0604ef03d"
+      },
+      "p09-neon-dark-waypoints.png": {
+        "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-neon-dark-waypoints.png",
+        "sha256": "763e8a27a54c75e6a2e308a50226027798eba0d94600a2e7bdf2622aa0c500f2"
+      },
+      "p09-explorer-dark-selection.png": {
+        "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-explorer-dark-selection.png",
+        "sha256": "e75d113cf88b3989e9059b7495895d552484b3ae614300617ff291fc1dba37d2"
+      },
+      "p09-neon-light-selection.png": {
+        "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-neon-light-selection.png",
+        "sha256": "53a50e51f5004ec0bcc76b6baec2c5fa90744c69dea245e5706f3ca8199b70bd"
+      },
+      "p09-quiet-light-saved-detail.png": {
+        "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-quiet-light-saved-detail.png",
+        "sha256": "91de11049a42928c8a36684e57a9f9c5eebb479db5096c4c767d7e8f100da509"
+      },
+      "p09-quiet-light-waypoints.png": {
+        "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-quiet-light-waypoints.png",
+        "sha256": "14563e4b8eb496e3a306a3faf10d64e59da3fa9aae3839a8a9406ea25af58dcc"
+      },
+      "p09-precision-light-saved-detail.png": {
+        "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-precision-light-saved-detail.png",
+        "sha256": "63c1dc6b0b499a83886156bd79cb8e5d6612b6d53d6bb3430fb7e97cb8c7fee5"
+      },
+      "p09-quiet-dark-saved-detail.png": {
+        "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-quiet-dark-saved-detail.png",
+        "sha256": "1079c0681f087096289141702b33ff8c72993b48ddf0c65d8d6680e61339c63f"
+      },
+      "p09-neon-light-waypoints.png": {
+        "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-neon-light-waypoints.png",
+        "sha256": "c60f4b1290daf29908d4f737b993e61df098a3809d90a5c921c94bf6a873c883"
+      }
+    },
+    "renderedMapFrames": {
+      "p09-neon-dark-selection.png": {
+        "source": "fa9fd9b12490222901d97552924bd12f182ecacb",
+        "screenshot": "p09-neon-dark-selection.png",
+        "screenshotSha256": "4f818adb67697f7dc543d55b45334514f095b8998c6c5d4b57d9ee8b90955435",
+        "ready": true,
+        "tileCacheComplete": true,
+        "mapBounds": [
+          0,
+          336,
+          960,
+          624
+        ],
+        "density": 3,
+        "sampleStep": 3,
+        "countsStartEndViaRoadRasterPath": [
+          659,
+          0,
+          0,
+          2513,
+          6851,
+          0
+        ],
+        "expectedEnd": false,
+        "expectedVia": false,
+        "expectedPath": false,
+        "pathTint": "ff70f4ed",
+        "sampledMapBackgroundPixels": 49944,
+        "emptyMapBackgroundPixels": 20,
+        "maxEmptyMapBackgroundRatio": 0.01,
+        "consecutiveReadyFrames": 2
+      },
+      "p09-explorer-dark-selection.png": {
+        "source": "fa9fd9b12490222901d97552924bd12f182ecacb",
+        "screenshot": "p09-explorer-dark-selection.png",
+        "screenshotSha256": "e75d113cf88b3989e9059b7495895d552484b3ae614300617ff291fc1dba37d2",
+        "ready": true,
+        "tileCacheComplete": true,
+        "mapBounds": [
+          0,
+          336,
+          960,
+          624
+        ],
+        "density": 3,
+        "sampleStep": 3,
+        "countsStartEndViaRoadRasterPath": [
+          659,
+          0,
+          0,
+          2513,
+          6851,
+          0
+        ],
+        "expectedEnd": false,
+        "expectedVia": false,
+        "expectedPath": false,
+        "pathTint": "ffb2cc85",
+        "sampledMapBackgroundPixels": 49944,
+        "emptyMapBackgroundPixels": 20,
+        "maxEmptyMapBackgroundRatio": 0.01,
+        "consecutiveReadyFrames": 2
+      },
+      "p09-precision-light-preview.png": {
+        "source": "fa9fd9b12490222901d97552924bd12f182ecacb",
+        "screenshot": "p09-precision-light-preview.png",
+        "screenshotSha256": "8d03bcd79b36af4ad3f845481953e328e1e969829c29fcc28c24676a82e2af43",
+        "ready": true,
+        "tileCacheComplete": true,
+        "mapBounds": [
+          0,
+          336,
+          960,
+          624
+        ],
+        "density": 3,
+        "sampleStep": 3,
+        "countsStartEndViaRoadRasterPath": [
+          659,
+          656,
+          621,
+          1196,
+          4988,
+          182
+        ],
+        "expectedEnd": true,
+        "expectedVia": true,
+        "expectedPath": true,
+        "pathTint": "ffccf96b",
+        "sampledMapBackgroundPixels": 49944,
+        "emptyMapBackgroundPixels": 128,
+        "maxEmptyMapBackgroundRatio": 0.01,
+        "consecutiveReadyFrames": 2
+      },
+      "p09-neon-light-selection.png": {
+        "source": "fa9fd9b12490222901d97552924bd12f182ecacb",
+        "screenshot": "p09-neon-light-selection.png",
+        "screenshotSha256": "53a50e51f5004ec0bcc76b6baec2c5fa90744c69dea245e5706f3ca8199b70bd",
+        "ready": true,
+        "tileCacheComplete": true,
+        "mapBounds": [
+          0,
+          336,
+          960,
+          624
+        ],
+        "density": 3,
+        "sampleStep": 3,
+        "countsStartEndViaRoadRasterPath": [
+          659,
+          0,
+          0,
+          2519,
+          6851,
+          0
+        ],
+        "expectedEnd": false,
+        "expectedVia": false,
+        "expectedPath": false,
+        "pathTint": "ff086d70",
+        "sampledMapBackgroundPixels": 49944,
+        "emptyMapBackgroundPixels": 20,
+        "maxEmptyMapBackgroundRatio": 0.01,
+        "consecutiveReadyFrames": 2
+      },
+      "p09-neon-light-preview.png": {
+        "source": "fa9fd9b12490222901d97552924bd12f182ecacb",
+        "screenshot": "p09-neon-light-preview.png",
+        "screenshotSha256": "a0edaf6cea42c9c8194b5ad4e519d734ac8bf7079a63bc809337cfa73eda7246",
+        "ready": true,
+        "tileCacheComplete": true,
+        "mapBounds": [
+          0,
+          336,
+          960,
+          624
+        ],
+        "density": 3,
+        "sampleStep": 3,
+        "countsStartEndViaRoadRasterPath": [
+          659,
+          656,
+          621,
+          1203,
+          4974,
+          182
+        ],
+        "expectedEnd": true,
+        "expectedVia": true,
+        "expectedPath": true,
+        "pathTint": "ff086d70",
+        "sampledMapBackgroundPixels": 49944,
+        "emptyMapBackgroundPixels": 128,
+        "maxEmptyMapBackgroundRatio": 0.01,
+        "consecutiveReadyFrames": 2
+      },
+      "p09-precision-dark-selection.png": {
+        "source": "fa9fd9b12490222901d97552924bd12f182ecacb",
+        "screenshot": "p09-precision-dark-selection.png",
+        "screenshotSha256": "07b7d55f13c4a43e85baf81c6ca91d7c89ade7425e4e250a01cf02a28a556c2e",
+        "ready": true,
+        "tileCacheComplete": true,
+        "mapBounds": [
+          0,
+          336,
+          960,
+          624
+        ],
+        "density": 3,
+        "sampleStep": 3,
+        "countsStartEndViaRoadRasterPath": [
+          659,
+          0,
+          0,
+          2513,
+          6851,
+          0
+        ],
+        "expectedEnd": false,
+        "expectedVia": false,
+        "expectedPath": false,
+        "pathTint": "ffccf96b",
+        "sampledMapBackgroundPixels": 49944,
+        "emptyMapBackgroundPixels": 20,
+        "maxEmptyMapBackgroundRatio": 0.01,
+        "consecutiveReadyFrames": 2
+      },
+      "p09-quiet-dark-selection.png": {
+        "source": "fa9fd9b12490222901d97552924bd12f182ecacb",
+        "screenshot": "p09-quiet-dark-selection.png",
+        "screenshotSha256": "f603ebff8ba7847982ad3b02beaa48859efe13e3cd929fcf67b2fbe7cc86ad62",
+        "ready": true,
+        "tileCacheComplete": true,
+        "mapBounds": [
+          0,
+          336,
+          960,
+          624
+        ],
+        "density": 3,
+        "sampleStep": 3,
+        "countsStartEndViaRoadRasterPath": [
+          659,
+          0,
+          0,
+          2513,
+          6851,
+          0
+        ],
+        "expectedEnd": false,
+        "expectedVia": false,
+        "expectedPath": false,
+        "pathTint": "ffa0c9ad",
+        "sampledMapBackgroundPixels": 49944,
+        "emptyMapBackgroundPixels": 20,
+        "maxEmptyMapBackgroundRatio": 0.01,
+        "consecutiveReadyFrames": 2
+      },
+      "p09-neon-dark-preview.png": {
+        "source": "fa9fd9b12490222901d97552924bd12f182ecacb",
+        "screenshot": "p09-neon-dark-preview.png",
+        "screenshotSha256": "c48c772ff4f832fefadbbbb453d63b8f8ce1d05f22d0c00d8abd92ec057530ce",
+        "ready": true,
+        "tileCacheComplete": true,
+        "mapBounds": [
+          0,
+          336,
+          960,
+          624
+        ],
+        "density": 3,
+        "sampleStep": 3,
+        "countsStartEndViaRoadRasterPath": [
+          659,
+          656,
+          621,
+          1196,
+          4989,
+          181
+        ],
+        "expectedEnd": true,
+        "expectedVia": true,
+        "expectedPath": true,
+        "pathTint": "ff70f4ed",
+        "sampledMapBackgroundPixels": 49944,
+        "emptyMapBackgroundPixels": 128,
+        "maxEmptyMapBackgroundRatio": 0.01,
+        "consecutiveReadyFrames": 2
+      },
+      "p09-explorer-dark-preview.png": {
+        "source": "fa9fd9b12490222901d97552924bd12f182ecacb",
+        "screenshot": "p09-explorer-dark-preview.png",
+        "screenshotSha256": "50ad0fe45070f19c759df6546b6c50dc51c772c03b98a2774ce635f0604ef03d",
+        "ready": true,
+        "tileCacheComplete": true,
+        "mapBounds": [
+          0,
+          336,
+          960,
+          624
+        ],
+        "density": 3,
+        "sampleStep": 3,
+        "countsStartEndViaRoadRasterPath": [
+          659,
+          656,
+          621,
+          1211,
+          5088,
+          182
+        ],
+        "expectedEnd": true,
+        "expectedVia": true,
+        "expectedPath": true,
+        "pathTint": "ffb2cc85",
+        "sampledMapBackgroundPixels": 49944,
+        "emptyMapBackgroundPixels": 130,
+        "maxEmptyMapBackgroundRatio": 0.01,
+        "consecutiveReadyFrames": 2
+      },
+      "p09-explorer-light-selection.png": {
+        "source": "fa9fd9b12490222901d97552924bd12f182ecacb",
+        "screenshot": "p09-explorer-light-selection.png",
+        "screenshotSha256": "a53ba53e9c6dbc65b35473b41001236fa76260fcf890b1fa1c9b93733c79b84d",
+        "ready": true,
+        "tileCacheComplete": true,
+        "mapBounds": [
+          0,
+          336,
+          960,
+          624
+        ],
+        "density": 3,
+        "sampleStep": 3,
+        "countsStartEndViaRoadRasterPath": [
+          659,
+          0,
+          0,
+          2513,
+          6851,
+          0
+        ],
+        "expectedEnd": false,
+        "expectedVia": false,
+        "expectedPath": false,
+        "pathTint": "ff345c3d",
+        "sampledMapBackgroundPixels": 49944,
+        "emptyMapBackgroundPixels": 20,
+        "maxEmptyMapBackgroundRatio": 0.01,
+        "consecutiveReadyFrames": 2
+      },
+      "p09-quiet-dark-preview.png": {
+        "source": "fa9fd9b12490222901d97552924bd12f182ecacb",
+        "screenshot": "p09-quiet-dark-preview.png",
+        "screenshotSha256": "02da22c1e7484f73d07b6813a8a43d9dd57f0aba9c32eb46ed772a46e126362f",
+        "ready": true,
+        "tileCacheComplete": true,
+        "mapBounds": [
+          0,
+          336,
+          960,
+          624
+        ],
+        "density": 3,
+        "sampleStep": 3,
+        "countsStartEndViaRoadRasterPath": [
+          659,
+          656,
+          621,
+          1211,
+          4129,
+          1142
+        ],
+        "expectedEnd": true,
+        "expectedVia": true,
+        "expectedPath": true,
+        "pathTint": "ffa0c9ad",
+        "sampledMapBackgroundPixels": 49944,
+        "emptyMapBackgroundPixels": 130,
+        "maxEmptyMapBackgroundRatio": 0.01,
+        "consecutiveReadyFrames": 2
+      },
+      "p09-quiet-light-preview.png": {
+        "source": "fa9fd9b12490222901d97552924bd12f182ecacb",
+        "screenshot": "p09-quiet-light-preview.png",
+        "screenshotSha256": "16f23dea7a1762fb76eb886fc87ec329267f01a5230f550562666e4bd2dd3b58",
+        "ready": true,
+        "tileCacheComplete": true,
+        "mapBounds": [
+          0,
+          336,
+          960,
+          624
+        ],
+        "density": 3,
+        "sampleStep": 3,
+        "countsStartEndViaRoadRasterPath": [
+          659,
+          656,
+          621,
+          1208,
+          4974,
+          182
+        ],
+        "expectedEnd": true,
+        "expectedVia": true,
+        "expectedPath": true,
+        "pathTint": "ff3c6a54",
+        "sampledMapBackgroundPixels": 49944,
+        "emptyMapBackgroundPixels": 128,
+        "maxEmptyMapBackgroundRatio": 0.01,
+        "consecutiveReadyFrames": 2
+      },
+      "p09-quiet-light-selection.png": {
+        "source": "fa9fd9b12490222901d97552924bd12f182ecacb",
+        "screenshot": "p09-quiet-light-selection.png",
+        "screenshotSha256": "e500a27074e7758b18be8990a6e717452020c7f242fba630b1d8eea6ddbf1dd8",
+        "ready": true,
+        "tileCacheComplete": true,
+        "mapBounds": [
+          0,
+          336,
+          960,
+          624
+        ],
+        "density": 3,
+        "sampleStep": 3,
+        "countsStartEndViaRoadRasterPath": [
+          659,
+          0,
+          0,
+          2513,
+          6851,
+          0
+        ],
+        "expectedEnd": false,
+        "expectedVia": false,
+        "expectedPath": false,
+        "pathTint": "ff3c6a54",
+        "sampledMapBackgroundPixels": 49944,
+        "emptyMapBackgroundPixels": 20,
+        "maxEmptyMapBackgroundRatio": 0.01,
+        "consecutiveReadyFrames": 2
+      },
+      "p09-precision-light-selection.png": {
+        "source": "fa9fd9b12490222901d97552924bd12f182ecacb",
+        "screenshot": "p09-precision-light-selection.png",
+        "screenshotSha256": "ebb7174552dbd0de2e9fe3483b012be5ddeb2022b62c4160e97ba04836281175",
+        "ready": true,
+        "tileCacheComplete": true,
+        "mapBounds": [
+          0,
+          336,
+          960,
+          624
+        ],
+        "density": 3,
+        "sampleStep": 3,
+        "countsStartEndViaRoadRasterPath": [
+          659,
+          0,
+          0,
+          2519,
+          6851,
+          0
+        ],
+        "expectedEnd": false,
+        "expectedVia": false,
+        "expectedPath": false,
+        "pathTint": "ffccf96b",
+        "sampledMapBackgroundPixels": 49944,
+        "emptyMapBackgroundPixels": 20,
+        "maxEmptyMapBackgroundRatio": 0.01,
+        "consecutiveReadyFrames": 2
+      },
+      "p09-explorer-light-preview.png": {
+        "source": "fa9fd9b12490222901d97552924bd12f182ecacb",
+        "screenshot": "p09-explorer-light-preview.png",
+        "screenshotSha256": "ba07b9c6ca0fdb9297566b855aceb8e47ad5e6788c5f048672cc59013bd2864e",
+        "ready": true,
+        "tileCacheComplete": true,
+        "mapBounds": [
+          0,
+          336,
+          960,
+          624
+        ],
+        "density": 3,
+        "sampleStep": 3,
+        "countsStartEndViaRoadRasterPath": [
+          659,
+          656,
+          621,
+          1209,
+          4974,
+          186
+        ],
+        "expectedEnd": true,
+        "expectedVia": true,
+        "expectedPath": true,
+        "pathTint": "ff345c3d",
+        "sampledMapBackgroundPixels": 49944,
+        "emptyMapBackgroundPixels": 128,
+        "maxEmptyMapBackgroundRatio": 0.01,
+        "consecutiveReadyFrames": 2
+      },
+      "p09-precision-dark-preview.png": {
+        "source": "fa9fd9b12490222901d97552924bd12f182ecacb",
+        "screenshot": "p09-precision-dark-preview.png",
+        "screenshotSha256": "47e8e154cd785dc97bec1bc93840fad2e0a95d025e144ad852f94716c4ee76b5",
+        "ready": true,
+        "tileCacheComplete": true,
+        "mapBounds": [
+          0,
+          336,
+          960,
+          624
+        ],
+        "density": 3,
+        "sampleStep": 3,
+        "countsStartEndViaRoadRasterPath": [
+          659,
+          656,
+          621,
+          1196,
+          4988,
+          182
+        ],
+        "expectedEnd": true,
+        "expectedVia": true,
+        "expectedPath": true,
+        "pathTint": "ffccf96b",
+        "sampledMapBackgroundPixels": 49944,
+        "emptyMapBackgroundPixels": 128,
+        "maxEmptyMapBackgroundRatio": 0.01,
+        "consecutiveReadyFrames": 2
+      }
+    },
+    "visualReview": "PENDING_ACTUAL_PIXEL_REVIEW",
+    "physicalDevices": "NEEDS_DEVICE_VALIDATION",
+    "passed": false,
+    "error": "ValueError: Original or new tests missing"
+  }
+}
