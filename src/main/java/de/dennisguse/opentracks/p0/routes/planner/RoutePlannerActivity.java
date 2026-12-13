@@ -37,7 +37,7 @@ public final class RoutePlannerActivity extends AbstractActivity {
         model=new ViewModelProvider(this).get(PlannerViewModel.class);map=new OfflineMapView(this);binding.p09Map.addView(map,new FrameLayout.LayoutParams(-1,-1));
         binding.getRoot().getViewTreeObserver().addOnGlobalLayoutListener(()->{
             float density=getResources().getDisplayMetrics().density;int available=binding.getRoot().getHeight()-binding.getRoot().getPaddingTop()-binding.getRoot().getPaddingBottom()-binding.p09Toolbar.getHeight();
-            int height=Math.min(Math.round(272*density),Math.max(Math.round(96*density),available-Math.round(100*density)));var params=binding.p09Panel.getLayoutParams();
+            int height=getResources().getConfiguration().orientation==android.content.res.Configuration.ORIENTATION_LANDSCAPE?ViewGroup.LayoutParams.MATCH_PARENT:Math.min(Math.round(272*density),Math.max(Math.round(96*density),available-Math.round(100*density)));var params=binding.p09Panel.getLayoutParams();
             if(params.height!=height){params.height=height;binding.p09Panel.setLayoutParams(params);}
         });
         binding.p09Target.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener(){public void onNothingSelected(AdapterView<?> a){}public void onItemSelected(AdapterView<?> p,View v,int index,long id){if(!bindingTarget&&index==binding.p09Target.getSelectedItemPosition()&&index<targetValues.size())model.target(targetValues.get(index));}});

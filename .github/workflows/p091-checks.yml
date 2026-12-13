@@ -8,7 +8,7 @@ permissions:
   actions: read
 concurrency:
   group: p091-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 defaults:
   run:
     shell: bash
