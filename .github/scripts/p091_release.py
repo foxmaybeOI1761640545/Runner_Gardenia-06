@@ -200,6 +200,8 @@ def evidence(folder, a):
     for row in extra:
         path=Path(row['file']);require(not path.is_absolute() and '..' not in path.parts and digest((folder/path).read_bytes())==row['sha256'],'P091 screenshot differs')
     require(additional['entryE2E']['source']==a['source'] and additional['entryE2E']['savedAndReopened'],'P091 real UI round trip absent')
+    from p091_upgrade import coordinate_fixture
+    coordinate_fixture(additional['entryE2E'],a['source'])
     return {'source': a['source'], 'jvm':unit, 'api35':native, 'historicalSkip':skipped, 'python':{'tests':expected,'executed':expected,'passed':expected,'failures':0,'errors':0,'skipped':0}, 'lint':dict(lint), 'nativeScreenshotsReviewed':32+len(extra), 'physicalDevices':'NEEDS_DEVICE_VALIDATION'}
 
 def inputs():

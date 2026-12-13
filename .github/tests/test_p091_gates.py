@@ -4,7 +4,7 @@ from unittest.mock import patch
 sys.path.insert(0,str(Path('.github/scripts').resolve()))
 import release_policy
 from p091_release import allowed,validate_counts,human_review,review_admission,digest
-from p091_upgrade import validate,library_action,PACKAGE
+from p091_upgrade import validate,library_action,PACKAGE,exact_editor,coordinate_fixture
 
 class P091Gates(unittest.TestCase):
     def test_catalog_has_chinese_for_every_planner_resource(self):
@@ -77,3 +77,19 @@ class P091Gates(unittest.TestCase):
         navigation_waiter_contract(previous,current)
         for bad in (current.replace('getCount()==1','getCount()>=0'),current.replace('assertNotNull(new WorkoutRepository(context).find(id));',''),current.replace('15000','30000')):
             with self.assertRaisesRegex(ValueError,'assertions/actions'):navigation_waiter_contract(previous,bad)
+
+    def test_signed_editor_readback_rejects_actual_wrapped_suffix_and_wrong_control(self):
+        tree=E.parse('.github/tests/fixtures/p091-multiline-coordinate-window.xml').getroot()
+        value='23.688362502324903,117.444043'
+        self.assertIsNone(exact_editor(tree,'p09_input',value))
+        field=next(n for n in tree.iter('node') if n.get('resource-id')==PACKAGE+':id/p09_input')
+        self.assertEqual(value+'9134375',field.get('text'))
+        field.set('text',value);self.assertIsNotNone(exact_editor(tree,'p09_input',value))
+        field.set('class','android.widget.TextView');self.assertIsNone(exact_editor(tree,'p09_input',value))
+
+    def test_signed_coordinate_replay_requires_exact_source_map_and_native_road_execution(self):
+        source='a'*40
+        proof={'source':source,'mapSha256':'5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e','roadPoints':186,'roadMeters':5145.3,'coordinateEntryVerified':True,'coordinateRoadLegs':2,'coordinateFixture':{'start':'23.712683,117.412493','end':'23.688368,117.444007','via':'23.698637,117.423275'}}
+        self.assertEqual(proof['coordinateFixture'],coordinate_fixture(proof,source))
+        for key,value in [('source','b'*40),('mapSha256','0'*64),('roadPoints',20),('roadMeters',1000),('coordinateEntryVerified',False),('coordinateRoadLegs',1),('coordinateFixture',{'start':'91,1','end':'1,2','via':'1,3'})]:
+            with self.subTest(key=key),self.assertRaises(ValueError):coordinate_fixture({**proof,key:value},source)

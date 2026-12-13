@@ -1,0 +1,9 @@
+# Failed signed acceptance, not an accepted APK
+
+The protected fixed-key build and immediate actual P0906784→P0916785 install-r comparison passed, including identical raw database and logical rows. All 32 historical native captures and actual GPX export were produced. The final signed planner gate failed with DISCONNECTED; no formal payload, merge, tag or release was produced. Both approval files were closed before the next candidate.
+
+The actual failure PNG was opened. The native input XML contains `23.688362502324903,117.4440439134375` instead of the requested `23.688362502324903,117.444043`. MOVE_END + Backspace in a wrapped multiline field left a suffix. The old signing script also hardcoded junction coordinates instead of replaying the precise interior-road points from the native entry test; those data are no longer accepted as a verified fixture.
+
+Fix: native Ctrl+A/Delete and exact full input readback; extend the existing native library→map→save round trip with actual coordinate replacements and a real-road waypoint, asserting each received point, distance, path and both legs. Export its raw coordinate triplet, bind it to exact source/map/executed UI evidence, and use that verified triplet in signed acceptance. Also assert actual signed stops and multi-leg distance. No road algorithm, snap/resource limits, disconnect classification, original assertion, skip or timeout is relaxed. New source requires a fresh complete regression and a separate exact-source approval.
+
+The complete original signed-report ZIP is preserved here with its API digest/size/CRC verification. This includes the 32 native history captures; they are partial diagnostics, not a completed signed-artifact visual approval. Original old-invalid run49108472678 is separately excluded. Real hardware remains NEEDS_DEVICE_VALIDATION.

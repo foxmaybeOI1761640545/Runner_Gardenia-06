@@ -26,6 +26,27 @@ TITLE='P081 retained Guangzhou history'
 FALLBACK='P081 retained standalone history'
 LIBRARY_ACTIONS=frozenset(('p08_library_create','p08_library_import'))
 
+def exact_editor(tree,identity,expected):
+    """Read back the complete native EditText, including any wrapped suffix."""
+    return next((n for n in tree.iter('node') if n.get('resource-id')==PACKAGE+':id/'+identity
+                 and n.get('class')=='android.widget.EditText' and n.get('text')==expected),None)
+
+def coordinate_fixture(receipt,source):
+    """Only replay coordinates actually exercised by the exact-source native UI test."""
+    require(receipt.get('source')==source and receipt.get('mapSha256')==MAP_SHA
+            and receipt.get('coordinateEntryVerified') is True and receipt.get('coordinateRoadLegs')==2
+            and receipt.get('roadPoints',0)>20 and receipt.get('roadMeters',0)>1000,
+            'Exact-source native coordinate road proof missing')
+    points=receipt.get('coordinateFixture',{})
+    require(set(points)=={'start','end','via'},'Native coordinate fixture is incomplete')
+    for value in points.values():
+        require(isinstance(value,str) and len(value)<=128 and re.fullmatch(r'-?\d+(?:\.\d+)?,-?\d+(?:\.\d+)?',value),
+                'Invalid native coordinate fixture text')
+        latitude,longitude=map(float,value.split(','))
+        require(math.isfinite(latitude) and math.isfinite(longitude) and abs(latitude)<=85.05112878 and abs(longitude)<=180,
+                'Native coordinate fixture is outside Mercator bounds')
+    return points
+
 def library_action(tree,identity):
     """Fixed library actions use their real app window, never history-chart bounds."""
     if identity not in LIBRARY_ACTIONS:return None
@@ -299,8 +320,12 @@ def run():
                 n=wait(lambda:menu_item(dump(),label),'enabled native menu item '+label)
             click(n)
         def fill(identity,value):
-            click(wait(lambda:node(identity),identity));device('shell','input','keyevent','123')
-            device('shell','input','keyevent',*(['67']*128));device('shell','input','text',value)
+            click(wait(lambda:node(identity),identity))
+            # MOVE_END only reaches the current visual line in a multiline editor.
+            # Standard native Ctrl+A/Delete replaces the whole field, regardless of caret position.
+            device('shell','input','keycombination','113','29');device('shell','input','keyevent','67')
+            device('shell','input','text',value)
+            wait(lambda:exact_editor(dump(),identity,value),'exact complete native input '+identity)
             device('shell','input','keyevent','4')
         def phase(expected):
             def current():
@@ -323,13 +348,26 @@ def run():
         actual_follow(23.1291,113.2644);retained_follow_verified=True
         device('shell','input','keyevent','4');wait(lambda:node('p08_route_list'),'library after retained following')
         tap('p08_library_create');wait(lambda:node('p09_input'),'signed route planner')
-        fill('p09_input','23.713566735951797,117.41269134375');tap('p09_search')
-        fill('p09_input','23.688362502324903,117.444043');tap('p09_search')
+        fixture=coordinate_fixture(json.loads(Path('gate/build/reports/p091/results.json').read_text())['entryE2E'],info['commit'])
+        fill('p09_input',fixture['start']);tap('p09_search')
+        fill('p09_input',fixture['end']);tap('p09_search')
         def road_ready():
             n=node('p09_status');return n if n is not None and n.get('text','').startswith('Road route') else None
         wait(road_ready,'actual signed offline road route',60)
         tap('p09_target');text('Add waypoint · maximum 20')
-        fill('p09_input','23.701793502324904,117.429137');tap('p09_search');status=wait(road_ready,'signed ordered waypoint route',60).get('text','')
+        fill('p09_input',fixture['via']);tap('p09_search');status=wait(road_ready,'signed ordered waypoint route',60).get('text','')
+        distance=re.match(r'^Road route · ([\d.]+) m · (\d+) legs(?:\n|$)',status)
+        require(distance is not None and float(distance[1])>1000 and int(distance[2])==2,'Actual signed multi-leg road distance missing')
+        tap('p09_manage')
+        def signed_stops():
+            tree=dump();return tree if menu_item(tree,'Route order · 1 / 20 waypoints') is not None else None
+        stops=wait(signed_stops,'actual signed stops dialog')
+        labels={n.get('text') for n in stops.iter('node')}
+        for key,label in (('start','S'),('via','W1'),('end','E')):
+            latitude,longitude=map(float,fixture[key].split(','))
+            require(f'{label} · {latitude:.6f},{longitude:.6f}' in labels,'Signed native stop differs from tested coordinate '+key)
+        (output/'signed-coordinate-stops.xml').write_bytes(ET.tostring(stops,encoding='utf-8'))
+        device('shell','input','keyevent','4')
         menu_text('Show entire route');time.sleep(3)
         planner_photos=[]
         def planner_photo(label,activity):
@@ -339,8 +377,8 @@ def run():
             xml.write_bytes(ET.tostring(tree,encoding='utf-8'));require(png.read_bytes().startswith(b'\x89PNG\r\n\x1a\n'),'Signed planner PNG missing')
             planner_photos.append({'file':png.name,'sha256':digest(png.read_bytes()),'nativeWindowFile':xml.name,'nativeWindowSha256':digest(xml.read_bytes())})
         planner_photo('p091-signed-real-road-preview','RoutePlannerActivity')
-        tap('p09_save');edit=wait(lambda:next((n for n in dump().iter('node') if n.get('class')=='android.widget.EditText' and n.get('text')=='Offline route'),None),'signed route name')
-        click(edit);device('shell','input','keyevent','123');device('shell','input','keyevent',*(['67']*128));device('shell','input','text','P09_signed_offline_road');device('shell','input','keyevent','4')
+        tap('p09_save');wait(lambda:next((n for n in dump().iter('node') if n.get('class')=='android.widget.EditText' and n.get('text')=='Offline route'),None),'signed route name')
+        fill('p09_name_input','P09_signed_offline_road')
         click(wait(lambda:next((n for n in dump().iter('node') if n.get('resource-id')=='android:id/button1'),None),'save route confirmation'))
         wait(lambda:node('p08_library_create') is not None and visible_text('P09_signed_offline_road'),'save returned to actual route library')
         stop();start();tap('p08_home_routes');wait(lambda:visible_text('P09_signed_offline_road'),'saved route reopened from library');text('P09_signed_offline_road')
@@ -348,7 +386,7 @@ def run():
             n=node('p08_detail_metadata');return n if n is not None and 'W1' in n.get('text','') and 'Offline pedestrian plan P0.9' in n.get('text','') else None
         wait(saved_details,'persisted planner metadata and waypoint');planner_photo('p091-signed-saved-route','RouteDetailActivity')
         tap('p08_follow_select');selected=phase('SELECTED');require(selected['route']!=ROUTE_ID,'New saved route was not selected')
-        actual_follow(23.713566735951797,117.41269134375);planner_photo('p091-signed-route-follow','RouteDetailActivity')
+        actual_follow(*map(float,fixture['start'].split(',')));planner_photo('p091-signed-route-follow','RouteDetailActivity')
         stop();planned_after=snapshot('after-signed-planner')
         require(all(planned_after['database'][key]==before['database'][key] for key in ('schema','counts','rowsSha256')) and planned_after['map']==before['map'] and planned_after['publicGpx']==before['publicGpx'],'Planner/following changed original workout/map/GPX data')
         for path,row in before['privateFiles'].items():
@@ -361,7 +399,7 @@ def run():
                'installMode':'adb install -r','installOutput':install_new,'uninstalled':False,'dataCleared':False,
                'before':before,'after':after,'afterNativeHistory':final,'baselineStatisticsText':baseline_stats,
                'actualSignedHistoryMap':True,'actualSignedStandaloneCanvas':True,'actualSignedSpeedAndOriginalHeart':True,
-               'actualGpxShareChooserAndExport':True,'actualRetainedRouteFollowing':retained_follow_verified,'actualSignedRoadPlanner':True,'actualWaypointSaveReopenAndFollow':True,'plannerStatus':status,'plannerScreenshots':planner_photos,'afterSignedPlanner':planned_after,'themeCombinations':photos_by_theme,'screenshots':photos,'physicalDevices':'NEEDS_DEVICE_VALIDATION'}
+               'actualGpxShareChooserAndExport':True,'actualRetainedRouteFollowing':retained_follow_verified,'actualSignedRoadPlanner':True,'actualWaypointSaveReopenAndFollow':True,'coordinateFixture':fixture,'actualNativeCoordinateReadback':True,'plannerStatus':status,'plannerScreenshots':planner_photos,'afterSignedPlanner':planned_after,'themeCombinations':photos_by_theme,'screenshots':photos,'physicalDevices':'NEEDS_DEVICE_VALIDATION'}
         Path('dist/p091-upgrade-retention.json').write_text(json.dumps(proof,indent=2)+'\n');(output/'result.json').write_text(json.dumps(proof,indent=2)+'\n')
     except BaseException as failure:
         (output/'failure.json').write_text(json.dumps({'passed':False,'source':info['commit'],'apkSha256':info['apkSha256'],'exceptionType':type(failure).__name__,'message':str(failure)},indent=2)+'\n')
