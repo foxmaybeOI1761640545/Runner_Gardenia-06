@@ -52,7 +52,8 @@ public class P09PlannerUiTest {
     }
     private static boolean closeColour(int actual,int expected){return Math.abs((actual>>16&255)-(expected>>16&255))<=8&&Math.abs((actual>>8&255)-(expected>>8&255))<=8&&Math.abs((actual&255)-(expected&255))<=8;}
     /** Cache readiness precedes framebuffer presentation. Inspect the exact native pixels we save. */
-    private int[] mapFramePixels(android.graphics.Bitmap frame,int[] rect,float density,int tint,boolean planned){
+    private record FramePixels(int[] counts,int samples,int empty){}
+    private FramePixels mapFramePixels(android.graphics.Bitmap frame,int[] rect,float density,int tint,boolean planned){
         int left=rect[0],top=rect[1],w=rect[2],h=rect[3];if(w<=0||h<=0||left<0||top<0||left+w>frame.getWidth()||top+h>frame.getHeight())return null;
         int[] pixels=new int[w*h];frame.getPixels(pixels,0,w,left,top,w,h);int[] count=new int[6],colours={0x176b37,0xad231b,0x194f90};int[][] extents={{w,h,-1,-1},{w,h,-1,-1},{w,h,-1,-1}};
         // Mapsforge's RGB565 framebuffer quantizes colour components; tolerance8 covers that rounding.
@@ -61,22 +62,33 @@ public class P09PlannerUiTest {
         for(int y=margin;y<bottom;y+=3)for(int x=margin;x<w-margin;x+=3){boolean marker=false;for(int i=0;i<3;i++){var box=extents[i];if(count[i]>0&&x>=box[0]-padding&&x<=box[2]+padding&&y>=box[1]-padding&&y<=box[3]+padding){marker=true;break;}}if(marker)continue;
             int rgb=pixels[y*w+x],r=rgb>>16&255,g=rgb>>8&255,b=rgb&255;if(planned&&closeColour(rgb,tint)){count[5]++;continue;}
             int max=Math.max(r,Math.max(g,b)),min=Math.min(r,Math.min(g,b));if(max<90)count[3]++;if(max-min>=12&&r+g+b>300)count[4]++;
-        }return count;
+        }
+        // The map View's explicit #eeeeee clear colour is not rendered land (#f8f8f8).
+        // Inspect the whole viewport, excluding only its border and built-in zoom controls.
+        // RGB565 presents #eeeeee as #efefef; tolerance2 includes that quantization.
+        int samples=0,empty=0;
+        for(int y=margin;y<h-margin;y+=3)for(int x=margin;x<w-margin;x+=3){
+            if(y>=bottom&&x>=w-Math.round(170*density))continue;
+            int rgb=pixels[y*w+x];samples++;
+            if(Math.abs((rgb>>16&255)-238)<=2&&Math.abs((rgb>>8&255)-238)<=2&&Math.abs((rgb&255)-238)<=2)empty++;
+        }
+        return new FramePixels(count,samples,empty);
     }
     private void captureRenderedMap(ActivityScenario<RoutePlannerActivity> screen,String name)throws Exception{
-        var instrumentation=InstrumentationRegistry.getInstrumentation();long until=SystemClock.elapsedRealtime()+30000;int[] last=null;
+        var instrumentation=InstrumentationRegistry.getInstrumentation();long until=SystemClock.elapsedRealtime()+30000;int[] last=null;FramePixels measured=null;int stable=0;
         do{instrumentation.waitForIdleSync();int[] rect=new int[4],tint=new int[1];float[] density=new float[1];boolean[] expected=new boolean[3],cached=new boolean[1];
             screen.onActivity(a->{View view=a.findViewById(R.id.p09_map);view.getLocationOnScreen(rect);rect[2]=view.getWidth();rect[3]=view.getHeight();density[0]=a.getResources().getDisplayMetrics().density;tint[0]=ThemeUtils.color(a,R.attr.gardeniaAccent);var value=model(a).state().getValue();expected[0]=value.draft().end()!=null;expected[1]=!value.draft().vias().isEmpty();expected[2]=value.plan()!=null;var d=a.offlineMap().diagnosticViewport();cached[0]=d!=null&&!d.tiles().isEmpty()&&d.tiles().stream().allMatch(OfflineMapView.TileState::cached);});
             if(cached[0]){var image=instrumentation.getUiAutomation().takeScreenshot();if(image!=null)try{
-                last=mapFramePixels(image,rect,density[0],tint[0],expected[2]);double scale=density[0]*density[0]/9;int marker=(int)Math.max(12,Math.ceil(30*scale));
-                boolean ready=last!=null&&last[0]>=marker&&(!expected[0]||last[1]>=marker)&&(!expected[1]||last[2]>=marker)&&last[3]>=Math.max(12,Math.ceil(60*scale))&&last[4]>=Math.max(24,Math.ceil(100*scale))&&(!expected[2]||last[5]>=marker);
-                if(ready){String configured=InstrumentationRegistry.getArguments().getString("additionalTestOutputDir");File directory=new File(configured!=null?new File(configured):new File(app.getExternalMediaDirs()[0],"additional_test_output"),"p0-ui");assertTrue(directory.isDirectory()||directory.mkdirs());File output=new File(directory,name+".png");try(var stream=new FileOutputStream(output)){assertTrue(image.compress(android.graphics.Bitmap.CompressFormat.PNG,100,stream));}
+                measured=mapFramePixels(image,rect,density[0],tint[0],expected[2]);last=measured==null?null:measured.counts();double scale=density[0]*density[0]/9;int marker=(int)Math.max(12,Math.ceil(30*scale));
+                boolean ready=last!=null&&last[0]>=marker&&(!expected[0]||last[1]>=marker)&&(!expected[1]||last[2]>=marker)&&last[3]>=Math.max(12,Math.ceil(60*scale))&&last[4]>=Math.max(24,Math.ceil(100*scale))&&(!expected[2]||last[5]>=marker)&&measured.samples()>0&&measured.empty()*100<=measured.samples();
+                stable=ready?stable+1:0;
+                if(stable>=2){String configured=InstrumentationRegistry.getArguments().getString("additionalTestOutputDir");File directory=new File(configured!=null?new File(configured):new File(app.getExternalMediaDirs()[0],"additional_test_output"),"p0-ui");assertTrue(directory.isDirectory()||directory.mkdirs());File output=new File(directory,name+".png");try(var stream=new FileOutputStream(output)){assertTrue(image.compress(android.graphics.Bitmap.CompressFormat.PNG,100,stream));}
                     var counts=new org.json.JSONArray();for(int count:last)counts.put(count);var bounds=new org.json.JSONArray();for(int coordinate:rect)bounds.put(coordinate);
-                    var proof=new org.json.JSONObject().put("source",InstrumentationRegistry.getArguments().getString("buildCommit")).put("screenshot",output.getName()).put("screenshotSha256",sha(output)).put("ready",true).put("tileCacheComplete",true).put("mapBounds",bounds).put("density",density[0]).put("sampleStep",3).put("countsStartEndViaRoadRasterPath",counts).put("expectedEnd",expected[0]).put("expectedVia",expected[1]).put("expectedPath",expected[2]).put("pathTint",Integer.toHexString(tint[0]));
+                    var proof=new org.json.JSONObject().put("source",InstrumentationRegistry.getArguments().getString("buildCommit")).put("screenshot",output.getName()).put("screenshotSha256",sha(output)).put("ready",true).put("tileCacheComplete",true).put("mapBounds",bounds).put("density",density[0]).put("sampleStep",3).put("countsStartEndViaRoadRasterPath",counts).put("expectedEnd",expected[0]).put("expectedVia",expected[1]).put("expectedPath",expected[2]).put("pathTint",Integer.toHexString(tint[0])).put("sampledMapBackgroundPixels",measured.samples()).put("emptyMapBackgroundPixels",measured.empty()).put("maxEmptyMapBackgroundRatio",.01).put("consecutiveReadyFrames",stable);
                     Files.write(new File(directory,name+"-rendered.json").toPath(),proof.toString(2).getBytes(java.nio.charset.StandardCharsets.UTF_8));return;
                 }
-            }finally{image.recycle();}}SystemClock.sleep(100);
-        }while(SystemClock.elapsedRealtime()<until);P0UiCapture.save("p09-unrendered-"+name);fail("Actual map framebuffer not ready: "+name+" sampledS/E/W/roads/raster/path="+Arrays.toString(last));
+            }finally{image.recycle();}else stable=0;}else stable=0;SystemClock.sleep(100);
+        }while(SystemClock.elapsedRealtime()<until);P0UiCapture.save("p09-unrendered-"+name);fail("Actual map framebuffer not ready: "+name+" sampledS/E/W/roads/raster/path="+Arrays.toString(last)+" emptyBackground="+(measured==null?"none":measured.empty()+"/"+measured.samples()));
     }
     private PlannerViewModel.State state(ActivityScenario<RoutePlannerActivity> screen){var result=new AtomicReference<PlannerViewModel.State>();screen.onActivity(a->result.set(model(a).state().getValue()));return result.get();}
     private PlannerViewModel.State settled(ActivityScenario<RoutePlannerActivity> screen){long end=SystemClock.elapsedRealtime()+30000;do{var value=state(screen);if(!value.busy())return value;SystemClock.sleep(50);}while(SystemClock.elapsedRealtime()<end);throw new AssertionError("Route worker did not finish");}

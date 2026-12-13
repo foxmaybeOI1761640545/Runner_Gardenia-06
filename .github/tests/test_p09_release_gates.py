@@ -34,6 +34,13 @@ class P09VersionTests(unittest.TestCase):
             with self.assertRaises(ValueError):version.validate(text,self.ledger,self.previous,self.audit)
 
 class P09ExecutionTests(unittest.TestCase):
+    def test_partial_or_unstable_map_frames_cannot_enter_release(self):
+        from p09_results import validate_frame_integrity
+        complete={'sampledMapBackgroundPixels':10000,'emptyMapBackgroundPixels':28,'maxEmptyMapBackgroundRatio':.01,'consecutiveReadyFrames':2}
+        validate_frame_integrity(complete)
+        for change in ({'emptyMapBackgroundPixels':8500},{'emptyMapBackgroundPixels':560},{'consecutiveReadyFrames':1},{'maxEmptyMapBackgroundRatio':.1},{'sampledMapBackgroundPixels':0},{'emptyMapBackgroundPixels':-1}):
+            with self.subTest(change=change),self.assertRaises(ValueError):validate_frame_integrity({**complete,**change})
+        with self.assertRaises(ValueError):validate_frame_integrity({'ready':True,'tileCacheComplete':True})
     def test_android_action_menu_title_uppercase_and_accessibility_label(self):
         from p09_upgrade import menu_item
         label='Offline route planner'

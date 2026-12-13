@@ -2,6 +2,10 @@
 import json,os,hashlib,xml.etree.ElementTree as E
 from pathlib import Path
 SKIP=('de.dennisguse.opentracks.services.TrackRecordingServiceStateMachineTest','recording_stopGPS_noop')
+def validate_frame_integrity(row):
+    samples=row.get('sampledMapBackgroundPixels');empty=row.get('emptyMapBackgroundPixels');stable=row.get('consecutiveReadyFrames')
+    if type(samples) is not int or samples<=0 or type(empty) is not int or not 0<=empty<=samples or empty*100>samples or row.get('maxEmptyMapBackgroundRatio')!=.01 or type(stable) is not int or stable<2:
+        raise ValueError('Partial or unstable native map framebuffer')
 def junit(root):
     paths=list(Path(root).rglob('TEST-*.xml'));cases={};skips=[]
     for p in paths:
@@ -47,6 +51,7 @@ def collect():
     if set(frames)!=expected_frames:raise ValueError('Actual rendered map framebuffer evidence missing')
     for name,row in frames.items():
         if row['source']!=source or row['ready'] is not True or row['tileCacheComplete'] is not True or row['screenshotSha256']!=screenshots[name]['sha256']:raise ValueError('Unrendered, stale or changed native map pixels')
+        validate_frame_integrity(row)
     if real['source']!=source or real['pathPoints']<20 or real['roadMeters']<1000 or real['mapSha256Before']!=real['mapSha256After'] or real['mapSha256Before']!='5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e' or not real['namedPoiVerified']:raise ValueError('Real map route proof missing')
     if poi_native['source']!=source or poi_native['mapSha256Before']!=real['mapSha256Before'] or poi_native['mapSha256After']!=real['mapSha256After'] or not poi_native['completeNoMatchVerified'] or not poi_native['cachedQueryVerified'] or poi_native['indexedPlaces']<100000 or poi_native['scannedBlocks']!=67808 or poi_native['cachedQueryMillis']>=5000:raise ValueError('Actual complete indexed offline POI search proof missing')
     if real_native['source']!=source or real_native['pathPoints']<20 or real_native['roadMeters']<1000 or real_native['mapSha256Before']!=real['mapSha256Before'] or real_native['mapSha256After']!=real['mapSha256After'] or real_native['recordingStarted'] or real_native['legs']!=2:raise ValueError('Android real map road/retention proof failed')

@@ -106,6 +106,7 @@ def validate_counts(unit, native, skipped):
 
 def evidence(folder, a):
     from check_test_results import inspect
+    from p09_results import validate_frame_integrity
     for path, src, native in [('build/test-results/testReproducibleDebugUnitTest','src/test/java',False),
                               ('build/outputs/androidTest-results','src/androidTest/java',True)]:
         require(inspect(folder/path, Path(src), native)['passed'], 'Missing original or P09 class/required execution')
@@ -117,6 +118,7 @@ def evidence(folder, a):
     require(set(frames)==expected_frames,'Actual visible map/marker/route framebuffer proofs missing')
     for name,row in frames.items():
         require(row['source']==a['source'] and row['ready'] is True and row['tileCacheComplete'] is True and row['screenshotSha256']==result['screenshots'][name]['sha256'],'Actual reviewed native map frame differs')
+        validate_frame_integrity(row)
     real=result['realMap'];native_real=result['realMapAndroid']
     for proof in (real,native_real):
         require(proof['source']==a['source'] and proof['mapSha256Before']==proof['mapSha256After']=='5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e' and proof['pathPoints']>=20 and proof['roadMeters']>=1000,'Exact-source real-map road evidence missing')

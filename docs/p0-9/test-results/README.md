@@ -7,3 +7,5 @@
 唯一允许的历史 Skip 为 `de.dennisguse.opentracks.services.TrackRecordingServiceStateMachineTest.recording_stopGPS_noop`。P0.8.1 历史343个JVM、600个API35（599通过及1个Skip）、250个Python是重新读取旧Release的基线，不是本次结果。
 
 失败尝试保存在 `../evidence/failed-*`，包括精确源码、原始结果和修复原因；它们不是成功门禁。最终计数和原始证据下载地址由最终交付文档及 Release `test-summary.json`、`raw-test-evidence.zip` 给出。物理手机项目单独标记 NEEDS_DEVICE_VALIDATION。
+
+地图选点/路线预览的16份同帧收据还必须满足整幅地图采样（仅排除边缘及内置缩放控件）空白底色占比不超过1%、连续两帧达到要求；地图View的#eeeeee空白底色与实际#f8f8f8陆地底图区分。原始PNG保持不变，最终仍需32图人工审查。部分底图即使有道路和标记，也不能进入签名门禁。
