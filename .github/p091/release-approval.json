@@ -1,7 +1,459 @@
 {
   "schema": 1,
-  "approved": false,
-  "source": null,
-  "testRunId": null,
-  "reason": "Independent exact-source review and explicit signing/publication approval required; P0.9.0 approvals cannot authorize P0.9.1."
+  "approved": true,
+  "approvedBy": "ChatGPT — independent exact-source review",
+  "userAuthorization": "用户明确指示：下一步执行暂时 APK 交付，并按 P0.9.0 流程办理。授权本阶段使用原固定签名密钥构建 P0.9.1 候选 APK，并实际执行 P0.9.0→P0.9.1 的 install -r 覆盖升级与数据保留验证。目标为测试预发布交付，不是正式稳定版；签名产物审查、PR 合并及测试 Pre-release 发布仍按独立后续门禁执行。",
+  "source": "ad3a22e25500854dafd61d0d114c86d2eb64ff34",
+  "versionName": "v0.1.0-p0.9.1",
+  "versionCode": 6785,
+  "mainTree": "68cd5e80beebbacf9892fdc09108f916bfc7f724",
+  "testRunId": 49097334784,
+  "reportsArtifact": {
+    "id": 16671402403,
+    "name": "P091-checks-ad3a22e25500854dafd61d0d114c86d2eb64ff34-49097334784-1",
+    "sha256": "d726d697c0d22ff5de983401b79ae63860f1a5eac5419323b4193df67d83bb33"
+  },
+  "rawJUnitVerified": true,
+  "visualReviewPassed": true,
+  "reviewNotes": "Independent review by ChatGPT of exact source ad3a22e25500854dafd61d0d114c86d2eb64ff34 and product tree 68cd5e80beebbacf9892fdc09108f916bfc7f724. Downloaded the exact CI artifact and verified its SHA-256 against GitHub artifact metadata (d726d697c0d22ff5de983401b79ae63860f1a5eac5419323b4193df67d83bb33); independently parsed raw JUnit XML: JVM 382/382, API35 617/617 executed with one historical skip, zero failures/errors. Inspected all 68 exact-source PNGs in contact sheets and opened key full-resolution portrait, landscape, planner, library, details and save-dialog captures. Reviewed PR #10 source patches, code-review notes, P0.9.0 baseline identity, source-protection evidence and the two-stage release workflow. No blocker found for the signing-candidate and install-r stage. Lint retains 1219 Warning and 191 Hint (zero Error/Fatal); real-device GNSS/BLE/OEM validation remains NEEDS_DEVICE_VALIDATION. This approval does not authorize stable release or bypass the later signed-artifact review/publication gates.",
+  "reviewedScreenshots": [
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-quiet-light-selection.png",
+      "sha256": "8d1d0ded4a666e2734c9f2002c1cf765c716294ec8e4e56eb666487806554dd0",
+      "theme": "quiet",
+      "mode": "light",
+      "area": "selection",
+      "reviewed": true
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-neon-dark-saved-detail.png",
+      "sha256": "2779ddf0068a9b07b0664c498bdc77a80dfe213e44404838f69f4905e4d82792",
+      "theme": "neon",
+      "mode": "dark",
+      "area": "saved-detail",
+      "reviewed": true
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-neon-light-preview.png",
+      "sha256": "0515db5af990523508665debdcf0d621d945581ceb52c6dab8dee2e593a41107",
+      "theme": "neon",
+      "mode": "light",
+      "area": "preview",
+      "reviewed": true
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-precision-dark-selection.png",
+      "sha256": "8c05702b738b8074cd019278f1f4f89700041db73ee552b233e2f4a000c346bf",
+      "theme": "precision",
+      "mode": "dark",
+      "area": "selection",
+      "reviewed": true
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-quiet-dark-preview.png",
+      "sha256": "a389049d836f93d99762abe8e70d1ab7950f4ef6082c4866124965a62b2514eb",
+      "theme": "quiet",
+      "mode": "dark",
+      "area": "preview",
+      "reviewed": true
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-quiet-light-preview.png",
+      "sha256": "686bee3124f59acddc4ab00c7a61434d3a698a1f9a7d759c5e1814a084e3fe2f",
+      "theme": "quiet",
+      "mode": "light",
+      "area": "preview",
+      "reviewed": true
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-explorer-light-preview.png",
+      "sha256": "b5c2aaaf2b1eaaa813a2d9b42e3e1b0141b61372d77637963050a6e208025bb3",
+      "theme": "explorer",
+      "mode": "light",
+      "area": "preview",
+      "reviewed": true
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-explorer-light-waypoints.png",
+      "sha256": "0d426ef66b6e196e1e238ccece0e11f7192cf6c7f9c6daa0ff4e0825757f3a33",
+      "theme": "explorer",
+      "mode": "light",
+      "area": "waypoints",
+      "reviewed": true
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-quiet-dark-selection.png",
+      "sha256": "4c4c4566aba4528d771d146f529c81d0e24352e23f5892c8329847399204eec9",
+      "theme": "quiet",
+      "mode": "dark",
+      "area": "selection",
+      "reviewed": true
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-precision-dark-preview.png",
+      "sha256": "a6c9019d2c4c2658227a7f62ee14503c1c6774f3324d064bc6d3bfbf1324e2d3",
+      "theme": "precision",
+      "mode": "dark",
+      "area": "preview",
+      "reviewed": true
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-explorer-dark-waypoints.png",
+      "sha256": "c2aaa0241587d4aa46fba3eba60c6dc981b43d383994b698570d6c4ceeea2ec7",
+      "theme": "explorer",
+      "mode": "dark",
+      "area": "waypoints",
+      "reviewed": true
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-precision-dark-saved-detail.png",
+      "sha256": "e362aca6a945976b3d88a11b54c55c2c57516e57c96fd6fe953bbfa6a399195b",
+      "theme": "precision",
+      "mode": "dark",
+      "area": "saved-detail",
+      "reviewed": true
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-neon-dark-selection.png",
+      "sha256": "a49e090e53f42fbb8d142453d51965a57cc4231ad918345ef0274c30f7955051",
+      "theme": "neon",
+      "mode": "dark",
+      "area": "selection",
+      "reviewed": true
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-precision-light-selection.png",
+      "sha256": "0fb6f2d4cf1d338c76a194a93e8664d5d87dce114958b292b69a74c691d023a0",
+      "theme": "precision",
+      "mode": "light",
+      "area": "selection",
+      "reviewed": true
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-precision-light-waypoints.png",
+      "sha256": "a97d0b086f578d0230566ec768f51e42ece0ec0e2c98cc96240dbf59c87a4466",
+      "theme": "precision",
+      "mode": "light",
+      "area": "waypoints",
+      "reviewed": true
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-precision-light-preview.png",
+      "sha256": "31dc099cea2114f818c6a4cbef3fcd875ec810339d4dbacef6b57450a629e572",
+      "theme": "precision",
+      "mode": "light",
+      "area": "preview",
+      "reviewed": true
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-explorer-light-saved-detail.png",
+      "sha256": "a9d48f08720e0d1d8d70a50bd0715650339ec628019fe3615fd2444616ccabe0",
+      "theme": "explorer",
+      "mode": "light",
+      "area": "saved-detail",
+      "reviewed": true
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-explorer-dark-saved-detail.png",
+      "sha256": "234816b47794a6db0925016f77306ec361c65b254bc88ec16737f64b7a9a5191",
+      "theme": "explorer",
+      "mode": "dark",
+      "area": "saved-detail",
+      "reviewed": true
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-explorer-light-selection.png",
+      "sha256": "4dff7d0ec734f1e443efd7b747761a4a97fde01081fd9c5c991141e57cfbc71f",
+      "theme": "explorer",
+      "mode": "light",
+      "area": "selection",
+      "reviewed": true
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-neon-dark-preview.png",
+      "sha256": "878869d98a1d6ac2daeb695f44c1c2fc54d862924b421ce094be5798064c0964",
+      "theme": "neon",
+      "mode": "dark",
+      "area": "preview",
+      "reviewed": true
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-precision-dark-waypoints.png",
+      "sha256": "e1eb1d2c024146878688324c173e9147ad1d10cf98af7f657bd6cf3356042bae",
+      "theme": "precision",
+      "mode": "dark",
+      "area": "waypoints",
+      "reviewed": true
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-quiet-dark-waypoints.png",
+      "sha256": "5efb15affb0c268a3a7ce7e091bc14241ebd53ccd3269e83e20b1428ec9908d8",
+      "theme": "quiet",
+      "mode": "dark",
+      "area": "waypoints",
+      "reviewed": true
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-neon-light-saved-detail.png",
+      "sha256": "0322ab4da3755ed7fcdaaf143bcd65463453e4d15b3ba778ae239e391d0c9ae3",
+      "theme": "neon",
+      "mode": "light",
+      "area": "saved-detail",
+      "reviewed": true
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-explorer-dark-preview.png",
+      "sha256": "e796151df89f953ccf929260fcc7bfc834a0fada13c176f830d5bf1958a57652",
+      "theme": "explorer",
+      "mode": "dark",
+      "area": "preview",
+      "reviewed": true
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-neon-dark-waypoints.png",
+      "sha256": "f0f78e505ffeacb3bdada411341833116e9b1bfc4b26290f95dfe4b97e21b070",
+      "theme": "neon",
+      "mode": "dark",
+      "area": "waypoints",
+      "reviewed": true
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-explorer-dark-selection.png",
+      "sha256": "46d8d3b221ebbdaa8f33e4002e028bb5aeafcb0af36e6ad14a4db3032e2a734d",
+      "theme": "explorer",
+      "mode": "dark",
+      "area": "selection",
+      "reviewed": true
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-neon-light-selection.png",
+      "sha256": "a6d042988b4a33c8820f568fba6322209e65d1da85cf36ad0942ac8063f0f11d",
+      "theme": "neon",
+      "mode": "light",
+      "area": "selection",
+      "reviewed": true
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-quiet-light-saved-detail.png",
+      "sha256": "475342e0c6c17f03a05f518d2c34eb1f3ca3f9aa391d3877002726bafac0e5f6",
+      "theme": "quiet",
+      "mode": "light",
+      "area": "saved-detail",
+      "reviewed": true
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-quiet-light-waypoints.png",
+      "sha256": "a5877eecc1233a05dce4fc09937ee1242967a954ecf5cd6ed0c0212c948af43b",
+      "theme": "quiet",
+      "mode": "light",
+      "area": "waypoints",
+      "reviewed": true
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-precision-light-saved-detail.png",
+      "sha256": "d912799c74974788139902a815d2df3c0304be72515d913f1a3667f4fa8bea00",
+      "theme": "precision",
+      "mode": "light",
+      "area": "saved-detail",
+      "reviewed": true
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-quiet-dark-saved-detail.png",
+      "sha256": "cf2ab7e6f3fabab4258bfdd4d339d72c0c9a968bc7e8f26183d8bab6f9b2ece2",
+      "theme": "quiet",
+      "mode": "dark",
+      "area": "saved-detail",
+      "reviewed": true
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p09-neon-light-waypoints.png",
+      "sha256": "441f67e34fcaf131d011b4439063e932791736dc4f8853ea2960083f75165d43",
+      "theme": "neon",
+      "mode": "light",
+      "area": "waypoints",
+      "reviewed": true
+    }
+  ],
+  "reviewedP091Screenshots": [
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p091-zh-large-1080x1920-stops.png",
+      "sha256": "1e8ff615d0593303afad0635d8b991d3c8b5f2eb6e312cfd2cb90c6e11fa388c",
+      "reviewed": true
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p091-zh-large-960x1920-library.png",
+      "sha256": "98bd01ea2a7fccbc25c4d7454b3898661a6e7a202b18a5063f2ec27e774fecdc",
+      "reviewed": true
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p091-neon-light-library-saved.png",
+      "sha256": "960c208a9bb78d117645d222d2c5062214aa91dbfc34321468155910a2a7a47c",
+      "reviewed": true
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p091-zh-large-1920x960-stops.png",
+      "sha256": "0201ac7eb4216ef1234e9f3013f0bcf470fb50c03d5fe30a28615cb5b7a2cbf6",
+      "reviewed": true
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p091-zh-CN-save-dialog.png",
+      "sha256": "30f653d24b6a417b3c5b31134184b3abddc177a7ea6f74a69af35ae04debc04a",
+      "reviewed": true
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p091-zh-large-1920x960-saved-detail.png",
+      "sha256": "ad4a26171ea5031862da3dec4d30e3376871fe9ed34c31ccacbc411939909420",
+      "reviewed": true
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p091-explorer-dark-library-empty.png",
+      "sha256": "8bb60625ccacd5ed8e431440664518efadec73ff0b5dd84b546e7e709e58335c",
+      "reviewed": true
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p091-zh-large-1080x1920-library-saved.png",
+      "sha256": "77e68ba4c37027a10877bce5792c905e5f3422d7d296a10a9169d3ecc520e7d5",
+      "reviewed": true
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p091-precision-dark-library-empty.png",
+      "sha256": "f24f2d40a0264dddad481caa3cea900e0e35539a0c5dea46ab6a75d9ad8da882",
+      "reviewed": true
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p091-zh-large-1080x1920-preview.png",
+      "sha256": "80fab56d4582728a4ade82389a61fcdf2dfca6d154eb0fe3871df45a85a8a39c",
+      "reviewed": true
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p091-precision-light-library-empty.png",
+      "sha256": "9bb0799eb3122ec9cf52582a301ca88800ad13605d3cb4393cbaf53f96d61368",
+      "reviewed": true
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p091-zh-large-1080x1920-saved-detail.png",
+      "sha256": "b1c1f7f6c537b22d193a4326789834225a4b8f5514b9576d49ce4ccccb219a22",
+      "reviewed": true
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p091-explorer-light-library-empty.png",
+      "sha256": "3b2ca2d7b325ce2f60d26fe81e3cbec1d4593e868457030efbfd4897e75c79de",
+      "reviewed": true
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p091-zh-large-1920x960-library-saved.png",
+      "sha256": "9feff19048f39d520fcc16cedd3248a245fb322ac4739ab9b6aff366eb500284",
+      "reviewed": true
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p091-explorer-light-library-saved.png",
+      "sha256": "72bc6a3e844263fc841692236f4815437b07a07db9417d9c1a59833dd580077c",
+      "reviewed": true
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p091-explorer-dark-library-saved.png",
+      "sha256": "4db1e944be1a1a044baf03482b54802fa111055d53613927d9812a56e73a7e2d",
+      "reviewed": true
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p091-neon-dark-library-empty.png",
+      "sha256": "98bd01ea2a7fccbc25c4d7454b3898661a6e7a202b18a5063f2ec27e774fecdc",
+      "reviewed": true
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p091-zh-large-960x1920-library-saved.png",
+      "sha256": "024db8a0177951a3123a8e5f07d64487a328e0972c58055c3272a79515d17a60",
+      "reviewed": true
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p091-zh-large-1080x1920-detail-actions.png",
+      "sha256": "b1c1f7f6c537b22d193a4326789834225a4b8f5514b9576d49ce4ccccb219a22",
+      "reviewed": true
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p091-zh-large-960x1920-detail-actions.png",
+      "sha256": "62061a88d39a014465c66e3e13a12db8590ef281245711332f13ce273b552267",
+      "reviewed": true
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p091-precision-light-library-saved.png",
+      "sha256": "3c1aa66f0f1ddb111928d86d8bd898391e131c7f3e082d0614176ccd8bf975a4",
+      "reviewed": true
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p091-zh-large-1920x960-library.png",
+      "sha256": "c2686c24677570979fe7f4a8e66548b41cee9330316629e17ca556220f869e24",
+      "reviewed": true
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p091-quiet-dark-library-empty.png",
+      "sha256": "1b2c21920ed69ea20d4384f2ad8e15f9cfabc3543a8282c71c209e4439ae5969",
+      "reviewed": true
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p091-zh-large-960x1920-saved-detail.png",
+      "sha256": "62061a88d39a014465c66e3e13a12db8590ef281245711332f13ce273b552267",
+      "reviewed": true
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p091-en-save-dialog.png",
+      "sha256": "831b5c2718b25b936023e617ac1ad6c646b905964833525c600836f3f433ef75",
+      "reviewed": true
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p091-zh-large-1920x960-detail-actions.png",
+      "sha256": "cf858c6e1c90ec0a3e587c8179818606ec272c7df8ccf62ec155fdab149d2258",
+      "reviewed": true
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p091-zh-large-1080x1920-library.png",
+      "sha256": "033f4e73e4f332bb75eacfcdec1f5a232af297e096a714eeb4119f51b0758887",
+      "reviewed": true
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p091-quiet-dark-library-saved.png",
+      "sha256": "ddbc68383471343d67047cd7a218b895db8626d1ec2117a370e313179fb5260a",
+      "reviewed": true
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p091-neon-light-library-empty.png",
+      "sha256": "d1390bb1a48658f1bccd8c08e7ba4e4a102dc7c780572d8352703d04080e130a",
+      "reviewed": true
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p091-quiet-light-library-empty.png",
+      "sha256": "5bdf753c21ac8b55e7d9c7bd5e044134926df91e499840b470b79ca333887b15",
+      "reviewed": true
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p091-quiet-light-library-saved.png",
+      "sha256": "11cae7cf5f4801fcf27f0de5461ea8cfe242edec4860fe5a7469c552be9a92e9",
+      "reviewed": true
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p091-neon-dark-library-saved.png",
+      "sha256": "a68ffb2c2bbac6fb61d15ab8f096d06ce779e11928c31761c132543b6728132d",
+      "reviewed": true
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p091-zh-large-960x1920-preview.png",
+      "sha256": "ebf92c466baa7367cdafdbfbb9a4bbaa6f7c77d062ae5bdfae0217d2f10fbc69",
+      "reviewed": true
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p091-zh-large-960x1920-stops.png",
+      "sha256": "ed4bd28fec61eabb340665f58cff0a29ec54a622a3fbdbdfad021f2212c19399",
+      "reviewed": true
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p091-precision-dark-library-saved.png",
+      "sha256": "e5cfec8fe3b50a956a6c8b8ff8da7325134a8e5869451f9dd42ec58ef9dd42d5",
+      "reviewed": true
+    },
+    {
+      "file": "build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p091-zh-large-1920x960-preview.png",
+      "sha256": "ec9e5bdb963e79356a007bb7f06b4734440d8d6c5f5bd64abf9cc4ce415e3f3b",
+      "reviewed": true
+    }
+  ]
 }
