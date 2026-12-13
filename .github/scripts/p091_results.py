@@ -10,7 +10,7 @@ def check():
     roots=Path('build/outputs/managed_device_android_test_additional_output');photos={p.name:{'file':str(p),'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in roots.rglob('p091-*.png')}
     expected={f'p091-{theme}-{mode}-library-{state}.png' for theme in ('precision','quiet','explorer','neon') for mode in ('light','dark') for state in ('empty','saved')}
     assert expected<=photos.keys(),'New library theme pixels missing'
-    assert {f'p091-zh-large-{size}-{screen}.png' for size in ('960x1920','1080x1920','1920x960') for screen in ('library','stops','preview','library-saved','saved-detail')}<=photos.keys(),'Small-screen selection/preview/save/detail evidence missing'
+    assert {f'p091-zh-large-{size}-{screen}.png' for size in ('960x1920','1080x1920','1920x960') for screen in ('library','stops','preview','library-saved','saved-detail','detail-actions')}<=photos.keys(),'Small-screen selection/preview/save/detail evidence missing'
     assert {'p091-zh-CN-save-dialog.png','p091-en-save-dialog.png'}<=photos.keys(),'Locale native dialogs missing'
     receipts=list(roots.rglob('p091-entry-e2e.json'));assert len(receipts)==1
     receipt=json.loads(receipts[0].read_text());assert receipt['source']==os.environ['GITHUB_SHA'] and receipt['mapSha256']=='5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e'
