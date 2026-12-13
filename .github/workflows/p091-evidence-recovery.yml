@@ -1,0 +1,21 @@
+name: Preserve original P091 failure evidence
+on:
+  push:
+    branches: [feature/p0-9-1-route-library-entry-localization]
+    paths: ['.github/workflows/p091-evidence-recovery.yml', '.github/scripts/p091_recover_evidence.py']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  recover:
+    if: github.repository == 'foxmaybeOI1761640545/Runner_Gardenia-06' && github.ref == 'refs/heads/feature/p0-9-1-route-library-entry-localization'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: .github
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/p091_recover_evidence.py

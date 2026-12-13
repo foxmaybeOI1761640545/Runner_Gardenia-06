@@ -1,0 +1,30 @@
+{
+  "observedAt": "2026-12-13T13:01:02.094806+00:00",
+  "supersededApprovalCommit": "13a11ab86236d5f23477baae4bd8e583237b8948",
+  "runId": 49108472678,
+  "runStatus": "completed",
+  "runConclusion": "failure",
+  "cancellationRequired": false,
+  "formalCandidate": false,
+  "reason": "User explicitly withdrew invalid approval. Agent self-description as independent reviewer is not human independent authorization. Actual upgrade gate also failed before formal freeze.",
+  "forbiddenFormalArtifacts": [
+    {
+      "id": 16674037330,
+      "name": "P091-UNACCEPTED-signed-candidate-49108472678-1",
+      "sha256": "1a02d90e0405487775861ffda22ff3748bd06c39d895c5e14b33cb9536be3f08"
+    }
+  ],
+  "retainedFailureArtifact": {
+    "id": 16674681112,
+    "name": "P091-signed-reports-49108472678-1",
+    "sha256": "f9ee0591205948ec01bbcdfd3ee3779d456b54262736a52ff29572b19f6b5b92"
+  },
+  "signedJob": {
+    "fixedKeyBuild": "executed but UNACCEPTED",
+    "keyCleanup": "success",
+    "upgrade": "failed",
+    "formalFreeze": "skipped",
+    "publication": "skipped"
+  },
+  "nextSigningStarted": false
+}

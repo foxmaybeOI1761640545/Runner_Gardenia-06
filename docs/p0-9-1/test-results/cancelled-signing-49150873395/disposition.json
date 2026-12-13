@@ -1,0 +1,20 @@
+{
+  "runId": 49150873395,
+  "workflowCommit": "cde857f62461d55b1b013f998d019b38ba38b4d1",
+  "source": "05e9cd5fc65349a508b90c65d43d9145e8885839",
+  "conclusion": "cancelled",
+  "cancelRequestedBy": "Codex during technical verification",
+  "reason": "Known verification-only display rounding mismatch: Python format(117.4233515,.6f)=117.423351; original project Java PlannerDraft.Stop.coordinates() displays117.423352. No coordinate or engine change. Correct matching must follow the app Java formatter.",
+  "originalReportsArtifactId": 16691752897,
+  "originalReportsBytes": 4122115,
+  "originalReportsSha256": "51dd766b13a7e3f2665f326aa0cffb5374d0b5899ce9698cfe75b3c9e63ee6e5",
+  "wholeZipHashSizeCrcVerified": true,
+  "quarantinedArtifactNeverAccepted": 16691474003,
+  "fixedKeyBuildPassed": true,
+  "temporaryKeyCleanupPassed": true,
+  "formalPayloadCreated": false,
+  "merged": false,
+  "published": false,
+  "sourceApprovalResetFalse": true,
+  "regression": "New Python regression executes the unchanged actual project PlannerDraft.Stop.coordinates() via JDK21/source17 and checks positive/negative/near-zero boundary values. Java warning retained. Full new exact-source regression required."
+}

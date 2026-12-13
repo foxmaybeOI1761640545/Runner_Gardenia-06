@@ -1,0 +1,68 @@
+{
+  "approvalScope": "fixed-key build and actual signed upgrade only",
+  "reviewerType": "agent",
+  "independentHumanReview": false,
+  "source": "05e9cd5fc65349a508b90c65d43d9145e8885839",
+  "runId": 49142724535,
+  "artifact": {
+    "id": 16691625297,
+    "name": "P091-checks-05e9cd5fc65349a508b90c65d43d9145e8885839-49142724535-1",
+    "size_in_bytes": 179447453,
+    "url": "https://api.github.com/repos/foxmaybeOI1761640545/Runner_Gardenia-06/actions/artifacts/16691625297",
+    "archive_download_url": "https://api.github.com/repos/foxmaybeOI1761640545/Runner_Gardenia-06/actions/artifacts/16691625297/zip",
+    "expired": false,
+    "created_at": "2026-12-13T18:55:45Z",
+    "expires_at": "2027-03-13T17:48:07Z",
+    "updated_at": "2026-12-13T18:55:45Z",
+    "digest": "sha256:04dfa233d33219c85e0a47eceb136b79f517a11a6b7640e48e18ce531ba252b6",
+    "workflow_run": {
+      "id": 49142724535,
+      "repository_id": 1444212075,
+      "head_repository_id": 1444212075,
+      "head_branch": "feature/p0-9-1-route-library-entry-localization",
+      "head_sha": "05e9cd5fc65349a508b90c65d43d9145e8885839"
+    }
+  },
+  "strictEvidence": {
+    "source": "05e9cd5fc65349a508b90c65d43d9145e8885839",
+    "jvm": {
+      "tests": 382,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "executed": 382,
+      "passed": 382
+    },
+    "api35": {
+      "tests": 618,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1,
+      "executed": 617,
+      "passed": 617
+    },
+    "historicalSkip": [
+      [
+        "de.dennisguse.opentracks.services.TrackRecordingServiceStateMachineTest",
+        "recording_stopGPS_noop"
+      ]
+    ],
+    "python": {
+      "tests": 277,
+      "executed": 277,
+      "passed": 277,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "lint": {
+      "Warning": 1220,
+      "Hint": 191
+    },
+    "nativeScreenshotsReviewed": 68,
+    "physicalDevices": "NEEDS_DEVICE_VALIDATION"
+  },
+  "visualReviewFile": "docs/p0-9-1/evidence/release-redo/visual-review-05e9cd5f.json",
+  "oldInvalidRunExcluded": 49108472678,
+  "oldUnacceptedArtifactExcluded": 16674037330
+}

@@ -1,0 +1,174 @@
+complete-regression	Android integration test compilation	﻿2026-12-13T09:16:49.7740571Z ##[group]Run set -o pipefail
+complete-regression	Android integration test compilation	2026-12-13T09:16:49.7740849Z [36;1mset -o pipefail[0m
+complete-regression	Android integration test compilation	2026-12-13T09:16:49.7741427Z [36;1m./gradlew --no-daemon --no-configuration-cache --no-build-cache compileReproducibleDebugAndroidTestJavaWithJavac 2>&1 | tee work/p09-logs/android-compile.log[0m
+complete-regression	Android integration test compilation	2026-12-13T09:16:49.7765447Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+complete-regression	Android integration test compilation	2026-12-13T09:16:49.7765762Z env:
+complete-regression	Android integration test compilation	2026-12-13T09:16:49.7765984Z   TZ: Asia/Singapore
+complete-regression	Android integration test compilation	2026-12-13T09:16:49.7766287Z   JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+complete-regression	Android integration test compilation	2026-12-13T09:16:49.7766587Z   ANDROID_HOME: /usr/local/lib/android/sdk
+complete-regression	Android integration test compilation	2026-12-13T09:16:49.7766876Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+complete-regression	Android integration test compilation	2026-12-13T09:16:49.7767223Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+complete-regression	Android integration test compilation	2026-12-13T09:16:49.7767652Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+complete-regression	Android integration test compilation	2026-12-13T09:16:49.7768032Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+complete-regression	Android integration test compilation	2026-12-13T09:16:49.7768316Z   GRADLE_USER_HOME: /home/runner/.gradle
+complete-regression	Android integration test compilation	2026-12-13T09:16:49.7768856Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+complete-regression	Android integration test compilation	2026-12-13T09:16:49.7769155Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+complete-regression	Android integration test compilation	2026-12-13T09:16:49.7769533Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+complete-regression	Android integration test compilation	2026-12-13T09:16:49.7769940Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+complete-regression	Android integration test compilation	2026-12-13T09:16:49.7770226Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+complete-regression	Android integration test compilation	2026-12-13T09:16:49.7770701Z   RG_REAL_MAP: /home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/work/real-map/RunnerGardenia_GD_PRD_Zhangzhou_Dongshan.map
+complete-regression	Android integration test compilation	2026-12-13T09:16:49.7771174Z ##[endgroup]
+complete-regression	Android integration test compilation	2026-12-13T09:16:49.7878081Z Picked up JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+complete-regression	Android integration test compilation	2026-12-13T09:16:50.3143504Z To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+complete-regression	Android integration test compilation	2026-12-13T09:16:51.0129967Z Daemon will be stopped at the end of the build 
+complete-regression	Android integration test compilation	2026-12-13T09:16:57.1170513Z > Task :preBuild UP-TO-DATE
+complete-regression	Android integration test compilation	2026-12-13T09:16:57.1183420Z > Task :preReproducibleDebugBuild UP-TO-DATE
+complete-regression	Android integration test compilation	2026-12-13T09:16:57.5140580Z > Task :dataBindingMergeDependencyArtifactsReproducibleDebug UP-TO-DATE
+complete-regression	Android integration test compilation	2026-12-13T09:16:57.6140290Z > Task :generateReproducibleDebugResValues UP-TO-DATE
+complete-regression	Android integration test compilation	2026-12-13T09:16:57.6158302Z > Task :extractReproducibleDebugSupportedLocales UP-TO-DATE
+complete-regression	Android integration test compilation	2026-12-13T09:16:57.6159192Z > Task :mapReproducibleDebugSourceSetPaths UP-TO-DATE
+complete-regression	Android integration test compilation	2026-12-13T09:16:57.6160350Z > Task :generateReproducibleDebugLocaleConfig UP-TO-DATE
+complete-regression	Android integration test compilation	2026-12-13T09:16:57.6161099Z > Task :generateReproducibleDebugResources UP-TO-DATE
+complete-regression	Android integration test compilation	2026-12-13T09:16:57.7130358Z > Task :mergeReproducibleDebugResources UP-TO-DATE
+complete-regression	Android integration test compilation	2026-12-13T09:16:57.7131397Z > Task :packageReproducibleDebugResources UP-TO-DATE
+complete-regression	Android integration test compilation	2026-12-13T09:16:57.7134843Z > Task :processReproducibleDebugNavigationResources UP-TO-DATE
+complete-regression	Android integration test compilation	2026-12-13T09:16:57.7135572Z > Task :parseReproducibleDebugLocalResources UP-TO-DATE
+complete-regression	Android integration test compilation	2026-12-13T09:16:57.8124305Z > Task :dataBindingGenBaseClassesReproducibleDebug UP-TO-DATE
+complete-regression	Android integration test compilation	2026-12-13T09:16:57.8133982Z > Task :generateReproducibleDebugBuildConfig UP-TO-DATE
+complete-regression	Android integration test compilation	2026-12-13T09:16:57.8135013Z > Task :generateReproducibleDebugRFile UP-TO-DATE
+complete-regression	Android integration test compilation	2026-12-13T09:16:57.9135948Z > Task :compileReproducibleDebugKotlin NO-SOURCE
+complete-regression	Android integration test compilation	2026-12-13T09:16:57.9160044Z > Task :javaPreCompileReproducibleDebug UP-TO-DATE
+complete-regression	Android integration test compilation	2026-12-13T09:16:57.9189850Z > Task :compileReproducibleDebugJavaWithJavac UP-TO-DATE
+complete-regression	Android integration test compilation	2026-12-13T09:16:58.0129820Z > Task :checkReproducibleDebugAarMetadata UP-TO-DATE
+complete-regression	Android integration test compilation	2026-12-13T09:16:58.0131763Z > Task :compileReproducibleDebugNavigationResources UP-TO-DATE
+complete-regression	Android integration test compilation	2026-12-13T09:16:58.0132923Z > Task :createReproducibleDebugCompatibleScreenManifests UP-TO-DATE
+complete-regression	Android integration test compilation	2026-12-13T09:16:58.0144253Z > Task :extractDeepLinksReproducibleDebug UP-TO-DATE
+complete-regression	Android integration test compilation	2026-12-13T09:16:58.0145195Z > Task :processReproducibleDebugMainManifest UP-TO-DATE
+complete-regression	Android integration test compilation	2026-12-13T09:16:58.0145997Z > Task :processReproducibleDebugManifest UP-TO-DATE
+complete-regression	Android integration test compilation	2026-12-13T09:16:58.0147063Z > Task :processReproducibleDebugManifestForPackage UP-TO-DATE
+complete-regression	Android integration test compilation	2026-12-13T09:16:58.1135090Z > Task :processReproducibleDebugResources UP-TO-DATE
+complete-regression	Android integration test compilation	2026-12-13T09:16:58.1141903Z > Task :bundleReproducibleDebugClassesToCompileJar UP-TO-DATE
+complete-regression	Android integration test compilation	2026-12-13T09:16:58.1169968Z > Task :preReproducibleDebugAndroidTestBuild SKIPPED
+complete-regression	Android integration test compilation	2026-12-13T09:16:58.3122574Z > Task :generateReproducibleDebugAndroidTestResValues UP-TO-DATE
+complete-regression	Android integration test compilation	2026-12-13T09:16:58.3138035Z > Task :dataBindingMergeDependencyArtifactsReproducibleDebugAndroidTest
+complete-regression	Android integration test compilation	2026-12-13T09:16:58.3139629Z > Task :generateReproducibleDebugAndroidTestResources
+complete-regression	Android integration test compilation	2026-12-13T09:16:58.5150666Z > Task :mergeReproducibleDebugAndroidTestResources
+complete-regression	Android integration test compilation	2026-12-13T09:16:58.7121292Z > Task :mergeReproducibleDebugAndroidTestManifest
+complete-regression	Android integration test compilation	2026-12-13T09:16:58.7126124Z > Task :dataBindingGenBaseClassesReproducibleDebugAndroidTest
+complete-regression	Android integration test compilation	2026-12-13T09:16:58.7127258Z > Task :processReproducibleDebugAndroidTestManifest
+complete-regression	Android integration test compilation	2026-12-13T09:16:58.7128073Z > Task :generateReproducibleDebugAndroidTestBuildConfig
+complete-regression	Android integration test compilation	2026-12-13T09:16:58.7130027Z > Task :packageReproducibleDebugAndroidTestResources
+complete-regression	Android integration test compilation	2026-12-13T09:16:58.7130731Z > Task :processReproducibleDebugAndroidTestNavigationResources
+complete-regression	Android integration test compilation	2026-12-13T09:16:58.7131419Z > Task :javaPreCompileReproducibleDebugAndroidTest
+complete-regression	Android integration test compilation	2026-12-13T09:16:58.8122340Z > Task :parseReproducibleDebugAndroidTestLocalResources
+complete-regression	Android integration test compilation	2026-12-13T09:16:58.8126734Z > Task :generateReproducibleDebugAndroidTestRFile
+complete-regression	Android integration test compilation	2026-12-13T09:16:58.8130717Z > Task :compileReproducibleDebugAndroidTestKotlin NO-SOURCE
+complete-regression	Android integration test compilation	2026-12-13T09:17:01.4125190Z 
+complete-regression	Android integration test compilation	2026-12-13T09:17:01.4166059Z > Task :compileReproducibleDebugAndroidTestJavaWithJavac
+complete-regression	Android integration test compilation	2026-12-13T09:17:01.4167919Z /home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/src/androidTest/java/de/dennisguse/opentracks/p0/routes/planner/P09PlannerUiTest.java:186: error: incompatible types: invalid method reference
+complete-regression	Android integration test compilation	2026-12-13T09:17:01.4170432Z         try(var screen=ActivityScenario.launch(RouteLibraryActivity.intent(app))){onView(withId(R.id.p08_library_create)).check(androidx.test.espresso.assertion.ViewAssertions.matches(isDisplayed()));screen.onActivity(this::assertActions);}
+complete-regression	Android integration test compilation	2026-12-13T09:17:01.4172121Z                                                                                                                                                                                                                           ^
+complete-regression	Android integration test compilation	2026-12-13T09:17:01.4173132Z     incompatible types: Activity cannot be converted to RouteLibraryActivity
+complete-regression	Android integration test compilation	2026-12-13T09:17:01.4174700Z /home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/src/androidTest/java/de/dennisguse/opentracks/p0/routes/planner/P09PlannerUiTest.java:187: error: incompatible types: invalid method reference
+complete-regression	Android integration test compilation	2026-12-13T09:17:01.4176865Z         seedRoute("P091 existing road");try(var screen=ActivityScenario.launch(RouteLibraryActivity.intent(app))){onView(withId(R.id.p08_library_import)).check(androidx.test.espresso.assertion.ViewAssertions.matches(isDisplayed()));screen.onActivity(this::assertActions);}
+complete-regression	Android integration test compilation	2026-12-13T09:17:01.4178685Z                                                                                                                                                                                                                                                           ^
+complete-regression	Android integration test compilation	2026-12-13T09:17:01.4179920Z     incompatible types: Activity cannot be converted to RouteLibraryActivity
+complete-regression	Android integration test compilation	2026-12-13T09:17:01.5141196Z /home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/src/androidTest/java/de/dennisguse/opentracks/p0/routes/planner/P09PlannerUiTest.java:233: error: incompatible types: invalid method reference
+complete-regression	Android integration test compilation	2026-12-13T09:17:01.5172058Z             try(var library=ActivityScenario.launch(RouteLibraryActivity.intent(app))){SystemClock.sleep(400);library.onActivity(this::assertActions);P0UiCapture.save(key+"-library-empty");}
+complete-regression	Android integration test compilation	2026-12-13T09:17:01.5195588Z                                                                                                                                  ^
+complete-regression	Android integration test compilation	2026-12-13T09:17:01.5219898Z     incompatible types: Activity cannot be converted to RouteLibraryActivity
+complete-regression	Android integration test compilation	2026-12-13T09:17:01.5250277Z /home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/src/androidTest/java/de/dennisguse/opentracks/p0/routes/planner/P09PlannerUiTest.java:234: error: incompatible types: invalid method reference
+complete-regression	Android integration test compilation	2026-12-13T09:17:01.5280709Z             var route=seedRoute(key);try(var library=ActivityScenario.launch(RouteLibraryActivity.intent(app))){SystemClock.sleep(400);library.onActivity(this::assertActions);P0UiCapture.save(key+"-library-saved");}new RouteRepository(new File(app.getFilesDir(),"route-library")).delete(route.id());
+complete-regression	Android integration test compilation	2026-12-13T09:17:01.5285222Z                                                                                                                                                           ^
+complete-regression	Android integration test compilation	2026-12-13T09:17:01.5286194Z     incompatible types: Activity cannot be converted to RouteLibraryActivity
+complete-regression	Android integration test compilation	2026-12-13T09:17:01.5287553Z /home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/src/androidTest/java/de/dennisguse/opentracks/p0/routes/planner/P09PlannerUiTest.java:236: error: incompatible types: invalid method reference
+complete-regression	Android integration test compilation	2026-12-13T09:17:01.5291405Z         for(String size:List.of("960x1920","1080x1920","1920x960")){SystemThemeTestUtils.shell("wm size "+size);try(var library=ActivityScenario.launch(RouteLibraryActivity.intent(app))){SystemClock.sleep(500);library.onActivity(this::assertActions);P0UiCapture.save("p091-zh-large-"+size+"-library");onView(withId(R.id.p08_library_create)).perform(click());var planner=resumed(RoutePlannerActivity.class);awaitMap(planner);onView(withId(R.id.p09_manage)).perform(scrollTo(),click());P0UiCapture.save("p091-zh-large-"+size+"-stops");onView(withId(android.R.id.button2)).inRoot(isDialog()).perform(click());androidx.test.espresso.Espresso.pressBack();resumed(RouteLibraryActivity.class);}}
+complete-regression	Android integration test compilation	2026-12-13T09:17:01.5294478Z                                                                                                                                                                                                                                      ^
+complete-regression	Android integration test compilation	2026-12-13T09:17:01.5295414Z     incompatible types: Activity cannot be converted to RouteLibraryActivity
+complete-regression	Android integration test compilation	2026-12-13T09:17:01.9129643Z Note: Some input files use or override a deprecated API.
+complete-regression	Android integration test compilation	2026-12-13T09:17:01.9130425Z Note: Recompile with -Xlint:deprecation for details.
+complete-regression	Android integration test compilation	2026-12-13T09:17:01.9131022Z Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
+complete-regression	Android integration test compilation	2026-12-13T09:17:01.9131810Z 5 errors
+complete-regression	Android integration test compilation	2026-12-13T09:17:02.0141979Z 
+complete-regression	Android integration test compilation	2026-12-13T09:17:02.0177120Z > Task :compileReproducibleDebugAndroidTestJavaWithJavac FAILED
+complete-regression	Android integration test compilation	2026-12-13T09:17:02.0190681Z gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_6-1797153412291.json
+complete-regression	Android integration test compilation	2026-12-13T09:17:02.0211499Z 
+complete-regression	Android integration test compilation	2026-12-13T09:17:02.0249997Z [Incubating] Problems report is available at: file:///home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/build/reports/problems/problems-report.html
+complete-regression	Android integration test compilation	2026-12-13T09:17:02.0279069Z 
+complete-regression	Android integration test compilation	2026-12-13T09:17:02.0307995Z FAILURE: Build failed with an exception.
+complete-regression	Android integration test compilation	2026-12-13T09:17:02.0339139Z 
+complete-regression	Android integration test compilation	2026-12-13T09:17:02.0360782Z * What went wrong:
+complete-regression	Android integration test compilation	2026-12-13T09:17:02.0370188Z Execution failed for task ':compileReproducibleDebugAndroidTestJavaWithJavac' (registered by plugin 'com.android.internal.application').
+complete-regression	Android integration test compilation	2026-12-13T09:17:02.0399484Z > Compilation failed; see the compiler output below.
+complete-regression	Android integration test compilation	2026-12-13T09:17:02.0410556Z   /home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/src/androidTest/java/de/dennisguse/opentracks/p0/routes/planner/P09PlannerUiTest.java:186: error: incompatible types: invalid method reference
+complete-regression	Android integration test compilation	2026-12-13T09:17:02.0413356Z           try(var screen=ActivityScenario.launch(RouteLibraryActivity.intent(app))){onView(withId(R.id.p08_library_create)).check(androidx.test.espresso.assertion.ViewAssertions.matches(isDisplayed()));screen.onActivity(this::assertActions);}
+complete-regression	Android integration test compilation	2026-12-13T09:17:02.0421597Z                                                                                                                                                                                                                             ^
+complete-regression	Android integration test compilation	2026-12-13T09:17:02.0422991Z       incompatible types: Activity cannot be converted to RouteLibraryActivity
+complete-regression	Android integration test compilation	2026-12-13T09:17:02.0424468Z   /home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/src/androidTest/java/de/dennisguse/opentracks/p0/routes/planner/P09PlannerUiTest.java:187: error: incompatible types: invalid method reference
+complete-regression	Android integration test compilation	2026-12-13T09:17:02.1136408Z           seedRoute("P091 existing road");try(var screen=ActivityScenario.launch(RouteLibraryActivity.intent(app))){onView(withId(R.id.p08_library_import)).check(androidx.test.espresso.assertion.ViewAssertions.matches(isDisplayed()));screen.onActivity(this::assertActions);}
+complete-regression	Android integration test compilation	2026-12-13T09:17:02.1139972Z                                                                                                                                                                                                                                                             ^
+complete-regression	Android integration test compilation	2026-12-13T09:17:02.1189684Z       incompatible types: Activity cannot be converted to RouteLibraryActivity
+complete-regression	Android integration test compilation	2026-12-13T09:17:02.1205280Z   /home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/src/androidTest/java/de/dennisguse/opentracks/p0/routes/planner/P09PlannerUiTest.java:233: error: incompatible types: invalid method reference
+complete-regression	Android integration test compilation	2026-12-13T09:17:02.1234698Z               try(var library=ActivityScenario.launch(RouteLibraryActivity.intent(app))){SystemClock.sleep(400);library.onActivity(this::assertActions);P0UiCapture.save(key+"-library-empty");}
+complete-regression	Android integration test compilation	2026-12-13T09:17:02.1252080Z                                                                                                                                    ^
+complete-regression	Android integration test compilation	2026-12-13T09:17:02.1255327Z       incompatible types: Activity cannot be converted to RouteLibraryActivity
+complete-regression	Android integration test compilation	2026-12-13T09:17:02.1256763Z   /home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/src/androidTest/java/de/dennisguse/opentracks/p0/routes/planner/P09PlannerUiTest.java:234: error: incompatible types: invalid method reference
+complete-regression	Android integration test compilation	2026-12-13T09:17:02.1259529Z               var route=seedRoute(key);try(var library=ActivityScenario.launch(RouteLibraryActivity.intent(app))){SystemClock.sleep(400);library.onActivity(this::assertActions);P0UiCapture.save(key+"-library-saved");}new RouteRepository(new File(app.getFilesDir(),"route-library")).delete(route.id());
+complete-regression	Android integration test compilation	2026-12-13T09:17:02.1265591Z                                                                                                                                                             ^
+complete-regression	Android integration test compilation	2026-12-13T09:17:02.1266954Z       incompatible types: Activity cannot be converted to RouteLibraryActivity
+complete-regression	Android integration test compilation	2026-12-13T09:17:02.1268460Z   /home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/src/androidTest/java/de/dennisguse/opentracks/p0/routes/planner/P09PlannerUiTest.java:236: error: incompatible types: invalid method reference
+complete-regression	Android integration test compilation	2026-12-13T09:17:02.1272847Z           for(String size:List.of("960x1920","1080x1920","1920x960")){SystemThemeTestUtils.shell("wm size "+size);try(var library=ActivityScenario.launch(RouteLibraryActivity.intent(app))){SystemClock.sleep(500);library.onActivity(this::assertActions);P0UiCapture.save("p091-zh-large-"+size+"-library");onView(withId(R.id.p08_library_create)).perform(click());var planner=resumed(RoutePlannerActivity.class);awaitMap(planner);onView(withId(R.id.p09_manage)).perform(scrollTo(),click());P0UiCapture.save("p091-zh-large-"+size+"-stops");onView(withId(android.R.id.button2)).inRoot(isDialog()).perform(click());androidx.test.espresso.Espresso.pressBack();resumed(RouteLibraryActivity.class);}}
+complete-regression	Android integration test compilation	2026-12-13T09:17:02.1276143Z                                                                                                                                                                                                                                        ^
+complete-regression	Android integration test compilation	2026-12-13T09:17:02.1277044Z       incompatible types: Activity cannot be converted to RouteLibraryActivity
+complete-regression	Android integration test compilation	2026-12-13T09:17:02.1277839Z   Note: Some input files use or override a deprecated API.
+complete-regression	Android integration test compilation	2026-12-13T09:17:02.1278639Z   Note: Recompile with -Xlint:deprecation for details.
+complete-regression	Android integration test compilation	2026-12-13T09:17:02.1279656Z   Note: Some messages have been simplified; recompile with -Xdiags:verbose to get full output
+complete-regression	Android integration test compilation	2026-12-13T09:17:02.1280361Z   5 errors
+complete-regression	Android integration test compilation	2026-12-13T09:17:02.1280633Z 
+complete-regression	Android integration test compilation	2026-12-13T09:17:02.1280835Z * Try:
+complete-regression	Android integration test compilation	2026-12-13T09:17:02.1281445Z > Check your code and dependencies to fix the compilation error(s)
+complete-regression	Android integration test compilation	2026-12-13T09:17:02.1282194Z > Run with --scan to get full insights from a Build Scan (powered by Develocity).
+complete-regression	Android integration test compilation	2026-12-13T09:17:02.1282649Z 
+complete-regression	Android integration test compilation	2026-12-13T09:17:02.1283156Z Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+complete-regression	Android integration test compilation	2026-12-13T09:17:02.1283677Z 
+complete-regression	Android integration test compilation	2026-12-13T09:17:02.1284349Z You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+complete-regression	Android integration test compilation	2026-12-13T09:17:02.1285010Z 
+complete-regression	Android integration test compilation	2026-12-13T09:17:02.1285807Z For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+complete-regression	Android integration test compilation	2026-12-13T09:17:02.1287857Z 
+complete-regression	Android integration test compilation	2026-12-13T09:17:02.1288137Z BUILD FAILED in 12s
+complete-regression	Android integration test compilation	2026-12-13T09:17:02.1288628Z 38 actionable tasks: 13 executed, 25 up-to-date
+complete-regression	Android integration test compilation	2026-12-13T09:17:02.4821067Z ##[error]Process completed with exit code 1.
+complete-regression	Count actual nonduplicated JUnit XML and verify exact-source receipts	﻿2026-12-13T09:17:02.5260760Z ##[group]Run python3 .github/scripts/p09_results.py
+complete-regression	Count actual nonduplicated JUnit XML and verify exact-source receipts	2026-12-13T09:17:02.5261171Z [36;1mpython3 .github/scripts/p09_results.py[0m
+complete-regression	Count actual nonduplicated JUnit XML and verify exact-source receipts	2026-12-13T09:17:02.5261593Z [36;1mpython3 .github/scripts/p091_results.py[0m
+complete-regression	Count actual nonduplicated JUnit XML and verify exact-source receipts	2026-12-13T09:17:02.5283926Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+complete-regression	Count actual nonduplicated JUnit XML and verify exact-source receipts	2026-12-13T09:17:02.5284355Z env:
+complete-regression	Count actual nonduplicated JUnit XML and verify exact-source receipts	2026-12-13T09:17:02.5284597Z   TZ: Asia/Singapore
+complete-regression	Count actual nonduplicated JUnit XML and verify exact-source receipts	2026-12-13T09:17:02.5284961Z   JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+complete-regression	Count actual nonduplicated JUnit XML and verify exact-source receipts	2026-12-13T09:17:02.5285325Z   ANDROID_HOME: /usr/local/lib/android/sdk
+complete-regression	Count actual nonduplicated JUnit XML and verify exact-source receipts	2026-12-13T09:17:02.5285664Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+complete-regression	Count actual nonduplicated JUnit XML and verify exact-source receipts	2026-12-13T09:17:02.5286093Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+complete-regression	Count actual nonduplicated JUnit XML and verify exact-source receipts	2026-12-13T09:17:02.5286608Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+complete-regression	Count actual nonduplicated JUnit XML and verify exact-source receipts	2026-12-13T09:17:02.5287106Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+complete-regression	Count actual nonduplicated JUnit XML and verify exact-source receipts	2026-12-13T09:17:02.5287478Z   GRADLE_USER_HOME: /home/runner/.gradle
+complete-regression	Count actual nonduplicated JUnit XML and verify exact-source receipts	2026-12-13T09:17:02.5287809Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+complete-regression	Count actual nonduplicated JUnit XML and verify exact-source receipts	2026-12-13T09:17:02.5288241Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+complete-regression	Count actual nonduplicated JUnit XML and verify exact-source receipts	2026-12-13T09:17:02.5288939Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+complete-regression	Count actual nonduplicated JUnit XML and verify exact-source receipts	2026-12-13T09:17:02.5289481Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+complete-regression	Count actual nonduplicated JUnit XML and verify exact-source receipts	2026-12-13T09:17:02.5289821Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+complete-regression	Count actual nonduplicated JUnit XML and verify exact-source receipts	2026-12-13T09:17:02.5290402Z   RG_REAL_MAP: /home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/work/real-map/RunnerGardenia_GD_PRD_Zhangzhou_Dongshan.map
+complete-regression	Count actual nonduplicated JUnit XML and verify exact-source receipts	2026-12-13T09:17:02.5290956Z ##[endgroup]
+complete-regression	Count actual nonduplicated JUnit XML and verify exact-source receipts	2026-12-13T09:17:02.6110061Z Traceback (most recent call last):
+complete-regression	Count actual nonduplicated JUnit XML and verify exact-source receipts	2026-12-13T09:17:02.6110787Z   File "/home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/.github/scripts/p09_results.py", line 60, in <module>
+complete-regression	Count actual nonduplicated JUnit XML and verify exact-source receipts	2026-12-13T09:17:02.6111263Z     collect()
+complete-regression	Count actual nonduplicated JUnit XML and verify exact-source receipts	2026-12-13T09:17:02.6111727Z   File "/home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/.github/scripts/p09_results.py", line 21, in collect
+complete-regression	Count actual nonduplicated JUnit XML and verify exact-source receipts	2026-12-13T09:17:02.6112250Z     helpers=json.loads(Path('build/reports/p081/helpers.json').read_text())
+complete-regression	Count actual nonduplicated JUnit XML and verify exact-source receipts	2026-12-13T09:17:02.6112781Z                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+complete-regression	Count actual nonduplicated JUnit XML and verify exact-source receipts	2026-12-13T09:17:02.6113398Z   File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+complete-regression	Count actual nonduplicated JUnit XML and verify exact-source receipts	2026-12-13T09:17:02.6116768Z     with self.open(mode='r', encoding=encoding, errors=errors) as f:
+complete-regression	Count actual nonduplicated JUnit XML and verify exact-source receipts	2026-12-13T09:17:02.6117363Z          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+complete-regression	Count actual nonduplicated JUnit XML and verify exact-source receipts	2026-12-13T09:17:02.6117844Z   File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+complete-regression	Count actual nonduplicated JUnit XML and verify exact-source receipts	2026-12-13T09:17:02.6118594Z     return io.open(self, mode, buffering, encoding, errors, newline)
+complete-regression	Count actual nonduplicated JUnit XML and verify exact-source receipts	2026-12-13T09:17:02.6119666Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+complete-regression	Count actual nonduplicated JUnit XML and verify exact-source receipts	2026-12-13T09:17:02.6120720Z FileNotFoundError: [Errno 2] No such file or directory: 'build/reports/p081/helpers.json'
+complete-regression	Count actual nonduplicated JUnit XML and verify exact-source receipts	2026-12-13T09:17:02.6242180Z ##[error]Process completed with exit code 1.

@@ -13,6 +13,7 @@ import de.dennisguse.opentracks.AbstractActivity;
 import de.dennisguse.opentracks.R;
 import de.dennisguse.opentracks.databinding.P08RouteDetailBinding;
 import de.dennisguse.opentracks.p0.routes.*;
+import de.dennisguse.opentracks.p0.routes.planner.PlannerMessages;
 import java.util.UUID;
 
 /** Verified planned-route detail; local aliases and deletions only affect the independent route store. */
@@ -57,8 +58,9 @@ public final class RouteDetailActivity extends AbstractActivity {
             String metadata = getString(R.string.p08_detail_summary, RouteUiFormat.distance(this, entry), entry.pointCount(), entry.segmentCount(), RouteUiFormat.date(entry.importedAtMillis()), RouteUiFormat.filename(this, entry.sourceFileName()), entry.sourceType().name());
             if (state.route() != null) {
                 Route route = state.route(); metadata += "\n\n" + getString(R.string.p08_original_name, route.originalName().isEmpty() ? getString(R.string.p08_not_provided) : route.originalName());
-                metadata += "\n\n" + getString(R.string.p08_description, route.description().isEmpty() ? getString(R.string.p08_not_provided) : route.description());
-                if (route.metadata().containsKey("type")) metadata += "\n\n" + getString(R.string.p08_route_type, route.metadata().get("type"));
+                String description = PlannerMessages.description(this, route);
+                metadata += "\n\n" + getString(R.string.p08_description, description.isEmpty() ? getString(R.string.p08_not_provided) : description);
+                if (route.metadata().containsKey("type")) metadata += "\n\n" + getString(R.string.p08_route_type, PlannerMessages.type(this, route));
             }
             binding.p08DetailMetadata.setText(metadata);
             if(restorePending&&!state.loading()){

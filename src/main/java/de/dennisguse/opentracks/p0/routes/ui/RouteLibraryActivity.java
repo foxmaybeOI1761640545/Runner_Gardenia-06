@@ -32,15 +32,21 @@ public final class RouteLibraryActivity extends AbstractActivity {
         if (getSupportActionBar() != null) { getSupportActionBar().setTitle(R.string.p08_library_title); getSupportActionBar().setDisplayHomeAsUpEnabled(true); }
         model = new ViewModelProvider(this).get(RouteLibraryViewModel.class);follow=RouteFollowController.get(this); binding.p08RouteList.setAdapter(rows);
         binding.p08RouteList.setOnItemClickListener((parent, view, position, id) -> open(rows.getItem(position), 0));
+        binding.p08LibraryCreate.setOnClickListener(v -> openPlanner());
         binding.p08LibraryImport.setOnClickListener(v -> { if (opening) return; opening = true; startActivity(new Intent(this, RouteImportActivity.class).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP)); });
         model.state().observe(this, this::render);
     }
     @Override protected void onStart() { super.onStart(); loadRequested=true; model.refresh(null); }
     @Override protected void onResume() { super.onResume(); opening = false; }
+    private void openPlanner() {
+        if (opening) return;
+        opening = true;
+        startActivity(de.dennisguse.opentracks.p0.routes.planner.RoutePlannerActivity.intent(this));
+    }
     @Override protected void onSaveInstanceState(Bundle out) {out.putInt("listPosition",binding.p08RouteList.getFirstVisiblePosition());View first=binding.p08RouteList.getChildAt(0);out.putInt("listTop",first==null?0:first.getTop());super.onSaveInstanceState(out);}
     private void open(RouteEntry entry, int action) { if (opening) return; opening = true; startActivity(RouteDetailActivity.intent(this, entry.id()).putExtra(RouteDetailActivity.ACTION, action)); }
     @Override public boolean onCreateOptionsMenu(Menu menu) {
-        menu.add(0, 9, 0, R.string.p09_title).setShowAsAction(MenuItem.SHOW_AS_ACTION_IF_ROOM);
+        menu.add(0, 9, 0, R.string.p09_create).setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER);
         menu.add(0, 1, 0, R.string.p08_refresh); menu.add(0, 2, 1, R.string.p08_verify_files); menu.add(0, 3, 2, R.string.p08_repair_index); menu.add(0, 4, 3, R.string.p08_dismiss_recovery); menu.add(0, 5, 4, R.string.p08_review_issues); return true;
     }
     @Override public boolean onPrepareOptionsMenu(Menu menu) {
@@ -48,7 +54,7 @@ public final class RouteLibraryActivity extends AbstractActivity {
     }
     @Override public boolean onOptionsItemSelected(android.view.MenuItem item) {
         switch (item.getItemId()) {
-            case 9 -> startActivity(de.dennisguse.opentracks.p0.routes.planner.RoutePlannerActivity.intent(this));
+            case 9 -> openPlanner();
             case 1 -> model.refresh(null); case 2 -> model.verifyFiles();
             case 3 -> new AlertDialog.Builder(this).setTitle(R.string.p08_repair_index).setMessage(R.string.p08_repair_confirm).setNegativeButton(android.R.string.cancel, null).setPositiveButton(android.R.string.ok, (d, w) -> model.repair()).show();
             case 4 -> model.dismissRepairNotice();
@@ -64,6 +70,7 @@ public final class RouteLibraryActivity extends AbstractActivity {
         if (value.problems().size() > 3) status += "\n" + getString(R.string.p08_more_problems, value.problems().size() - 3);
         binding.p08LibraryStatus.setText(status); binding.p08RouteList.setEnabled(!value.loading());
         binding.p08RouteList.setVisibility(value.entries().isEmpty() ? View.GONE : View.VISIBLE); binding.p08LibraryEmpty.setVisibility(value.entries().isEmpty() ? View.VISIBLE : View.GONE);
+        binding.p08LibraryEmptyPanel.setVisibility(value.entries().isEmpty() ? View.VISIBLE : View.GONE);
         binding.p08LibraryEmpty.setText(value.loading() ? R.string.p08_library_loading : value.error() != null ? R.string.p08_library_retry_hint : R.string.p08_library_empty);
         rows.entries = value.entries(); rows.problems = value.problems(); rows.busy = value.loading(); rows.notifyDataSetChanged();
         if(restorePending&&loadRequested&&!value.loading()){restorePending=false;binding.p08RouteList.setSelectionFromTop(Math.max(0,Math.min(restoredPosition,rows.getCount()-1)),restoredTop);}
