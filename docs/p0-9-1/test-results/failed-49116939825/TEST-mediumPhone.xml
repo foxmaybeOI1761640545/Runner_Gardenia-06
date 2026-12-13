@@ -1,0 +1,47 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="18" failures="1" errors="0" skipped="0" time="0.000" timestamp="2026-12-13T13:53:32" hostname="localhost">
+  <testsuite name="de.dennisguse.opentracks.p0.routes.planner.P09PlannerUiTest" tests="18" failures="1" errors="0" skipped="0" time="377.778" timestamp="2026-12-13T13:53:32" hostname="localhost">
+    <properties>
+      <property name="device" value="_mediumPhoneReproducibleDebugAndroidTest" />
+    </properties>
+    <testcase name="createRouteButtonLaunchesPlanner" classname="de.dennisguse.opentracks.p0.routes.planner.P09PlannerUiTest" time="7.354" />
+    <testcase name="realRoadGraphAndMultiLegRouteRenderWithoutRecording" classname="de.dennisguse.opentracks.p0.routes.planner.P09PlannerUiTest" time="5.622" />
+    <testcase name="chineseAndEnglishPlannerResourcesAndDialogs" classname="de.dennisguse.opentracks.p0.routes.planner.P09PlannerUiTest" time="22.307" />
+    <testcase name="createRouteButtonPreventsDuplicateLaunch" classname="de.dennisguse.opentracks.p0.routes.planner.P09PlannerUiTest" time="4.459" />
+    <testcase name="dragAndPinchDoNotCreateSelections" classname="de.dennisguse.opentracks.p0.routes.planner.P09PlannerUiTest" time="6.749" />
+    <testcase name="cancellationRotationAndBoundsFailureDoNotBlockMainThread" classname="de.dennisguse.opentracks.p0.routes.planner.P09PlannerUiTest" time="10.969" />
+    <testcase name="twentyViaOrderReplacementDeletionAndUiReorder" classname="de.dennisguse.opentracks.p0.routes.planner.P09PlannerUiTest" time="12.339" />
+    <testcase name="eightThemeRealMapScreenshotsAndSavedDetails" classname="de.dennisguse.opentracks.p0.routes.planner.P09PlannerUiTest" time="60.779" />
+    <testcase name="coordinateInputAndActualOfflinePoiSearch" classname="de.dennisguse.opentracks.p0.routes.planner.P09PlannerUiTest" time="66.218" />
+    <testcase name="missingAndCorruptMapKeepStopsAndNoFakeRoute" classname="de.dennisguse.opentracks.p0.routes.planner.P09PlannerUiTest" time="4.246" />
+    <testcase name="createPlanSaveReturnAndReopenFromLibrary" classname="de.dennisguse.opentracks.p0.routes.planner.P09PlannerUiTest" time="12.156" />
+    <testcase name="importGpxButtonStillLaunchesImporter" classname="de.dennisguse.opentracks.p0.routes.planner.P09PlannerUiTest" time="3.781" />
+    <testcase name="eightThemeLibraryActionsAndLargeChineseSmallScreens" classname="de.dennisguse.opentracks.p0.routes.planner.P09PlannerUiTest" time="64.344">
+      <failure>java.lang.AssertionError: Empty guidance needs a readable scrolling viewport: shown=true, height=62, density=3.0, config={1.3 310mcc260mnc [zh_CN,en_US] ldltr sw320dp w640dp h320dp 480dpi nrml long land night finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1920, 960) mAppBounds=Rect(0, 0 - 1920, 960) mMaxBounds=Rect(0, 0 - 1920, 960) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.2 fontWeightAdjustment=0}
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at de.dennisguse.opentracks.p0.routes.planner.P09PlannerUiTest.lambda$eightThemeLibraryActionsAndLargeChineseSmallScreens$52(P09PlannerUiTest.java:268)
+	at de.dennisguse.opentracks.p0.routes.planner.P09PlannerUiTest.$r8$lambda$8WvfmsnOvKtBHy7hJJ9__I23mZQ(Unknown Source:0)
+	at de.dennisguse.opentracks.p0.routes.planner.P09PlannerUiTest$$ExternalSyntheticLambda7.perform(D8$$SyntheticClass:0)
+	at androidx.test.core.app.ActivityScenario.lambda$onActivity$2$androidx-test-core-app-ActivityScenario(ActivityScenario.java:794)
+	at androidx.test.core.app.ActivityScenario$$ExternalSyntheticLambda2.run(D8$$SyntheticClass:0)
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at android.app.Instrumentation$SyncRunnable.run(Instrumentation.java:2612)
+	at android.os.Handler.handleCallback(Handler.java:959)
+	at android.os.Handler.dispatchMessage(Handler.java:100)
+	at android.os.Looper.loopOnce(Looper.java:232)
+	at android.os.Looper.loop(Looper.java:317)
+	at android.app.ActivityThread.main(ActivityThread.java:8705)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:580)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:886)
+</failure>
+    </testcase>
+    <testcase name="activeWorkoutKeepsItsGpsOwnerAndHistoryDuringPlanning" classname="de.dennisguse.opentracks.p0.routes.planner.P09PlannerUiTest" time="5.808" />
+    <testcase name="saveReopenLibraryDetailAndExistingFollowGeometry" classname="de.dennisguse.opentracks.p0.routes.planner.P09PlannerUiTest" time="9.354" />
+    <testcase name="noMatchingOfflinePoiDoesNotChangeStops" classname="de.dennisguse.opentracks.p0.routes.planner.P09PlannerUiTest" time="60.657" />
+    <testcase name="routeLibraryShowsCreateAndImportActions" classname="de.dennisguse.opentracks.p0.routes.planner.P09PlannerUiTest" time="4.672" />
+    <testcase name="tapAndLongPressSelectStartEndAndVia" classname="de.dennisguse.opentracks.p0.routes.planner.P09PlannerUiTest" time="15.964" />
+  </testsuite>
+</testsuites>

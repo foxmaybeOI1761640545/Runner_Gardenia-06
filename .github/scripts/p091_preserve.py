@@ -10,7 +10,7 @@ def check():
       'src/main/java/de/dennisguse/opentracks/p0/routes/planner/RoutePlannerActivity.java',
       'src/main/java/de/dennisguse/opentracks/p0/routes/planner/PlannerViewModel.java',
       'src/main/java/de/dennisguse/opentracks/p0/routes/planner/PlannerMessages.java',
-      'src/main/res/layout/p08_route_library.xml','src/main/res/layout-land/p08_route_detail.xml','src/main/res/layout-land/p09_route_planner.xml','src/main/res/layout/p09_route_planner.xml','src/main/res/layout/p091_spinner_item.xml',
+      'src/main/res/layout/p08_route_library.xml','src/main/res/layout-land/p08_route_library.xml','src/main/res/layout-land/p08_route_detail.xml','src/main/res/layout-land/p09_route_planner.xml','src/main/res/layout/p09_route_planner.xml','src/main/res/layout/p091_spinner_item.xml',
       'src/main/res/values/p08_routes.xml','src/main/res/values-zh/p08_routes.xml','src/main/res/values/p09_strings.xml','src/main/res/values-zh/p09_strings.xml','src/main/res/values/p091_ids.xml',
       'src/androidTest/java/de/dennisguse/opentracks/p0/routes/planner/P09PlannerUiTest.java'}
     for path in git('diff','--name-only',BASE,'--','src','build.gradle','gradle','gradle.properties','proguard-p0.pro','lint.xml').splitlines():
