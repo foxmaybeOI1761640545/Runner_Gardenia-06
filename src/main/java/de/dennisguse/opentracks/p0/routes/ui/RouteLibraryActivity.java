@@ -32,11 +32,17 @@ public final class RouteLibraryActivity extends AbstractActivity {
         if (getSupportActionBar() != null) { getSupportActionBar().setTitle(R.string.p08_library_title); getSupportActionBar().setDisplayHomeAsUpEnabled(true); }
         model = new ViewModelProvider(this).get(RouteLibraryViewModel.class);follow=RouteFollowController.get(this); binding.p08RouteList.setAdapter(rows);
         binding.p08RouteList.setOnItemClickListener((parent, view, position, id) -> open(rows.getItem(position), 0));
+        binding.p08LibraryCreate.setOnClickListener(v -> openPlanner());
         binding.p08LibraryImport.setOnClickListener(v -> { if (opening) return; opening = true; startActivity(new Intent(this, RouteImportActivity.class).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP)); });
         model.state().observe(this, this::render);
     }
     @Override protected void onStart() { super.onStart(); loadRequested=true; model.refresh(null); }
     @Override protected void onResume() { super.onResume(); opening = false; }
+    private void openPlanner() {
+        if (opening) return;
+        opening = true;
+        startActivity(de.dennisguse.opentracks.p0.routes.planner.RoutePlannerActivity.intent(this));
+    }
     @Override protected void onSaveInstanceState(Bundle out) {out.putInt("listPosition",binding.p08RouteList.getFirstVisiblePosition());View first=binding.p08RouteList.getChildAt(0);out.putInt("listTop",first==null?0:first.getTop());super.onSaveInstanceState(out);}
     private void open(RouteEntry entry, int action) { if (opening) return; opening = true; startActivity(RouteDetailActivity.intent(this, entry.id()).putExtra(RouteDetailActivity.ACTION, action)); }
     @Override public boolean onCreateOptionsMenu(Menu menu) {
@@ -48,7 +54,7 @@ public final class RouteLibraryActivity extends AbstractActivity {
     }
     @Override public boolean onOptionsItemSelected(android.view.MenuItem item) {
         switch (item.getItemId()) {
-            case 9 -> startActivity(de.dennisguse.opentracks.p0.routes.planner.RoutePlannerActivity.intent(this));
+            case 9 -> openPlanner();
             case 1 -> model.refresh(null); case 2 -> model.verifyFiles();
             case 3 -> new AlertDialog.Builder(this).setTitle(R.string.p08_repair_index).setMessage(R.string.p08_repair_confirm).setNegativeButton(android.R.string.cancel, null).setPositiveButton(android.R.string.ok, (d, w) -> model.repair()).show();
             case 4 -> model.dismissRepairNotice();

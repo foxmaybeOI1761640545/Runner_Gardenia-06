@@ -1,0 +1,37 @@
+import copy,json,os,sys,tempfile,unittest,xml.etree.ElementTree as E
+from pathlib import Path
+from unittest.mock import patch
+sys.path.insert(0,str(Path('.github/scripts').resolve()))
+import release_policy
+from p091_release import allowed,validate_counts
+from p091_upgrade import validate
+
+class P091Gates(unittest.TestCase):
+    def test_catalog_has_chinese_for_every_planner_resource(self):
+        catalogs=[{s.get('name'):''.join(s.itertext()) for s in E.parse('src/main/res/'+v+'/p09_strings.xml').getroot().findall('string')} for v in ('values','values-zh')]
+        self.assertEqual(catalogs[0].keys(),catalogs[1].keys())
+        self.assertGreater(len(catalogs[0]),70)
+        self.assertEqual('新建路线',catalogs[1]['p09_create']);self.assertEqual('导入 GPX 路线',catalogs[1]['p09_import'])
+        self.assertEqual('离线路线规划',catalogs[1]['p09_title'])
+        self.assertTrue(all('p09_error_'+x in catalogs[1] for x in ['no_map','corrupt_map','outside_map','no_roads','snap','disconnected','limit','cancelled']))
+    def test_new_reservation_does_not_disable_old_readers(self):
+        rows=release_policy.ledger_history();self.assertEqual(6785,rows[-1]['versionCode']);self.assertEqual(6784,rows[-2]['versionCode'])
+        original=json.loads(Path('release-ledger.json').read_text());invalid=copy.deepcopy(original);invalid['allocations'][-1]['versionName']='v0.1.0-p0.9.9'
+        with patch.object(Path,'read_text',return_value=json.dumps(invalid)),self.assertRaises(SystemExit):release_policy.ledger_history()
+    def test_release_rejects_missing_or_new_skips(self):
+        unit={'tests':382,'executed':382,'passed':382,'failures':0,'errors':0,'skipped':0};native={'tests':618,'executed':617,'passed':617,'failures':0,'errors':0,'skipped':1}
+        skip=[('de.dennisguse.opentracks.services.TrackRecordingServiceStateMachineTest','recording_stopGPS_noop')]
+        validate_counts(unit,native,skip)
+        for field in ['tests','executed','passed','failures','errors','skipped']:
+            bad={**native,field:native[field]+1}
+            with self.subTest(field=field),self.assertRaises(ValueError):validate_counts(unit,bad,skip)
+    def test_p091_upgrade_cannot_accept_p081_as_baseline(self):
+        for code in [6783,6782,6785]:
+            with self.subTest(code=code),self.assertRaises(ValueError):validate({'versionCode':code},{'versionCode':6785},6785)
+    def test_signing_approvals_start_closed_and_have_separate_paths(self):
+        for name in ['release','publication']:
+            approval=json.loads(Path('.github/p091/'+name+'-approval.json').read_text());self.assertFalse(approval['approved'])
+        workflow=Path('.github/workflows/p091-release.yml').read_text();self.assertIn('environment: android-release',workflow);self.assertIn('p091_release.py context',workflow)
+    def test_activation_cannot_sneak_product_or_workflow_changes(self):
+        for path in ['src/main/a.java','.github/workflows/p091-release.yml','version.properties','release-ledger.json']:
+            with patch('p091_release.git',return_value=path),self.assertRaises(ValueError):allowed('a'*40,'b'*40,'.github/p091/release-approval.json')

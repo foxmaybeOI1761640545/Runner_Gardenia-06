@@ -7,5 +7,6 @@
         <ListView android:id="@+id/p08_route_list" android:layout_width="match_parent" android:layout_height="match_parent" android:clipToPadding="false" android:paddingHorizontal="8dp" android:dividerHeight="1dp" />
         <TextView android:id="@+id/p08_library_empty" android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:padding="24dp" android:text="@string/p08_library_empty" android:textSize="18sp" />
     </FrameLayout>
-    <Button android:id="@+id/p08_library_import" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginHorizontal="12dp" android:layout_marginBottom="8dp" android:minHeight="48dp" android:text="@string/p08_import_title" />
+    <Button android:id="@+id/p08_library_create" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginHorizontal="12dp" android:minHeight="48dp" android:text="@string/p09_create" android:contentDescription="@string/p09_create" />
+    <Button android:id="@+id/p08_library_import" style="?attr/borderlessButtonStyle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginHorizontal="12dp" android:layout_marginBottom="8dp" android:minHeight="48dp" android:text="@string/p09_import" android:contentDescription="@string/p09_import" />
 </LinearLayout>

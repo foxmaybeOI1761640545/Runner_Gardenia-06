@@ -1,6 +1,7 @@
 package de.dennisguse.opentracks.p0.routes.planner;
 
 import android.app.Application;
+import de.dennisguse.opentracks.R;
 import android.os.*;
 import androidx.lifecycle.*;
 import de.dennisguse.opentracks.p0.map.OfflineMapRepository;
@@ -32,8 +33,9 @@ public final class PlannerViewModel extends AndroidViewModel {
     public PlannerViewModel(Application app,SavedStateHandle handle){
         super(app);this.handle=handle;var rows=handle.<ArrayList<String>>get("p09.stops");PlannerDraft draft=PlannerDraft.empty();
         if(rows!=null)try{var vias=new ArrayList<PlannerDraft.Stop>();for(int i=2;i<rows.size();i++)vias.add(decode(rows.get(i)));draft=new PlannerDraft(decode(rows.get(0)),decode(rows.get(1)),vias);}catch(RuntimeException invalid){draft=PlannerDraft.empty();}
-        state.setValue(new State(draft,"Select start and destination",false,null,null,null));
+        state.setValue(new State(draft,text(R.string.p09_select_points),false,null,null,null));
     }
+    private String text(int resource,Object... args){return getApplication().getString(resource,args);}
     private static String encode(PlannerDraft.Stop p){return p==null?"":p.point().latitude()+","+p.point().longitude()+"\n"+p.name();}
     private static PlannerDraft.Stop decode(String text){if(text.isEmpty())return null;String[] p=text.split("\n",2);var stop=PlannerDraft.coordinates(p[0]);if(stop==null)throw new IllegalArgumentException("Invalid saved stop");return new PlannerDraft.Stop(stop.point(),p.length>1?p[1]:"");}
     public LiveData<State> state(){return state;}
@@ -46,7 +48,7 @@ public final class PlannerViewModel extends AndroidViewModel {
     public void clearSearch(){searchGeneration++;if(lookup!=null)lookup.cancel(true);search.setValue(new Search(List.of(),"",false));}
     public void update(PlannerDraft draft){
         if(saving)return;cancelCalculation();var rows=new ArrayList<String>();rows.add(encode(draft.start()));rows.add(encode(draft.end()));for(var p:draft.vias())rows.add(encode(p));handle.set("p09.stops",rows);
-        state.setValue(new State(draft,"Points changed; route needs calculation",false,null,null,null));
+        state.setValue(new State(draft,text(R.string.p09_points_changed),false,null,null,null));
         if(draft.complete())calculate();
     }
     private record Opened(MapFile file,String key){}
@@ -58,55 +60,55 @@ public final class PlannerViewModel extends AndroidViewModel {
         if(f.getMapFileInfo().fileSize!=maps.current().bytes()){f.close();throw new Failure(Reason.CORRUPT_MAP,-1,"Offline map file is truncated");}var path=new File(getApplication().getFilesDir(),"offline-maps/"+maps.current().id()+".map");return new Opened(f,maps.current().id()+":"+maps.current().bytes()+":"+path.lastModified());
     }
     private void cancelCalculation(){generation++;if(calculation!=null){calculation.cancel(true);calculation=null;}}
-    public void cancel(){clearSearch();if(saving)return;cancelCalculation();var old=state.getValue();state.setValue(new State(old.draft(),"Cancelled; selected points retained",false,null,null,null));}
+    public void cancel(){clearSearch();if(saving)return;cancelCalculation();var old=state.getValue();state.setValue(new State(old.draft(),text(R.string.p09_cancelled),false,null,null,null));}
     public void calculate(){
-        if(saving)return;var draft=state.getValue().draft();if(!draft.complete()){state.setValue(new State(draft,"Select start and destination",false,null,null,null));return;}
-        cancelCalculation();long token=generation;state.setValue(new State(draft,"Reading offline roads and calculating…",true,null,null,null));
+        if(saving)return;var draft=state.getValue().draft();if(!draft.complete()){state.setValue(new State(draft,text(R.string.p09_select_points),false,null,null,null));return;}
+        cancelCalculation();long token=generation;state.setValue(new State(draft,text(R.string.p09_calculating),true,null,null,null));
         calculation=worker.submit(()->{
             MapFile file=null;
             try{
                 var budget=new Budget(Limits.DEFAULT);file=open();var stops=draft.ordered().stream().map(PlannerDraft.Stop::point).toList();var extracted=new MapsforgeRoadReader().read(file,stops,budget);
-                var plan=extracted.graph().plan(stops,budget);var preview=PlannerRoutes.create(draft,plan,"Offline route",System.currentTimeMillis());
-                String status=String.format(Locale.ROOT,"Road route · %.0f m · %d legs",plan.meters(),plan.legs().size());
-                if(!extracted.footTagsAvailable())status+="\nMap omits foot restrictions. Verify local access.";
+                var plan=extracted.graph().plan(stops,budget);var preview=PlannerRoutes.create(draft,plan,text(R.string.p09_default_name),System.currentTimeMillis());
+                String status=text(R.string.p09_road_ready,plan.meters(),plan.legs().size());
+                if(!extracted.footTagsAvailable())status+="\n"+text(R.string.p09_access_hint);
                 String ready=status;main.post(()->{if(!cleared&&token==generation)state.setValue(new State(draft,ready,false,plan,preview,null));});
             }catch(Exception problem){postFailure(token,draft,problem);}finally{if(file!=null)file.close();}
         });
     }
     private void postFailure(long token,PlannerDraft draft,Exception problem){
-        String reason=problem instanceof Failure f?f.reason+": "+f.getMessage():"Offline route failed: "+problem.getClass().getSimpleName()+" · "+problem.getMessage();
+        String reason=PlannerMessages.failure(getApplication(),problem);
         main.post(()->{if(!cleared&&token==generation)state.setValue(new State(draft,reason,false,null,null,null));});
     }
     public void save(String name){
         var current=state.getValue();if(saving||current.busy()||current.plan()==null||name.strip().isEmpty())return;
-        saving=true;state.setValue(new State(current.draft(),"Saving in route library…",true,current.plan(),current.preview(),null));long token=generation;
+        saving=true;state.setValue(new State(current.draft(),text(R.string.p09_saving),true,current.plan(),current.preview(),null));long token=generation;
         calculation=worker.submit(()->{
             try{
                 var route=current.preview().renamed(name);new RouteRepository(new File(getApplication().getFilesDir(),"route-library")).add(List.of(route),false);
-                main.post(()->{saving=false;if(!cleared&&token==generation)state.setValue(new State(current.draft(),"Saved in route library",false,current.plan(),route,route.id()));});
-            }catch(Exception problem){main.post(()->{saving=false;if(!cleared&&token==generation)state.setValue(new State(current.draft(),"Save failed: "+problem.getMessage(),false,current.plan(),current.preview(),null));});}
+                main.post(()->{saving=false;if(!cleared&&token==generation)state.setValue(new State(current.draft(),text(R.string.p09_saved),false,current.plan(),route,route.id()));});
+            }catch(Exception problem){main.post(()->{saving=false;if(!cleared&&token==generation)state.setValue(new State(current.draft(),text(R.string.p09_save_failed),false,current.plan(),current.preview(),null));});}
         });
     }
     public void search(String text,BoundingBox viewport){
-        searchGeneration++;long token=searchGeneration;if(lookup!=null)lookup.cancel(true);search.setValue(new Search(List.of(),"Searching offline POIs in displayed area…",true));
+        searchGeneration++;long token=searchGeneration;if(lookup!=null)lookup.cancel(true);search.setValue(new Search(List.of(),text(R.string.p09_searching_area),true));
         lookup=searchWorker.submit(()->{
             MapFile file=null;
-            try{file=open();var matches=new MapsforgeRoadReader().search(file,viewport,text,new Budget(Limits.DEFAULT));main.post(()->{if(!cleared&&token==searchGeneration)search.setValue(new Search(matches,matches.isEmpty()?"No matching offline POI in displayed area":"Choose an offline POI",false));});}
-            catch(Exception problem){main.post(()->{if(!cleared&&token==searchGeneration)search.setValue(new Search(List.of(),problem.getMessage(),false));});}finally{if(file!=null)file.close();}
+            try{file=open();var matches=new MapsforgeRoadReader().search(file,viewport,text,new Budget(Limits.DEFAULT));main.post(()->{if(!cleared&&token==searchGeneration)search.setValue(new Search(matches,matches.isEmpty()?text(R.string.p09_no_area_poi):text(R.string.p09_choose_poi),false));});}
+            catch(Exception problem){main.post(()->{if(!cleared&&token==searchGeneration)search.setValue(new Search(List.of(),PlannerMessages.failure(getApplication(),problem),false));});}finally{if(file!=null)file.close();}
         });
     }
     public void searchAll(String text){
-        searchGeneration++;long token=searchGeneration;if(lookup!=null)lookup.cancel(true);search.setValue(new Search(List.of(),"Preparing offline place index (first search up to 90 seconds)…",true));
+        searchGeneration++;long token=searchGeneration;if(lookup!=null)lookup.cancel(true);search.setValue(new Search(List.of(),text(R.string.p09_index_prepare),true));
         lookup=searchWorker.submit(()->{
             MapFile file=null;
             try{
                 var opened=openSelected();file=opened.file();boolean cached=opened.key().equals(poiKey)&&poiIndex!=null;
                 var budget=new Budget(new Limits(120000,240000,80000,20,90000,150));
-                if(!cached){poiIndex=null;poiKey=null;var built=new MapsforgeRoadReader().indexAll(file,budget,(blocks,total)->{String progress="Preparing offline places · "+(blocks*100L/total)+"% · Cancel to stop";main.post(()->{if(!cleared&&token==searchGeneration)search.setValue(new Search(List.of(),progress,true,0,blocks,false));});});budget.check();poiIndex=built;poiKey=opened.key();}
+                if(!cached){poiIndex=null;poiKey=null;var built=new MapsforgeRoadReader().indexAll(file,budget,(blocks,total)->{String progress=text(R.string.p09_index_progress,blocks*100L/total);main.post(()->{if(!cleared&&token==searchGeneration)search.setValue(new Search(List.of(),progress,true,0,blocks,false));});});budget.check();poiIndex=built;poiKey=opened.key();}
                 var index=poiIndex;var result=index.find(text,budget);
-                String status=result.complete()?(result.places().isEmpty()?"No matching POI in installed offline map":"Choose an installed-map POI"):"First 100 matching offline places";
+                String status=result.complete()?(result.places().isEmpty()?text(R.string.p09_no_map_poi):text(R.string.p09_choose_map_poi)):text(R.string.p09_first_pois);
                 main.post(()->{if(!cleared&&token==searchGeneration)search.setValue(new Search(result.places(),status,false,index.places().size(),index.blocks(),cached));});
-            }catch(Exception problem){main.post(()->{if(!cleared&&token==searchGeneration)search.setValue(new Search(List.of(),problem.getMessage(),false));});}finally{if(file!=null)file.close();}
+            }catch(Exception problem){main.post(()->{if(!cleared&&token==searchGeneration)search.setValue(new Search(List.of(),PlannerMessages.failure(getApplication(),problem),false));});}finally{if(file!=null)file.close();}
         });
     }
     @Override protected void onCleared(){cleared=true;cancelCalculation();searchGeneration++;worker.shutdownNow();searchWorker.shutdownNow();main.removeCallbacksAndMessages(null);}
