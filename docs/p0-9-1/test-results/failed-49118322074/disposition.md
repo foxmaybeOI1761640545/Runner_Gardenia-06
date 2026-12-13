@@ -1,0 +1,15 @@
+# Full regression failure 49118322074: nullable root in original T10 polling
+
+Source: `3c9985e2db285899153e22cd6a357081a5cdfcbe`; [actual run](https://github.com/foxmaybeOI1761640545/Runner_Gardenia-06/actions/runs/49118322074).
+
+Full API35: **618 total, 617 executed, 616 passed, 1 failure, 0 errors, 1 specified historical Skip**. The separate focused P09 suite passed 18/18. All 18 P09 tests in the full run passed. JVM382 passed; Python274 passed; Lint retained1219Warnings191Hints and0Error/Fatal. This failed exact-source run cannot authorize signing, merge or publication.
+
+Only failure: original `P071NavigationTest.T10_historyDetailThenListThenTaskRoot`, line146, while polling for the actual history list adapter count. `current()` deliberately returns null while no root is both RESUMED and focused. The old predicate dereferenced it immediately inside an existing 15-second bounded polling loop. Raw logcat shows the history Activity paused/destroyed for recreation at22:27:43.615–43.628 Asia/Singapore, then its replacement RESUMED at43.710. The test failed with a NullPointerException rather than awaiting that actual native state. Failure occurred before T10's screenshot call, so no failure PNG is claimed.
+
+Fix only the two existing T10 BooleanSupplier predicates: read current Activity once on the main thread, defer while it is null or not the expected P0HistoryActivity, then evaluate the unchanged adapter-count==1 and actual-detail-visible conditions. The existing 15-second timeout, native row click, Back/task-root behavior, retained-workout assertions, uniqueness assertions and all18 navigation tests remain unchanged. No retries, mock Activities, deleted assertions, longer deadlines, added Skip or product navigation changes.
+
+The P091 preservation gate now compares this entire original file against exactly those two allowed substitutions. Any other byte change is rejected. A Python negative contract test proves that weakening the count assertion, deleting retained-history assertions, or lengthening the timeout still fails admission. Python helper total is now275; native total remains618 and JVM remains382. A fresh full source run is required.
+
+The product tree remains `815670d6ab0a5c231f3f84c21faebb72b3493730`; no product code changes for this test synchronization repair. Actual original landscape library and real-road preview PNGs were also opened for a diagnostic visual check: readable guidance and independent actions, full Chinese title/hint, S/W1/E and curved actual road route were visible. This diagnostic check is not final exact-source visual acceptance.
+
+Original complete Actions Artifact: ID16680492034, 179447332bytes, SHA-256 `ebe861c3a4e80669beef9c5d3f9b197a20558d738d12bc0dcb9625c2bd14ddee`; actual full ZIP size/hash/CRC verified. The distinct append-only filtered export receipt and every exported-file checksum were separately verified. Original XML/logcat/PNG evidence remains in both archives; no historical evidence or release asset was removed.

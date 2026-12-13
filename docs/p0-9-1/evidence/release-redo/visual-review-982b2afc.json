@@ -1,0 +1,429 @@
+{
+  "source": "982b2afc37b01d98be4808d42e6841f33bbc5bae",
+  "runId": 49152138329,
+  "accepted": true,
+  "reviewer": "Codex — user-delegated technical reviewer",
+  "reviewerType": "agent",
+  "independentHumanReview": false,
+  "reviewedAt": "2026-12-13T20:17:52.189270+00:00",
+  "notes": [
+    "Actually opened all20 freshly generated contact sheets covering all68 unchanged native PNGs from this exact-source Run, all8 original full-size road previews, original full-size Chinese landscape library/preview/detail-actions, and the additional original English P08library capture. Contact sheets are inspection aids; hashes bind original PNG bytes, which also match the independently downloaded whole original Artifact.",
+    "All4 theme families xLight/Dark show distinct primary Create and secondary Import actions in both empty andsaved libraries, full Chinese labels and readable empty guidance. No overlapping app hit areas observed. Enabled app colors match all16 measured library palette states. Existing Android system-bar behavior remains; some precision-light system navigation icons are pale during transition captures, so this is not a claim of new OS-bar contrast work.",
+    "All8 full-size previews show actual offline road raster and a curved road-following line with contrasting dark outline and S/W1/E markers. Road labels and test-supplied route/POI names remain their original language; user UI strings follow the configured Locale.",
+    "Chinese1.3 font at320dp/360dp: route-library actions remain fully visible; planner controls and detail metadata use native scrolling. Initial planner captures show lower Plan/Save controls crossing the scroll viewport edge; tests actually scroll and complete save. This is viewport scrolling, not text ellipsis or overlapping fixed controls. Landscape uses two side-by-side library actions and leftmap/rightscroll planner; the >160dp map-height assertion remains. All original detail actions are readable in the scrolled landscape image.",
+    "Actual zhCN/en save dialogs show localized titles, name hints, buttons and native empty-name error indicators. Chinese P09 type/description is visible in saved details. Actual native Locale tests also assert all stable failure codes with localized descriptions and retain user/POI names. No user data or imported GPX text is translated.",
+    "Compared only this project own native before/after: original P090 bottom had Import planned routes and its toolbar planner shortcut was visible/crowded at the captured width; the current English capture has full Route library title plus separate Create route and Import GPX route buttons.",
+    "Current exact-source native library E2E really starts from Create, performs native map taps, replaces three points through the editor with exact equality, plans187points/5145.366908177733m/2legs, saves, returns, reopens details/staticmap and selects existing follow. Signed Replay must use this tested raw coordinate triplet; Java HALF_UP label comparison has an actual original-project formatter regression. No previous failed/cancelled signed candidate is accepted.",
+    "These are API35 Debug Instrumentation screenshots, not a new signed Chinese UI session or physical-device proof. Actual new fixed-key APK, P090 install-r retention and35 new signed screenshots remain separate gates. Reviewer is the explicitly user-delegated Agent, not an independent human."
+  ],
+  "screenshots": [
+    {
+      "name": "p09-precision-light-waypoints.png",
+      "sha256": "595f8ac851f65a199db0d36437c0627592ca7c356d49c9e0a14ae8cefe10d06f",
+      "reviewed": true,
+      "observations": "Actual native pixels inspected; app labels, theme colors, real-road state and scroll viewport boundaries reviewed."
+    },
+    {
+      "name": "p09-explorer-light-waypoints.png",
+      "sha256": "04046a5c7a71e05c2d546025985c2072009e872fe143b6eda3b274c02e017116",
+      "reviewed": true,
+      "observations": "Actual native pixels inspected; app labels, theme colors, real-road state and scroll viewport boundaries reviewed."
+    },
+    {
+      "name": "p09-quiet-light-selection.png",
+      "sha256": "e5de42f54a1a4d0a47f35953c362aaef92ea6ecbf1902ed33b57418bf1ac392d",
+      "reviewed": true,
+      "observations": "Actual native pixels inspected; app labels, theme colors, real-road state and scroll viewport boundaries reviewed."
+    },
+    {
+      "name": "p09-precision-dark-saved-detail.png",
+      "sha256": "78527daaba4de77a9d9f62fbf0bee2d33332a303bc5f6893f9aaa19a9fcecdcd",
+      "reviewed": true,
+      "observations": "Actual native pixels inspected; app labels, theme colors, real-road state and scroll viewport boundaries reviewed."
+    },
+    {
+      "name": "p09-explorer-dark-selection.png",
+      "sha256": "ebd14a724ce7a01eb228e7df4b4e2364ca8996d084f518b45e00ebed206fc295",
+      "reviewed": true,
+      "observations": "Actual native pixels inspected; app labels, theme colors, real-road state and scroll viewport boundaries reviewed."
+    },
+    {
+      "name": "p09-neon-dark-preview.png",
+      "sha256": "111ac9a73816ee93bd559f8392eeb7ae9c27791405b402ec3a9b5eeb7d58a8d0",
+      "reviewed": true,
+      "observations": "Actual native pixels inspected; app labels, theme colors, real-road state and scroll viewport boundaries reviewed."
+    },
+    {
+      "name": "p09-explorer-dark-saved-detail.png",
+      "sha256": "214a21483dad407662fd72838e645841c96d784d76e7a1bfb2dcf17603fe599c",
+      "reviewed": true,
+      "observations": "Actual native pixels inspected; app labels, theme colors, real-road state and scroll viewport boundaries reviewed."
+    },
+    {
+      "name": "p09-quiet-dark-selection.png",
+      "sha256": "5212a7105bd7bc711e494133e67f8600251ee688d81c8a0fc0225d70b2f100b3",
+      "reviewed": true,
+      "observations": "Actual native pixels inspected; app labels, theme colors, real-road state and scroll viewport boundaries reviewed."
+    },
+    {
+      "name": "p09-quiet-dark-preview.png",
+      "sha256": "21f7b80b7e7cda4312f8163be751f5ed98f2f5330969bcc91bd5bb4622fc506d",
+      "reviewed": true,
+      "observations": "Actual native pixels inspected; app labels, theme colors, real-road state and scroll viewport boundaries reviewed."
+    },
+    {
+      "name": "p09-explorer-light-selection.png",
+      "sha256": "1a7b7fa4778f9faa133868125af559b744c82586ebab1bf22b33d872f3005187",
+      "reviewed": true,
+      "observations": "Actual native pixels inspected; app labels, theme colors, real-road state and scroll viewport boundaries reviewed."
+    },
+    {
+      "name": "p09-neon-dark-saved-detail.png",
+      "sha256": "71d5395cbe66046c9bb4de7d5179e9f55a899599683e65b1de640e432defa58a",
+      "reviewed": true,
+      "observations": "Actual native pixels inspected; app labels, theme colors, real-road state and scroll viewport boundaries reviewed."
+    },
+    {
+      "name": "p09-precision-dark-selection.png",
+      "sha256": "bc9dc219f7e533c7098e2035ee913d69c0c366701e6707c02fdc7844b3e93cde",
+      "reviewed": true,
+      "observations": "Actual native pixels inspected; app labels, theme colors, real-road state and scroll viewport boundaries reviewed."
+    },
+    {
+      "name": "p09-precision-light-saved-detail.png",
+      "sha256": "b13007f5b988e5ddac1353349ab6dad7a46145fc12afc6dfe59534a154fbc159",
+      "reviewed": true,
+      "observations": "Actual native pixels inspected; app labels, theme colors, real-road state and scroll viewport boundaries reviewed."
+    },
+    {
+      "name": "p09-explorer-light-preview.png",
+      "sha256": "53e152f7bc9c0f7665bf39062d7de5a3cd4856626d97cf3cf627aa6607675176",
+      "reviewed": true,
+      "observations": "Actual native pixels inspected; app labels, theme colors, real-road state and scroll viewport boundaries reviewed."
+    },
+    {
+      "name": "p09-precision-light-preview.png",
+      "sha256": "29acf65a5247d1dc5edb8381130e15e4a6da19cd00f4e80e3534aa7f095903e0",
+      "reviewed": true,
+      "observations": "Actual native pixels inspected; app labels, theme colors, real-road state and scroll viewport boundaries reviewed."
+    },
+    {
+      "name": "p09-precision-light-selection.png",
+      "sha256": "944dbacb3c50e698ab0ca7f5f50b287d84050dca4b93389321aae6b5d9a90e93",
+      "reviewed": true,
+      "observations": "Actual native pixels inspected; app labels, theme colors, real-road state and scroll viewport boundaries reviewed."
+    },
+    {
+      "name": "p09-neon-dark-selection.png",
+      "sha256": "744d70ed28c9012a4d8588fbc7ab76a9cd4faaa88258edd78c8f48bc43873122",
+      "reviewed": true,
+      "observations": "Actual native pixels inspected; app labels, theme colors, real-road state and scroll viewport boundaries reviewed."
+    },
+    {
+      "name": "p09-neon-light-saved-detail.png",
+      "sha256": "80d333bd243d5551e3433cc11bb73fa51daeb2003d883abd1bcc30e2502c8387",
+      "reviewed": true,
+      "observations": "Actual native pixels inspected; app labels, theme colors, real-road state and scroll viewport boundaries reviewed."
+    },
+    {
+      "name": "p09-quiet-light-waypoints.png",
+      "sha256": "8061f4dbb0c53f93d3fbd66d2e4f1075c43293010a89208be021ff92453a6784",
+      "reviewed": true,
+      "observations": "Actual native pixels inspected; app labels, theme colors, real-road state and scroll viewport boundaries reviewed."
+    },
+    {
+      "name": "p09-explorer-dark-waypoints.png",
+      "sha256": "94f50bf31e722426f1ebe1f4a4faf4df582133780a88e652ede3581cecd4f826",
+      "reviewed": true,
+      "observations": "Actual native pixels inspected; app labels, theme colors, real-road state and scroll viewport boundaries reviewed."
+    },
+    {
+      "name": "p09-quiet-dark-waypoints.png",
+      "sha256": "939bc91d5927c22c02f77d08f50c7ec79458017562f63b8dff76422b4a446998",
+      "reviewed": true,
+      "observations": "Actual native pixels inspected; app labels, theme colors, real-road state and scroll viewport boundaries reviewed."
+    },
+    {
+      "name": "p09-quiet-light-saved-detail.png",
+      "sha256": "1cd81263f9c56e44a9217756a6851cdd600462b06fddb823de66d9d4d41706d9",
+      "reviewed": true,
+      "observations": "Actual native pixels inspected; app labels, theme colors, real-road state and scroll viewport boundaries reviewed."
+    },
+    {
+      "name": "p09-explorer-light-saved-detail.png",
+      "sha256": "6e6cf8312dc6f5f767c0b1e604070ac4599896cb8e4c44f22389eb643e851a2a",
+      "reviewed": true,
+      "observations": "Actual native pixels inspected; app labels, theme colors, real-road state and scroll viewport boundaries reviewed."
+    },
+    {
+      "name": "p09-neon-light-selection.png",
+      "sha256": "e52007452cd405d02cd666b196c35bbebe290593ae1b9fad6bcfc80a5807e2f0",
+      "reviewed": true,
+      "observations": "Actual native pixels inspected; app labels, theme colors, real-road state and scroll viewport boundaries reviewed."
+    },
+    {
+      "name": "p09-neon-dark-waypoints.png",
+      "sha256": "2b050df4e5b7d1866ee07594dadd1bcd08843a7a837f1314982df51383cbf2af",
+      "reviewed": true,
+      "observations": "Actual native pixels inspected; app labels, theme colors, real-road state and scroll viewport boundaries reviewed."
+    },
+    {
+      "name": "p09-explorer-dark-preview.png",
+      "sha256": "6c9dd76d07e61e9bb104b663e2f67db2bca0cb9b4f2722e4e7e0beb117cb0e14",
+      "reviewed": true,
+      "observations": "Actual native pixels inspected; app labels, theme colors, real-road state and scroll viewport boundaries reviewed."
+    },
+    {
+      "name": "p09-neon-light-waypoints.png",
+      "sha256": "08e142db6b9c1457cce9cb56b80a338116ac598dfc8650cc512d26b520828275",
+      "reviewed": true,
+      "observations": "Actual native pixels inspected; app labels, theme colors, real-road state and scroll viewport boundaries reviewed."
+    },
+    {
+      "name": "p09-precision-dark-preview.png",
+      "sha256": "b1be6634f14ad9a78ea961ec1199cedb39250804c35740377df96252392373d8",
+      "reviewed": true,
+      "observations": "Actual native pixels inspected; app labels, theme colors, real-road state and scroll viewport boundaries reviewed."
+    },
+    {
+      "name": "p09-neon-light-preview.png",
+      "sha256": "76cff7f038233523c2c0b7706479925ab097efa9b33d712c5e8ef20920d1c10e",
+      "reviewed": true,
+      "observations": "Actual native pixels inspected; app labels, theme colors, real-road state and scroll viewport boundaries reviewed."
+    },
+    {
+      "name": "p09-precision-dark-waypoints.png",
+      "sha256": "fe439f194b7ea9710c4b43f7f4baa7f9eef076aa3f34ac868385977968c01708",
+      "reviewed": true,
+      "observations": "Actual native pixels inspected; app labels, theme colors, real-road state and scroll viewport boundaries reviewed."
+    },
+    {
+      "name": "p09-quiet-light-preview.png",
+      "sha256": "c0db8e8b70d5960d8afd12cb205d1ed02b74631bcb156d751c644b3640ebe9f3",
+      "reviewed": true,
+      "observations": "Actual native pixels inspected; app labels, theme colors, real-road state and scroll viewport boundaries reviewed."
+    },
+    {
+      "name": "p09-quiet-dark-saved-detail.png",
+      "sha256": "6906dc12230d946f8fe3f26b3c7452bf98feeecdd1d876fed37883efb7c8fd21",
+      "reviewed": true,
+      "observations": "Actual native pixels inspected; app labels, theme colors, real-road state and scroll viewport boundaries reviewed."
+    },
+    {
+      "name": "p091-zh-large-960x1920-library.png",
+      "sha256": "744d7d20669d18e1b7b318870988155287b66bcf35e8a4ccb9dac17c1be9edf9",
+      "reviewed": true,
+      "observations": "Actual native pixels inspected; app labels, theme colors, real-road state and scroll viewport boundaries reviewed."
+    },
+    {
+      "name": "p091-zh-large-960x1920-preview.png",
+      "sha256": "4ffbd97254492cc3fea162c5e8152a02d9fab263eb13249065f5222e11e7e4eb",
+      "reviewed": true,
+      "observations": "Actual native pixels inspected; app labels, theme colors, real-road state and scroll viewport boundaries reviewed."
+    },
+    {
+      "name": "p091-zh-large-1920x960-library.png",
+      "sha256": "299a0d7dc51f8593b72b97a8fae77f19d0cecec6e2142fc6743f71022ecbaa54",
+      "reviewed": true,
+      "observations": "Actual native pixels inspected; app labels, theme colors, real-road state and scroll viewport boundaries reviewed."
+    },
+    {
+      "name": "p091-zh-large-1920x960-library-saved.png",
+      "sha256": "04bed93c2117eb3fef8c27f039ae0ad9316284d3852766ebacdcac7ca7b53a0c",
+      "reviewed": true,
+      "observations": "Actual native pixels inspected; app labels, theme colors, real-road state and scroll viewport boundaries reviewed."
+    },
+    {
+      "name": "p091-precision-light-library-saved.png",
+      "sha256": "eb4aa37e5006107f08ff643b98b63e3006f09e058d756607ce06f53c02a4484d",
+      "reviewed": true,
+      "observations": "Actual native pixels inspected; app labels, theme colors, real-road state and scroll viewport boundaries reviewed."
+    },
+    {
+      "name": "p091-zh-large-1920x960-preview.png",
+      "sha256": "5e187a8cdd87ed67ae445dceff4f688e4c25f107dbba757adb81e2fdf95ad855",
+      "reviewed": true,
+      "observations": "Actual native pixels inspected; app labels, theme colors, real-road state and scroll viewport boundaries reviewed."
+    },
+    {
+      "name": "p091-zh-large-1080x1920-library-saved.png",
+      "sha256": "63accc17c435f64d131f0542f41897a94950a5e58b0f7aef0301c9f03b9efa1b",
+      "reviewed": true,
+      "observations": "Actual native pixels inspected; app labels, theme colors, real-road state and scroll viewport boundaries reviewed."
+    },
+    {
+      "name": "p091-explorer-dark-library-saved.png",
+      "sha256": "12cd5763f39b823e8472d53cb3d87fd7eea1eaae9224cc1c01e49c7de773913a",
+      "reviewed": true,
+      "observations": "Actual native pixels inspected; app labels, theme colors, real-road state and scroll viewport boundaries reviewed."
+    },
+    {
+      "name": "p091-neon-light-library-saved.png",
+      "sha256": "a0f821351a7a51c64b2a17484725203d9653d2b1239b5611ba9b85f5404612a9",
+      "reviewed": true,
+      "observations": "Actual native pixels inspected; app labels, theme colors, real-road state and scroll viewport boundaries reviewed."
+    },
+    {
+      "name": "p091-zh-large-1080x1920-preview.png",
+      "sha256": "474ab41f9acfe7b862e5a4e23e498e10fc79248a226aeb6ca3d62207d57d463a",
+      "reviewed": true,
+      "observations": "Actual native pixels inspected; app labels, theme colors, real-road state and scroll viewport boundaries reviewed."
+    },
+    {
+      "name": "p091-zh-large-1920x960-stops.png",
+      "sha256": "a1df8e5209814e2613256c4fac00e852dfd2b2d55abe8ea985fcc35277179619",
+      "reviewed": true,
+      "observations": "Actual native pixels inspected; app labels, theme colors, real-road state and scroll viewport boundaries reviewed."
+    },
+    {
+      "name": "p091-zh-large-1080x1920-library.png",
+      "sha256": "17cb2da2d6c5a3eb32915bbb3c9b9a8bbabed0d753fde86c42c49d1a216416cd",
+      "reviewed": true,
+      "observations": "Actual native pixels inspected; app labels, theme colors, real-road state and scroll viewport boundaries reviewed."
+    },
+    {
+      "name": "p091-precision-dark-library-empty.png",
+      "sha256": "957ed6a249a26df4bbe9ffe1444a21717c462093c5471ce351d2587bf5cdcddb",
+      "reviewed": true,
+      "observations": "Actual native pixels inspected; app labels, theme colors, real-road state and scroll viewport boundaries reviewed."
+    },
+    {
+      "name": "p091-en-save-dialog.png",
+      "sha256": "c7e6d5fb429024cc6dda81eb38aeafb7046aac470079337312b1f7de30b9b3d8",
+      "reviewed": true,
+      "observations": "Actual native pixels inspected; app labels, theme colors, real-road state and scroll viewport boundaries reviewed."
+    },
+    {
+      "name": "p091-precision-light-library-empty.png",
+      "sha256": "3f95851c40cf8c86a67c8d34f6dbc55ae6aab645be715a343b026d9db9432310",
+      "reviewed": true,
+      "observations": "Actual native pixels inspected; app labels, theme colors, real-road state and scroll viewport boundaries reviewed."
+    },
+    {
+      "name": "p091-zh-large-960x1920-stops.png",
+      "sha256": "ce2a2c5513eb1da4dd856967ec2031594591f438ab2c624df8a5e135821c63d0",
+      "reviewed": true,
+      "observations": "Actual native pixels inspected; app labels, theme colors, real-road state and scroll viewport boundaries reviewed."
+    },
+    {
+      "name": "p091-zh-large-1080x1920-stops.png",
+      "sha256": "93e1953bba8b7ea11d5c317e9ba36f5c898551ae41ac58f01916ff9651c4c0c2",
+      "reviewed": true,
+      "observations": "Actual native pixels inspected; app labels, theme colors, real-road state and scroll viewport boundaries reviewed."
+    },
+    {
+      "name": "p091-zh-large-1080x1920-saved-detail.png",
+      "sha256": "d82458e2518922b256f409b0adbde85bbd3d6014394042783fd3e869fe75bfc6",
+      "reviewed": true,
+      "observations": "Actual native pixels inspected; app labels, theme colors, real-road state and scroll viewport boundaries reviewed."
+    },
+    {
+      "name": "p091-quiet-dark-library-empty.png",
+      "sha256": "1de50af4598849b564d6ed9ec557a5910e1b8039ece2fa192c8eb28e29c01e14",
+      "reviewed": true,
+      "observations": "Actual native pixels inspected; app labels, theme colors, real-road state and scroll viewport boundaries reviewed."
+    },
+    {
+      "name": "p091-quiet-light-library-saved.png",
+      "sha256": "653b12790e4bc1e5eb4825d568c63bb110da8cc1385e34eb971dea57680cbacb",
+      "reviewed": true,
+      "observations": "Actual native pixels inspected; app labels, theme colors, real-road state and scroll viewport boundaries reviewed."
+    },
+    {
+      "name": "p091-neon-light-library-empty.png",
+      "sha256": "a839873f3df9b81ec48bedc8574b858f7d69b50dcdc1521c196e97db8c54ed9c",
+      "reviewed": true,
+      "observations": "Actual native pixels inspected; app labels, theme colors, real-road state and scroll viewport boundaries reviewed."
+    },
+    {
+      "name": "p091-neon-dark-library-empty.png",
+      "sha256": "744d7d20669d18e1b7b318870988155287b66bcf35e8a4ccb9dac17c1be9edf9",
+      "reviewed": true,
+      "observations": "Actual native pixels inspected; app labels, theme colors, real-road state and scroll viewport boundaries reviewed."
+    },
+    {
+      "name": "p091-quiet-light-library-empty.png",
+      "sha256": "76b1524ec8f89051d0fb7e690b1094a36ef419668d0a39fc2f05270e80b1a9d7",
+      "reviewed": true,
+      "observations": "Actual native pixels inspected; app labels, theme colors, real-road state and scroll viewport boundaries reviewed."
+    },
+    {
+      "name": "p091-explorer-dark-library-empty.png",
+      "sha256": "cbec23ee7d3efa4e0c50f38fcfeb6a060062f3d92e801433e215511b18f26375",
+      "reviewed": true,
+      "observations": "Actual native pixels inspected; app labels, theme colors, real-road state and scroll viewport boundaries reviewed."
+    },
+    {
+      "name": "p091-zh-large-960x1920-saved-detail.png",
+      "sha256": "7c3e4abce10183b3dea39008f014eb1615f47d29477ec8ee21ce67d702214fa0",
+      "reviewed": true,
+      "observations": "Actual native pixels inspected; app labels, theme colors, real-road state and scroll viewport boundaries reviewed."
+    },
+    {
+      "name": "p091-neon-dark-library-saved.png",
+      "sha256": "6b29423db21093e0354b756cea37d2c2917104528fdacac48cc9d0fd41259688",
+      "reviewed": true,
+      "observations": "Actual native pixels inspected; app labels, theme colors, real-road state and scroll viewport boundaries reviewed."
+    },
+    {
+      "name": "p091-zh-large-960x1920-library-saved.png",
+      "sha256": "bd1e57761362d0d98719779ba24dcf8d3a31dd54756ec2412fa58d4ac8204eaf",
+      "reviewed": true,
+      "observations": "Actual native pixels inspected; app labels, theme colors, real-road state and scroll viewport boundaries reviewed."
+    },
+    {
+      "name": "p091-zh-large-960x1920-detail-actions.png",
+      "sha256": "7c3e4abce10183b3dea39008f014eb1615f47d29477ec8ee21ce67d702214fa0",
+      "reviewed": true,
+      "observations": "Actual native pixels inspected; app labels, theme colors, real-road state and scroll viewport boundaries reviewed."
+    },
+    {
+      "name": "p091-precision-dark-library-saved.png",
+      "sha256": "b4e33ae3454ff6219e827de22422e06934a14735192333432534a3398831816f",
+      "reviewed": true,
+      "observations": "Actual native pixels inspected; app labels, theme colors, real-road state and scroll viewport boundaries reviewed."
+    },
+    {
+      "name": "p091-explorer-light-library-empty.png",
+      "sha256": "b19435c51c8fbd37dd5aacd215c5a0004c0076d32f6361e753374d3cb53c7042",
+      "reviewed": true,
+      "observations": "Actual native pixels inspected; app labels, theme colors, real-road state and scroll viewport boundaries reviewed."
+    },
+    {
+      "name": "p091-zh-large-1080x1920-detail-actions.png",
+      "sha256": "d82458e2518922b256f409b0adbde85bbd3d6014394042783fd3e869fe75bfc6",
+      "reviewed": true,
+      "observations": "Actual native pixels inspected; app labels, theme colors, real-road state and scroll viewport boundaries reviewed."
+    },
+    {
+      "name": "p091-quiet-dark-library-saved.png",
+      "sha256": "cd2c29181caa9f572276f4eed496da37f4496e4565174397fc977a6a73f203f8",
+      "reviewed": true,
+      "observations": "Actual native pixels inspected; app labels, theme colors, real-road state and scroll viewport boundaries reviewed."
+    },
+    {
+      "name": "p091-zh-large-1920x960-detail-actions.png",
+      "sha256": "e39592d8919ed3a7778ebbf38c9a032520c3983a0977fc9265128307ba3e99c2",
+      "reviewed": true,
+      "observations": "Actual native pixels inspected; app labels, theme colors, real-road state and scroll viewport boundaries reviewed."
+    },
+    {
+      "name": "p091-zh-CN-save-dialog.png",
+      "sha256": "962da7d15da5412c455798d25066ac68ae12d5f1e36327b7dbb3cd2dbb754b34",
+      "reviewed": true,
+      "observations": "Actual native pixels inspected; app labels, theme colors, real-road state and scroll viewport boundaries reviewed."
+    },
+    {
+      "name": "p091-zh-large-1920x960-saved-detail.png",
+      "sha256": "216004be4ee93396a8d74fbde8757b1e07fa825e747b7fd798730c6d79eaa3ba",
+      "reviewed": true,
+      "observations": "Actual native pixels inspected; app labels, theme colors, real-road state and scroll viewport boundaries reviewed."
+    },
+    {
+      "name": "p091-explorer-light-library-saved.png",
+      "sha256": "c70d1cbe006267c0a57c950c19662c13f70391f6a5e91a84ee254bdecb55b492",
+      "reviewed": true,
+      "observations": "Actual native pixels inspected; app labels, theme colors, real-road state and scroll viewport boundaries reviewed."
+    }
+  ]
+}

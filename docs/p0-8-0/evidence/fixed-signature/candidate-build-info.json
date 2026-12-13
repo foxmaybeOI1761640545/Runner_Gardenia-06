@@ -1,0 +1,103 @@
+{
+  "applicationId": "com.fox.runner",
+  "versionName": "v0.1.0-p0.8.0",
+  "versionCode": 6782,
+  "commit": "44f6b9d52cc21166731b7ad9822321556ac248cd",
+  "variant": "reproducibleRelease",
+  "certificateSha256": "E3E7D46BFCB869F5A521A7FBA6FD1BA5790D7DBCAF37F722DDC69D7BB1439A22",
+  "signatureVerified": true,
+  "alignmentVerified": true,
+  "debuggable": false,
+  "apkSha256": "eed7ccc4f0d3960383084c65f7bbbc9e5e68a785bcb97fc69f91fd160310cf48",
+  "apkBytes": 3350432,
+  "r8MappingSha256": "2e713ec98bb998864bcba6aea91617122a814eca6865af1ceda7b048cf23acbf",
+  "offline": {
+    "applicationId": "com.fox.runner",
+    "permissions": [
+      "android.permission.ACCESS_COARSE_LOCATION",
+      "android.permission.ACCESS_FINE_LOCATION",
+      "android.permission.BLUETOOTH",
+      "android.permission.BLUETOOTH_ADMIN",
+      "android.permission.BLUETOOTH_CONNECT",
+      "android.permission.BLUETOOTH_SCAN",
+      "android.permission.FOREGROUND_SERVICE",
+      "android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE",
+      "android.permission.FOREGROUND_SERVICE_LOCATION",
+      "android.permission.POST_NOTIFICATIONS",
+      "android.permission.VIBRATE",
+      "android.permission.WAKE_LOCK",
+      "com.fox.runner.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+    ],
+    "allowBackup": false,
+    "components": {
+      "activity": [
+        "de.dennisguse.opentracks.introduction.IntroductionActivity",
+        "de.dennisguse.opentracks.p0.app.P0Activity",
+        "de.dennisguse.opentracks.p0.app.P0HistoryActivity",
+        "de.dennisguse.opentracks.p0.app.P0SensorsActivity",
+        "de.dennisguse.opentracks.p0.app.P0SettingsActivity",
+        "de.dennisguse.opentracks.p0.map.P06MapActivity",
+        "de.dennisguse.opentracks.p0.routes.ui.RouteDetailActivity",
+        "de.dennisguse.opentracks.p0.routes.ui.RouteImportActivity",
+        "de.dennisguse.opentracks.p0.routes.ui.RouteLibraryActivity",
+        "de.dennisguse.opentracks.p0.routes.ui.RouteMapActivity"
+      ],
+      "activity-alias": [],
+      "service": [
+        "androidx.appcompat.app.AppLocalesMetadataHolderService",
+        "de.dennisguse.opentracks.services.TrackRecordingService"
+      ],
+      "provider": [
+        "androidx.core.content.FileProvider",
+        "de.dennisguse.opentracks.data.ShareContentProvider"
+      ],
+      "receiver": []
+    }
+  },
+  "plan": {
+    "predecessor": {
+      "phase": "E",
+      "source": "874d5c2c0225671069ec06903cd7e148d6b23e5a",
+      "runId": 48739436997,
+      "artifactId": 16499820314,
+      "artifactSha256": "75e220c3c1164a764ca0e02693928f7d50f85a5a37b0c1e99ffda3615dc89f89",
+      "historicalRawGateRerun": true
+    },
+    "commit": "44f6b9d52cc21166731b7ad9822321556ac248cd",
+    "stage": 4,
+    "phase": "F",
+    "milestone": "P0.8.0 independent GPX routes and foreground route following",
+    "baselineProductSource": "857c744321825a2656d77f45d57c6e43b4334962",
+    "baselineDeliveryHead": "f2d57b7440dca0350813313ad9e7ef4a12e55fa6",
+    "fullRegression": true,
+    "signed": false,
+    "publishing": false,
+    "branch": "feature/p0-8-0-gpx-route-follow",
+    "runId": "48749734701",
+    "versionName": "v0.1.0-p0.8.0",
+    "versionCode": 6782
+  },
+  "tests": {
+    "android": {
+      "tests": 590,
+      "executed": 589,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1
+    },
+    "unit": {
+      "tests": 308,
+      "executed": 308,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "run": "https://github.com/foxmaybeOI1761640545/Runner_Gardenia-06/actions/runs/48784798984",
+  "testRunId": 48749734701,
+  "buildRunId": "48784798984",
+  "buildWorkflowCommit": "226522393d44011cdd6445c2afdfb796d32e7067",
+  "mainTree": "6440869fc6790135b6218a92e323c2bbb3798ae5",
+  "r8TaskExecuted": true,
+  "resourceOptimizationTaskExecuted": true
+}

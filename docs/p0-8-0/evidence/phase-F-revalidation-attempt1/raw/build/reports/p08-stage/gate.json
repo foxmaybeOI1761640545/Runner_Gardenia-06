@@ -1,0 +1,313 @@
+{
+  "passed": false,
+  "plan": {
+    "predecessor": {
+      "phase": "E",
+      "source": "874d5c2c0225671069ec06903cd7e148d6b23e5a",
+      "runId": 48739436997,
+      "artifactId": 16499820314,
+      "artifactSha256": "75e220c3c1164a764ca0e02693928f7d50f85a5a37b0c1e99ffda3615dc89f89",
+      "historicalRawGateRerun": true
+    },
+    "commit": "709abc30091f3b9c9efc7dd9f9605bdeb39db67c",
+    "stage": 4,
+    "phase": "F",
+    "milestone": "P0.8.0 independent GPX routes and foreground route following",
+    "baselineProductSource": "857c744321825a2656d77f45d57c6e43b4334962",
+    "baselineDeliveryHead": "f2d57b7440dca0350813313ad9e7ef4a12e55fa6",
+    "fullRegression": true,
+    "signed": false,
+    "publishing": false,
+    "branch": "feature/p0-8-0-gpx-route-follow",
+    "runId": "48792977175",
+    "versionName": "v0.1.0-p0.8.0",
+    "versionCode": 6782
+  },
+  "helpers": {
+    "source": "709abc30091f3b9c9efc7dd9f9605bdeb39db67c",
+    "runId": "48792977175",
+    "tests": 225,
+    "executed": 225,
+    "passed": true,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "jvm": {
+    "tests": 308,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "total": 308,
+    "executed": 308,
+    "missingClasses": [],
+    "missingRequiredTests": [],
+    "suites": [
+      {
+        "name": "de.dennisguse.opentracks.TimezoneEnvironmentUnitTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.chart.HeartRatePlotTest",
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.ForegroundModeTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.GpsMotionFilterTest",
+        "tests": 25,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.GpsReadinessTest",
+        "tests": 20,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.HeartRateSummaryTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.MapRenderBudgetTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.MapViewportTest",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.MotionFormatTest",
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.OfflineMapFixtureTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.P0PermissionPolicyTest",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.RealMapFileTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.RecordingSessionTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.app.DashboardMetricLayoutTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.app.RouteGeometryTest",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.export.HeartRateTimeMatcherTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.routes.GpxRouteImporterTest",
+        "tests": 43,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.routes.RouteCodecTest",
+        "tests": 21,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.routes.RouteRepositoryTest",
+        "tests": 34,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.routes.follow.RouteMapGeometryTest",
+        "tests": 14,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.routes.follow.RouteMatcherTest",
+        "tests": 29,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.sensors.driver.BleConnectionSessionTest",
+        "tests": 23,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.sensors.driver.BleScanSessionTest",
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.sensors.driver.HeartRateMeasurementTest",
+        "tests": 17,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.ui.GardeniaThemeFamilyTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    ],
+    "failureDetails": [],
+    "passed": true
+  },
+  "androidFocused": {
+    "tests": 117,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "total": 117,
+    "executed": 117,
+    "missingClasses": [],
+    "missingRequiredTests": [],
+    "suites": [
+      {
+        "name": "P08 subset of unchanged full raw XML",
+        "tests": 117,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    ],
+    "failureDetails": [],
+    "passed": true,
+    "scope": "Derived subset of the same full raw XML; not another execution or additive coverage"
+  },
+  "parserJvmMethods": [
+    "threadCancellationIsRejectedAndClosesOwnedStream",
+    "emptyFileIsRejected",
+    "repeatedNamesAreExplicitAndWarningGrowthIsBounded",
+    "failedOpenIsReadErrorRatherThanEmptyFile",
+    "standardLinksAndLiteralTimezoneFreeTimeAreRetained",
+    "prefixedNamespaceWorks",
+    "utf16EncodingPreservesNamesAndHashesActualBytes",
+    "multipleRoutesStayIndependentInDocumentOrder",
+    "actualDefaultRouteBoundaryCountsInvalidRoutes",
+    "externalInternalAndParameterDtdAreRejected",
+    "emptySegmentsStayExplicit",
+    "malformedAndTrailingXmlNeverReturnEarlierValidRoute",
+    "emptyLinkMetadataConsumesBudgetRatherThanGrowingWithoutBound",
+    "namespaceFreeCompatibilityIsExplicit",
+    "missingOptionalFieldsAndSinglePointHaveNoFabricatedDistance",
+    "xmlDepthBoundaryIsEnforcedEvenInsideIgnoredExtensions",
+    "longDisplayAliasNeverSplitsUnicodeSurrogatePair",
+    "actualDefault20000PointBoundaryIncludesInvalidCandidates",
+    "exactAndOverByteBudgetAreChecked",
+    "coordinateExtremesAndNegativeElevationAreValid",
+    "modelIsImmutableAndRenamePreservesOriginalData",
+    "allInvalidRoutesExposeRejectedPreviewWithReasons",
+    "tracksAndSegmentsAreNeverJoinedForDistance",
+    "geographyUsesReliableGreatCircleAndHandlesDateLine",
+    "onePointInEachSegmentHasUnavailableLength",
+    "malformedEncodingAndUnknownDeclarationAreRejected",
+    "actualDefault16MiBFileBoundaryIsEnforced",
+    "actualDefaultSegmentBoundaryCountsEmptySegments",
+    "schemaLocationIsNeverDownloaded",
+    "sourceHashCoversOriginalBytesAndMissingFilenameStaysUnknown",
+    "standaloneWaypointsAreNotRoutes",
+    "providerReadFailureClosesStreamAndDoesNotExposePartialCandidates",
+    "standardRteKeepsRouteAndPointMetadataSeparate",
+    "partialValidityIsVisibleAfterCompleteRead",
+    "invalidCoordinateInvalidatesWholeCandidateWithoutGapJoining",
+    "invalidOptionalElevationIsMarkedInvalidRatherThanDropped",
+    "duplicateCoordinatesRetainMetadataAndHaveKnownZeroLength",
+    "utf8BomIsAccepted",
+    "extensionSubtreesAndForeignElementsCannotCreateRoutesOrOverwriteNames",
+    "longitudeBoundsAndMissingAttributesAreRejected",
+    "otherVersionAndForeignRootAreRejected",
+    "multipleTracksAndMixedSourcesRemainSeparate",
+    "fieldAndTotalMetadataLimitsHaveExactBoundaries"
+  ],
+  "androidBudgetMeasurements": {
+    "points20000": {
+      "source": "709abc30091f3b9c9efc7dd9f9605bdeb39db67c",
+      "api": 35,
+      "case": "points20000",
+      "elapsedMillis": 482,
+      "maxJavaHeapBytes": 201326592,
+      "currentJavaHeapUsedBytes": 31419088,
+      "scope": "Actual Android SAX boundary timing/current heap, not a sampled total-process memory peak"
+    },
+    "bytes16MiB": {
+      "source": "709abc30091f3b9c9efc7dd9f9605bdeb39db67c",
+      "api": 35,
+      "case": "bytes16MiB",
+      "elapsedMillis": 2308,
+      "maxJavaHeapBytes": 201326592,
+      "currentJavaHeapUsedBytes": 155527888,
+      "scope": "Actual Android SAX boundary timing/current heap, not a sampled total-process memory peak"
+    }
+  },
+  "error": "FileNotFoundError(2, 'No such file or directory')"
+}

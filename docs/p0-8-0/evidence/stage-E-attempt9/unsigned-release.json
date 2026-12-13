@@ -1,0 +1,67 @@
+{
+  "passed": true,
+  "source": "8349a648c862498465e20705d3d18913a38d17a4",
+  "applicationId": "com.fox.runner",
+  "versionName": "v0.1.0-p0.8.0",
+  "versionCode": 6782,
+  "signed": false,
+  "publishable": false,
+  "apkBytes": 3344924,
+  "apkSha256": "33d2f333233fe4d9b2daa150253ca4465a6ff1d21e3aba6ba2150941cfd7f55f",
+  "offline": {
+    "applicationId": "com.fox.runner",
+    "permissions": [
+      "android.permission.ACCESS_COARSE_LOCATION",
+      "android.permission.ACCESS_FINE_LOCATION",
+      "android.permission.BLUETOOTH",
+      "android.permission.BLUETOOTH_ADMIN",
+      "android.permission.BLUETOOTH_CONNECT",
+      "android.permission.BLUETOOTH_SCAN",
+      "android.permission.FOREGROUND_SERVICE",
+      "android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE",
+      "android.permission.FOREGROUND_SERVICE_LOCATION",
+      "android.permission.POST_NOTIFICATIONS",
+      "android.permission.VIBRATE",
+      "android.permission.WAKE_LOCK",
+      "com.fox.runner.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+    ],
+    "allowBackup": false,
+    "components": {
+      "activity": [
+        "de.dennisguse.opentracks.introduction.IntroductionActivity",
+        "de.dennisguse.opentracks.p0.app.P0Activity",
+        "de.dennisguse.opentracks.p0.app.P0HistoryActivity",
+        "de.dennisguse.opentracks.p0.app.P0SensorsActivity",
+        "de.dennisguse.opentracks.p0.app.P0SettingsActivity",
+        "de.dennisguse.opentracks.p0.map.P06MapActivity",
+        "de.dennisguse.opentracks.p0.routes.ui.RouteDetailActivity",
+        "de.dennisguse.opentracks.p0.routes.ui.RouteImportActivity",
+        "de.dennisguse.opentracks.p0.routes.ui.RouteLibraryActivity",
+        "de.dennisguse.opentracks.p0.routes.ui.RouteMapActivity"
+      ],
+      "activity-alias": [],
+      "service": [
+        "androidx.appcompat.app.AppLocalesMetadataHolderService",
+        "de.dennisguse.opentracks.services.TrackRecordingService"
+      ],
+      "provider": [
+        "androidx.core.content.FileProvider",
+        "de.dennisguse.opentracks.data.ShareContentProvider"
+      ],
+      "receiver": []
+    }
+  },
+  "offlineRuntime": {
+    "passed": true,
+    "engine": "Mapsforge",
+    "version": "0.25.0",
+    "addedRuntimeDependencies": [
+      "org.mapsforge:mapsforge-map-android:0.25.0",
+      "org.mapsforge:mapsforge-themes:0.25.0"
+    ],
+    "mapSourcesAudited": 30,
+    "downloadLayerUsed": false,
+    "networkClientUsed": false
+  },
+  "unsignedVerification": "Picked up JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore\nDOES NOT VERIFY\nERROR: Missing META-INF/MANIFEST.MF\n"
+}

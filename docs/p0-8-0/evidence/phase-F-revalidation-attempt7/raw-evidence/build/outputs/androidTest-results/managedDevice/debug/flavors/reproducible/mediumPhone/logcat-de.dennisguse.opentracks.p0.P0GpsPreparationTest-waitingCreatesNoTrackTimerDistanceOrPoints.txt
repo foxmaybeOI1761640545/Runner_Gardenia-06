@@ -1,0 +1,95 @@
+12-12 01:09:31.284  2331  2351 I TestRunner: started: waitingCreatesNoTrackTimerDistanceOrPoints(de.dennisguse.opentracks.p0.P0GpsPreparationTest)
+12-12 01:09:31.285  2331  2351 I UiAutomationPermGranter: Permission: android.permission.ACCESS_FINE_LOCATION is already granted!
+12-12 01:09:31.285  2331  2351 I UiAutomationPermGranter: Permission: android.permission.ACCESS_COARSE_LOCATION is already granted!
+12-12 01:09:31.285  2331  2351 I UiAutomationPermGranter: Permission: android.permission.BLUETOOTH_CONNECT is already granted!
+12-12 01:09:31.285  2331  2351 I UiAutomationPermGranter: Permission: android.permission.POST_NOTIFICATIONS is already granted!
+12-12 01:09:31.286  2331  2351 W CustomContentProvider: Deleting from table tracks
+12-12 01:09:31.286  2331  2351 I CustomContentProvider: Deleted 0 rows of table tracks
+12-12 01:09:31.286  2331  2351 I CustomContentProvider: Deleted 0 total rows from database
+12-12 01:09:31.288  2331  2331 D TrackRecordingService: Create
+12-12 01:09:31.288  2331  2331 I TrackRecordingService: new status null -> RecordingStatus[trackId=null]
+12-12 01:09:31.289  2331  2331 I TrackRecordingService: startSensors
+12-12 01:09:31.289  2331  2331 I SystemUtils: Acquiring wake lock.
+12-12 01:09:31.290  2331  2331 I GpsInternal: Register for location updates
+12-12 01:09:31.290  2331  2331 I TrackRecordingService: newGpsStatus: 2131820803
+12-12 01:09:31.291  2331  2331 I TrackRecordingService: newGpsStatus: 2131820803
+12-12 01:09:31.294  2331  2331 I TrackRecordingService: newGpsStatus: 2131820797
+12-12 01:09:31.295  2331  2331 I TrackRecordingService: newGpsStatus: 2131820803
+12-12 01:09:31.296  2331  2331 D StrictMode: StrictMode policy violation; ~duration=3 ms: android.os.strictmode.DiskReadViolation
+12-12 01:09:31.296  2331  2331 D StrictMode: 	at android.os.StrictMode$AndroidBlockGuardPolicy.onReadFromDisk(StrictMode.java:1683)
+12-12 01:09:31.296  2331  2331 D StrictMode: 	at libcore.io.BlockGuardOs.access(BlockGuardOs.java:74)
+12-12 01:09:31.296  2331  2331 D StrictMode: 	at libcore.io.ForwardingOs.access(ForwardingOs.java:128)
+12-12 01:09:31.296  2331  2331 D StrictMode: 	at android.app.ActivityThread$AndroidOs.access(ActivityThread.java:8582)
+12-12 01:09:31.296  2331  2331 D StrictMode: 	at java.io.UnixFileSystem.checkAccess(UnixFileSystem.java:332)
+12-12 01:09:31.296  2331  2331 D StrictMode: 	at java.io.File.exists(File.java:829)
+12-12 01:09:31.296  2331  2331 D StrictMode: 	at android.app.ContextImpl.getDataDir(ContextImpl.java:3271)
+12-12 01:09:31.296  2331  2331 D StrictMode: 	at android.app.ContextImpl.getPreferencesDir(ContextImpl.java:764)
+12-12 01:09:31.296  2331  2331 D StrictMode: 	at android.app.ContextImpl.getSharedPreferencesPath(ContextImpl.java:991)
+12-12 01:09:31.296  2331  2331 D StrictMode: 	at android.app.ContextImpl.getSharedPreferences(ContextImpl.java:606)
+12-12 01:09:31.296  2331  2331 D StrictMode: 	at android.content.ContextWrapper.getSharedPreferences(ContextWrapper.java:223)
+12-12 01:09:31.296  2331  2331 D StrictMode: 	at androidx.preference.PreferenceManager.getDefaultSharedPreferences(PreferenceManager.java:119)
+12-12 01:09:31.296  2331  2331 D StrictMode: 	at de.dennisguse.opentracks.p0.ble.HeartRateCommands.connectionEnabled(HeartRateCommands.java:32)
+12-12 01:09:31.296  2331  2331 D StrictMode: 	at de.dennisguse.opentracks.sensors.HeartRateHandler.connect(HeartRateHandler.java:38)
+12-12 01:09:31.296  2331  2331 D StrictMode: 	at de.dennisguse.opentracks.sensors.SensorManager.onSharedPreferenceChanged(SensorManager.java:196)
+12-12 01:09:31.296  2331  2331 D StrictMode: 	at de.dennisguse.opentracks.sensors.SensorManager.start(SensorManager.java:122)
+12-12 01:09:31.296  2331  2331 D StrictMode: 	at de.dennisguse.opentracks.services.handlers.TrackPointCreator.start(TrackPointCreator.java:48)
+12-12 01:09:31.296  2331  2331 D StrictMode: 	at de.dennisguse.opentracks.services.TrackRecordingService.startSensors(TrackRecordingService.java:399)
+12-12 01:09:31.296  2331  2331 D StrictMode: 	at de.dennisguse.opentracks.services.TrackRecordingService.beginGpsAcquisition(TrackRecordingService.java:156)
+12-12 01:09:31.296  2331  2331 D StrictMode: 	at de.dennisguse.opentracks.p0.P0GpsPreparationTest.lambda$before$0(P0GpsPreparationTest.java:48)
+12-12 01:09:31.296  2331  2331 D StrictMode: 	at de.dennisguse.opentracks.p0.P0GpsPreparationTest.$r8$lambda$RDDHimmuSF8y8WqUibECIeonf7o(Unknown Source:0)
+12-12 01:09:31.296  2331  2331 D StrictMode: 	at de.dennisguse.opentracks.p0.P0GpsPreparationTest$$ExternalSyntheticLambda14.run(D8$$SyntheticClass:0)
+12-12 01:09:31.296  2331  2331 D StrictMode: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+12-12 01:09:31.296  2331  2331 D StrictMode: 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-12 01:09:31.296  2331  2331 D StrictMode: 	at android.app.Instrumentation$SyncRunnable.run(Instrumentation.java:2612)
+12-12 01:09:31.296  2331  2331 D StrictMode: 	at android.os.Handler.handleCallback(Handler.java:959)
+12-12 01:09:31.296  2331  2331 D StrictMode: 	at android.os.Handler.dispatchMessage(Handler.java:100)
+12-12 01:09:31.296  2331  2331 D StrictMode: 	at android.os.Looper.loopOnce(Looper.java:232)
+12-12 01:09:31.296  2331  2331 D StrictMode: 	at android.os.Looper.loop(Looper.java:317)
+12-12 01:09:31.296  2331  2331 D StrictMode: 	at android.app.ActivityThread.main(ActivityThread.java:8705)
+12-12 01:09:31.296  2331  2331 D StrictMode: 	at java.lang.reflect.Method.invoke(Native Method)
+12-12 01:09:31.296  2331  2331 D StrictMode: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:580)
+12-12 01:09:31.296  2331  2331 D StrictMode: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:886)
+12-12 01:09:31.297  2331  2331 D StrictMode: StrictMode policy violation; ~duration=3 ms: android.os.strictmode.DiskReadViolation
+12-12 01:09:31.297  2331  2331 D StrictMode: 	at android.os.StrictMode$AndroidBlockGuardPolicy.onReadFromDisk(StrictMode.java:1683)
+12-12 01:09:31.297  2331  2331 D StrictMode: 	at libcore.io.BlockGuardOs.access(BlockGuardOs.java:74)
+12-12 01:09:31.297  2331  2331 D StrictMode: 	at libcore.io.ForwardingOs.access(ForwardingOs.java:128)
+12-12 01:09:31.297  2331  2331 D StrictMode: 	at android.app.ActivityThread$AndroidOs.access(ActivityThread.java:8582)
+12-12 01:09:31.297  2331  2331 D StrictMode: 	at java.io.UnixFileSystem.checkAccess(UnixFileSystem.java:332)
+12-12 01:09:31.297  2331  2331 D StrictMode: 	at java.io.File.exists(File.java:829)
+12-12 01:09:31.297  2331  2331 D StrictMode: 	at android.app.ContextImpl.ensurePrivateDirExists(ContextImpl.java:819)
+12-12 01:09:31.297  2331  2331 D StrictMode: 	at android.app.ContextImpl.ensurePrivateDirExists(ContextImpl.java:810)
+12-12 01:09:31.297  2331  2331 D StrictMode: 	at android.app.ContextImpl.getPreferencesDir(ContextImpl.java:766)
+12-12 01:09:31.297  2331  2331 D StrictMode: 	at android.app.ContextImpl.getSharedPreferencesPath(ContextImpl.java:991)
+12-12 01:09:31.297  2331  2331 D StrictMode: 	at android.app.ContextImpl.getSharedPreferences(ContextImpl.java:606)
+12-12 01:09:31.297  2331  2331 D StrictMode: 	at android.content.ContextWrapper.getSharedPreferences(ContextWrapper.java:223)
+12-12 01:09:31.297  2331  2331 D StrictMode: 	at androidx.preference.PreferenceManager.getDefaultSharedPreferences(PreferenceManager.java:119)
+12-12 01:09:31.297  2331  2331 D StrictMode: 	at de.dennisguse.opentracks.p0.ble.HeartRateCommands.connectionEnabled(HeartRateCommands.java:32)
+12-12 01:09:31.297  2331  2331 D StrictMode: 	at de.dennisguse.opentracks.sensors.HeartRateHandler.connect(HeartRateHandler.java:38)
+12-12 01:09:31.297  2331  2331 D StrictMode: 	at de.dennisguse.opentracks.sensors.SensorManager.onSharedPreferenceChanged(SensorManager.java:196)
+12-12 01:09:31.297  2331  2331 D StrictMode: 	at de.dennisguse.opentracks.sensors.SensorManager.start(SensorManager.java:122)
+12-12 01:09:31.297  2331  2331 D StrictMode: 	at de.dennisguse.opentracks.services.handlers.TrackPointCreator.start(TrackPointCreator.java:48)
+12-12 01:09:31.297  2331  2331 D StrictMode: 	at de.dennisguse.opentracks.services.TrackRecordingService.startSensors(TrackRecordingService.java:399)
+12-12 01:09:31.297  2331  2331 D StrictMode: 	at de.dennisguse.opentracks.services.TrackRecordingService.beginGpsAcquisition(TrackRecordingService.java:156)
+12-12 01:09:31.297  2331  2331 D StrictMode: 	at de.dennisguse.opentracks.p0.P0GpsPreparationTest.lambda$before$0(P0GpsPreparationTest.java:48)
+12-12 01:09:31.297  2331  2331 D StrictMode: 	at de.dennisguse.opentracks.p0.P0GpsPreparationTest.$r8$lambda$RDDHimmuSF8y8WqUibECIeonf7o(Unknown Source:0)
+12-12 01:09:31.297  2331  2331 D StrictMode: 	at de.dennisguse.opentracks.p0.P0GpsPreparationTest$$ExternalSyntheticLambda14.run(D8$$SyntheticClass:0)
+12-12 01:09:31.297  2331  2331 D StrictMode: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+12-12 01:09:31.297  2331  2331 D StrictMode: 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-12 01:09:31.297  2331  2331 D StrictMode: 	at android.app.Instrumentation$SyncRunnable.run(Instrumentation.java:2612)
+12-12 01:09:31.297  2331  2331 D StrictMode: 	at android.os.Handler.handleCallback(Handler.java:959)
+12-12 01:09:31.297  2331  2331 D StrictMode: 	at android.os.Handler.dispatchMessage(Handler.java:100)
+12-12 01:09:31.297  2331  2331 D StrictMode: 	at android.os.Looper.loopOnce(Looper.java:232)
+12-12 01:09:31.297  2331  2331 D StrictMode: 	at android.os.Looper.loop(Looper.java:317)
+12-12 01:09:31.297  2331  2331 D StrictMode: 	at android.app.ActivityThread.main(ActivityThread.java:8705)
+12-12 01:09:31.297  2331  2331 D StrictMode: 	at java.lang.reflect.Method.invoke(Native Method)
+12-12 01:09:31.297  2331  2331 D StrictMode: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:580)
+12-12 01:09:31.297  2331  2331 D StrictMode: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:886)
+12-12 01:09:31.321   344   344 I netd    : tetherGetStats() -> {[]} <0.29ms>
+12-12 01:09:31.526   855  1270 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-12 01:09:31.528   855  1270 D LocalImageResolver: Couldn't use ImageDecoder for drawable, falling back to non-resized load.
+12-12 01:09:31.561   855  1071 D EGL_emulation: app_time_stats: avg=1483.18ms min=1483.18ms max=1483.18ms count=1
+12-12 01:09:32.398  2331  2331 I TrackRecordingService: newGpsStatus: 2131820797
+12-12 01:09:32.399  2331  2331 W TrackRecordingService: Ignore endCurrentTrack. Not recording.
+12-12 01:09:32.402  2331  2331 D TrackRecordingService: Destroying
+12-12 01:09:32.402  2331  2331 D TrackRecordingService: Destroyed
+12-12 01:09:32.402  2331  2351 I TestRunner: finished: waitingCreatesNoTrackTimerDistanceOrPoints(de.dennisguse.opentracks.p0.P0GpsPreparationTest)

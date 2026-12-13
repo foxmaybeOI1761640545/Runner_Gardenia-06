@@ -1,0 +1,102 @@
+{
+  "source": "4cbe69b6a337a0c4757f9d1face4ca9f88e3a7b1",
+  "runId": 48850702382,
+  "artifactId": 16562119682,
+  "artifactName": "P08-phase-F-48850702382-1",
+  "artifactBytes": 256035836,
+  "artifactSha256": "31c3340aecac1eeaf89d780562b120f1264af47f04cd22369f77dd1086c7c69b",
+  "zipMembers": 2543,
+  "zipCrcVerified": true,
+  "sourceArchiveSha256": "3e3659f58f4efd6da2a449982fa39284a3115344fdcff7373077d81585b4dd7f",
+  "rawGateIndependentlyReexecuted": true,
+  "allOriginal590NativeIdentitiesAndOutcomesPreserved": true,
+  "newNativeRegressionCase": "de.dennisguse.opentracks.p0.P08SettingsReturnLifecycleTest.repeatedChildReturnsAndRecreationKeepCategoryBackAheadOfTaskRoot",
+  "all308JvmIdentitiesAndOutcomesPreserved": true,
+  "screenshots": 633,
+  "uniquePixelHashes": 627,
+  "mapIndependentlyRehashed": true,
+  "visualReview": "PENDING_ACTUAL_PIXEL_REVIEW",
+  "signing": "NOT_STARTED_FOR_THIS_SOURCE",
+  "publication": "NOT_STARTED",
+  "visualReviewPassed": true,
+  "reviewedAt": "2026-12-11T20:09:38.121617+00:00",
+  "contactSheetsActuallyOpened": 78,
+  "additionalOriginalInspections": [
+    {
+      "file": "p08-focused-navigation/p071-T15-resumed-settings.png",
+      "sha256": "e2e7667199847fbad75b04b4bdb54757269e3d7b5df76282d5cb1ad6396083f0",
+      "reviewed": true,
+      "finding": "Actual original opened: complete Settings toolbar/category content and all four navigation tabs. No edge crop or transition window."
+    },
+    {
+      "file": "p08-focused-navigation/p071-T16-recording-restored.png",
+      "sha256": "0a800ff0f160ad7de580668b5b3818f9ffbe59726ecdde0cf9966b55704e837e",
+      "reviewed": true,
+      "finding": "Actual original opened: portrait restored Recording with0.00ft/00:03, GPS2m/HRoffline, full Pause/Finish and map controls. No left-edge field loss."
+    },
+    {
+      "file": "p071-navigation/p071-T14-rotated-heart.png",
+      "sha256": "7b7262ccf066ea2dc93ee37f0cd8112d97c1a6492a385d982057dfd170efc7d0",
+      "reviewed": true,
+      "finding": "Actual original landscape opened: Heart toolbar, no-sample chart, readable scrollable descriptions, correct selected Heart and four tabs; real rotation preserved."
+    },
+    {
+      "file": "p08-native/p08-real-position.png",
+      "sha256": "4dbc3807f9c253cf5f4543659701e836f67d6312776119b5f9ee872bb0322abb",
+      "reviewed": true,
+      "finding": "Actual original opened: purple fresh GPS position, green start and separated orange route segments over genuine Guangzhou roads,100m scale/zoom and complete attribution."
+    },
+    {
+      "file": "p08-native/p08-real-expired.png",
+      "sha256": "199ad3d58fa61215bf94d0b57181e7bbcd196e0422f7a046ab484518d39bd864",
+      "reviewed": true,
+      "finding": "Actual original opened: explicit no-fresh-GPS notice, no purple stale marker, retained planned route geometry/green start on real map."
+    },
+    {
+      "file": "p08-native/p08-real-before-recenter.png",
+      "sha256": "ef7f349ea3b425bb0eb4967ddba4f433f643971f298b022543dd4ba7f405c868",
+      "reviewed": true,
+      "finding": "Actual original opened: manually panned genuine map viewport held away from fresh fix; My position prompt available without forced viewport change."
+    },
+    {
+      "file": "p08-native/p08-real-recenter.png",
+      "sha256": "200aa71bff3ee501748e167054d0046e2c9399025d8be1d8c97b5c5ef434f701",
+      "reviewed": true,
+      "finding": "Actual original opened: explicit recenter brings purple fix back near route start, scale/route discontinuity/OSM attribution retained."
+    }
+  ],
+  "reviewer": "Codex actual displayed contact sheets and selected original PNGs",
+  "android": {
+    "tests": 591,
+    "executed": 590,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 1
+  },
+  "jvm": {
+    "tests": 308,
+    "executed": 308,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "helpers": {
+    "source": "4cbe69b6a337a0c4757f9d1face4ca9f88e3a7b1",
+    "runId": "48850702382",
+    "tests": 225,
+    "executed": 225,
+    "passed": true,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "historicalSkip": [
+    [
+      "de.dennisguse.opentracks.services.TrackRecordingServiceStateMachineTest",
+      "recording_stopGPS_noop"
+    ]
+  ],
+  "overlappingSubsetsNeverSummed": true,
+  "mainTree": "6440869fc6790135b6218a92e323c2bbb3798ae5",
+  "physicalDevices": "NEEDS_DEVICE_VALIDATION"
+}

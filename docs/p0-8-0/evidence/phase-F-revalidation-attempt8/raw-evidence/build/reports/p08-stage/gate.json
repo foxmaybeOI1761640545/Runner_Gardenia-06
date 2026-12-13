@@ -1,0 +1,3160 @@
+{
+  "passed": false,
+  "plan": {
+    "predecessor": {
+      "phase": "E",
+      "source": "874d5c2c0225671069ec06903cd7e148d6b23e5a",
+      "runId": 48739436997,
+      "artifactId": 16499820314,
+      "artifactSha256": "75e220c3c1164a764ca0e02693928f7d50f85a5a37b0c1e99ffda3615dc89f89",
+      "historicalRawGateRerun": true
+    },
+    "commit": "d772592310ad61c8a8746f197b5365afc01e0d8e",
+    "stage": 4,
+    "phase": "F",
+    "milestone": "P0.8.0 independent GPX routes and foreground route following",
+    "baselineProductSource": "857c744321825a2656d77f45d57c6e43b4334962",
+    "baselineDeliveryHead": "f2d57b7440dca0350813313ad9e7ef4a12e55fa6",
+    "fullRegression": true,
+    "signed": false,
+    "publishing": false,
+    "branch": "feature/p0-8-0-gpx-route-follow",
+    "runId": "48830972152",
+    "versionName": "v0.1.0-p0.8.0",
+    "versionCode": 6782
+  },
+  "helpers": {
+    "source": "d772592310ad61c8a8746f197b5365afc01e0d8e",
+    "runId": "48830972152",
+    "tests": 225,
+    "executed": 225,
+    "passed": true,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "jvm": {
+    "tests": 308,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "total": 308,
+    "executed": 308,
+    "missingClasses": [],
+    "missingRequiredTests": [],
+    "suites": [
+      {
+        "name": "de.dennisguse.opentracks.TimezoneEnvironmentUnitTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.chart.HeartRatePlotTest",
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.ForegroundModeTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.GpsMotionFilterTest",
+        "tests": 25,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.GpsReadinessTest",
+        "tests": 20,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.HeartRateSummaryTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.MapRenderBudgetTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.MapViewportTest",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.MotionFormatTest",
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.OfflineMapFixtureTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.P0PermissionPolicyTest",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.RealMapFileTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.RecordingSessionTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.app.DashboardMetricLayoutTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.app.RouteGeometryTest",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.export.HeartRateTimeMatcherTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.routes.GpxRouteImporterTest",
+        "tests": 43,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.routes.RouteCodecTest",
+        "tests": 21,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.routes.RouteRepositoryTest",
+        "tests": 34,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.routes.follow.RouteMapGeometryTest",
+        "tests": 14,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.routes.follow.RouteMatcherTest",
+        "tests": 29,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.sensors.driver.BleConnectionSessionTest",
+        "tests": 23,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.sensors.driver.BleScanSessionTest",
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.sensors.driver.HeartRateMeasurementTest",
+        "tests": 17,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.ui.GardeniaThemeFamilyTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    ],
+    "failureDetails": [],
+    "passed": true
+  },
+  "androidFocused": {
+    "tests": 117,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "total": 117,
+    "executed": 117,
+    "missingClasses": [],
+    "missingRequiredTests": [],
+    "suites": [
+      {
+        "name": "P08 subset of unchanged full raw XML",
+        "tests": 117,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    ],
+    "failureDetails": [],
+    "passed": true,
+    "scope": "Derived subset of the same full raw XML; not another execution or additive coverage"
+  },
+  "parserJvmMethods": [
+    "threadCancellationIsRejectedAndClosesOwnedStream",
+    "emptyFileIsRejected",
+    "repeatedNamesAreExplicitAndWarningGrowthIsBounded",
+    "failedOpenIsReadErrorRatherThanEmptyFile",
+    "standardLinksAndLiteralTimezoneFreeTimeAreRetained",
+    "prefixedNamespaceWorks",
+    "utf16EncodingPreservesNamesAndHashesActualBytes",
+    "multipleRoutesStayIndependentInDocumentOrder",
+    "actualDefaultRouteBoundaryCountsInvalidRoutes",
+    "externalInternalAndParameterDtdAreRejected",
+    "emptySegmentsStayExplicit",
+    "malformedAndTrailingXmlNeverReturnEarlierValidRoute",
+    "emptyLinkMetadataConsumesBudgetRatherThanGrowingWithoutBound",
+    "namespaceFreeCompatibilityIsExplicit",
+    "missingOptionalFieldsAndSinglePointHaveNoFabricatedDistance",
+    "xmlDepthBoundaryIsEnforcedEvenInsideIgnoredExtensions",
+    "longDisplayAliasNeverSplitsUnicodeSurrogatePair",
+    "actualDefault20000PointBoundaryIncludesInvalidCandidates",
+    "exactAndOverByteBudgetAreChecked",
+    "coordinateExtremesAndNegativeElevationAreValid",
+    "modelIsImmutableAndRenamePreservesOriginalData",
+    "allInvalidRoutesExposeRejectedPreviewWithReasons",
+    "tracksAndSegmentsAreNeverJoinedForDistance",
+    "geographyUsesReliableGreatCircleAndHandlesDateLine",
+    "onePointInEachSegmentHasUnavailableLength",
+    "malformedEncodingAndUnknownDeclarationAreRejected",
+    "actualDefault16MiBFileBoundaryIsEnforced",
+    "actualDefaultSegmentBoundaryCountsEmptySegments",
+    "schemaLocationIsNeverDownloaded",
+    "sourceHashCoversOriginalBytesAndMissingFilenameStaysUnknown",
+    "standaloneWaypointsAreNotRoutes",
+    "providerReadFailureClosesStreamAndDoesNotExposePartialCandidates",
+    "standardRteKeepsRouteAndPointMetadataSeparate",
+    "partialValidityIsVisibleAfterCompleteRead",
+    "invalidCoordinateInvalidatesWholeCandidateWithoutGapJoining",
+    "invalidOptionalElevationIsMarkedInvalidRatherThanDropped",
+    "duplicateCoordinatesRetainMetadataAndHaveKnownZeroLength",
+    "utf8BomIsAccepted",
+    "extensionSubtreesAndForeignElementsCannotCreateRoutesOrOverwriteNames",
+    "longitudeBoundsAndMissingAttributesAreRejected",
+    "otherVersionAndForeignRootAreRejected",
+    "multipleTracksAndMixedSourcesRemainSeparate",
+    "fieldAndTotalMetadataLimitsHaveExactBoundaries"
+  ],
+  "androidBudgetMeasurements": {
+    "points20000": {
+      "source": "d772592310ad61c8a8746f197b5365afc01e0d8e",
+      "api": 35,
+      "case": "points20000",
+      "elapsedMillis": 498,
+      "maxJavaHeapBytes": 201326592,
+      "currentJavaHeapUsedBytes": 31643392,
+      "scope": "Actual Android SAX boundary timing/current heap, not a sampled total-process memory peak"
+    },
+    "bytes16MiB": {
+      "source": "d772592310ad61c8a8746f197b5365afc01e0d8e",
+      "api": 35,
+      "case": "bytes16MiB",
+      "elapsedMillis": 2313,
+      "maxJavaHeapBytes": 201326592,
+      "currentJavaHeapUsedBytes": 155547392,
+      "scope": "Actual Android SAX boundary timing/current heap, not a sampled total-process memory peak"
+    }
+  },
+  "actualProcessDeath": {
+    "passed": true,
+    "source": "d772592310ad61c8a8746f197b5365afc01e0d8e",
+    "api": 35,
+    "timezone": "Asia/Singapore",
+    "cases": {
+      "addPrepared": {
+        "source": "d772592310ad61c8a8746f197b5365afc01e0d8e",
+        "case": "addPrepared",
+        "checkpoint": "PREPARED",
+        "producerPid": 1942,
+        "recoveryPid": 2324,
+        "ids": [
+          "00000000-0000-0008-0000-000000000001"
+        ],
+        "committed": false,
+        "oldRouteSha256": "c1d0f848dda3c78e99dc9a041782296a47d7fa8dc2daa2e5de05df723815acf0",
+        "api": 35,
+        "passed": true,
+        "persistentDirectory": "files/route-library",
+        "forceStopped": true,
+        "producerOutcome": "INTENTIONALLY_INTERRUPTED_NOT_A_PASSED_JUNIT_TEST"
+      },
+      "addPromoted": {
+        "source": "d772592310ad61c8a8746f197b5365afc01e0d8e",
+        "case": "addPromoted",
+        "checkpoint": "PROMOTED_0",
+        "producerPid": 2366,
+        "recoveryPid": 2439,
+        "ids": [
+          "00000000-0000-0008-0000-000000000001"
+        ],
+        "committed": false,
+        "oldRouteSha256": "c1d0f848dda3c78e99dc9a041782296a47d7fa8dc2daa2e5de05df723815acf0",
+        "api": 35,
+        "passed": true,
+        "persistentDirectory": "files/route-library",
+        "forceStopped": true,
+        "producerOutcome": "INTENTIONALLY_INTERRUPTED_NOT_A_PASSED_JUNIT_TEST"
+      },
+      "addCommitted": {
+        "source": "d772592310ad61c8a8746f197b5365afc01e0d8e",
+        "case": "addCommitted",
+        "checkpoint": "INDEX_COMMITTED",
+        "producerPid": 2478,
+        "recoveryPid": 2529,
+        "ids": [
+          "00000000-0000-0008-0000-000000000001",
+          "00000000-0000-0008-0000-000000000002",
+          "00000000-0000-0008-0000-000000000003"
+        ],
+        "committed": true,
+        "oldRouteSha256": "c1d0f848dda3c78e99dc9a041782296a47d7fa8dc2daa2e5de05df723815acf0",
+        "api": 35,
+        "passed": true,
+        "persistentDirectory": "files/route-library",
+        "forceStopped": true,
+        "producerOutcome": "INTENTIONALLY_INTERRUPTED_NOT_A_PASSED_JUNIT_TEST"
+      },
+      "addGarbage": {
+        "source": "d772592310ad61c8a8746f197b5365afc01e0d8e",
+        "case": "addGarbage",
+        "checkpoint": "JOURNAL_RETIRED",
+        "producerPid": 2576,
+        "recoveryPid": 2625,
+        "ids": [
+          "00000000-0000-0008-0000-000000000001",
+          "00000000-0000-0008-0000-000000000002",
+          "00000000-0000-0008-0000-000000000003"
+        ],
+        "committed": true,
+        "oldRouteSha256": "c1d0f848dda3c78e99dc9a041782296a47d7fa8dc2daa2e5de05df723815acf0",
+        "api": 35,
+        "passed": true,
+        "persistentDirectory": "files/route-library",
+        "forceStopped": true,
+        "producerOutcome": "INTENTIONALLY_INTERRUPTED_NOT_A_PASSED_JUNIT_TEST"
+      },
+      "deleteRetired": {
+        "source": "d772592310ad61c8a8746f197b5365afc01e0d8e",
+        "case": "deleteRetired",
+        "checkpoint": "RETIRED_0",
+        "producerPid": 2664,
+        "recoveryPid": 2715,
+        "ids": [
+          "00000000-0000-0008-0000-000000000001",
+          "00000000-0000-0008-0000-000000000002"
+        ],
+        "committed": false,
+        "oldRouteSha256": "c1d0f848dda3c78e99dc9a041782296a47d7fa8dc2daa2e5de05df723815acf0",
+        "api": 35,
+        "passed": true,
+        "persistentDirectory": "files/route-library",
+        "forceStopped": true,
+        "producerOutcome": "INTENTIONALLY_INTERRUPTED_NOT_A_PASSED_JUNIT_TEST"
+      },
+      "deleteCommitted": {
+        "source": "d772592310ad61c8a8746f197b5365afc01e0d8e",
+        "case": "deleteCommitted",
+        "checkpoint": "INDEX_COMMITTED",
+        "producerPid": 2756,
+        "recoveryPid": 2805,
+        "ids": [
+          "00000000-0000-0008-0000-000000000001"
+        ],
+        "committed": true,
+        "oldRouteSha256": "c1d0f848dda3c78e99dc9a041782296a47d7fa8dc2daa2e5de05df723815acf0",
+        "api": 35,
+        "passed": true,
+        "persistentDirectory": "files/route-library",
+        "forceStopped": true,
+        "producerOutcome": "INTENTIONALLY_INTERRUPTED_NOT_A_PASSED_JUNIT_TEST"
+      },
+      "renamePrepared": {
+        "source": "d772592310ad61c8a8746f197b5365afc01e0d8e",
+        "case": "renamePrepared",
+        "checkpoint": "PREPARED",
+        "producerPid": 2844,
+        "recoveryPid": 2893,
+        "ids": [
+          "00000000-0000-0008-0000-000000000001"
+        ],
+        "committed": false,
+        "oldRouteSha256": "c1d0f848dda3c78e99dc9a041782296a47d7fa8dc2daa2e5de05df723815acf0",
+        "api": 35,
+        "passed": true,
+        "persistentDirectory": "files/route-library",
+        "forceStopped": true,
+        "producerOutcome": "INTENTIONALLY_INTERRUPTED_NOT_A_PASSED_JUNIT_TEST"
+      },
+      "renameCommitted": {
+        "source": "d772592310ad61c8a8746f197b5365afc01e0d8e",
+        "case": "renameCommitted",
+        "checkpoint": "INDEX_COMMITTED",
+        "producerPid": 2932,
+        "recoveryPid": 2979,
+        "ids": [
+          "00000000-0000-0008-0000-000000000001"
+        ],
+        "committed": true,
+        "oldRouteSha256": "c1d0f848dda3c78e99dc9a041782296a47d7fa8dc2daa2e5de05df723815acf0",
+        "api": 35,
+        "passed": true,
+        "persistentDirectory": "files/route-library",
+        "forceStopped": true,
+        "producerOutcome": "INTENTIONALLY_INTERRUPTED_NOT_A_PASSED_JUNIT_TEST"
+      }
+    },
+    "scope": "Eight externally force-stopped transactions in real private persistent route files. Separate from JUnit counts; no workout database cross-process claim."
+  },
+  "isolation": {
+    "source": "d772592310ad61c8a8746f197b5365afc01e0d8e",
+    "api": 35,
+    "schema": 43,
+    "before": {
+      "TRACKS": {
+        "rows": 1,
+        "sha256": "5b69678d27badeee2266bb81fadeb6c5257e6a19095111ed2b09d03fffed99fe"
+      },
+      "TRACKPOINTS": {
+        "rows": 2,
+        "sha256": "2a45f99ed3a45325fff587c80585cf9cedb8c71ffd009133080ca2a831294d99"
+      },
+      "HEART_RATE_SAMPLES": {
+        "rows": 3,
+        "sha256": "62ed53c97203c92803c8bf7dfcb98f2a18f4c49fed4f6282695bcf42007c38fe"
+      }
+    },
+    "after": {
+      "TRACKS": {
+        "rows": 1,
+        "sha256": "5b69678d27badeee2266bb81fadeb6c5257e6a19095111ed2b09d03fffed99fe"
+      },
+      "TRACKPOINTS": {
+        "rows": 2,
+        "sha256": "2a45f99ed3a45325fff587c80585cf9cedb8c71ffd009133080ca2a831294d99"
+      },
+      "HEART_RATE_SAMPLES": {
+        "rows": 3,
+        "sha256": "62ed53c97203c92803c8bf7dfcb98f2a18f4c49fed4f6282695bcf42007c38fe"
+      }
+    },
+    "preferencesSha256": "52221c733c5690bc5941b809bd619f0bf266e7e8978d2da2a7023c049b365c7e",
+    "offlineMapSentinelSha256": "59eaf15d469c7d57e52b01bb372797de460764737af2bfb88101cc13a4199559",
+    "passed": true,
+    "scope": "Actual provider all-row snapshots in TestApplication in-memory SQLite; actual private files/prefs. Real database upgrade and real map remain phaseF."
+  },
+  "nativeImportScreenshots": {
+    "source": "d772592310ad61c8a8746f197b5365afc01e0d8e",
+    "api": 35,
+    "captures": [
+      {
+        "file": "p08-import-precision-light.png",
+        "sha256": "037965072f9811a49e776979726bd515054a2ca8b3bcbf2e5c6d514a523adf65",
+        "theme": "precision",
+        "mode": 1,
+        "native": true
+      },
+      {
+        "file": "p08-import-precision-dark.png",
+        "sha256": "cd3c7ce29acb782722f4055531525e6a8523f01423db4aa42d61b8f9d263aac3",
+        "theme": "precision",
+        "mode": 2,
+        "native": true
+      },
+      {
+        "file": "p08-import-quiet-light.png",
+        "sha256": "8f863ea2a2339721e26dcedf06e0beaab3103253643f63e7722de0be7f7cabd3",
+        "theme": "quiet",
+        "mode": 1,
+        "native": true
+      },
+      {
+        "file": "p08-import-quiet-dark.png",
+        "sha256": "8513eedda898e7b6f6e02053c2416089d904503c1134458cdcef16c73311e43c",
+        "theme": "quiet",
+        "mode": 2,
+        "native": true
+      },
+      {
+        "file": "p08-import-explorer-light.png",
+        "sha256": "7cbd26f8ff4cb29a4bc83d67f72e3fd46a78fc8253a6f26988f3a65345447c61",
+        "theme": "explorer",
+        "mode": 1,
+        "native": true
+      },
+      {
+        "file": "p08-import-explorer-dark.png",
+        "sha256": "8ae956ee594841d12252bd3e19cec0c9c841f1b658e28f839781c1cbe1d5bc3d",
+        "theme": "explorer",
+        "mode": 2,
+        "native": true
+      },
+      {
+        "file": "p08-import-neon-light.png",
+        "sha256": "329f47bf9e3ca84a6eda869677f9f49049f2630f857c5a9f4a73ce22a5776292",
+        "theme": "neon",
+        "mode": 1,
+        "native": true
+      },
+      {
+        "file": "p08-import-neon-dark.png",
+        "sha256": "228401c339126184785b0d0fcc9a30b38b6db2351697a27ddf40265fdf452b78",
+        "theme": "neon",
+        "mode": 2,
+        "native": true
+      }
+    ],
+    "visualReview": "PENDING_ACTUAL_REVIEW"
+  },
+  "visualAcceptance": "PENDING_ACTUAL_INDEPENDENT_PIXEL_REVIEW; CI existence/hash alone does not accept visual quality",
+  "nativeLibraryScreenshots": {
+    "source": "d772592310ad61c8a8746f197b5365afc01e0d8e",
+    "api": 35,
+    "captures": [
+      {
+        "file": "p08-library-precision-light.png",
+        "sha256": "42656e066109b0f368eb259d0113b122be72a7f6c7e7e63fe0e78740eda17dc0",
+        "theme": "precision",
+        "mode": 1,
+        "native": true
+      },
+      {
+        "file": "p08-detail-precision-light.png",
+        "sha256": "b83378327278eb51d1c9ae58553915eea3b50754b35c2a44eaf85308389dcd69",
+        "theme": "precision",
+        "mode": 1,
+        "native": true
+      },
+      {
+        "file": "p08-library-precision-dark.png",
+        "sha256": "fd140601db8f9d58f7d3d865ec9e5114bb6b106ccd671896925ce27705ca39c4",
+        "theme": "precision",
+        "mode": 2,
+        "native": true
+      },
+      {
+        "file": "p08-detail-precision-dark.png",
+        "sha256": "1be08707ec93d8dcca4fd0fcfa45a3e2956a5b6211a298eca912b22d08003300",
+        "theme": "precision",
+        "mode": 2,
+        "native": true
+      },
+      {
+        "file": "p08-library-quiet-light.png",
+        "sha256": "88d0010a646c7d8974504975dd9f231d1ff5a16a8c7d599942fae312facbe8e3",
+        "theme": "quiet",
+        "mode": 1,
+        "native": true
+      },
+      {
+        "file": "p08-detail-quiet-light.png",
+        "sha256": "04bac836ee035e7c6916d8ddfbf05536e040c45c85b9b7c0472d630c9ac913dd",
+        "theme": "quiet",
+        "mode": 1,
+        "native": true
+      },
+      {
+        "file": "p08-library-quiet-dark.png",
+        "sha256": "0dbfa1bd925396bc9b9620f689ee2a7b118e06cee28042050a8b703b3676f78b",
+        "theme": "quiet",
+        "mode": 2,
+        "native": true
+      },
+      {
+        "file": "p08-detail-quiet-dark.png",
+        "sha256": "bf5ccce96edf69126674810715a679c89ae8d30ede312a1b99c01753d1b64a10",
+        "theme": "quiet",
+        "mode": 2,
+        "native": true
+      },
+      {
+        "file": "p08-library-explorer-light.png",
+        "sha256": "88bb17d3deaf093bed0ba00722dc3b53b6db11aa13ee7e3fb2897cd83082910f",
+        "theme": "explorer",
+        "mode": 1,
+        "native": true
+      },
+      {
+        "file": "p08-detail-explorer-light.png",
+        "sha256": "7a865b3f0956a5aacb334b6ec8e24b4f49242c8b9f324a5110765dfa89e0debc",
+        "theme": "explorer",
+        "mode": 1,
+        "native": true
+      },
+      {
+        "file": "p08-library-explorer-dark.png",
+        "sha256": "353aaf65551e4f34da11d89fc5ff515e85074c21f234eac78e8addd300a119fd",
+        "theme": "explorer",
+        "mode": 2,
+        "native": true
+      },
+      {
+        "file": "p08-detail-explorer-dark.png",
+        "sha256": "ae5f5984595791eae944e49b5a7a2f6da1f1795bcf4fb0fee71b7e042200f71e",
+        "theme": "explorer",
+        "mode": 2,
+        "native": true
+      },
+      {
+        "file": "p08-library-neon-light.png",
+        "sha256": "a4a79a7a7ecdd61174afe6d2842ec6d51feb01d3b10388152fc14f6124dbeaf6",
+        "theme": "neon",
+        "mode": 1,
+        "native": true
+      },
+      {
+        "file": "p08-detail-neon-light.png",
+        "sha256": "445b36cd4376a2e3b5eb13e2e3778817fe6361fe5b0128b67bd8df9afbb38c5f",
+        "theme": "neon",
+        "mode": 1,
+        "native": true
+      },
+      {
+        "file": "p08-library-neon-dark.png",
+        "sha256": "e3d5847e58cec3a899e13cb08ed6e1d8d95c603fbd84fccc6e5340619b66f883",
+        "theme": "neon",
+        "mode": 2,
+        "native": true
+      },
+      {
+        "file": "p08-detail-neon-dark.png",
+        "sha256": "9f0d85c5aabfeb81b05303f7be8a0e844aea96b08843f3af87ad2cbcab4c189d",
+        "theme": "neon",
+        "mode": 2,
+        "native": true
+      }
+    ],
+    "visualReview": "PENDING_ACTUAL_REVIEW"
+  },
+  "retainedP071NavigationMethods": [
+    "T11_heartDeviceDialogReturnsToHeart",
+    "T06_rapidSwitchLaunchesOnce",
+    "T04_fourRootCyclesKeepInstances",
+    "T03_settingsToHeart",
+    "T02_historyToSettings",
+    "T13_activityRecreationRetainsInternalBack",
+    "T05_reselectionDoesNotLaunch",
+    "T09_settingsInternalBackSurvivesRootReturn",
+    "T14_actualRotationRetainsSelectedRoot",
+    "T17_gpsAndBleInputsPersistWhileSwitching",
+    "T10_historyDetailThenListThenTaskRoot",
+    "T08_actualApi35EdgeGestureBackgroundsRoot",
+    "T15_backgroundAndForegroundKeepDestination",
+    "T12_bottomSheetDismissedBeforeTaskBack",
+    "T01_runToHistory",
+    "T07_systemBackAtEveryRootBackgroundsTask",
+    "T16_recordingContinuesAcrossTabsAndRootBack",
+    "T18_eightPalettesKeepNavigationAndBack"
+  ],
+  "nativeMatcherAssertionsEqualJvm": true,
+  "unsignedRelease": {
+    "passed": true,
+    "source": "d772592310ad61c8a8746f197b5365afc01e0d8e",
+    "applicationId": "com.fox.runner",
+    "versionName": "v0.1.0-p0.8.0",
+    "versionCode": 6782,
+    "signed": false,
+    "publishable": false,
+    "apkBytes": 3346336,
+    "apkSha256": "a16b4dcd2107cc0304cf2a22390d452c5b0751d2341a9ed6b0dbfe3ecb7374f8",
+    "offline": {
+      "applicationId": "com.fox.runner",
+      "permissions": [
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.BLUETOOTH",
+        "android.permission.BLUETOOTH_ADMIN",
+        "android.permission.BLUETOOTH_CONNECT",
+        "android.permission.BLUETOOTH_SCAN",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE",
+        "android.permission.FOREGROUND_SERVICE_LOCATION",
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.VIBRATE",
+        "android.permission.WAKE_LOCK",
+        "com.fox.runner.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+      ],
+      "allowBackup": false,
+      "components": {
+        "activity": [
+          "de.dennisguse.opentracks.introduction.IntroductionActivity",
+          "de.dennisguse.opentracks.p0.app.P0Activity",
+          "de.dennisguse.opentracks.p0.app.P0HistoryActivity",
+          "de.dennisguse.opentracks.p0.app.P0SensorsActivity",
+          "de.dennisguse.opentracks.p0.app.P0SettingsActivity",
+          "de.dennisguse.opentracks.p0.map.P06MapActivity",
+          "de.dennisguse.opentracks.p0.routes.ui.RouteDetailActivity",
+          "de.dennisguse.opentracks.p0.routes.ui.RouteImportActivity",
+          "de.dennisguse.opentracks.p0.routes.ui.RouteLibraryActivity",
+          "de.dennisguse.opentracks.p0.routes.ui.RouteMapActivity"
+        ],
+        "activity-alias": [],
+        "service": [
+          "androidx.appcompat.app.AppLocalesMetadataHolderService",
+          "de.dennisguse.opentracks.services.TrackRecordingService"
+        ],
+        "provider": [
+          "androidx.core.content.FileProvider",
+          "de.dennisguse.opentracks.data.ShareContentProvider"
+        ],
+        "receiver": []
+      }
+    },
+    "offlineRuntime": {
+      "passed": true,
+      "engine": "Mapsforge",
+      "version": "0.25.0",
+      "addedRuntimeDependencies": [
+        "org.mapsforge:mapsforge-map-android:0.25.0",
+        "org.mapsforge:mapsforge-themes:0.25.0"
+      ],
+      "mapSourcesAudited": 30,
+      "downloadLayerUsed": false,
+      "networkClientUsed": false
+    },
+    "unsignedVerification": "Picked up JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore\nDOES NOT VERIFY\nERROR: Missing META-INF/MANIFEST.MF\n"
+  },
+  "nativeOriginalMapScreenshots": {
+    "source": "d772592310ad61c8a8746f197b5365afc01e0d8e",
+    "api": 35,
+    "mapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+    "captures": [
+      {
+        "file": "p08-real-crossing-ambiguous.png",
+        "sha256": "4b8935ee18b758a237bb7310b16155f43616174491be3b527b4608313993ce3d",
+        "theme": "precision",
+        "mode": 1,
+        "native": true,
+        "scenario": "crossing-ambiguous",
+        "originalMapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+        "originalBasemapVisible": true,
+        "gpsInput": "SYNTHETIC_NOT_DEVICE_VALIDATION",
+        "workoutRecording": false,
+        "followPhase": "FOLLOWING"
+      },
+      {
+        "file": "p08-real-loop-ambiguous.png",
+        "sha256": "7b008b2c3e3087c4207bd573ee2e407310917c7c4a48d9d393251cb791e23052",
+        "theme": "precision",
+        "mode": 1,
+        "native": true,
+        "scenario": "loop-ambiguous",
+        "originalMapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+        "originalBasemapVisible": true,
+        "gpsInput": "SYNTHETIC_NOT_DEVICE_VALIDATION",
+        "workoutRecording": false,
+        "followPhase": "FOLLOWING"
+      },
+      {
+        "file": "p08-real-following.png",
+        "sha256": "34144f62b7af33226904fafe06c8410d12cc98136579197fd6fd71b524515513",
+        "theme": "precision",
+        "mode": 1,
+        "native": true,
+        "scenario": "following",
+        "originalMapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+        "originalBasemapVisible": true,
+        "gpsInput": "SYNTHETIC_NOT_DEVICE_VALIDATION",
+        "workoutRecording": false,
+        "followPhase": "FOLLOWING"
+      },
+      {
+        "file": "p08-real-off-route.png",
+        "sha256": "938082a592ab3019918071942b8f03e942940907bd86d8864b837afb232d47ae",
+        "theme": "precision",
+        "mode": 1,
+        "native": true,
+        "scenario": "off-route",
+        "originalMapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+        "originalBasemapVisible": true,
+        "gpsInput": "SYNTHETIC_NOT_DEVICE_VALIDATION",
+        "workoutRecording": false,
+        "followPhase": "FOLLOWING"
+      },
+      {
+        "file": "p08-real-paused.png",
+        "sha256": "d4a836aebcb10e7a19fff4f872368f223a9240b159ecf7d672b751f7d6cc10d6",
+        "theme": "precision",
+        "mode": 1,
+        "native": true,
+        "scenario": "paused",
+        "originalMapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+        "originalBasemapVisible": true,
+        "gpsInput": "SYNTHETIC_NOT_DEVICE_VALIDATION",
+        "workoutRecording": false,
+        "followPhase": "PAUSED"
+      },
+      {
+        "file": "p08-real-resumed.png",
+        "sha256": "488facb8c0d7c5e68412fbfbdc37183f3ea078e980447e5716fb6a0f5d6e2808",
+        "theme": "precision",
+        "mode": 1,
+        "native": true,
+        "scenario": "resumed",
+        "originalMapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+        "originalBasemapVisible": true,
+        "gpsInput": "SYNTHETIC_NOT_DEVICE_VALIDATION",
+        "workoutRecording": false,
+        "followPhase": "FOLLOWING"
+      },
+      {
+        "file": "p08-real-ended.png",
+        "sha256": "e0e26e9db8c006e1b055f1260711e362fe4a1055fffbcc1e921bb058414aebd7",
+        "theme": "precision",
+        "mode": 1,
+        "native": true,
+        "scenario": "ended",
+        "originalMapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+        "originalBasemapVisible": true,
+        "gpsInput": "SYNTHETIC_NOT_DEVICE_VALIDATION",
+        "workoutRecording": false,
+        "followPhase": "ENDED"
+      },
+      {
+        "file": "p08-real-single-segment.png",
+        "sha256": "5960002d5d7694f2f3de00b7cc4c52f8c77fac888ca8593907e5ce8c5c4a28b9",
+        "theme": "precision",
+        "mode": 1,
+        "native": true,
+        "scenario": "single-segment",
+        "originalMapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+        "originalBasemapVisible": true,
+        "gpsInput": "SYNTHETIC_NOT_DEVICE_VALIDATION",
+        "workoutRecording": false,
+        "followPhase": "NONE"
+      },
+      {
+        "file": "p08-real-date-line.png",
+        "sha256": "b8566ef6c5d7924481e2d6228771162bfbab6d67faabad3bb7b2c7e1f925040d",
+        "theme": "precision",
+        "mode": 1,
+        "native": true,
+        "scenario": "date-line",
+        "originalMapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+        "originalBasemapVisible": false,
+        "gpsInput": "SYNTHETIC_NOT_DEVICE_VALIDATION",
+        "workoutRecording": false,
+        "followPhase": "NONE"
+      },
+      {
+        "file": "p08-real-projection-limit.png",
+        "sha256": "af799ae57d8accd469d3546e653538d5e762024f4d05a68770f5f394e4efdba1",
+        "theme": "precision",
+        "mode": 1,
+        "native": true,
+        "scenario": "projection-limit",
+        "originalMapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+        "originalBasemapVisible": false,
+        "gpsInput": "SYNTHETIC_NOT_DEVICE_VALIDATION",
+        "workoutRecording": false,
+        "followPhase": "NONE"
+      },
+      {
+        "file": "p08-real-reacquiring.png",
+        "sha256": "f7f9569e5a8441dc929afa9d1848109f89ce67334559d63ef20cd7d7a31695b2",
+        "theme": "precision",
+        "mode": 1,
+        "native": true,
+        "scenario": "reacquiring",
+        "originalMapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+        "originalBasemapVisible": true,
+        "gpsInput": "SYNTHETIC_NOT_DEVICE_VALIDATION",
+        "workoutRecording": false,
+        "followPhase": "FOLLOWING"
+      },
+      {
+        "file": "p08-real-reacquired.png",
+        "sha256": "79ae1645396cfbeab9967f2ef3f8cba98a19cc125765aaba7b348568c08a77e3",
+        "theme": "precision",
+        "mode": 1,
+        "native": true,
+        "scenario": "reacquired",
+        "originalMapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+        "originalBasemapVisible": true,
+        "gpsInput": "SYNTHETIC_NOT_DEVICE_VALIDATION",
+        "workoutRecording": false,
+        "followPhase": "FOLLOWING"
+      },
+      {
+        "file": "p08-real-home-precision-light.png",
+        "sha256": "e47e72ffa1c945b1d6016c6e8591c45906dc5aef849eb6eba92a6c9a081d4725",
+        "theme": "precision",
+        "mode": 1,
+        "native": true,
+        "scenario": "home-precision-light",
+        "originalMapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+        "originalBasemapVisible": true,
+        "gpsInput": "SYNTHETIC_NOT_DEVICE_VALIDATION",
+        "workoutRecording": false,
+        "followPhase": "FOLLOWING"
+      },
+      {
+        "file": "p08-real-home-precision-dark.png",
+        "sha256": "2da7869a0c8140d273011cd2072edf482c6734bdd9b06c92c48f3cf8d5ddc67b",
+        "theme": "precision",
+        "mode": 2,
+        "native": true,
+        "scenario": "home-precision-dark",
+        "originalMapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+        "originalBasemapVisible": true,
+        "gpsInput": "SYNTHETIC_NOT_DEVICE_VALIDATION",
+        "workoutRecording": false,
+        "followPhase": "FOLLOWING"
+      },
+      {
+        "file": "p08-real-home-quiet-light.png",
+        "sha256": "a4e7b9e69693385529d20db2bde71fb368a9a28702988e4c89cf1f91ee149f08",
+        "theme": "quiet",
+        "mode": 1,
+        "native": true,
+        "scenario": "home-quiet-light",
+        "originalMapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+        "originalBasemapVisible": true,
+        "gpsInput": "SYNTHETIC_NOT_DEVICE_VALIDATION",
+        "workoutRecording": false,
+        "followPhase": "FOLLOWING"
+      },
+      {
+        "file": "p08-real-home-quiet-dark.png",
+        "sha256": "9575f6b0639ea5029bc565473b0085a8e4889e058ca0b23f46619598ca3aa546",
+        "theme": "quiet",
+        "mode": 2,
+        "native": true,
+        "scenario": "home-quiet-dark",
+        "originalMapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+        "originalBasemapVisible": true,
+        "gpsInput": "SYNTHETIC_NOT_DEVICE_VALIDATION",
+        "workoutRecording": false,
+        "followPhase": "FOLLOWING"
+      },
+      {
+        "file": "p08-real-home-explorer-light.png",
+        "sha256": "c18226ab22475a8146ad19376811d0dee2d265d96e4f4fcd68ad48d3878a9816",
+        "theme": "explorer",
+        "mode": 1,
+        "native": true,
+        "scenario": "home-explorer-light",
+        "originalMapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+        "originalBasemapVisible": true,
+        "gpsInput": "SYNTHETIC_NOT_DEVICE_VALIDATION",
+        "workoutRecording": false,
+        "followPhase": "FOLLOWING"
+      },
+      {
+        "file": "p08-real-home-explorer-dark.png",
+        "sha256": "7281d287a1391ebadc7d32e0f2f1c50998de96a7ff0292388e1e7d957fe3b918",
+        "theme": "explorer",
+        "mode": 2,
+        "native": true,
+        "scenario": "home-explorer-dark",
+        "originalMapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+        "originalBasemapVisible": true,
+        "gpsInput": "SYNTHETIC_NOT_DEVICE_VALIDATION",
+        "workoutRecording": false,
+        "followPhase": "FOLLOWING"
+      },
+      {
+        "file": "p08-real-home-neon-light.png",
+        "sha256": "32f55dc5224b9ccad0e659895176dcafd379b2bcd19ee6344750649e86835a6a",
+        "theme": "neon",
+        "mode": 1,
+        "native": true,
+        "scenario": "home-neon-light",
+        "originalMapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+        "originalBasemapVisible": true,
+        "gpsInput": "SYNTHETIC_NOT_DEVICE_VALIDATION",
+        "workoutRecording": false,
+        "followPhase": "FOLLOWING"
+      },
+      {
+        "file": "p08-real-home-neon-dark.png",
+        "sha256": "5c192273ffda56d9ca19ec47770583890f600efba9f615bf5d21f4ec8c307624",
+        "theme": "neon",
+        "mode": 2,
+        "native": true,
+        "scenario": "home-neon-dark",
+        "originalMapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+        "originalBasemapVisible": true,
+        "gpsInput": "SYNTHETIC_NOT_DEVICE_VALIDATION",
+        "workoutRecording": false,
+        "followPhase": "FOLLOWING"
+      },
+      {
+        "file": "p08-real-no-map.png",
+        "sha256": "7747bd21f18ccd2ae51282933a457ac8f260b988ea72b196828752e003a51cdf",
+        "theme": "precision",
+        "mode": 1,
+        "native": true,
+        "scenario": "no-map",
+        "originalMapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+        "originalBasemapVisible": false,
+        "gpsInput": "SYNTHETIC_NOT_DEVICE_VALIDATION",
+        "workoutRecording": false,
+        "followPhase": "NONE"
+      },
+      {
+        "file": "p08-real-unreadable.png",
+        "sha256": "1422ddca222ed99411b90bfb9e154b434d738ce74a35132dc0f700a7906d266e",
+        "theme": "precision",
+        "mode": 1,
+        "native": true,
+        "scenario": "unreadable",
+        "originalMapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+        "originalBasemapVisible": false,
+        "gpsInput": "SYNTHETIC_NOT_DEVICE_VALIDATION",
+        "workoutRecording": false,
+        "followPhase": "NONE"
+      },
+      {
+        "file": "p08-real-position-outside.png",
+        "sha256": "97fe5207b011b1ed56ca18124057f8eb68829c6244940df9dfe69c231025a63e",
+        "theme": "precision",
+        "mode": 1,
+        "native": true,
+        "scenario": "position-outside",
+        "originalMapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+        "originalBasemapVisible": false,
+        "gpsInput": "SYNTHETIC_NOT_DEVICE_VALIDATION",
+        "workoutRecording": false,
+        "followPhase": "NONE"
+      },
+      {
+        "file": "p08-real-position.png",
+        "sha256": "7875e685b58a564e1bcc8faa1e32ff40e6ffae8ecaa2ed25f426c89491fc0e64",
+        "theme": "precision",
+        "mode": 1,
+        "native": true,
+        "scenario": "position",
+        "originalMapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+        "originalBasemapVisible": true,
+        "gpsInput": "SYNTHETIC_NOT_DEVICE_VALIDATION",
+        "workoutRecording": false,
+        "followPhase": "NONE"
+      },
+      {
+        "file": "p08-real-before-recenter.png",
+        "sha256": "e6799aeef5275c403aee6d4da1f8f85bbcc4fc42162e770ec48da2f3cfc79fc9",
+        "theme": "precision",
+        "mode": 1,
+        "native": true,
+        "scenario": "before-recenter",
+        "originalMapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+        "originalBasemapVisible": true,
+        "gpsInput": "SYNTHETIC_NOT_DEVICE_VALIDATION",
+        "workoutRecording": false,
+        "followPhase": "NONE"
+      },
+      {
+        "file": "p08-real-recenter.png",
+        "sha256": "8771386979ef9d3d55d571d8016cd2fcc302ffeb224fb8d774465844659f4d85",
+        "theme": "precision",
+        "mode": 1,
+        "native": true,
+        "scenario": "recenter",
+        "originalMapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+        "originalBasemapVisible": true,
+        "gpsInput": "SYNTHETIC_NOT_DEVICE_VALIDATION",
+        "workoutRecording": false,
+        "followPhase": "NONE"
+      },
+      {
+        "file": "p08-real-expired.png",
+        "sha256": "54c7a9435e6a10b080417f7b3eeb60dae843021d3e8e2878213e3f12ffdb99b2",
+        "theme": "precision",
+        "mode": 1,
+        "native": true,
+        "scenario": "expired",
+        "originalMapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+        "originalBasemapVisible": true,
+        "gpsInput": "SYNTHETIC_NOT_DEVICE_VALIDATION",
+        "workoutRecording": false,
+        "followPhase": "NONE"
+      },
+      {
+        "file": "p08-real-recreated.png",
+        "sha256": "7fa94928d0caea1276b9af234cc01cb5904d2151d7b9e0e07b9b9fa6e9d8ecd7",
+        "theme": "precision",
+        "mode": 1,
+        "native": true,
+        "scenario": "recreated",
+        "originalMapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+        "originalBasemapVisible": true,
+        "gpsInput": "SYNTHETIC_NOT_DEVICE_VALIDATION",
+        "workoutRecording": false,
+        "followPhase": "NONE"
+      },
+      {
+        "file": "p08-real-partial.png",
+        "sha256": "3db7c5ab1ab3e5b23897c289fbb5105e9adbbb24b70e41953fdab71e8c8ab4c9",
+        "theme": "precision",
+        "mode": 1,
+        "native": true,
+        "scenario": "partial",
+        "originalMapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+        "originalBasemapVisible": true,
+        "gpsInput": "SYNTHETIC_NOT_DEVICE_VALIDATION",
+        "workoutRecording": false,
+        "followPhase": "NONE"
+      },
+      {
+        "file": "p08-real-route-outside.png",
+        "sha256": "e65f1639f871d05c9818a78832d86e51d5f24c7169aeac73f2ab034ce6bc2462",
+        "theme": "precision",
+        "mode": 1,
+        "native": true,
+        "scenario": "route-outside",
+        "originalMapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+        "originalBasemapVisible": false,
+        "gpsInput": "SYNTHETIC_NOT_DEVICE_VALIDATION",
+        "workoutRecording": false,
+        "followPhase": "NONE"
+      },
+      {
+        "file": "p08-real-static.png",
+        "sha256": "ec017bea150cd9d4944ae573bf4ae699da3c08ebb2949d3c255a21395f99a858",
+        "theme": "precision",
+        "mode": 1,
+        "native": true,
+        "scenario": "static",
+        "originalMapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+        "originalBasemapVisible": true,
+        "gpsInput": "SYNTHETIC_NOT_DEVICE_VALIDATION",
+        "workoutRecording": false,
+        "followPhase": "NONE"
+      },
+      {
+        "file": "p08-real-zoom.png",
+        "sha256": "71f058eac5a7cb4283919f513e93a74cd1d786eb2fb8c0b8e1b44b3574b5d234",
+        "theme": "precision",
+        "mode": 1,
+        "native": true,
+        "scenario": "zoom",
+        "originalMapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+        "originalBasemapVisible": true,
+        "gpsInput": "SYNTHETIC_NOT_DEVICE_VALIDATION",
+        "workoutRecording": false,
+        "followPhase": "NONE"
+      },
+      {
+        "file": "p08-real-pan.png",
+        "sha256": "8d9036205e5102beed4d272a9fa86b5a85cddb41fe86d18232b88989688b8bf4",
+        "theme": "precision",
+        "mode": 1,
+        "native": true,
+        "scenario": "pan",
+        "originalMapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+        "originalBasemapVisible": true,
+        "gpsInput": "SYNTHETIC_NOT_DEVICE_VALIDATION",
+        "workoutRecording": false,
+        "followPhase": "NONE"
+      },
+      {
+        "file": "p08-real-static-precision-light.png",
+        "sha256": "436c4977327fe77ce3ebc06c81a9c8fb64b5b56c48453dc504396cdd99e8d516",
+        "theme": "precision",
+        "mode": 1,
+        "native": true,
+        "scenario": "static-precision-light",
+        "originalMapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+        "originalBasemapVisible": true,
+        "gpsInput": "SYNTHETIC_NOT_DEVICE_VALIDATION",
+        "workoutRecording": false,
+        "followPhase": "NONE"
+      },
+      {
+        "file": "p08-real-static-precision-dark.png",
+        "sha256": "fcf6ac315e09c5f1d7db04ef7c5f2dc8a498dba3f8e4b156b377335dd319b303",
+        "theme": "precision",
+        "mode": 2,
+        "native": true,
+        "scenario": "static-precision-dark",
+        "originalMapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+        "originalBasemapVisible": true,
+        "gpsInput": "SYNTHETIC_NOT_DEVICE_VALIDATION",
+        "workoutRecording": false,
+        "followPhase": "NONE"
+      },
+      {
+        "file": "p08-real-static-quiet-light.png",
+        "sha256": "3c377a6cb9e946dda5b8a539779eae6aeba27e64fae5910fe673e935f0f22d68",
+        "theme": "quiet",
+        "mode": 1,
+        "native": true,
+        "scenario": "static-quiet-light",
+        "originalMapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+        "originalBasemapVisible": true,
+        "gpsInput": "SYNTHETIC_NOT_DEVICE_VALIDATION",
+        "workoutRecording": false,
+        "followPhase": "NONE"
+      },
+      {
+        "file": "p08-real-static-quiet-dark.png",
+        "sha256": "a1b77b26a510c45ccc3f643baa9e74ea3fe29914c13c6a6769736dfeb89345fb",
+        "theme": "quiet",
+        "mode": 2,
+        "native": true,
+        "scenario": "static-quiet-dark",
+        "originalMapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+        "originalBasemapVisible": true,
+        "gpsInput": "SYNTHETIC_NOT_DEVICE_VALIDATION",
+        "workoutRecording": false,
+        "followPhase": "NONE"
+      },
+      {
+        "file": "p08-real-static-explorer-light.png",
+        "sha256": "741363913d68f78b47a81bfb151e8d9037b69f2c1c748bf07ab368c282209871",
+        "theme": "explorer",
+        "mode": 1,
+        "native": true,
+        "scenario": "static-explorer-light",
+        "originalMapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+        "originalBasemapVisible": true,
+        "gpsInput": "SYNTHETIC_NOT_DEVICE_VALIDATION",
+        "workoutRecording": false,
+        "followPhase": "NONE"
+      },
+      {
+        "file": "p08-real-static-explorer-dark.png",
+        "sha256": "b9e30016a52a14bdd626b9ac43df6ff20b1503b56d249fabca07262293ee0048",
+        "theme": "explorer",
+        "mode": 2,
+        "native": true,
+        "scenario": "static-explorer-dark",
+        "originalMapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+        "originalBasemapVisible": true,
+        "gpsInput": "SYNTHETIC_NOT_DEVICE_VALIDATION",
+        "workoutRecording": false,
+        "followPhase": "NONE"
+      },
+      {
+        "file": "p08-real-static-neon-light.png",
+        "sha256": "e167cd97b624dc809340b121edf282e327857273a18cc7c4ea8a73e8911ce591",
+        "theme": "neon",
+        "mode": 1,
+        "native": true,
+        "scenario": "static-neon-light",
+        "originalMapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+        "originalBasemapVisible": true,
+        "gpsInput": "SYNTHETIC_NOT_DEVICE_VALIDATION",
+        "workoutRecording": false,
+        "followPhase": "NONE"
+      },
+      {
+        "file": "p08-real-static-neon-dark.png",
+        "sha256": "edf27426e051e92873aa4a3768ebf959ff2e06d88c1af536c0a2a814483600d2",
+        "theme": "neon",
+        "mode": 2,
+        "native": true,
+        "scenario": "static-neon-dark",
+        "originalMapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+        "originalBasemapVisible": true,
+        "gpsInput": "SYNTHETIC_NOT_DEVICE_VALIDATION",
+        "workoutRecording": false,
+        "followPhase": "NONE"
+      },
+      {
+        "file": "p08-real-workout-following.png",
+        "sha256": "6525b1cb32624ee0c8a9cc2930a6737874b6fee783655fc2cb57db12df3e5946",
+        "theme": "precision",
+        "mode": 1,
+        "native": true,
+        "scenario": "workout-following",
+        "originalMapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+        "originalBasemapVisible": true,
+        "gpsInput": "SYNTHETIC_NOT_DEVICE_VALIDATION",
+        "workoutRecording": true,
+        "followPhase": "FOLLOWING",
+        "retainedRouteSha256": "12f258898ee61bd4bea0fc0420673db07a254a2c965e0eaf107e5d4eb3f6ea54"
+      },
+      {
+        "file": "p08-real-workout-ended-route-retained.png",
+        "sha256": "c142f3da65b9733387ba63d29e94679e94a21948f250e7bc9f6b5c6ab42b9805",
+        "theme": "precision",
+        "mode": 1,
+        "native": true,
+        "scenario": "workout-ended-route-retained",
+        "originalMapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+        "originalBasemapVisible": true,
+        "gpsInput": "SYNTHETIC_NOT_DEVICE_VALIDATION",
+        "workoutRecording": false,
+        "followPhase": "FOLLOWING",
+        "retainedRouteSha256": "12f258898ee61bd4bea0fc0420673db07a254a2c965e0eaf107e5d4eb3f6ea54"
+      }
+    ],
+    "visualReview": "PENDING_ACTUAL_REVIEW"
+  },
+  "persistentMapFixture": {
+    "source": "d772592310ad61c8a8746f197b5365afc01e0d8e",
+    "releaseId": 477697258,
+    "tag": "test-data-mapsforge-5412067262da",
+    "files": [
+      {
+        "name": "ATTRIBUTION.txt",
+        "bytes": 150,
+        "sha256": "8d517c41e1208ba2796074806a2099b663626b07ff08ec2082d011f8ed117e8e",
+        "httpStatus": 200,
+        "assetId": 863856765,
+        "pinnedUrl": "https://github.com/foxmaybeOI1761640545/Runner_Gardenia-06/releases/download/test-data-mapsforge-5412067262da/ATTRIBUTION.txt"
+      },
+      {
+        "name": "ODbL-1.0.html",
+        "bytes": 51176,
+        "sha256": "b8d8aebb21bf405f93f6e21bbf0d8f0a749844f9812ec58692f189add6402b47",
+        "httpStatus": 200,
+        "assetId": 863872147,
+        "pinnedUrl": "https://github.com/foxmaybeOI1761640545/Runner_Gardenia-06/releases/download/test-data-mapsforge-5412067262da/ODbL-1.0.html"
+      },
+      {
+        "name": "README.md",
+        "bytes": 1900,
+        "sha256": "3c702127b98538b16739623c9b8f0907374f30f859da47b9db647150001f0aac",
+        "httpStatus": 200,
+        "assetId": 863872186,
+        "pinnedUrl": "https://github.com/foxmaybeOI1761640545/Runner_Gardenia-06/releases/download/test-data-mapsforge-5412067262da/README.md"
+      },
+      {
+        "name": "RunnerGardenia_GD_PRD_Zhangzhou_Dongshan.map",
+        "bytes": 105834033,
+        "sha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+        "httpStatus": 200,
+        "assetId": 863872224,
+        "pinnedUrl": "https://github.com/foxmaybeOI1761640545/Runner_Gardenia-06/releases/download/test-data-mapsforge-5412067262da/RunnerGardenia_GD_PRD_Zhangzhou_Dongshan.map"
+      },
+      {
+        "name": "SHA256SUMS",
+        "bytes": 435,
+        "sha256": "89432ab299635448ce7268069e11e8b729d7be98e90abc107ca80a2bc0baf66b",
+        "httpStatus": 200,
+        "assetId": 863872402,
+        "pinnedUrl": "https://github.com/foxmaybeOI1761640545/Runner_Gardenia-06/releases/download/test-data-mapsforge-5412067262da/SHA256SUMS"
+      },
+      {
+        "name": "build-manifest.json",
+        "bytes": 10591,
+        "sha256": "dafa03db3925611d2dad1c615ad80d7fd0097aab9859ef6e2090de11ffa39426",
+        "httpStatus": 200,
+        "assetId": 863872448,
+        "pinnedUrl": "https://github.com/foxmaybeOI1761640545/Runner_Gardenia-06/releases/download/test-data-mapsforge-5412067262da/build-manifest.json"
+      }
+    ],
+    "mapBytes": 105834033,
+    "mapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+    "allPinnedFilesVerified": true
+  },
+  "actualFollowProcessDeath": {
+    "passed": true,
+    "source": "d772592310ad61c8a8746f197b5365afc01e0d8e",
+    "api": 35,
+    "producerPid": 3018,
+    "recoveryPid": 3102,
+    "route": "00000000-0000-0050-0000-000000000001",
+    "routeSha256": "5ebed8dd11e2641b367361e8df0f96eac203be1d2ce6b3334753ad8872055b29",
+    "beforePhase": "FOLLOWING",
+    "afterPhase": "PAUSED",
+    "requiresExplicitResume": true,
+    "staleProgressRestored": false,
+    "workouts": 0,
+    "forceStopped": true,
+    "noClearOrReinstallBetweenProcesses": true,
+    "producerOutcome": "INTENTIONALLY_INTERRUPTED_NOT_A_PASSED_JUNIT_TEST"
+  },
+  "nativeMapScreenshots": {
+    "source": "d772592310ad61c8a8746f197b5365afc01e0d8e",
+    "api": 35,
+    "captures": [
+      {
+        "file": "p08-map-precision-light.png",
+        "sha256": "86b8124a829a6dbf8bc2bc13c37d7b61cea250aa9a7a8c6ea7253f14746f1abe",
+        "theme": "precision",
+        "mode": 1,
+        "native": true
+      },
+      {
+        "file": "p08-map-precision-dark.png",
+        "sha256": "149d62123579db534b5468ea5f386a437cd66e8e5010815d136d196acc739313",
+        "theme": "precision",
+        "mode": 2,
+        "native": true
+      },
+      {
+        "file": "p08-map-quiet-light.png",
+        "sha256": "675594c18e7522cd28d15f4aa0571475790c408f3f08eed47524e55cb4d3061a",
+        "theme": "quiet",
+        "mode": 1,
+        "native": true
+      },
+      {
+        "file": "p08-map-quiet-dark.png",
+        "sha256": "d4e6ce4416715d948f5ed9541ef3c78ec61abb4c82eaea80118e1e04dd1a874c",
+        "theme": "quiet",
+        "mode": 2,
+        "native": true
+      },
+      {
+        "file": "p08-map-explorer-light.png",
+        "sha256": "37d08ffc07df0e8cd7e457fbf37593620ca068c77b86e1e9e41046c11c9634da",
+        "theme": "explorer",
+        "mode": 1,
+        "native": true
+      },
+      {
+        "file": "p08-map-explorer-dark.png",
+        "sha256": "90344a6157473f14cded8c2f756bcfbebf194445c579d2f8e7d1f246826e3ecb",
+        "theme": "explorer",
+        "mode": 2,
+        "native": true
+      },
+      {
+        "file": "p08-map-neon-light.png",
+        "sha256": "a0f5100ac9a1b96c61393aeaae0f925ca6e3b6700995ba9ae2efcd249a120626",
+        "theme": "neon",
+        "mode": 1,
+        "native": true
+      },
+      {
+        "file": "p08-map-neon-dark.png",
+        "sha256": "c4661ccf2dc5f8f22d92229ba4c9f064f4a943eee7ebd221858992b8e6f5cdd1",
+        "theme": "neon",
+        "mode": 2,
+        "native": true
+      }
+    ],
+    "visualReview": "PENDING_ACTUAL_REVIEW"
+  },
+  "nativeFollowScreenshots": {
+    "source": "d772592310ad61c8a8746f197b5365afc01e0d8e",
+    "api": 35,
+    "captures": [
+      {
+        "file": "p08-follow-home-precision-light.png",
+        "sha256": "c8b5e5609ede5bcb6f453ca7d4e872314b877d671644d63a289320a6a13bf4bf",
+        "theme": "precision",
+        "mode": 1,
+        "native": true
+      },
+      {
+        "file": "p08-follow-detail-precision-light.png",
+        "sha256": "cd646da510e286811667125f0551db2d1aeec5c028b1d91acad07c45b2a0c3e7",
+        "theme": "precision",
+        "mode": 1,
+        "native": true
+      },
+      {
+        "file": "p08-follow-home-precision-dark.png",
+        "sha256": "f8731668478d1fdaca6511adeefcb818d3028330a39a9c6d5b85d13c77da3491",
+        "theme": "precision",
+        "mode": 2,
+        "native": true
+      },
+      {
+        "file": "p08-follow-detail-precision-dark.png",
+        "sha256": "1a65112b383b5edacd8a454938df687001e898b68b154423f875f5cbb7c17f1c",
+        "theme": "precision",
+        "mode": 2,
+        "native": true
+      },
+      {
+        "file": "p08-follow-home-quiet-light.png",
+        "sha256": "9524b736f1ff2945b18e1e5ccff12848ca03941cc189306e2d48878480602f23",
+        "theme": "quiet",
+        "mode": 1,
+        "native": true
+      },
+      {
+        "file": "p08-follow-detail-quiet-light.png",
+        "sha256": "a1b5b67187a158bc885344e895b51ff12c996e4f1ade1b114d552afb2721d2dc",
+        "theme": "quiet",
+        "mode": 1,
+        "native": true
+      },
+      {
+        "file": "p08-follow-home-quiet-dark.png",
+        "sha256": "0ac79034233dbda1a17421a5ae1d25ce60f9108a94a915f8a71c1e4a5d8d202a",
+        "theme": "quiet",
+        "mode": 2,
+        "native": true
+      },
+      {
+        "file": "p08-follow-detail-quiet-dark.png",
+        "sha256": "bafc14505455831bd6ba795760256aca8203e54f3ab987eda07d63addb7f85da",
+        "theme": "quiet",
+        "mode": 2,
+        "native": true
+      },
+      {
+        "file": "p08-follow-home-explorer-light.png",
+        "sha256": "3781d3bffc47e9b14564c1a3fb92a53ed282feb859747f43e6f40cffe61ad009",
+        "theme": "explorer",
+        "mode": 1,
+        "native": true
+      },
+      {
+        "file": "p08-follow-detail-explorer-light.png",
+        "sha256": "77f63dcb5e339734efe97d2e9790959d23627a8b805233e4f748771c628dfd68",
+        "theme": "explorer",
+        "mode": 1,
+        "native": true
+      },
+      {
+        "file": "p08-follow-home-explorer-dark.png",
+        "sha256": "ba3c9f6ade3dfc3a653752fc1904004bfa21c3a7d253075621b45c2f046de109",
+        "theme": "explorer",
+        "mode": 2,
+        "native": true
+      },
+      {
+        "file": "p08-follow-detail-explorer-dark.png",
+        "sha256": "fad6f049d90a80d105ea5fc297b267f9bd137af45de64c78b6712d2c5a351798",
+        "theme": "explorer",
+        "mode": 2,
+        "native": true
+      },
+      {
+        "file": "p08-follow-home-neon-light.png",
+        "sha256": "70a02f2c0e2135cc9076fd72b02c2bc34052fce9214204ab87d6c3688cbb7f92",
+        "theme": "neon",
+        "mode": 1,
+        "native": true
+      },
+      {
+        "file": "p08-follow-detail-neon-light.png",
+        "sha256": "a3a6109c349751d1dd358053771628652b2d3afc2835baaf5cca55b786c27a6d",
+        "theme": "neon",
+        "mode": 1,
+        "native": true
+      },
+      {
+        "file": "p08-follow-home-neon-dark.png",
+        "sha256": "145fa509d5a6678fa024efe4a5ca375bfce62e280279e0d51fd3bd37aaa9f398",
+        "theme": "neon",
+        "mode": 2,
+        "native": true
+      },
+      {
+        "file": "p08-follow-detail-neon-dark.png",
+        "sha256": "5b938c8a01fc204e3f9085efe16d15a1d89c7c04b846b1d5470c9dc564b71d21",
+        "theme": "neon",
+        "mode": 2,
+        "native": true
+      }
+    ],
+    "visualReview": "PENDING_ACTUAL_REVIEW"
+  },
+  "nativePaletteSafeguard": {
+    "passed": true,
+    "environment": {
+      "source": "d772592310ad61c8a8746f197b5365afc01e0d8e",
+      "api": 35,
+      "scales": {
+        "window_animation_scale": 0,
+        "transition_animation_scale": 0,
+        "animator_duration_scale": 0
+      },
+      "testDeviceOnly": true
+    },
+    "images": [
+      {
+        "file": "p08-import-precision-light.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          243,
+          246,
+          242
+        ],
+        "expected": [
+          243,
+          246,
+          242
+        ]
+      },
+      {
+        "file": "p08-import-precision-dark.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          18,
+          22,
+          20
+        ],
+        "expected": [
+          18,
+          22,
+          20
+        ]
+      },
+      {
+        "file": "p08-import-quiet-light.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          250,
+          251,
+          249
+        ],
+        "expected": [
+          250,
+          251,
+          249
+        ]
+      },
+      {
+        "file": "p08-import-quiet-dark.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          17,
+          30,
+          24
+        ],
+        "expected": [
+          17,
+          30,
+          24
+        ]
+      },
+      {
+        "file": "p08-import-explorer-light.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          240,
+          238,
+          226
+        ],
+        "expected": [
+          240,
+          238,
+          226
+        ]
+      },
+      {
+        "file": "p08-import-explorer-dark.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          18,
+          30,
+          24
+        ],
+        "expected": [
+          18,
+          30,
+          24
+        ]
+      },
+      {
+        "file": "p08-import-neon-light.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          244,
+          240,
+          252
+        ],
+        "expected": [
+          244,
+          240,
+          252
+        ]
+      },
+      {
+        "file": "p08-import-neon-dark.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          12,
+          14,
+          27
+        ],
+        "expected": [
+          12,
+          14,
+          27
+        ]
+      },
+      {
+        "file": "p08-library-precision-light.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          243,
+          246,
+          242
+        ],
+        "expected": [
+          243,
+          246,
+          242
+        ]
+      },
+      {
+        "file": "p08-detail-precision-light.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          243,
+          246,
+          242
+        ],
+        "expected": [
+          243,
+          246,
+          242
+        ]
+      },
+      {
+        "file": "p08-library-precision-dark.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          18,
+          22,
+          20
+        ],
+        "expected": [
+          18,
+          22,
+          20
+        ]
+      },
+      {
+        "file": "p08-detail-precision-dark.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          18,
+          22,
+          20
+        ],
+        "expected": [
+          18,
+          22,
+          20
+        ]
+      },
+      {
+        "file": "p08-library-quiet-light.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          250,
+          251,
+          249
+        ],
+        "expected": [
+          250,
+          251,
+          249
+        ]
+      },
+      {
+        "file": "p08-detail-quiet-light.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          250,
+          251,
+          249
+        ],
+        "expected": [
+          250,
+          251,
+          249
+        ]
+      },
+      {
+        "file": "p08-library-quiet-dark.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          17,
+          30,
+          24
+        ],
+        "expected": [
+          17,
+          30,
+          24
+        ]
+      },
+      {
+        "file": "p08-detail-quiet-dark.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          17,
+          30,
+          24
+        ],
+        "expected": [
+          17,
+          30,
+          24
+        ]
+      },
+      {
+        "file": "p08-library-explorer-light.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          240,
+          238,
+          226
+        ],
+        "expected": [
+          240,
+          238,
+          226
+        ]
+      },
+      {
+        "file": "p08-detail-explorer-light.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          240,
+          238,
+          226
+        ],
+        "expected": [
+          240,
+          238,
+          226
+        ]
+      },
+      {
+        "file": "p08-library-explorer-dark.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          18,
+          30,
+          24
+        ],
+        "expected": [
+          18,
+          30,
+          24
+        ]
+      },
+      {
+        "file": "p08-detail-explorer-dark.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          18,
+          30,
+          24
+        ],
+        "expected": [
+          18,
+          30,
+          24
+        ]
+      },
+      {
+        "file": "p08-library-neon-light.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          244,
+          240,
+          252
+        ],
+        "expected": [
+          244,
+          240,
+          252
+        ]
+      },
+      {
+        "file": "p08-detail-neon-light.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          244,
+          240,
+          252
+        ],
+        "expected": [
+          244,
+          240,
+          252
+        ]
+      },
+      {
+        "file": "p08-library-neon-dark.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          12,
+          14,
+          27
+        ],
+        "expected": [
+          12,
+          14,
+          27
+        ]
+      },
+      {
+        "file": "p08-detail-neon-dark.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          12,
+          14,
+          27
+        ],
+        "expected": [
+          12,
+          14,
+          27
+        ]
+      },
+      {
+        "file": "p08-real-crossing-ambiguous.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          243,
+          246,
+          242
+        ],
+        "expected": [
+          243,
+          246,
+          242
+        ]
+      },
+      {
+        "file": "p08-real-loop-ambiguous.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          243,
+          246,
+          242
+        ],
+        "expected": [
+          243,
+          246,
+          242
+        ]
+      },
+      {
+        "file": "p08-real-following.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          243,
+          246,
+          242
+        ],
+        "expected": [
+          243,
+          246,
+          242
+        ]
+      },
+      {
+        "file": "p08-real-off-route.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          243,
+          246,
+          242
+        ],
+        "expected": [
+          243,
+          246,
+          242
+        ]
+      },
+      {
+        "file": "p08-real-paused.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          243,
+          246,
+          242
+        ],
+        "expected": [
+          243,
+          246,
+          242
+        ]
+      },
+      {
+        "file": "p08-real-resumed.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          243,
+          246,
+          242
+        ],
+        "expected": [
+          243,
+          246,
+          242
+        ]
+      },
+      {
+        "file": "p08-real-ended.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          243,
+          246,
+          242
+        ],
+        "expected": [
+          243,
+          246,
+          242
+        ]
+      },
+      {
+        "file": "p08-real-single-segment.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          243,
+          246,
+          242
+        ],
+        "expected": [
+          243,
+          246,
+          242
+        ]
+      },
+      {
+        "file": "p08-real-date-line.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          243,
+          246,
+          242
+        ],
+        "expected": [
+          243,
+          246,
+          242
+        ]
+      },
+      {
+        "file": "p08-real-projection-limit.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          243,
+          246,
+          242
+        ],
+        "expected": [
+          243,
+          246,
+          242
+        ]
+      },
+      {
+        "file": "p08-real-reacquiring.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          243,
+          246,
+          242
+        ],
+        "expected": [
+          243,
+          246,
+          242
+        ]
+      },
+      {
+        "file": "p08-real-reacquired.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          243,
+          246,
+          242
+        ],
+        "expected": [
+          243,
+          246,
+          242
+        ]
+      },
+      {
+        "file": "p08-real-home-precision-light.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          243,
+          246,
+          242
+        ],
+        "expected": [
+          243,
+          246,
+          242
+        ]
+      },
+      {
+        "file": "p08-real-home-precision-dark.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          18,
+          22,
+          20
+        ],
+        "expected": [
+          18,
+          22,
+          20
+        ]
+      },
+      {
+        "file": "p08-real-home-quiet-light.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          250,
+          251,
+          249
+        ],
+        "expected": [
+          250,
+          251,
+          249
+        ]
+      },
+      {
+        "file": "p08-real-home-quiet-dark.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          17,
+          30,
+          24
+        ],
+        "expected": [
+          17,
+          30,
+          24
+        ]
+      },
+      {
+        "file": "p08-real-home-explorer-light.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          240,
+          238,
+          226
+        ],
+        "expected": [
+          240,
+          238,
+          226
+        ]
+      },
+      {
+        "file": "p08-real-home-explorer-dark.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          18,
+          30,
+          24
+        ],
+        "expected": [
+          18,
+          30,
+          24
+        ]
+      },
+      {
+        "file": "p08-real-home-neon-light.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          244,
+          240,
+          252
+        ],
+        "expected": [
+          244,
+          240,
+          252
+        ]
+      },
+      {
+        "file": "p08-real-home-neon-dark.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          12,
+          14,
+          27
+        ],
+        "expected": [
+          12,
+          14,
+          27
+        ]
+      },
+      {
+        "file": "p08-real-no-map.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          243,
+          246,
+          242
+        ],
+        "expected": [
+          243,
+          246,
+          242
+        ]
+      },
+      {
+        "file": "p08-real-unreadable.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          243,
+          246,
+          242
+        ],
+        "expected": [
+          243,
+          246,
+          242
+        ]
+      },
+      {
+        "file": "p08-real-position-outside.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          243,
+          246,
+          242
+        ],
+        "expected": [
+          243,
+          246,
+          242
+        ]
+      },
+      {
+        "file": "p08-real-position.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          243,
+          246,
+          242
+        ],
+        "expected": [
+          243,
+          246,
+          242
+        ]
+      },
+      {
+        "file": "p08-real-before-recenter.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          243,
+          246,
+          242
+        ],
+        "expected": [
+          243,
+          246,
+          242
+        ]
+      },
+      {
+        "file": "p08-real-recenter.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          243,
+          246,
+          242
+        ],
+        "expected": [
+          243,
+          246,
+          242
+        ]
+      },
+      {
+        "file": "p08-real-expired.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          243,
+          246,
+          242
+        ],
+        "expected": [
+          243,
+          246,
+          242
+        ]
+      },
+      {
+        "file": "p08-real-recreated.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          243,
+          246,
+          242
+        ],
+        "expected": [
+          243,
+          246,
+          242
+        ]
+      },
+      {
+        "file": "p08-real-partial.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          243,
+          246,
+          242
+        ],
+        "expected": [
+          243,
+          246,
+          242
+        ]
+      },
+      {
+        "file": "p08-real-route-outside.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          243,
+          246,
+          242
+        ],
+        "expected": [
+          243,
+          246,
+          242
+        ]
+      },
+      {
+        "file": "p08-real-static.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          243,
+          246,
+          242
+        ],
+        "expected": [
+          243,
+          246,
+          242
+        ]
+      },
+      {
+        "file": "p08-real-zoom.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          243,
+          246,
+          242
+        ],
+        "expected": [
+          243,
+          246,
+          242
+        ]
+      },
+      {
+        "file": "p08-real-pan.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          243,
+          246,
+          242
+        ],
+        "expected": [
+          243,
+          246,
+          242
+        ]
+      },
+      {
+        "file": "p08-real-static-precision-light.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          243,
+          246,
+          242
+        ],
+        "expected": [
+          243,
+          246,
+          242
+        ]
+      },
+      {
+        "file": "p08-real-static-precision-dark.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          18,
+          22,
+          20
+        ],
+        "expected": [
+          18,
+          22,
+          20
+        ]
+      },
+      {
+        "file": "p08-real-static-quiet-light.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          250,
+          251,
+          249
+        ],
+        "expected": [
+          250,
+          251,
+          249
+        ]
+      },
+      {
+        "file": "p08-real-static-quiet-dark.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          17,
+          30,
+          24
+        ],
+        "expected": [
+          17,
+          30,
+          24
+        ]
+      },
+      {
+        "file": "p08-real-static-explorer-light.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          240,
+          238,
+          226
+        ],
+        "expected": [
+          240,
+          238,
+          226
+        ]
+      },
+      {
+        "file": "p08-real-static-explorer-dark.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          18,
+          30,
+          24
+        ],
+        "expected": [
+          18,
+          30,
+          24
+        ]
+      },
+      {
+        "file": "p08-real-static-neon-light.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          244,
+          240,
+          252
+        ],
+        "expected": [
+          244,
+          240,
+          252
+        ]
+      },
+      {
+        "file": "p08-real-static-neon-dark.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          12,
+          14,
+          27
+        ],
+        "expected": [
+          12,
+          14,
+          27
+        ]
+      },
+      {
+        "file": "p08-real-workout-following.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          243,
+          246,
+          242
+        ],
+        "expected": [
+          243,
+          246,
+          242
+        ]
+      },
+      {
+        "file": "p08-real-workout-ended-route-retained.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          243,
+          246,
+          242
+        ],
+        "expected": [
+          243,
+          246,
+          242
+        ]
+      },
+      {
+        "file": "p08-map-precision-light.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          243,
+          246,
+          242
+        ],
+        "expected": [
+          243,
+          246,
+          242
+        ]
+      },
+      {
+        "file": "p08-map-precision-dark.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          18,
+          22,
+          20
+        ],
+        "expected": [
+          18,
+          22,
+          20
+        ]
+      },
+      {
+        "file": "p08-map-quiet-light.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          250,
+          251,
+          249
+        ],
+        "expected": [
+          250,
+          251,
+          249
+        ]
+      },
+      {
+        "file": "p08-map-quiet-dark.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          17,
+          30,
+          24
+        ],
+        "expected": [
+          17,
+          30,
+          24
+        ]
+      },
+      {
+        "file": "p08-map-explorer-light.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          240,
+          238,
+          226
+        ],
+        "expected": [
+          240,
+          238,
+          226
+        ]
+      },
+      {
+        "file": "p08-map-explorer-dark.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          18,
+          30,
+          24
+        ],
+        "expected": [
+          18,
+          30,
+          24
+        ]
+      },
+      {
+        "file": "p08-map-neon-light.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          244,
+          240,
+          252
+        ],
+        "expected": [
+          244,
+          240,
+          252
+        ]
+      },
+      {
+        "file": "p08-map-neon-dark.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          12,
+          14,
+          27
+        ],
+        "expected": [
+          12,
+          14,
+          27
+        ]
+      },
+      {
+        "file": "p08-follow-home-precision-light.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          243,
+          246,
+          242
+        ],
+        "expected": [
+          243,
+          246,
+          242
+        ]
+      },
+      {
+        "file": "p08-follow-detail-precision-light.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          243,
+          246,
+          242
+        ],
+        "expected": [
+          243,
+          246,
+          242
+        ]
+      },
+      {
+        "file": "p08-follow-home-precision-dark.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          18,
+          22,
+          20
+        ],
+        "expected": [
+          18,
+          22,
+          20
+        ]
+      },
+      {
+        "file": "p08-follow-detail-precision-dark.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          18,
+          22,
+          20
+        ],
+        "expected": [
+          18,
+          22,
+          20
+        ]
+      },
+      {
+        "file": "p08-follow-home-quiet-light.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          250,
+          251,
+          249
+        ],
+        "expected": [
+          250,
+          251,
+          249
+        ]
+      },
+      {
+        "file": "p08-follow-detail-quiet-light.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          250,
+          251,
+          249
+        ],
+        "expected": [
+          250,
+          251,
+          249
+        ]
+      },
+      {
+        "file": "p08-follow-home-quiet-dark.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          17,
+          30,
+          24
+        ],
+        "expected": [
+          17,
+          30,
+          24
+        ]
+      },
+      {
+        "file": "p08-follow-detail-quiet-dark.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          17,
+          30,
+          24
+        ],
+        "expected": [
+          17,
+          30,
+          24
+        ]
+      },
+      {
+        "file": "p08-follow-home-explorer-light.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          240,
+          238,
+          226
+        ],
+        "expected": [
+          240,
+          238,
+          226
+        ]
+      },
+      {
+        "file": "p08-follow-detail-explorer-light.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          240,
+          238,
+          226
+        ],
+        "expected": [
+          240,
+          238,
+          226
+        ]
+      },
+      {
+        "file": "p08-follow-home-explorer-dark.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          18,
+          30,
+          24
+        ],
+        "expected": [
+          18,
+          30,
+          24
+        ]
+      },
+      {
+        "file": "p08-follow-detail-explorer-dark.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          18,
+          30,
+          24
+        ],
+        "expected": [
+          18,
+          30,
+          24
+        ]
+      },
+      {
+        "file": "p08-follow-home-neon-light.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          244,
+          240,
+          252
+        ],
+        "expected": [
+          244,
+          240,
+          252
+        ]
+      },
+      {
+        "file": "p08-follow-detail-neon-light.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          244,
+          240,
+          252
+        ],
+        "expected": [
+          244,
+          240,
+          252
+        ]
+      },
+      {
+        "file": "p08-follow-home-neon-dark.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          12,
+          14,
+          27
+        ],
+        "expected": [
+          12,
+          14,
+          27
+        ]
+      },
+      {
+        "file": "p08-follow-detail-neon-dark.png",
+        "sample": [
+          2,
+          240
+        ],
+        "actual": [
+          12,
+          14,
+          27
+        ],
+        "expected": [
+          12,
+          14,
+          27
+        ]
+      }
+    ],
+    "scope": "Palette and transition safeguard only; independent actual native pixel review is still required"
+  },
+  "error": "ValueError('Complete original and new Android methods or single historical Skip differ')"
+}

@@ -83,6 +83,7 @@ public class ChartView extends View {
     private final ChartValueSeries paceSeries;
     private final ChartValueSeries heartRateSeries;
     private boolean heartRateOnly;
+    private boolean speedOnly;
 
     private List<ChartPoint> rawHeartRatePoints;
 
@@ -376,7 +377,7 @@ public class ChartView extends View {
     }
 
     public boolean applyReportSpeed() {
-        if(heartRateOnly)return false;
+        if(heartRateOnly || speedOnly)return false;
         if (!showPaceOrSpeed) {
             paceSeries.setEnabled(false);
             speedSeries.setEnabled(false);
@@ -440,8 +441,15 @@ public class ChartView extends View {
 
     /** P0 heart-only panels reuse the same renderer without showing unrelated speed axes. */
     public void setHeartRateOnly() {
-        heartRateOnly=true;showPaceOrSpeed=false;
+        heartRateOnly=true;speedOnly=false;showPaceOrSpeed=false;
         seriesList.forEach(series->series.setEnabled(series==heartRateSeries));
+    }
+
+    /** History speed panels keep every other series and pace disabled. */
+    public void setSpeedOnly() {
+        speedOnly=true;heartRateOnly=false;showPaceOrSpeed=true;reportSpeed=true;chartByDistance=false;
+        seriesList.forEach(series->series.setEnabled(series==speedSeries));
+        speedSeries.setColor(ThemeUtils.colorOr(getContext(),R.attr.gardeniaChart,ThemeUtils.getTextColorPrimary(getContext())));
     }
 
     public void setRawHeartRatePoints(List<HeartRatePlot.Point> values) {
@@ -918,7 +926,7 @@ public class ChartView extends View {
 
         for (ChartPoint point : series == heartRateSeries && rawHeartRatePoints != null ? rawHeartRatePoints : chartPoints) {
             if (!series.isChartPointValid(point)) {
-                if (series == heartRateSeries && drawFirstPoint && finalX != null) {
+                if ((series == heartRateSeries || (speedOnly && series == speedSeries)) && drawFirstPoint && finalX != null) {
                     path.lineTo(finalX,yCorner);path.close();drawFirstPoint = false;finalX = null;
                 }
                 continue;
@@ -1063,6 +1071,7 @@ public class ChartView extends View {
      */
     private boolean allowIfEmpty(ChartValueSeries chartValueSeries) {
         if(heartRateOnly)return chartValueSeries==heartRateSeries;
+        if(speedOnly)return chartValueSeries==speedSeries;
         if (!chartPoints.isEmpty()) {
             return false;
         }

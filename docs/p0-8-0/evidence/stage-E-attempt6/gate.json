@@ -1,0 +1,1210 @@
+{
+  "passed": false,
+  "plan": {
+    "predecessor": {
+      "phase": "D",
+      "source": "dae9de23dfbeaf4e324c4222b70182668830eb2c",
+      "runId": 45127118513,
+      "artifactId": 14797225165,
+      "artifactSha256": "7855b3aa921732e71b0c3d3e64e9361cb949c4c8efacaee04ade0db3395200cf",
+      "historicalRawGateRerun": true
+    },
+    "commit": "8fce0525403de4e8d1ef6d9f406666aff8e99952",
+    "stage": 4,
+    "phase": "E",
+    "milestone": "P0.8.0 independent GPX routes and foreground route following",
+    "baselineProductSource": "857c744321825a2656d77f45d57c6e43b4334962",
+    "baselineDeliveryHead": "f2d57b7440dca0350813313ad9e7ef4a12e55fa6",
+    "fullRegression": false,
+    "signed": false,
+    "publishing": false,
+    "branch": "feature/p0-8-0-gpx-route-follow",
+    "runId": "48724067539",
+    "versionName": "v0.1.0-p0.8.0",
+    "versionCode": 6782
+  },
+  "helpers": {
+    "source": "8fce0525403de4e8d1ef6d9f406666aff8e99952",
+    "runId": "48724067539",
+    "tests": 199,
+    "executed": 199,
+    "passed": true,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "jvm": {
+    "tests": 308,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "total": 308,
+    "executed": 308,
+    "missingClasses": [],
+    "missingRequiredTests": [],
+    "suites": [
+      {
+        "name": "de.dennisguse.opentracks.TimezoneEnvironmentUnitTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.chart.HeartRatePlotTest",
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.ForegroundModeTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.GpsMotionFilterTest",
+        "tests": 25,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.GpsReadinessTest",
+        "tests": 20,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.HeartRateSummaryTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.MapRenderBudgetTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.MapViewportTest",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.MotionFormatTest",
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.OfflineMapFixtureTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.P0PermissionPolicyTest",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.RealMapFileTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.RecordingSessionTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.app.DashboardMetricLayoutTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.app.RouteGeometryTest",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.export.HeartRateTimeMatcherTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.routes.GpxRouteImporterTest",
+        "tests": 43,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.routes.RouteCodecTest",
+        "tests": 21,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.routes.RouteRepositoryTest",
+        "tests": 34,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.routes.follow.RouteMapGeometryTest",
+        "tests": 14,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.routes.follow.RouteMatcherTest",
+        "tests": 29,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.sensors.driver.BleConnectionSessionTest",
+        "tests": 23,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.sensors.driver.BleScanSessionTest",
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.sensors.driver.HeartRateMeasurementTest",
+        "tests": 17,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.ui.GardeniaThemeFamilyTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    ],
+    "failureDetails": [],
+    "passed": true
+  },
+  "androidFocused": {
+    "tests": 86,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "total": 86,
+    "executed": 86,
+    "missingClasses": [],
+    "missingRequiredTests": [],
+    "suites": [
+      {
+        "name": "de.dennisguse.opentracks.p0.routes.P08GpxParserPlatformTest",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.routes.P08RouteRepositoryPlatformTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.routes.P08RouteImportUiTest",
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.routes.P08RouteLibraryUiTest",
+        "tests": 14,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.P071NavigationTest",
+        "tests": 18,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.routes.P08RouteMapUiTest",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.routes.P08RouteFollowUiTest",
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "de.dennisguse.opentracks.p0.routes.P08RealMapUiTest",
+        "tests": 13,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    ],
+    "failureDetails": [],
+    "passed": true
+  },
+  "parserJvmMethods": [
+    "threadCancellationIsRejectedAndClosesOwnedStream",
+    "emptyFileIsRejected",
+    "repeatedNamesAreExplicitAndWarningGrowthIsBounded",
+    "failedOpenIsReadErrorRatherThanEmptyFile",
+    "standardLinksAndLiteralTimezoneFreeTimeAreRetained",
+    "prefixedNamespaceWorks",
+    "utf16EncodingPreservesNamesAndHashesActualBytes",
+    "multipleRoutesStayIndependentInDocumentOrder",
+    "actualDefaultRouteBoundaryCountsInvalidRoutes",
+    "externalInternalAndParameterDtdAreRejected",
+    "emptySegmentsStayExplicit",
+    "malformedAndTrailingXmlNeverReturnEarlierValidRoute",
+    "emptyLinkMetadataConsumesBudgetRatherThanGrowingWithoutBound",
+    "namespaceFreeCompatibilityIsExplicit",
+    "missingOptionalFieldsAndSinglePointHaveNoFabricatedDistance",
+    "xmlDepthBoundaryIsEnforcedEvenInsideIgnoredExtensions",
+    "longDisplayAliasNeverSplitsUnicodeSurrogatePair",
+    "actualDefault20000PointBoundaryIncludesInvalidCandidates",
+    "exactAndOverByteBudgetAreChecked",
+    "coordinateExtremesAndNegativeElevationAreValid",
+    "modelIsImmutableAndRenamePreservesOriginalData",
+    "allInvalidRoutesExposeRejectedPreviewWithReasons",
+    "tracksAndSegmentsAreNeverJoinedForDistance",
+    "geographyUsesReliableGreatCircleAndHandlesDateLine",
+    "onePointInEachSegmentHasUnavailableLength",
+    "malformedEncodingAndUnknownDeclarationAreRejected",
+    "actualDefault16MiBFileBoundaryIsEnforced",
+    "actualDefaultSegmentBoundaryCountsEmptySegments",
+    "schemaLocationIsNeverDownloaded",
+    "sourceHashCoversOriginalBytesAndMissingFilenameStaysUnknown",
+    "standaloneWaypointsAreNotRoutes",
+    "providerReadFailureClosesStreamAndDoesNotExposePartialCandidates",
+    "standardRteKeepsRouteAndPointMetadataSeparate",
+    "partialValidityIsVisibleAfterCompleteRead",
+    "invalidCoordinateInvalidatesWholeCandidateWithoutGapJoining",
+    "invalidOptionalElevationIsMarkedInvalidRatherThanDropped",
+    "duplicateCoordinatesRetainMetadataAndHaveKnownZeroLength",
+    "utf8BomIsAccepted",
+    "extensionSubtreesAndForeignElementsCannotCreateRoutesOrOverwriteNames",
+    "longitudeBoundsAndMissingAttributesAreRejected",
+    "otherVersionAndForeignRootAreRejected",
+    "multipleTracksAndMixedSourcesRemainSeparate",
+    "fieldAndTotalMetadataLimitsHaveExactBoundaries"
+  ],
+  "androidBudgetMeasurements": {
+    "points20000": {
+      "source": "8fce0525403de4e8d1ef6d9f406666aff8e99952",
+      "api": 35,
+      "case": "points20000",
+      "elapsedMillis": 463,
+      "maxJavaHeapBytes": 201326592,
+      "currentJavaHeapUsedBytes": 19502080,
+      "scope": "Actual Android SAX boundary timing/current heap, not a sampled total-process memory peak"
+    },
+    "bytes16MiB": {
+      "source": "8fce0525403de4e8d1ef6d9f406666aff8e99952",
+      "api": 35,
+      "case": "bytes16MiB",
+      "elapsedMillis": 2324,
+      "maxJavaHeapBytes": 201326592,
+      "currentJavaHeapUsedBytes": 137303040,
+      "scope": "Actual Android SAX boundary timing/current heap, not a sampled total-process memory peak"
+    }
+  },
+  "actualProcessDeath": {
+    "passed": true,
+    "source": "8fce0525403de4e8d1ef6d9f406666aff8e99952",
+    "api": 35,
+    "timezone": "Asia/Singapore",
+    "cases": {
+      "addPrepared": {
+        "source": "8fce0525403de4e8d1ef6d9f406666aff8e99952",
+        "case": "addPrepared",
+        "checkpoint": "PREPARED",
+        "producerPid": 1951,
+        "recoveryPid": 2313,
+        "ids": [
+          "00000000-0000-0008-0000-000000000001"
+        ],
+        "committed": false,
+        "oldRouteSha256": "c1d0f848dda3c78e99dc9a041782296a47d7fa8dc2daa2e5de05df723815acf0",
+        "api": 35,
+        "passed": true,
+        "persistentDirectory": "files/route-library",
+        "forceStopped": true,
+        "producerOutcome": "INTENTIONALLY_INTERRUPTED_NOT_A_PASSED_JUNIT_TEST"
+      },
+      "addPromoted": {
+        "source": "8fce0525403de4e8d1ef6d9f406666aff8e99952",
+        "case": "addPromoted",
+        "checkpoint": "PROMOTED_0",
+        "producerPid": 2371,
+        "recoveryPid": 2440,
+        "ids": [
+          "00000000-0000-0008-0000-000000000001"
+        ],
+        "committed": false,
+        "oldRouteSha256": "c1d0f848dda3c78e99dc9a041782296a47d7fa8dc2daa2e5de05df723815acf0",
+        "api": 35,
+        "passed": true,
+        "persistentDirectory": "files/route-library",
+        "forceStopped": true,
+        "producerOutcome": "INTENTIONALLY_INTERRUPTED_NOT_A_PASSED_JUNIT_TEST"
+      },
+      "addCommitted": {
+        "source": "8fce0525403de4e8d1ef6d9f406666aff8e99952",
+        "case": "addCommitted",
+        "checkpoint": "INDEX_COMMITTED",
+        "producerPid": 2495,
+        "recoveryPid": 2542,
+        "ids": [
+          "00000000-0000-0008-0000-000000000001",
+          "00000000-0000-0008-0000-000000000002",
+          "00000000-0000-0008-0000-000000000003"
+        ],
+        "committed": true,
+        "oldRouteSha256": "c1d0f848dda3c78e99dc9a041782296a47d7fa8dc2daa2e5de05df723815acf0",
+        "api": 35,
+        "passed": true,
+        "persistentDirectory": "files/route-library",
+        "forceStopped": true,
+        "producerOutcome": "INTENTIONALLY_INTERRUPTED_NOT_A_PASSED_JUNIT_TEST"
+      },
+      "addGarbage": {
+        "source": "8fce0525403de4e8d1ef6d9f406666aff8e99952",
+        "case": "addGarbage",
+        "checkpoint": "JOURNAL_RETIRED",
+        "producerPid": 2581,
+        "recoveryPid": 2638,
+        "ids": [
+          "00000000-0000-0008-0000-000000000001",
+          "00000000-0000-0008-0000-000000000002",
+          "00000000-0000-0008-0000-000000000003"
+        ],
+        "committed": true,
+        "oldRouteSha256": "c1d0f848dda3c78e99dc9a041782296a47d7fa8dc2daa2e5de05df723815acf0",
+        "api": 35,
+        "passed": true,
+        "persistentDirectory": "files/route-library",
+        "forceStopped": true,
+        "producerOutcome": "INTENTIONALLY_INTERRUPTED_NOT_A_PASSED_JUNIT_TEST"
+      },
+      "deleteRetired": {
+        "source": "8fce0525403de4e8d1ef6d9f406666aff8e99952",
+        "case": "deleteRetired",
+        "checkpoint": "RETIRED_0",
+        "producerPid": 2679,
+        "recoveryPid": 2728,
+        "ids": [
+          "00000000-0000-0008-0000-000000000001",
+          "00000000-0000-0008-0000-000000000002"
+        ],
+        "committed": false,
+        "oldRouteSha256": "c1d0f848dda3c78e99dc9a041782296a47d7fa8dc2daa2e5de05df723815acf0",
+        "api": 35,
+        "passed": true,
+        "persistentDirectory": "files/route-library",
+        "forceStopped": true,
+        "producerOutcome": "INTENTIONALLY_INTERRUPTED_NOT_A_PASSED_JUNIT_TEST"
+      },
+      "deleteCommitted": {
+        "source": "8fce0525403de4e8d1ef6d9f406666aff8e99952",
+        "case": "deleteCommitted",
+        "checkpoint": "INDEX_COMMITTED",
+        "producerPid": 2768,
+        "recoveryPid": 2815,
+        "ids": [
+          "00000000-0000-0008-0000-000000000001"
+        ],
+        "committed": true,
+        "oldRouteSha256": "c1d0f848dda3c78e99dc9a041782296a47d7fa8dc2daa2e5de05df723815acf0",
+        "api": 35,
+        "passed": true,
+        "persistentDirectory": "files/route-library",
+        "forceStopped": true,
+        "producerOutcome": "INTENTIONALLY_INTERRUPTED_NOT_A_PASSED_JUNIT_TEST"
+      },
+      "renamePrepared": {
+        "source": "8fce0525403de4e8d1ef6d9f406666aff8e99952",
+        "case": "renamePrepared",
+        "checkpoint": "PREPARED",
+        "producerPid": 2854,
+        "recoveryPid": 2902,
+        "ids": [
+          "00000000-0000-0008-0000-000000000001"
+        ],
+        "committed": false,
+        "oldRouteSha256": "c1d0f848dda3c78e99dc9a041782296a47d7fa8dc2daa2e5de05df723815acf0",
+        "api": 35,
+        "passed": true,
+        "persistentDirectory": "files/route-library",
+        "forceStopped": true,
+        "producerOutcome": "INTENTIONALLY_INTERRUPTED_NOT_A_PASSED_JUNIT_TEST"
+      },
+      "renameCommitted": {
+        "source": "8fce0525403de4e8d1ef6d9f406666aff8e99952",
+        "case": "renameCommitted",
+        "checkpoint": "INDEX_COMMITTED",
+        "producerPid": 2942,
+        "recoveryPid": 2992,
+        "ids": [
+          "00000000-0000-0008-0000-000000000001"
+        ],
+        "committed": true,
+        "oldRouteSha256": "c1d0f848dda3c78e99dc9a041782296a47d7fa8dc2daa2e5de05df723815acf0",
+        "api": 35,
+        "passed": true,
+        "persistentDirectory": "files/route-library",
+        "forceStopped": true,
+        "producerOutcome": "INTENTIONALLY_INTERRUPTED_NOT_A_PASSED_JUNIT_TEST"
+      }
+    },
+    "scope": "Eight externally force-stopped transactions in real private persistent route files. Separate from JUnit counts; no workout database cross-process claim."
+  },
+  "isolation": {
+    "source": "8fce0525403de4e8d1ef6d9f406666aff8e99952",
+    "api": 35,
+    "schema": 43,
+    "before": {
+      "TRACKS": {
+        "rows": 1,
+        "sha256": "425b62c4e3b249d50eba3128b22c1e381d33fd85f77815a32741806c514ce035"
+      },
+      "TRACKPOINTS": {
+        "rows": 2,
+        "sha256": "8fa3170066c5771c8ae6fadc72bce63aec92d94cb38cc785ee083876b5d3d149"
+      },
+      "HEART_RATE_SAMPLES": {
+        "rows": 3,
+        "sha256": "de2740afd69709ef00d61d0d531e77d1e3a0f22232d73d41005bc7acdec46d7a"
+      }
+    },
+    "after": {
+      "TRACKS": {
+        "rows": 1,
+        "sha256": "425b62c4e3b249d50eba3128b22c1e381d33fd85f77815a32741806c514ce035"
+      },
+      "TRACKPOINTS": {
+        "rows": 2,
+        "sha256": "8fa3170066c5771c8ae6fadc72bce63aec92d94cb38cc785ee083876b5d3d149"
+      },
+      "HEART_RATE_SAMPLES": {
+        "rows": 3,
+        "sha256": "de2740afd69709ef00d61d0d531e77d1e3a0f22232d73d41005bc7acdec46d7a"
+      }
+    },
+    "preferencesSha256": "fe62f8c7649ec5f3017104a0763638d129bace1c565ec6824d4651d8ccf3a78c",
+    "offlineMapSentinelSha256": "59eaf15d469c7d57e52b01bb372797de460764737af2bfb88101cc13a4199559",
+    "passed": true,
+    "scope": "Actual provider all-row snapshots in TestApplication in-memory SQLite; actual private files/prefs. Real database upgrade and real map remain phaseF."
+  },
+  "nativeImportScreenshots": {
+    "source": "8fce0525403de4e8d1ef6d9f406666aff8e99952",
+    "api": 35,
+    "captures": [
+      {
+        "file": "p08-import-precision-light.png",
+        "sha256": "1e3957941497adc7f8e64b3702107eb1025666ce450dbd406d69b01ea3c034a2",
+        "theme": "precision",
+        "mode": 1,
+        "native": true
+      },
+      {
+        "file": "p08-import-precision-dark.png",
+        "sha256": "9542e389bf4373d1b76bcc5b136917f91b45b7b77402055f6dbb332894ef818c",
+        "theme": "precision",
+        "mode": 2,
+        "native": true
+      },
+      {
+        "file": "p08-import-quiet-light.png",
+        "sha256": "3d9e57b33ac4548916cc979c7103f4ccd492781b2dbfda29b01bd9aa34c7773d",
+        "theme": "quiet",
+        "mode": 1,
+        "native": true
+      },
+      {
+        "file": "p08-import-quiet-dark.png",
+        "sha256": "78aa0f161fce70fb150adb605e6a2431da07eceecc1291e60b45ed12ba42c2b5",
+        "theme": "quiet",
+        "mode": 2,
+        "native": true
+      },
+      {
+        "file": "p08-import-explorer-light.png",
+        "sha256": "00edeec2133a2d15bf610f1c95b00cba2ed25a16c7fe243070dd63b0700f4395",
+        "theme": "explorer",
+        "mode": 1,
+        "native": true
+      },
+      {
+        "file": "p08-import-explorer-dark.png",
+        "sha256": "90ecfc7ef1a625fe403b557b099d8444f2f4040dc47ace9b56c74761c11a5362",
+        "theme": "explorer",
+        "mode": 2,
+        "native": true
+      },
+      {
+        "file": "p08-import-neon-light.png",
+        "sha256": "94b415a6a969502534cf1726dd770b0e2de0cf940b03cff62f968efa3f80dbeb",
+        "theme": "neon",
+        "mode": 1,
+        "native": true
+      },
+      {
+        "file": "p08-import-neon-dark.png",
+        "sha256": "ca670ff7baf06b8da7be81036520ed46885aadbce4c400fb47022f8379304b95",
+        "theme": "neon",
+        "mode": 2,
+        "native": true
+      }
+    ],
+    "visualReview": "PENDING_ACTUAL_REVIEW"
+  },
+  "visualAcceptance": "PENDING_ACTUAL_INDEPENDENT_PIXEL_REVIEW; CI existence/hash alone does not accept visual quality",
+  "nativeLibraryScreenshots": {
+    "source": "8fce0525403de4e8d1ef6d9f406666aff8e99952",
+    "api": 35,
+    "captures": [
+      {
+        "file": "p08-library-precision-light.png",
+        "sha256": "1b1b6341c787bab52ef93dc3019e9c1de20d289eb690383628b03d3f701b8e55",
+        "theme": "precision",
+        "mode": 1,
+        "native": true
+      },
+      {
+        "file": "p08-detail-precision-light.png",
+        "sha256": "fab9ca837982cb1de36d4c1710e84c9adb954ccb4307397eb6693865421f37fe",
+        "theme": "precision",
+        "mode": 1,
+        "native": true
+      },
+      {
+        "file": "p08-library-precision-dark.png",
+        "sha256": "36ed7163045ce3ea07d138f5128bceca2ae1adc8c1adc64d03f1a0a3f5a128d9",
+        "theme": "precision",
+        "mode": 2,
+        "native": true
+      },
+      {
+        "file": "p08-detail-precision-dark.png",
+        "sha256": "a3df6f2506d68a09c891e9720cf86606274c2e59e1616539498890ea77b278ef",
+        "theme": "precision",
+        "mode": 2,
+        "native": true
+      },
+      {
+        "file": "p08-library-quiet-light.png",
+        "sha256": "ba1f271caf6e0dad844c8b871b2712704fb04236433166c240e9c24215ac06b0",
+        "theme": "quiet",
+        "mode": 1,
+        "native": true
+      },
+      {
+        "file": "p08-detail-quiet-light.png",
+        "sha256": "3d871f934de69439a60dcad851a9f209eb1eeaa2e89863c799e0dfea32299483",
+        "theme": "quiet",
+        "mode": 1,
+        "native": true
+      },
+      {
+        "file": "p08-library-quiet-dark.png",
+        "sha256": "ba42861224e057f9165d658e33d88cbf9d56ceb3157fae9933382f9b4c2302df",
+        "theme": "quiet",
+        "mode": 2,
+        "native": true
+      },
+      {
+        "file": "p08-detail-quiet-dark.png",
+        "sha256": "5375b3188caaf9fc88eae912e7608ef8a9dfb860f40e5423251b7390609f2d36",
+        "theme": "quiet",
+        "mode": 2,
+        "native": true
+      },
+      {
+        "file": "p08-library-explorer-light.png",
+        "sha256": "a3e308c5b3cfed5dbbacc9399a7ebc59b4e211e937cf59e2540cacdf4ad227f3",
+        "theme": "explorer",
+        "mode": 1,
+        "native": true
+      },
+      {
+        "file": "p08-detail-explorer-light.png",
+        "sha256": "aa361ccb297582c9c0816d24850fcb6ddecce634a1187fedaf1b0bc93bc7839f",
+        "theme": "explorer",
+        "mode": 1,
+        "native": true
+      },
+      {
+        "file": "p08-library-explorer-dark.png",
+        "sha256": "ba60f3f6f15dda7b9e41d3e5dde4f3b2fe13cd53bfc4b01eb6123f34ffc8ed60",
+        "theme": "explorer",
+        "mode": 2,
+        "native": true
+      },
+      {
+        "file": "p08-detail-explorer-dark.png",
+        "sha256": "bb292719a3a8cbf3cc8dd447c8bf3e3db58f23b422b9e2defbee73f427b6e887",
+        "theme": "explorer",
+        "mode": 2,
+        "native": true
+      },
+      {
+        "file": "p08-library-neon-light.png",
+        "sha256": "215fc5e19fc0721f040e560a5202fb8a9c496a9653298372254f832a881d6a7d",
+        "theme": "neon",
+        "mode": 1,
+        "native": true
+      },
+      {
+        "file": "p08-detail-neon-light.png",
+        "sha256": "6dea241f465ad797789847e933dd338ffc61f74c1dd957955aa2bc480da3403e",
+        "theme": "neon",
+        "mode": 1,
+        "native": true
+      },
+      {
+        "file": "p08-library-neon-dark.png",
+        "sha256": "09ce6ee930dfbe227493d2bb38c1f2623945df381ad8c1f9efe7d73ddbeceef5",
+        "theme": "neon",
+        "mode": 2,
+        "native": true
+      },
+      {
+        "file": "p08-detail-neon-dark.png",
+        "sha256": "1184bcaf93941de57057dbd3d12b67ccf161443be08fd32e0aa6e0b1b1af9c32",
+        "theme": "neon",
+        "mode": 2,
+        "native": true
+      }
+    ],
+    "visualReview": "PENDING_ACTUAL_REVIEW"
+  },
+  "retainedP071NavigationMethods": [
+    "T11_heartDeviceDialogReturnsToHeart",
+    "T06_rapidSwitchLaunchesOnce",
+    "T04_fourRootCyclesKeepInstances",
+    "T03_settingsToHeart",
+    "T02_historyToSettings",
+    "T13_activityRecreationRetainsInternalBack",
+    "T05_reselectionDoesNotLaunch",
+    "T09_settingsInternalBackSurvivesRootReturn",
+    "T14_actualRotationRetainsSelectedRoot",
+    "T17_gpsAndBleInputsPersistWhileSwitching",
+    "T10_historyDetailThenListThenTaskRoot",
+    "T08_actualApi35EdgeGestureBackgroundsRoot",
+    "T15_backgroundAndForegroundKeepDestination",
+    "T12_bottomSheetDismissedBeforeTaskBack",
+    "T01_runToHistory",
+    "T07_systemBackAtEveryRootBackgroundsTask",
+    "T16_recordingContinuesAcrossTabsAndRootBack",
+    "T18_eightPalettesKeepNavigationAndBack"
+  ],
+  "nativeOriginalMapScreenshots": {
+    "source": "8fce0525403de4e8d1ef6d9f406666aff8e99952",
+    "api": 35,
+    "mapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+    "captures": [
+      {
+        "file": "p08-real-crossing-ambiguous.png",
+        "sha256": "49089272f28e4a26e3f1ea2f5fdfe6cf9a69668614e960ec087153b95241ad86",
+        "theme": "precision",
+        "mode": 1,
+        "native": true,
+        "scenario": "crossing-ambiguous",
+        "originalMapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+        "originalBasemapVisible": true,
+        "gpsInput": "SYNTHETIC_NOT_DEVICE_VALIDATION"
+      },
+      {
+        "file": "p08-real-loop-ambiguous.png",
+        "sha256": "89aeb95cedbce59d71bce874b64f975699f64e9ff0055a635cd89624deeca964",
+        "theme": "precision",
+        "mode": 1,
+        "native": true,
+        "scenario": "loop-ambiguous",
+        "originalMapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+        "originalBasemapVisible": true,
+        "gpsInput": "SYNTHETIC_NOT_DEVICE_VALIDATION"
+      },
+      {
+        "file": "p08-real-following.png",
+        "sha256": "875d48ed0abb596e97a3fe2858f9b6a95404599f764b50174790a90b77c74639",
+        "theme": "precision",
+        "mode": 1,
+        "native": true,
+        "scenario": "following",
+        "originalMapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+        "originalBasemapVisible": true,
+        "gpsInput": "SYNTHETIC_NOT_DEVICE_VALIDATION"
+      },
+      {
+        "file": "p08-real-off-route.png",
+        "sha256": "3801977955921ea64293471787410f433c49de531011abc5f1ac5243068626e0",
+        "theme": "precision",
+        "mode": 1,
+        "native": true,
+        "scenario": "off-route",
+        "originalMapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+        "originalBasemapVisible": true,
+        "gpsInput": "SYNTHETIC_NOT_DEVICE_VALIDATION"
+      },
+      {
+        "file": "p08-real-paused.png",
+        "sha256": "51d90eb444f9efc485cec9cd4b0979a66d9997528f1622e7250cc1381671325a",
+        "theme": "precision",
+        "mode": 1,
+        "native": true,
+        "scenario": "paused",
+        "originalMapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+        "originalBasemapVisible": true,
+        "gpsInput": "SYNTHETIC_NOT_DEVICE_VALIDATION"
+      },
+      {
+        "file": "p08-real-resumed.png",
+        "sha256": "d8b6473bca2a7b8085efb3c429d175c109cc223424168be4834527c807ba62d4",
+        "theme": "precision",
+        "mode": 1,
+        "native": true,
+        "scenario": "resumed",
+        "originalMapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+        "originalBasemapVisible": true,
+        "gpsInput": "SYNTHETIC_NOT_DEVICE_VALIDATION"
+      },
+      {
+        "file": "p08-real-ended.png",
+        "sha256": "fbfa2f83314e5b9af13764b243189e2a594267a1af9a5aeb1aa882f421197e39",
+        "theme": "precision",
+        "mode": 1,
+        "native": true,
+        "scenario": "ended",
+        "originalMapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+        "originalBasemapVisible": true,
+        "gpsInput": "SYNTHETIC_NOT_DEVICE_VALIDATION"
+      },
+      {
+        "file": "p08-real-single-segment.png",
+        "sha256": "73fa306f9926c71d23f2961de7a9e6d8e6213c6f9713ada22bca970d58edd326",
+        "theme": "precision",
+        "mode": 1,
+        "native": true,
+        "scenario": "single-segment",
+        "originalMapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+        "originalBasemapVisible": true,
+        "gpsInput": "SYNTHETIC_NOT_DEVICE_VALIDATION"
+      },
+      {
+        "file": "p08-real-date-line.png",
+        "sha256": "7971bfdd4f4803fdeedf5c1d7ddf6c4532cd2d6f5e5a50b89683664d66103222",
+        "theme": "precision",
+        "mode": 1,
+        "native": true,
+        "scenario": "date-line",
+        "originalMapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+        "originalBasemapVisible": false,
+        "gpsInput": "SYNTHETIC_NOT_DEVICE_VALIDATION"
+      },
+      {
+        "file": "p08-real-projection-limit.png",
+        "sha256": "1ae0795634f8f9f8b12056b14688b1b26192f7ad68ba1a824b24b0b583f49fae",
+        "theme": "precision",
+        "mode": 1,
+        "native": true,
+        "scenario": "projection-limit",
+        "originalMapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+        "originalBasemapVisible": false,
+        "gpsInput": "SYNTHETIC_NOT_DEVICE_VALIDATION"
+      },
+      {
+        "file": "p08-real-reacquiring.png",
+        "sha256": "e297cbfb37773ab125279fc5a5315bc09cf4480e20ef5afc95b339056046124a",
+        "theme": "precision",
+        "mode": 1,
+        "native": true,
+        "scenario": "reacquiring",
+        "originalMapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+        "originalBasemapVisible": true,
+        "gpsInput": "SYNTHETIC_NOT_DEVICE_VALIDATION"
+      },
+      {
+        "file": "p08-real-reacquired.png",
+        "sha256": "2c8a8b2ea43fbc8915a9b7ba55216f31ce90599be10b0ace539ddd49519e150a",
+        "theme": "precision",
+        "mode": 1,
+        "native": true,
+        "scenario": "reacquired",
+        "originalMapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+        "originalBasemapVisible": true,
+        "gpsInput": "SYNTHETIC_NOT_DEVICE_VALIDATION"
+      },
+      {
+        "file": "p08-real-home-precision-light.png",
+        "sha256": "1256719225a9772fc6860f78de49acea2e45aecd239eaf1853f16386969866cd",
+        "theme": "precision",
+        "mode": 1,
+        "native": true,
+        "scenario": "home-precision-light",
+        "originalMapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+        "originalBasemapVisible": true,
+        "gpsInput": "SYNTHETIC_NOT_DEVICE_VALIDATION"
+      },
+      {
+        "file": "p08-real-home-precision-dark.png",
+        "sha256": "909bbf358d1ff9edb94b707f429fc09a7aaa8c4744f01d72e8ce73ae6e5bc471",
+        "theme": "precision",
+        "mode": 2,
+        "native": true,
+        "scenario": "home-precision-dark",
+        "originalMapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+        "originalBasemapVisible": true,
+        "gpsInput": "SYNTHETIC_NOT_DEVICE_VALIDATION"
+      },
+      {
+        "file": "p08-real-home-quiet-light.png",
+        "sha256": "1f5fdbd844d16901aa01dbc6f96cd57a209da510d9c4c09b91aacc680bebcab2",
+        "theme": "quiet",
+        "mode": 1,
+        "native": true,
+        "scenario": "home-quiet-light",
+        "originalMapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+        "originalBasemapVisible": true,
+        "gpsInput": "SYNTHETIC_NOT_DEVICE_VALIDATION"
+      },
+      {
+        "file": "p08-real-home-quiet-dark.png",
+        "sha256": "2d902c10f7470f920e2f02ddb9db4f8df7777f1928d58e61a2e7716c6ec7dc8e",
+        "theme": "quiet",
+        "mode": 2,
+        "native": true,
+        "scenario": "home-quiet-dark",
+        "originalMapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+        "originalBasemapVisible": true,
+        "gpsInput": "SYNTHETIC_NOT_DEVICE_VALIDATION"
+      },
+      {
+        "file": "p08-real-home-explorer-light.png",
+        "sha256": "5d40a25fe86f299ffd31c290a8f6a24a0364a04943d9872d1e7adb85c623849c",
+        "theme": "explorer",
+        "mode": 1,
+        "native": true,
+        "scenario": "home-explorer-light",
+        "originalMapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+        "originalBasemapVisible": true,
+        "gpsInput": "SYNTHETIC_NOT_DEVICE_VALIDATION"
+      },
+      {
+        "file": "p08-real-home-explorer-dark.png",
+        "sha256": "d4ad3febee7425d3de6860b2e399f946eebbaf776654e29936c572bff2be4520",
+        "theme": "explorer",
+        "mode": 2,
+        "native": true,
+        "scenario": "home-explorer-dark",
+        "originalMapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+        "originalBasemapVisible": true,
+        "gpsInput": "SYNTHETIC_NOT_DEVICE_VALIDATION"
+      },
+      {
+        "file": "p08-real-home-neon-light.png",
+        "sha256": "348526f5bcea8f5cfe88c230b13858798f4002a7d1ee6cf381eff4938611bb0b",
+        "theme": "neon",
+        "mode": 1,
+        "native": true,
+        "scenario": "home-neon-light",
+        "originalMapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+        "originalBasemapVisible": true,
+        "gpsInput": "SYNTHETIC_NOT_DEVICE_VALIDATION"
+      },
+      {
+        "file": "p08-real-home-neon-dark.png",
+        "sha256": "a1c791aec1ed837070393eb08f2c51ffe38bf4b37a349b0633e2e0b9b17d9584",
+        "theme": "neon",
+        "mode": 2,
+        "native": true,
+        "scenario": "home-neon-dark",
+        "originalMapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+        "originalBasemapVisible": true,
+        "gpsInput": "SYNTHETIC_NOT_DEVICE_VALIDATION"
+      },
+      {
+        "file": "p08-real-no-map.png",
+        "sha256": "0432c35d23feeee85fd31f772ec7a876079733a80e090ae388630e7f1fa3da7c",
+        "theme": "precision",
+        "mode": 1,
+        "native": true,
+        "scenario": "no-map",
+        "originalMapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+        "originalBasemapVisible": false,
+        "gpsInput": "SYNTHETIC_NOT_DEVICE_VALIDATION"
+      },
+      {
+        "file": "p08-real-unreadable.png",
+        "sha256": "4fcd401920b77b05b793696d6d5e49d3f55ade8142b24293139fabb2749f9ae7",
+        "theme": "precision",
+        "mode": 1,
+        "native": true,
+        "scenario": "unreadable",
+        "originalMapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+        "originalBasemapVisible": false,
+        "gpsInput": "SYNTHETIC_NOT_DEVICE_VALIDATION"
+      },
+      {
+        "file": "p08-real-position-outside.png",
+        "sha256": "99098a610eaa0f59ce20a00c40bb1c2e57c04fbe1b6c8bf9408c0df612edcb1b",
+        "theme": "precision",
+        "mode": 1,
+        "native": true,
+        "scenario": "position-outside",
+        "originalMapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+        "originalBasemapVisible": false,
+        "gpsInput": "SYNTHETIC_NOT_DEVICE_VALIDATION"
+      },
+      {
+        "file": "p08-real-position.png",
+        "sha256": "5d30c59e53e464814022ca26e659ade881428457147141545e28d999ab96facc",
+        "theme": "precision",
+        "mode": 1,
+        "native": true,
+        "scenario": "position",
+        "originalMapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+        "originalBasemapVisible": true,
+        "gpsInput": "SYNTHETIC_NOT_DEVICE_VALIDATION"
+      },
+      {
+        "file": "p08-real-before-recenter.png",
+        "sha256": "64b262222293ecc94b2f0c84f490ee298cf6340780b5853ad9d4bb5abe360f8e",
+        "theme": "precision",
+        "mode": 1,
+        "native": true,
+        "scenario": "before-recenter",
+        "originalMapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+        "originalBasemapVisible": true,
+        "gpsInput": "SYNTHETIC_NOT_DEVICE_VALIDATION"
+      },
+      {
+        "file": "p08-real-recenter.png",
+        "sha256": "d1f5665e0ef3a7abf4dd75e3567eeca69b751ef774000031539e34c3bc718572",
+        "theme": "precision",
+        "mode": 1,
+        "native": true,
+        "scenario": "recenter",
+        "originalMapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+        "originalBasemapVisible": true,
+        "gpsInput": "SYNTHETIC_NOT_DEVICE_VALIDATION"
+      },
+      {
+        "file": "p08-real-expired.png",
+        "sha256": "b8d0dcd383cbf8a298926026117a7a081171654efee3dc94249ab3ccdd7826b2",
+        "theme": "precision",
+        "mode": 1,
+        "native": true,
+        "scenario": "expired",
+        "originalMapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+        "originalBasemapVisible": true,
+        "gpsInput": "SYNTHETIC_NOT_DEVICE_VALIDATION"
+      },
+      {
+        "file": "p08-real-recreated.png",
+        "sha256": "219ac80d70e7a237eae4ab0d991fdd82b9971ac23203c9e579e624d99818efd5",
+        "theme": "precision",
+        "mode": 1,
+        "native": true,
+        "scenario": "recreated",
+        "originalMapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+        "originalBasemapVisible": true,
+        "gpsInput": "SYNTHETIC_NOT_DEVICE_VALIDATION"
+      },
+      {
+        "file": "p08-real-partial.png",
+        "sha256": "7004bbf28d0c8a9c4af778b4cab9ebabf7ab1bb56a84591eda6fd6f403381354",
+        "theme": "precision",
+        "mode": 1,
+        "native": true,
+        "scenario": "partial",
+        "originalMapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+        "originalBasemapVisible": true,
+        "gpsInput": "SYNTHETIC_NOT_DEVICE_VALIDATION"
+      },
+      {
+        "file": "p08-real-route-outside.png",
+        "sha256": "1ac1b78fa1b203c8319c9058329922527d1bb0c3a007227e30df5324505f1f22",
+        "theme": "precision",
+        "mode": 1,
+        "native": true,
+        "scenario": "route-outside",
+        "originalMapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+        "originalBasemapVisible": false,
+        "gpsInput": "SYNTHETIC_NOT_DEVICE_VALIDATION"
+      },
+      {
+        "file": "p08-real-static.png",
+        "sha256": "12c6c83093018045937762e13f1d99049d1b3a574f1ac5ec803d973d78e2e708",
+        "theme": "precision",
+        "mode": 1,
+        "native": true,
+        "scenario": "static",
+        "originalMapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+        "originalBasemapVisible": true,
+        "gpsInput": "SYNTHETIC_NOT_DEVICE_VALIDATION"
+      },
+      {
+        "file": "p08-real-zoom.png",
+        "sha256": "e44deb7d7c1b534cc2705d37a33d141a1787ae4e074e7db51cc1c718ccd30beb",
+        "theme": "precision",
+        "mode": 1,
+        "native": true,
+        "scenario": "zoom",
+        "originalMapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+        "originalBasemapVisible": true,
+        "gpsInput": "SYNTHETIC_NOT_DEVICE_VALIDATION"
+      },
+      {
+        "file": "p08-real-pan.png",
+        "sha256": "b4fe25932c62cefc8440e1bd88c4323b57cda93c1addd6a888d154111bd7d39d",
+        "theme": "precision",
+        "mode": 1,
+        "native": true,
+        "scenario": "pan",
+        "originalMapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+        "originalBasemapVisible": true,
+        "gpsInput": "SYNTHETIC_NOT_DEVICE_VALIDATION"
+      },
+      {
+        "file": "p08-real-static-precision-light.png",
+        "sha256": "9d243b5c8df2163a519c5b1386e8e6645e7b6d6e18d524ea11113b6472107cd1",
+        "theme": "precision",
+        "mode": 1,
+        "native": true,
+        "scenario": "static-precision-light",
+        "originalMapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+        "originalBasemapVisible": true,
+        "gpsInput": "SYNTHETIC_NOT_DEVICE_VALIDATION"
+      },
+      {
+        "file": "p08-real-static-precision-dark.png",
+        "sha256": "058f353e396cc359c92f617366c10b9e5a70df805e61f77395bd7e5ca2e3d345",
+        "theme": "precision",
+        "mode": 2,
+        "native": true,
+        "scenario": "static-precision-dark",
+        "originalMapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+        "originalBasemapVisible": true,
+        "gpsInput": "SYNTHETIC_NOT_DEVICE_VALIDATION"
+      },
+      {
+        "file": "p08-real-static-quiet-light.png",
+        "sha256": "30d6f9f8ecd894242486ed1a65ac4f67c987e5d513eef5e486db165824084712",
+        "theme": "quiet",
+        "mode": 1,
+        "native": true,
+        "scenario": "static-quiet-light",
+        "originalMapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+        "originalBasemapVisible": true,
+        "gpsInput": "SYNTHETIC_NOT_DEVICE_VALIDATION"
+      },
+      {
+        "file": "p08-real-static-quiet-dark.png",
+        "sha256": "3e36d2a1592594a70a9442a327ed9869c302cc12895b200bb2c5e9e6e008e219",
+        "theme": "quiet",
+        "mode": 2,
+        "native": true,
+        "scenario": "static-quiet-dark",
+        "originalMapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+        "originalBasemapVisible": true,
+        "gpsInput": "SYNTHETIC_NOT_DEVICE_VALIDATION"
+      },
+      {
+        "file": "p08-real-static-explorer-light.png",
+        "sha256": "0911d10b16663a2d85a0cd0e3253088a09aa5adac03da2dbb7af8f4a61e19851",
+        "theme": "explorer",
+        "mode": 1,
+        "native": true,
+        "scenario": "static-explorer-light",
+        "originalMapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+        "originalBasemapVisible": true,
+        "gpsInput": "SYNTHETIC_NOT_DEVICE_VALIDATION"
+      },
+      {
+        "file": "p08-real-static-explorer-dark.png",
+        "sha256": "7ee5e969b52a7b2422c6191e2ebd7347244e3fbd03d3057b894e9edcf0b1656e",
+        "theme": "explorer",
+        "mode": 2,
+        "native": true,
+        "scenario": "static-explorer-dark",
+        "originalMapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+        "originalBasemapVisible": true,
+        "gpsInput": "SYNTHETIC_NOT_DEVICE_VALIDATION"
+      },
+      {
+        "file": "p08-real-static-neon-light.png",
+        "sha256": "753fbf8fa3cca2e71b8d500f42cbac6ad05993dd95a5c13be444d4e0e3d7b941",
+        "theme": "neon",
+        "mode": 1,
+        "native": true,
+        "scenario": "static-neon-light",
+        "originalMapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+        "originalBasemapVisible": true,
+        "gpsInput": "SYNTHETIC_NOT_DEVICE_VALIDATION"
+      },
+      {
+        "file": "p08-real-static-neon-dark.png",
+        "sha256": "891d948e563eea55cd1815c17ecad6f12b82d458588d5be82a1de891330ea333",
+        "theme": "neon",
+        "mode": 2,
+        "native": true,
+        "scenario": "static-neon-dark",
+        "originalMapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+        "originalBasemapVisible": true,
+        "gpsInput": "SYNTHETIC_NOT_DEVICE_VALIDATION"
+      }
+    ],
+    "visualReview": "PENDING_ACTUAL_REVIEW"
+  },
+  "error": "FileNotFoundError(2, 'No such file or directory')"
+}

@@ -1,0 +1,376 @@
+﻿2026-12-11T23:25:51.7931476Z Current runner version: '2.338.2'
+2026-12-11T23:25:51.7956343Z ##[group]Runner Image Provisioner
+2026-12-11T23:25:51.7957218Z Hosted Compute Agent
+2026-12-11T23:25:51.7957813Z Version: 20261111.635
+2026-12-11T23:25:51.7958517Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-11T23:25:51.7959237Z Build Date: 2026-11-11T01:49:01Z
+2026-12-11T23:25:51.7959909Z Worker ID: {3ff1a911-af43-4149-8b0a-4433c41dc6b9}
+2026-12-11T23:25:51.7960616Z Region: westus2
+2026-12-11T23:25:51.7961147Z Cloud: Azure
+2026-12-11T23:25:51.7961716Z ##[endgroup]
+2026-12-11T23:25:51.7963533Z ##[group]Operating System
+2026-12-11T23:25:51.7964436Z Ubuntu
+2026-12-11T23:25:51.7965030Z 24.04.5
+2026-12-11T23:25:51.7965662Z LTS
+2026-12-11T23:25:51.7966192Z ##[endgroup]
+2026-12-11T23:25:51.7966725Z ##[group]Runner Image
+2026-12-11T23:25:51.7967297Z Image: ubuntu-24.04
+2026-12-11T23:25:51.7967871Z Version: 20261129.29.1
+2026-12-11T23:25:51.7969116Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-11T23:25:51.7970600Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-11T23:25:51.7971504Z ##[endgroup]
+2026-12-11T23:25:51.7972902Z ##[group]GITHUB_TOKEN Permissions
+2026-12-11T23:25:51.7975109Z Actions: read
+2026-12-11T23:25:51.7975719Z Contents: read
+2026-12-11T23:25:51.7976264Z Metadata: read
+2026-12-11T23:25:51.7976806Z ##[endgroup]
+2026-12-11T23:25:51.7978852Z Secret source: Actions
+2026-12-11T23:25:51.7979777Z Cache mode: write
+2026-12-11T23:25:51.7980628Z Prepare workflow directory
+2026-12-11T23:25:51.8390114Z Prepare all required actions
+2026-12-11T23:25:51.8456897Z Getting action download info
+2026-12-11T23:25:52.3048979Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-11T23:25:52.5447565Z Complete job name: approved-tests
+2026-12-11T23:25:52.6360923Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-11T23:25:52.6362499Z with:
+2026-12-11T23:25:52.6363120Z   fetch-depth: 0
+2026-12-11T23:25:52.6363701Z   persist-credentials: false
+2026-12-11T23:25:52.6364594Z   repository: foxmaybeOI1761640545/Runner_Gardenia-06
+2026-12-11T23:25:52.6370350Z   token: ***
+2026-12-11T23:25:52.6371005Z   ssh-strict: true
+2026-12-11T23:25:52.6371598Z   ssh-user: git
+2026-12-11T23:25:52.6372368Z   clean: true
+2026-12-11T23:25:52.6373439Z   sparse-checkout-cone-mode: true
+2026-12-11T23:25:52.6374705Z   fetch-tags: false
+2026-12-11T23:25:52.6375416Z   show-progress: true
+2026-12-11T23:25:52.6376113Z   lfs: false
+2026-12-11T23:25:52.6376753Z   submodules: false
+2026-12-11T23:25:52.6377377Z   set-safe-directory: true
+2026-12-11T23:25:52.6377983Z   allow-unsafe-pr-checkout: false
+2026-12-11T23:25:52.6379191Z env:
+2026-12-11T23:25:52.6379827Z   TZ: Asia/Singapore
+2026-12-11T23:25:52.6380893Z   JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+2026-12-11T23:25:52.6382716Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2026-12-11T23:25:52.6383833Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2026-12-11T23:25:52.6384493Z ##[endgroup]
+2026-12-11T23:25:52.9450601Z Syncing repository: foxmaybeOI1761640545/Runner_Gardenia-06
+2026-12-11T23:25:52.9452926Z ##[group]Getting Git version info
+2026-12-11T23:25:52.9453832Z Working directory is '/home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06'
+2026-12-11T23:25:52.9455242Z [command]/usr/bin/git version
+2026-12-11T23:25:52.9542760Z git version 2.56.1
+2026-12-11T23:25:52.9562335Z ##[endgroup]
+2026-12-11T23:25:52.9578485Z Temporarily overriding HOME='/home/runner/work/_temp/0442950b-dab2-4166-9ce9-0d3de50878af' before making global git config changes
+2026-12-11T23:25:52.9580542Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-11T23:25:52.9583491Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06
+2026-12-11T23:25:52.9638946Z Deleting the contents of '/home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06'
+2026-12-11T23:25:52.9642461Z ##[group]Initializing the repository
+2026-12-11T23:25:52.9648056Z [command]/usr/bin/git init /home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06
+2026-12-11T23:25:52.9786181Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-11T23:25:52.9787596Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-11T23:25:52.9788856Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-11T23:25:52.9789967Z hint: call:
+2026-12-11T23:25:52.9790568Z hint:
+2026-12-11T23:25:52.9791382Z hint: 	git config --global init.defaultBranch <name>
+2026-12-11T23:25:52.9792456Z hint:
+2026-12-11T23:25:52.9793408Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-11T23:25:52.9794794Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-11T23:25:52.9795893Z hint:
+2026-12-11T23:25:52.9796594Z hint: 	git branch -m <name>
+2026-12-11T23:25:52.9797351Z hint:
+2026-12-11T23:25:52.9798280Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-11T23:25:52.9804261Z Initialized empty Git repository in /home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/.git/
+2026-12-11T23:25:52.9816350Z [command]/usr/bin/git remote add origin https://github.com/foxmaybeOI1761640545/Runner_Gardenia-06
+2026-12-11T23:25:52.9913861Z ##[endgroup]
+2026-12-11T23:25:52.9916264Z ##[group]Disabling automatic garbage collection
+2026-12-11T23:25:52.9919154Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-11T23:25:52.9964428Z ##[endgroup]
+2026-12-11T23:25:52.9965958Z ##[group]Setting up auth
+2026-12-11T23:25:52.9967392Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T23:25:53.0003852Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T23:25:53.0479844Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T23:25:53.0516912Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T23:25:53.0708975Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T23:25:53.0742324Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-11T23:25:53.0940451Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-11T23:25:53.0989747Z ##[endgroup]
+2026-12-11T23:25:53.0990714Z ##[group]Fetching the repository
+2026-12-11T23:25:53.1003363Z [command]/usr/bin/git -c protocol.version=2 fetch --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+2026-12-11T23:26:32.9350709Z From https://github.com/foxmaybeOI1761640545/Runner_Gardenia-06
+2026-12-11T23:26:32.9352417Z  * [new branch]        data/region-map-gd-prd-east-fujian -> origin/data/region-map-gd-prd-east-fujian
+2026-12-11T23:26:32.9353567Z  * [new branch]        design/p0-ui-lab      -> origin/design/p0-ui-lab
+2026-12-11T23:26:32.9354556Z  * [new branch]        feature/heart-rate-monitoring -> origin/feature/heart-rate-monitoring
+2026-12-11T23:26:32.9355530Z  * [new branch]        feature/p0-2-gps-ui   -> origin/feature/p0-2-gps-ui
+2026-12-11T23:26:32.9356447Z  * [new branch]        feature/p0-5-1-gps-motion-quality -> origin/feature/p0-5-1-gps-motion-quality
+2026-12-11T23:26:32.9357783Z  * [new branch]        feature/p0-5-dashboard-settings-history -> origin/feature/p0-5-dashboard-settings-history
+2026-12-11T23:26:32.9358988Z  * [new branch]        feature/p0-6-map-real-validation -> origin/feature/p0-6-map-real-validation
+2026-12-11T23:26:32.9360076Z  * [new branch]        feature/p0-6-offline-map -> origin/feature/p0-6-offline-map
+2026-12-11T23:26:32.9361749Z  * [new branch]        feature/p0-7-to-p1-0-offline-navigation -> origin/feature/p0-7-to-p1-0-offline-navigation
+2026-12-11T23:26:32.9363111Z  * [new branch]        feature/p0-7-to-p1-0-offline-navigation-clean -> origin/feature/p0-7-to-p1-0-offline-navigation-clean
+2026-12-11T23:26:32.9364518Z  * [new branch]        feature/p0-8-0-gpx-route-follow -> origin/feature/p0-8-0-gpx-route-follow
+2026-12-11T23:26:32.9365333Z  * [new branch]        feature/p0-core-migration -> origin/feature/p0-core-migration
+2026-12-11T23:26:32.9366249Z  * [new branch]        feature/theme-system-p0-3 -> origin/feature/theme-system-p0-3
+2026-12-11T23:26:32.9367310Z  * [new branch]        feature/theme-system-p0-3-ui-refinement -> origin/feature/theme-system-p0-3-ui-refinement
+2026-12-11T23:26:32.9368328Z  * [new branch]        fix/p0-7-1-navigation-backstack -> origin/fix/p0-7-1-navigation-backstack
+2026-12-11T23:26:32.9369057Z  * [new branch]        main                  -> origin/main
+2026-12-11T23:26:32.9369742Z  * [new branch]        tools/offline-map-custom-area-build -> origin/tools/offline-map-custom-area-build
+2026-12-11T23:26:32.9370533Z  * [new tag]           test-data-mapsforge-5412067262da -> test-data-mapsforge-5412067262da
+2026-12-11T23:26:32.9371157Z  * [new tag]           test-p0-v0.1.0-p0.1   -> test-p0-v0.1.0-p0.1
+2026-12-11T23:26:32.9371682Z  * [new tag]           test-p0-v0.1.0-p0.2   -> test-p0-v0.1.0-p0.2
+2026-12-11T23:26:32.9372515Z  * [new tag]           test-p0-v0.1.0-p0.3   -> test-p0-v0.1.0-p0.3
+2026-12-11T23:26:32.9373105Z  * [new tag]           test-p0-v0.1.0-p0.4   -> test-p0-v0.1.0-p0.4
+2026-12-11T23:26:32.9373654Z  * [new tag]           test-p0-v0.1.0-p0.5   -> test-p0-v0.1.0-p0.5
+2026-12-11T23:26:32.9374231Z  * [new tag]           test-p0-v0.1.0-p0.5.1 -> test-p0-v0.1.0-p0.5.1
+2026-12-11T23:26:32.9375377Z  * [new tag]           test-p0-v0.1.0-p0.6   -> test-p0-v0.1.0-p0.6
+2026-12-11T23:26:32.9376037Z  * [new tag]           test-p0-v0.1.0-p0.6.1 -> test-p0-v0.1.0-p0.6.1
+2026-12-11T23:26:32.9376574Z  * [new tag]           test-p0-v0.1.0-p0.7.0 -> test-p0-v0.1.0-p0.7.0
+2026-12-11T23:26:32.9377098Z  * [new tag]           test-p0-v0.1.0-p0.7.1 -> test-p0-v0.1.0-p0.7.1
+2026-12-11T23:26:32.9377729Z  * [new tag]           v0.1.0-rc1.4          -> v0.1.0-rc1.4
+2026-12-11T23:26:32.9378278Z  * [new tag]           v0.1.0-rc1.5          -> v0.1.0-rc1.5
+2026-12-11T23:26:32.9378848Z  * [new tag]           v0.1.0-rc1.6          -> v0.1.0-rc1.6
+2026-12-11T23:26:32.9380682Z [command]/usr/bin/git branch --list --remote origin/feature/p0-8-0-gpx-route-follow
+2026-12-11T23:26:32.9409341Z   origin/feature/p0-8-0-gpx-route-follow
+2026-12-11T23:26:32.9419263Z [command]/usr/bin/git rev-parse refs/remotes/origin/feature/p0-8-0-gpx-route-follow
+2026-12-11T23:26:32.9466092Z 3dae2fb020cf020fd2d8647fbf6b5805b4362443
+2026-12-11T23:26:32.9469314Z ##[endgroup]
+2026-12-11T23:26:32.9470523Z ##[group]Determining the checkout info
+2026-12-11T23:26:32.9471560Z ##[endgroup]
+2026-12-11T23:26:32.9477080Z [command]/usr/bin/git sparse-checkout disable
+2026-12-11T23:26:32.9535814Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-11T23:26:32.9578844Z ##[group]Checking out the ref
+2026-12-11T23:26:32.9581654Z [command]/usr/bin/git checkout --progress --force -B feature/p0-8-0-gpx-route-follow refs/remotes/origin/feature/p0-8-0-gpx-route-follow
+2026-12-11T23:26:34.1432275Z Updating files:  22% (2661/12027)
+2026-12-11T23:26:34.2296749Z Updating files:  23% (2767/12027)
+2026-12-11T23:26:34.3045172Z Updating files:  24% (2887/12027)
+2026-12-11T23:26:34.4687117Z Updating files:  25% (3007/12027)
+2026-12-11T23:26:34.5997630Z Updating files:  26% (3128/12027)
+2026-12-11T23:26:35.0250676Z Updating files:  27% (3248/12027)
+2026-12-11T23:26:35.0822792Z Updating files:  27% (3323/12027)
+2026-12-11T23:26:35.0954534Z Updating files:  28% (3368/12027)
+2026-12-11T23:26:35.3667020Z Updating files:  29% (3488/12027)
+2026-12-11T23:26:35.4706923Z Updating files:  30% (3609/12027)
+2026-12-11T23:26:35.5536194Z Updating files:  31% (3729/12027)
+2026-12-11T23:26:35.6308438Z Updating files:  32% (3849/12027)
+2026-12-11T23:26:35.8170975Z Updating files:  33% (3969/12027)
+2026-12-11T23:26:35.9290566Z Updating files:  34% (4090/12027)
+2026-12-11T23:26:35.9759315Z Updating files:  35% (4210/12027)
+2026-12-11T23:26:36.3826387Z Updating files:  35% (4239/12027)
+2026-12-11T23:26:36.3948516Z Updating files:  36% (4330/12027)
+2026-12-11T23:26:36.9018985Z Updating files:  37% (4450/12027)
+2026-12-11T23:26:36.9361745Z Updating files:  38% (4571/12027)
+2026-12-11T23:26:36.9880339Z Updating files:  39% (4691/12027)
+2026-12-11T23:26:37.1934121Z Updating files:  39% (4704/12027)
+2026-12-11T23:26:37.2224870Z Updating files:  40% (4811/12027)
+2026-12-11T23:26:37.2588594Z Updating files:  41% (4932/12027)
+2026-12-11T23:26:37.6106663Z Updating files:  42% (5052/12027)
+2026-12-11T23:26:37.6174169Z Updating files:  43% (5172/12027)
+2026-12-11T23:26:37.6535871Z Updating files:  44% (5292/12027)
+2026-12-11T23:26:37.7032461Z Updating files:  45% (5413/12027)
+2026-12-11T23:26:37.7858999Z Updating files:  46% (5533/12027)
+2026-12-11T23:26:37.8607136Z Updating files:  47% (5653/12027)
+2026-12-11T23:26:37.9751337Z Updating files:  48% (5773/12027)
+2026-12-11T23:26:37.9957595Z Updating files:  48% (5886/12027)
+2026-12-11T23:26:38.1526410Z Updating files:  49% (5894/12027)
+2026-12-11T23:26:38.6498070Z Updating files:  50% (6014/12027)
+2026-12-11T23:26:38.7764236Z Updating files:  51% (6134/12027)
+2026-12-11T23:26:38.9755251Z Updating files:  52% (6255/12027)
+2026-12-11T23:26:39.1608700Z Updating files:  52% (6307/12027)
+2026-12-11T23:26:39.2386988Z Updating files:  53% (6375/12027)
+2026-12-11T23:26:39.2867859Z Updating files:  54% (6495/12027)
+2026-12-11T23:26:39.4764351Z Updating files:  55% (6615/12027)
+2026-12-11T23:26:39.5816925Z Updating files:  56% (6736/12027)
+2026-12-11T23:26:39.7004258Z Updating files:  57% (6856/12027)
+2026-12-11T23:26:39.8603183Z Updating files:  58% (6976/12027)
+2026-12-11T23:26:39.8699645Z Updating files:  59% (7096/12027)
+2026-12-11T23:26:39.8968631Z Updating files:  60% (7217/12027)
+2026-12-11T23:26:39.9289930Z Updating files:  61% (7337/12027)
+2026-12-11T23:26:39.9747499Z Updating files:  62% (7457/12027)
+2026-12-11T23:26:39.9748372Z Updating files:  63% (7578/12027)
+2026-12-11T23:26:40.0225247Z Updating files:  63% (7579/12027)
+2026-12-11T23:26:40.0697611Z Updating files:  64% (7698/12027)
+2026-12-11T23:26:40.1205139Z Updating files:  65% (7818/12027)
+2026-12-11T23:26:40.1654411Z Updating files:  66% (7938/12027)
+2026-12-11T23:26:40.2111083Z Updating files:  67% (8059/12027)
+2026-12-11T23:26:40.2589719Z Updating files:  68% (8179/12027)
+2026-12-11T23:26:40.3030434Z Updating files:  69% (8299/12027)
+2026-12-11T23:26:40.3532653Z Updating files:  70% (8419/12027)
+2026-12-11T23:26:40.4032500Z Updating files:  71% (8540/12027)
+2026-12-11T23:26:40.4505737Z Updating files:  72% (8660/12027)
+2026-12-11T23:26:40.4958702Z Updating files:  73% (8780/12027)
+2026-12-11T23:26:40.5350100Z Updating files:  74% (8900/12027)
+2026-12-11T23:26:40.5626139Z Updating files:  75% (9021/12027)
+2026-12-11T23:26:40.6146330Z Updating files:  76% (9141/12027)
+2026-12-11T23:26:40.6685909Z Updating files:  77% (9261/12027)
+2026-12-11T23:26:40.7196195Z Updating files:  78% (9382/12027)
+2026-12-11T23:26:40.8038880Z Updating files:  79% (9502/12027)
+2026-12-11T23:26:40.8565124Z Updating files:  80% (9622/12027)
+2026-12-11T23:26:40.8590065Z Updating files:  81% (9742/12027)
+2026-12-11T23:26:40.8615195Z Updating files:  82% (9863/12027)
+2026-12-11T23:26:40.8638732Z Updating files:  83% (9983/12027)
+2026-12-11T23:26:40.8952221Z Updating files:  84% (10103/12027)
+2026-12-11T23:26:40.8976370Z Updating files:  85% (10223/12027)
+2026-12-11T23:26:40.9001765Z Updating files:  86% (10344/12027)
+2026-12-11T23:26:40.9024270Z Updating files:  87% (10464/12027)
+2026-12-11T23:26:40.9048678Z Updating files:  88% (10584/12027)
+2026-12-11T23:26:41.0228413Z Updating files:  89% (10705/12027)
+2026-12-11T23:26:41.0230607Z Updating files:  89% (10754/12027)
+2026-12-11T23:26:41.0258165Z Updating files:  90% (10825/12027)
+2026-12-11T23:26:41.0286388Z Updating files:  91% (10945/12027)
+2026-12-11T23:26:41.0312987Z Updating files:  92% (11065/12027)
+2026-12-11T23:26:41.0709977Z Updating files:  93% (11186/12027)
+2026-12-11T23:26:41.0775641Z Updating files:  94% (11306/12027)
+2026-12-11T23:26:41.0826074Z Updating files:  95% (11426/12027)
+2026-12-11T23:26:41.0873408Z Updating files:  96% (11546/12027)
+2026-12-11T23:26:41.0910145Z Updating files:  97% (11667/12027)
+2026-12-11T23:26:41.1000320Z Updating files:  98% (11787/12027)
+2026-12-11T23:26:41.1063600Z Updating files:  99% (11907/12027)
+2026-12-11T23:26:41.1064190Z Updating files: 100% (12027/12027)
+2026-12-11T23:26:41.1064841Z Updating files: 100% (12027/12027), done.
+2026-12-11T23:26:41.2890222Z Switched to a new branch 'feature/p0-8-0-gpx-route-follow'
+2026-12-11T23:26:41.2891719Z branch 'feature/p0-8-0-gpx-route-follow' set up to track 'origin/feature/p0-8-0-gpx-route-follow'.
+2026-12-11T23:26:41.3181476Z ##[endgroup]
+2026-12-11T23:26:41.3231552Z [command]/usr/bin/git log -1 --format=%H
+2026-12-11T23:26:41.3260738Z 3dae2fb020cf020fd2d8647fbf6b5805b4362443
+2026-12-11T23:26:41.3274047Z ##[group]Removing auth
+2026-12-11T23:26:41.3274836Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T23:26:41.3306146Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T23:26:41.3528479Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T23:26:41.3555706Z http.https://github.com/.extraheader
+2026-12-11T23:26:41.3562496Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-11T23:26:41.3796953Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T23:26:41.4041109Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T23:26:41.4073603Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-11T23:26:41.4290803Z ##[endgroup]
+2026-12-11T23:26:41.4701063Z ##[group]Run python3 .github/scripts/p08_signing.py context
+2026-12-11T23:26:41.4701705Z [36;1mpython3 .github/scripts/p08_signing.py context[0m
+2026-12-11T23:26:41.4734992Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-11T23:26:41.4735446Z env:
+2026-12-11T23:26:41.4735868Z   TZ: Asia/Singapore
+2026-12-11T23:26:41.4736267Z   JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+2026-12-11T23:26:41.4736698Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2026-12-11T23:26:41.4737100Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2026-12-11T23:26:41.4740063Z   GH_TOKEN: ***
+2026-12-11T23:26:41.4740434Z ##[endgroup]
+2026-12-11T23:26:44.9190743Z {"mode": "publish", "source": "c14512c1f13b12a884923007a45c87a8214e31c6", "testRunId": 48875038309}
+2026-12-11T23:26:45.0281578Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-11T23:26:45.0282499Z with:
+2026-12-11T23:26:45.0282871Z   ref: c14512c1f13b12a884923007a45c87a8214e31c6
+2026-12-11T23:26:45.0283399Z   fetch-depth: 0
+2026-12-11T23:26:45.0283867Z   persist-credentials: false
+2026-12-11T23:26:45.0284267Z   repository: foxmaybeOI1761640545/Runner_Gardenia-06
+2026-12-11T23:26:45.0286961Z   token: ***
+2026-12-11T23:26:45.0287248Z   ssh-strict: true
+2026-12-11T23:26:45.0287588Z   ssh-user: git
+2026-12-11T23:26:45.0287889Z   clean: true
+2026-12-11T23:26:45.0288215Z   sparse-checkout-cone-mode: true
+2026-12-11T23:26:45.0288603Z   fetch-tags: false
+2026-12-11T23:26:45.0288911Z   show-progress: true
+2026-12-11T23:26:45.0289230Z   lfs: false
+2026-12-11T23:26:45.0289525Z   submodules: false
+2026-12-11T23:26:45.0289970Z   set-safe-directory: true
+2026-12-11T23:26:45.0290422Z   allow-unsafe-pr-checkout: false
+2026-12-11T23:26:45.0290775Z env:
+2026-12-11T23:26:45.0291236Z   TZ: Asia/Singapore
+2026-12-11T23:26:45.0291596Z   JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+2026-12-11T23:26:45.0292232Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2026-12-11T23:26:45.0292632Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2026-12-11T23:26:45.0292983Z ##[endgroup]
+2026-12-11T23:26:45.1153911Z Syncing repository: foxmaybeOI1761640545/Runner_Gardenia-06
+2026-12-11T23:26:45.1156852Z ##[group]Getting Git version info
+2026-12-11T23:26:45.1157792Z Working directory is '/home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06'
+2026-12-11T23:26:45.1180236Z [command]/usr/bin/git version
+2026-12-11T23:26:45.1218250Z git version 2.56.1
+2026-12-11T23:26:45.1237035Z ##[endgroup]
+2026-12-11T23:26:45.1250939Z Temporarily overriding HOME='/home/runner/work/_temp/fc1738ab-4242-486e-9600-e8145654ddc2' before making global git config changes
+2026-12-11T23:26:45.1252896Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-11T23:26:45.1257034Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06
+2026-12-11T23:26:45.1773601Z [command]/usr/bin/git config --local --get remote.origin.url
+2026-12-11T23:26:45.1807977Z https://github.com/foxmaybeOI1761640545/Runner_Gardenia-06
+2026-12-11T23:26:45.1823532Z ##[group]Removing previously created refs, to avoid conflicts
+2026-12-11T23:26:45.1829294Z [command]/usr/bin/git rev-parse --symbolic-full-name --verify --quiet HEAD
+2026-12-11T23:26:45.1852634Z refs/heads/feature/p0-8-0-gpx-route-follow
+2026-12-11T23:26:45.1863845Z [command]/usr/bin/git checkout --detach
+2026-12-11T23:26:45.3843972Z HEAD is now at 3dae2fb0 release(p08): retain original raw acceptance evidence [p08-publish-reviewed-apk]
+2026-12-11T23:26:45.3896183Z [command]/usr/bin/git branch --delete --force feature/p0-8-0-gpx-route-follow
+2026-12-11T23:26:45.4544616Z Deleted branch feature/p0-8-0-gpx-route-follow (was 3dae2fb0).
+2026-12-11T23:26:45.4546768Z ##[endgroup]
+2026-12-11T23:26:45.4547250Z [command]/usr/bin/git submodule status
+2026-12-11T23:26:45.4771532Z ##[group]Cleaning the repository
+2026-12-11T23:26:45.4777320Z [command]/usr/bin/git clean -ffdx
+2026-12-11T23:26:45.5049687Z Removing .github/scripts/__pycache__/
+2026-12-11T23:26:45.5064763Z [command]/usr/bin/git reset --hard HEAD
+2026-12-11T23:26:45.6339159Z HEAD is now at 3dae2fb0 release(p08): retain original raw acceptance evidence [p08-publish-reviewed-apk]
+2026-12-11T23:26:45.6347140Z ##[endgroup]
+2026-12-11T23:26:45.6349643Z ##[group]Disabling automatic garbage collection
+2026-12-11T23:26:45.6355345Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-11T23:26:45.7336416Z ##[endgroup]
+2026-12-11T23:26:45.7345207Z ##[group]Setting up auth
+2026-12-11T23:26:45.7345780Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T23:26:45.7382990Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T23:26:45.7605791Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T23:26:45.7669238Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T23:26:45.7891523Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T23:26:45.7922351Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-11T23:26:45.8137760Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-11T23:26:45.8717435Z ##[endgroup]
+2026-12-11T23:26:45.8718921Z ##[group]Fetching the repository
+2026-12-11T23:26:45.8728645Z [command]/usr/bin/git -c protocol.version=2 fetch --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+2026-12-11T23:26:46.1423490Z [command]/usr/bin/git rev-parse --verify --quiet c14512c1f13b12a884923007a45c87a8214e31c6^{object}
+2026-12-11T23:26:46.1451839Z c14512c1f13b12a884923007a45c87a8214e31c6
+2026-12-11T23:26:46.1457876Z ##[endgroup]
+2026-12-11T23:26:46.1458619Z ##[group]Determining the checkout info
+2026-12-11T23:26:46.1459447Z ##[endgroup]
+2026-12-11T23:26:46.1462704Z [command]/usr/bin/git sparse-checkout disable
+2026-12-11T23:26:46.5225920Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-11T23:26:46.6201217Z ##[group]Checking out the ref
+2026-12-11T23:26:46.6207101Z [command]/usr/bin/git checkout --progress --force c14512c1f13b12a884923007a45c87a8214e31c6
+2026-12-11T23:26:46.8602795Z Previous HEAD position was 3dae2fb0 release(p08): retain original raw acceptance evidence [p08-publish-reviewed-apk]
+2026-12-11T23:26:46.8607039Z HEAD is now at c14512c1 fix(p08): observe exact Mapsforge RGB565 position marker with strict geometry gates
+2026-12-11T23:26:46.8617641Z ##[endgroup]
+2026-12-11T23:26:46.8658544Z [command]/usr/bin/git log -1 --format=%H
+2026-12-11T23:26:46.8685070Z c14512c1f13b12a884923007a45c87a8214e31c6
+2026-12-11T23:26:46.8695645Z ##[group]Removing auth
+2026-12-11T23:26:46.8700252Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T23:26:46.8731755Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T23:26:46.8947085Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T23:26:46.8970268Z http.https://github.com/.extraheader
+2026-12-11T23:26:46.8978740Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-11T23:26:46.9018839Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T23:26:46.9230227Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T23:26:46.9260905Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-11T23:26:46.9470605Z ##[endgroup]
+2026-12-11T23:26:46.9609284Z ##[group]Run python3 .github/scripts/p08_signing.py inputs
+2026-12-11T23:26:46.9609821Z [36;1mpython3 .github/scripts/p08_signing.py inputs[0m
+2026-12-11T23:26:46.9640670Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-11T23:26:46.9641118Z env:
+2026-12-11T23:26:46.9641419Z   TZ: Asia/Singapore
+2026-12-11T23:26:46.9641842Z   JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+2026-12-11T23:26:46.9642499Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2026-12-11T23:26:46.9642897Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2026-12-11T23:26:46.9645715Z   GH_TOKEN: ***
+2026-12-11T23:26:46.9646020Z ##[endgroup]
+2026-12-11T23:27:31.2456189Z Post job cleanup.
+2026-12-11T23:27:31.3305613Z [command]/usr/bin/git version
+2026-12-11T23:27:31.3344248Z git version 2.56.1
+2026-12-11T23:27:31.3379362Z Temporarily overriding HOME='/home/runner/work/_temp/92c276d0-c423-4f26-9753-44e51b6adc94' before making global git config changes
+2026-12-11T23:27:31.3380853Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-11T23:27:31.3386481Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06
+2026-12-11T23:27:31.3426334Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T23:27:31.3458603Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T23:27:31.3704313Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T23:27:31.3744570Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T23:27:31.4042870Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T23:27:31.4078482Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-11T23:27:31.4525424Z Post job cleanup.
+2026-12-11T23:27:31.5399339Z [command]/usr/bin/git version
+2026-12-11T23:27:31.5446488Z git version 2.56.1
+2026-12-11T23:27:31.5489006Z Temporarily overriding HOME='/home/runner/work/_temp/7ca180f0-1c1c-489f-b757-c4c4fa694954' before making global git config changes
+2026-12-11T23:27:31.5490330Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-11T23:27:31.5496294Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06
+2026-12-11T23:27:31.5536404Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T23:27:31.5570272Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T23:27:31.5817424Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T23:27:31.5868578Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T23:27:31.6120871Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T23:27:31.6154375Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-11T23:27:31.6562859Z Cleaning up orphan processes
+2026-12-11T23:27:31.6906172Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

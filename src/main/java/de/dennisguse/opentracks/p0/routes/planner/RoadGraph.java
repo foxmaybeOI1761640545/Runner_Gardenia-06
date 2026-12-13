@@ -1,0 +1,174 @@
+package de.dennisguse.opentracks.p0.routes.planner;
+
+import java.io.IOException;
+import java.util.*;
+
+/** Pure Java pedestrian graph. Only shared geometry vertices join; screen crossings never do. */
+public final class RoadGraph {
+    public record Geo(double latitude, double longitude) {
+        public Geo {
+            if (!Double.isFinite(latitude) || Math.abs(latitude)>85.05112878 || !Double.isFinite(longitude) || Math.abs(longitude)>180)
+                throw new IllegalArgumentException("Invalid or unsupported map coordinate");
+        }
+        public double distance(Geo p) {
+            double a=Math.toRadians(latitude), b=Math.toRadians(p.latitude);
+            double s=Math.pow(Math.sin((b-a)/2),2)+Math.cos(a)*Math.cos(b)*Math.pow(Math.sin(Math.toRadians(p.longitude-longitude)/2),2);
+            return 6371008.8*2*Math.asin(Math.sqrt(Math.min(1,s)));
+        }
+    }
+    public enum Reason { NO_MAP, CORRUPT_MAP, OUTSIDE_MAP, NO_ROADS, SNAP_FAILED, DISCONNECTED, RESOURCE_LIMIT, CANCELLED }
+    public static final class Failure extends IOException {
+        public final Reason reason;
+        /** 0=start, 1..N=via, final=end; -1=whole request. */
+        public final int pointIndex;
+        public Failure(Reason reason,int pointIndex,String detail) { super(detail); this.reason=reason;this.pointIndex=pointIndex; }
+    }
+    public record Limits(int nodes,int segments,int tiles,int waypoints,long millis,double snapMeters) {
+        public static final Limits DEFAULT=new Limits(120000,240000,256,20,20000,150);
+        public Limits { if(nodes<2||segments<1||tiles<1||waypoints<0||millis<1||!Double.isFinite(snapMeters)||snapMeters<=0)throw new IllegalArgumentException("Invalid limits"); }
+    }
+    public static final class Budget {
+        final Limits limits; private final long started=System.nanoTime();
+        public Budget(Limits limits){this.limits=limits;}
+        public void check() throws Failure {
+            if(Thread.currentThread().isInterrupted())throw new Failure(Reason.CANCELLED,-1,"Route calculation cancelled");
+            if((System.nanoTime()-started)/1000000>=limits.millis())throw new Failure(Reason.RESOURCE_LIMIT,-1,"Offline calculation time limit reached; reduce the selected area");
+        }
+    }
+    public record Road(List<Geo> points,Map<String,String> tags,int layer) {
+        public Road { points=List.copyOf(points);tags=Map.copyOf(tags); }
+    }
+    public record Segment(int a,int b,double meters,double factor,boolean forward,boolean backward) {}
+    public record Arc(int to,double meters,double cost) {}
+    public record Snap(Geo requested,Geo road,double meters,int node) {}
+    public record Leg(List<Geo> points,double meters) { public Leg {points=List.copyOf(points);} }
+    public record Plan(List<Leg> legs,List<Snap> snaps,double meters) {
+        public Plan {legs=List.copyOf(legs);snaps=List.copyOf(snaps);}
+        public List<Geo> geometry(){var p=new ArrayList<Geo>();for(var leg:legs)for(var g:leg.points())if(p.isEmpty()||p.get(p.size()-1).distance(g)>.001)p.add(g);return List.copyOf(p);}
+    }
+    private final List<Geo> nodes;
+    private final List<Segment> segments;
+    private final List<List<Arc>> adjacency;
+    private RoadGraph(List<Geo> nodes,List<Segment> segments,List<List<Arc>> arcs){this.nodes=List.copyOf(nodes);this.segments=List.copyOf(segments);this.adjacency=arcs.stream().map(List::copyOf).toList();}
+    public List<Geo> nodes(){return nodes;}
+    public List<Segment> segments(){return segments;}
+    public static boolean walkable(Map<String,String> t){
+        String h=t.getOrDefault("highway","");
+        if(!Set.of("footway","path","pedestrian","residential","service","unclassified","tertiary","tertiary_link","living_street","secondary","secondary_link","primary","primary_link","track","steps","bridleway","cycleway").contains(h)||"yes".equals(t.get("area")))return false;
+        String foot=t.getOrDefault("foot","");
+        if(Set.of("no","private","use_sidepath").contains(foot))return false;
+        boolean explicit=Set.of("yes","designated","permissive","destination").contains(foot);
+        if(!explicit&&Set.of("no","private").contains(t.getOrDefault("access","")))return false;
+        // Conditional restrictions cannot be evaluated from this static rendering map.
+        if(t.containsKey("foot:conditional")||t.containsKey("access:conditional")||t.containsKey("foot:forward:conditional")||t.containsKey("foot:backward:conditional"))return false;
+        return !h.equals("cycleway")||explicit;
+    }
+    private static double factor(String highway){return switch(highway){case "footway","pedestrian","living_street"->1;case "path","residential"->1.05;case "steps"->1.8;case "primary","primary_link"->1.6;case "secondary","secondary_link"->1.35;default->1.15;};}
+    public static final class Builder {
+        private record Key(long lat,long lon,int layer,String structure) {}
+        private final Map<Key,Integer> ids=new HashMap<>();
+        private final List<Geo> points=new ArrayList<>();
+        private final List<Segment> edges=new ArrayList<>();
+        private final Set<String> seen=new HashSet<>();
+        private final Budget budget;
+        public Builder(Budget budget){this.budget=budget;}
+        private int node(Geo p,int layer,String structure)throws Failure{
+            // Mapsforge stores microdegrees relative to each block's origin. Normalize at that resolution.
+            var key=new Key(Math.round(p.latitude*1e6),Math.round(p.longitude*1e6),layer,structure);
+            Integer old=ids.get(key);if(old!=null)return old;
+            if(points.size()>=budget.limits.nodes())throw new Failure(Reason.RESOURCE_LIMIT,-1,"Road node limit reached");
+            int id=points.size();points.add(p);ids.put(key,id);return id;
+        }
+        public void add(Road road)throws Failure{
+            budget.check();if(!walkable(road.tags()))return;
+            boolean bridge=structure(road.tags.get("bridge")),tunnel=structure(road.tags.get("tunnel"));
+            String structure=bridge?"bridge":tunnel?"tunnel":"surface";
+            String direction=road.tags.getOrDefault("oneway:foot","no");
+            boolean forward=!"-1".equals(direction)&&!Set.of("no","private").contains(road.tags.getOrDefault("foot:forward","")), backward=!Set.of("yes","1","true").contains(direction)&&!Set.of("no","private").contains(road.tags.getOrDefault("foot:backward",""));
+            if(!forward&&!backward)return;
+            double f=factor(road.tags.get("highway"));
+            for(int i=1;i<road.points.size();i++){
+                if((i&255)==0)budget.check();Geo a=road.points.get(i-1),b=road.points.get(i);
+                // A bridge/tunnel terminal can meet a surface Way only at a shared endpoint on the same encoded layer.
+                int u=node(a,road.layer,(i==1)?"surface":structure),v=node(b,road.layer,(i==road.points.size()-1)?"surface":structure);
+                // Surface vertices and terminals share their identity; structure interiors stay separate.
+                if(u==v)continue;double length=points.get(u).distance(points.get(v));if(length<.01)continue;
+                String key=u+":"+v+":"+f+":"+forward+":"+backward;
+                String reverse=v+":"+u+":"+f+":"+backward+":"+forward;
+                if(seen.contains(key)||seen.contains(reverse))continue;
+                if(edges.size()>=budget.limits.segments())throw new Failure(Reason.RESOURCE_LIMIT,-1,"Road segment limit reached");
+                seen.add(key);edges.add(new Segment(u,v,length,f,forward,backward));
+            }
+        }
+        public RoadGraph build()throws Failure{
+            budget.check();if(edges.isEmpty())throw new Failure(Reason.NO_ROADS,-1,"No pedestrian road geometry in the selected area");
+            var arcs=new ArrayList<List<Arc>>();for(var ignored:points)arcs.add(new ArrayList<>());
+            for(var edge:edges)link(arcs,edge.a,edge.b,edge.meters,edge.factor,edge.forward,edge.backward);
+            return new RoadGraph(points,edges,arcs);
+        }
+        private boolean structure(String value){return value!=null&&!value.isBlank()&&!Set.of("no","false","0").contains(value);}
+    }
+    private static void link(List<List<Arc>> arcs,int a,int b,double meters,double factor,boolean forward,boolean backward){
+        if(forward)arcs.get(a).add(new Arc(b,meters,meters*factor));if(backward)arcs.get(b).add(new Arc(a,meters,meters*factor));
+    }
+    private record Projection(int segment,double fraction,Geo point,double distance){}
+    private Projection snap(Geo p,int index,Budget budget)throws Failure{
+        Projection best=null;
+        for(int i=0;i<segments.size();i++){
+            if((i&255)==0)budget.check();var e=segments.get(i);var a=nodes.get(e.a);var b=nodes.get(e.b);
+            double cos=Math.cos(Math.toRadians(p.latitude));double dx=(b.longitude-a.longitude)*cos,dy=b.latitude-a.latitude;
+            double x=(p.longitude-a.longitude)*cos,y=p.latitude-a.latitude;
+            double f=Math.max(0,Math.min(1,(x*dx+y*dy)/(dx*dx+dy*dy)));
+            var q=new Geo(a.latitude+(b.latitude-a.latitude)*f,a.longitude+(b.longitude-a.longitude)*f);double d=p.distance(q);
+            if(best==null||d<best.distance)best=new Projection(i,f,q,d);
+        }
+        if(best==null||best.distance>budget.limits.snapMeters())throw new Failure(Reason.SNAP_FAILED,index,"Point "+(index+1)+" is "+(best==null?"not near a road":Math.round(best.distance)+" m from the nearest walkable road")+"; maximum "+Math.round(budget.limits.snapMeters())+" m");
+        return best;
+    }
+    public Plan plan(List<Geo> stops,Budget budget)throws Failure{
+        if(stops.size()<2)throw new IllegalArgumentException("Select start and destination");
+        if(stops.size()>budget.limits.waypoints()+2)throw new Failure(Reason.RESOURCE_LIMIT,-1,"At most "+budget.limits.waypoints()+" waypoints");
+        budget.check();var coords=new ArrayList<>(nodes);var arcs=new ArrayList<List<Arc>>();for(var row:adjacency)arcs.add(new ArrayList<>(row));
+        record Split(double fraction,int id){}
+        var splits=new HashMap<Integer,List<Split>>();var snapped=new ArrayList<Snap>();
+        for(int i=0;i<stops.size();i++){
+            var p=snap(stops.get(i),i,budget);var e=segments.get(p.segment);int id;
+            if(p.fraction<1e-8)id=e.a;else if(p.fraction>1-1e-8)id=e.b;
+            else{
+                var list=splits.computeIfAbsent(p.segment,k->new ArrayList<>());id=-1;
+                for(var old:list)if(Math.abs(old.fraction-p.fraction)<1e-9){id=old.id;break;}
+                if(id<0){id=coords.size();coords.add(p.point);arcs.add(new ArrayList<>());list.add(new Split(p.fraction,id));}
+            }
+            snapped.add(new Snap(stops.get(i),coords.get(id),p.distance,id));
+        }
+        for(var row:splits.entrySet()){
+            var e=segments.get(row.getKey());var list=row.getValue();list.add(new Split(0,e.a));list.add(new Split(1,e.b));list.sort(Comparator.comparingDouble(Split::fraction));
+            for(int j=1;j<list.size();j++){var a=list.get(j-1);var b=list.get(j);link(arcs,a.id,b.id,coords.get(a.id).distance(coords.get(b.id)),e.factor,e.forward,e.backward);}
+        }
+        var legs=new ArrayList<Leg>();double meters=0;
+        for(int i=1;i<snapped.size();i++){
+            var leg=search(coords,arcs,snapped.get(i-1).node,snapped.get(i).node,i,budget);legs.add(leg);meters+=leg.meters;
+        }
+        if(meters<.1)throw new Failure(Reason.DISCONNECTED,-1,"Selected points produce no measurable road route");
+        return new Plan(legs,snapped,meters);
+    }
+    private static Leg search(List<Geo> points,List<List<Arc>> arcs,int from,int to,int stop,Budget budget)throws Failure{
+        record QueueNode(int id,double cost,double priority){}
+        var queue=new PriorityQueue<QueueNode>(Comparator.comparingDouble(QueueNode::priority));
+        double[] costs=new double[points.size()];Arrays.fill(costs,Double.POSITIVE_INFINITY);costs[from]=0;
+        int[] previous=new int[points.size()];Arrays.fill(previous,-1);queue.add(new QueueNode(from,0,points.get(from).distance(points.get(to))));int visits=0;
+        while(!queue.isEmpty()){
+            budget.check();if(++visits>budget.limits.nodes()*6L)throw new Failure(Reason.RESOURCE_LIMIT,stop,"Route search expansion limit reached");
+            var current=queue.remove();int u=current.id;if(current.cost>costs[u])continue;
+            if(u==to){
+                var ids=new ArrayList<Integer>();for(int v=to;v!=-1;v=previous[v])ids.add(v);Collections.reverse(ids);
+                var geometry=ids.stream().map(points::get).toList();double meters=0;for(int i=1;i<geometry.size();i++)meters+=geometry.get(i-1).distance(geometry.get(i));return new Leg(geometry,meters);
+            }
+            for(var edge:arcs.get(u)){
+                double cost=current.cost+edge.cost;if(cost>=costs[edge.to])continue;costs[edge.to]=cost;previous[edge.to]=u;
+                queue.add(new QueueNode(edge.to,cost,cost+points.get(edge.to).distance(points.get(to))));
+            }
+        }
+        throw new Failure(Reason.DISCONNECTED,stop,"No connected pedestrian road path to point "+(stop+1)+" in the bounded map area; selected points are retained");
+    }
+}

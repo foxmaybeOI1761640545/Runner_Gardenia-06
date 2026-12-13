@@ -19,6 +19,11 @@ FIXTURE=991001
 TITLE='Synthetic retained P0 workout'
 
 
+def published_gpx_exports(raw):
+    # The exporter exposes files only after atomically promoting .pending-* to batch-*.
+    root='/data/user/0/'+PACKAGE+'/cache/p0_exports/'
+    return [path for path in raw.splitlines() if path.startswith(root+'batch-') and path.endswith('.gpx')]
+
 
 def validate_live_metrics(metric):
     # The emulator's GNSS/NMEA round-trip is not decimal-string exact. Require
@@ -242,7 +247,7 @@ def run(p02=True,p03=True,post_verify=None,baseline_spec=("ccc59b546b5087a2038d3
             tap_text(TITLE);wait_text('Samples 2');screenshot('release-retained-workout-detail');tap('p0_share_gpx')
             deadline=time.monotonic()+30;exported=[]
             while time.monotonic()<deadline:
-                exported=device('shell','find','/data/user/0/'+PACKAGE+'/cache/p0_exports','-name','*.gpx',check=False).splitlines()
+                exported=published_gpx_exports(device('shell','find','/data/user/0/'+PACKAGE+'/cache/p0_exports','-name','*.gpx',check=False))
                 if len(exported)==1 and exported[0].startswith('/data/user/0/'+PACKAGE+'/cache/p0_exports/'):break
                 time.sleep(0.5)
             if len(exported)!=1:raise ValueError('Actual optimized Release did not export GPX')

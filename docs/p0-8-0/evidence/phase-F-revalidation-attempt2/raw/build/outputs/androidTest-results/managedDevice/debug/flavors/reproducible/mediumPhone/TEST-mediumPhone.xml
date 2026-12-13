@@ -1,0 +1,59 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="4" failures="2" errors="0" skipped="0" time="0.000" timestamp="2026-12-11T14:41:37" hostname="localhost">
+  <testsuite name="de.dennisguse.opentracks.p0.P05SettingsHubTest" tests="3" failures="1" errors="0" skipped="0" time="36.624" timestamp="2026-12-11T14:41:37" hostname="localhost">
+    <properties>
+      <property name="device" value="_mediumPhoneReproducibleDebugAndroidTest" />
+    </properties>
+    <testcase name="eightNativePalettesAtNarrowWidthAndLargeFont" classname="de.dennisguse.opentracks.p0.P05SettingsHubTest" time="22.761" />
+    <testcase name="nativeUnitRateChoicesPersistAndResetOnlyTheCurrentTheme" classname="de.dennisguse.opentracks.p0.P05SettingsHubTest" time="9.351" />
+    <testcase name="sixCategoriesRestoreAndReturnToHubWithRealDeviceAndHistoryDestinations" classname="de.dennisguse.opentracks.p0.P05SettingsHubTest" time="4.512">
+      <failure>java.lang.AssertionError
+	at org.junit.Assert.fail(Assert.java:87)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertTrue(Assert.java:53)
+	at de.dennisguse.opentracks.p0.P05SettingsHubTest.lambda$sixCategoriesRestoreAndReturnToHubWithRealDeviceAndHistoryDestinations$5(P05SettingsHubTest.java:67)
+	at de.dennisguse.opentracks.p0.P05SettingsHubTest.$r8$lambda$OeLfkoxhnYL14tOmBq_Dn3E8A2I(Unknown Source:0)
+	at de.dennisguse.opentracks.p0.P05SettingsHubTest$$ExternalSyntheticLambda14.perform(D8$$SyntheticClass:0)
+	at androidx.test.core.app.ActivityScenario.lambda$onActivity$2$androidx-test-core-app-ActivityScenario(ActivityScenario.java:794)
+	at androidx.test.core.app.ActivityScenario$$ExternalSyntheticLambda2.run(D8$$SyntheticClass:0)
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at android.app.Instrumentation$SyncRunnable.run(Instrumentation.java:2612)
+	at android.os.Handler.handleCallback(Handler.java:959)
+	at android.os.Handler.dispatchMessage(Handler.java:100)
+	at android.os.Looper.loopOnce(Looper.java:232)
+	at android.os.Looper.loop(Looper.java:317)
+	at android.app.ActivityThread.main(ActivityThread.java:8705)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:580)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:886)
+</failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="de.dennisguse.opentracks.p0.P08SettingsReturnLifecycleTest" tests="1" failures="1" errors="0" skipped="0" time="4.869" timestamp="2026-12-11T14:41:37" hostname="localhost">
+    <properties>
+      <property name="device" value="_mediumPhoneReproducibleDebugAndroidTest" />
+    </properties>
+    <testcase name="repeatedChildReturnsAndRecreationKeepCategoryBackAheadOfTaskRoot" classname="de.dennisguse.opentracks.p0.P08SettingsReturnLifecycleTest" time="4.869">
+      <failure>java.lang.AssertionError: Category Back must return to settings hub
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at de.dennisguse.opentracks.p0.P08SettingsReturnLifecycleTest.lambda$repeatedChildReturnsAndRecreationKeepCategoryBackAheadOfTaskRoot$3(P08SettingsReturnLifecycleTest.java:55)
+	at de.dennisguse.opentracks.p0.P08SettingsReturnLifecycleTest$$ExternalSyntheticLambda3.perform(D8$$SyntheticClass:0)
+	at androidx.test.core.app.ActivityScenario.lambda$onActivity$2$androidx-test-core-app-ActivityScenario(ActivityScenario.java:794)
+	at androidx.test.core.app.ActivityScenario$$ExternalSyntheticLambda2.run(D8$$SyntheticClass:0)
+	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at android.app.Instrumentation$SyncRunnable.run(Instrumentation.java:2612)
+	at android.os.Handler.handleCallback(Handler.java:959)
+	at android.os.Handler.dispatchMessage(Handler.java:100)
+	at android.os.Looper.loopOnce(Looper.java:232)
+	at android.os.Looper.loop(Looper.java:317)
+	at android.app.ActivityThread.main(ActivityThread.java:8705)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:580)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:886)
+</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

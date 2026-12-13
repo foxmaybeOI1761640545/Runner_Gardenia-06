@@ -1,0 +1,1196 @@
+Picked up JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+Initialized native services in: /home/runner/.gradle/native
+Initialized jansi services in: /home/runner/.gradle/native
+The current JVM process isn't compatible with build requirement. The maximum heap size is insufficient.
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Starting process 'Gradle build daemon'. Working directory: /home/runner/.gradle/daemon/9.8.2 Command: /usr/lib/jvm/temurin-21-jdk-amd64/bin/java --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.lang.invoke=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.prefs/java.util.prefs=ALL-UNNAMED --add-exports=jdk.compiler/com.sun.tools.javac.api=ALL-UNNAMED --add-exports=jdk.compiler/com.sun.tools.javac.util=ALL-UNNAMED --add-opens=java.base/java.nio.charset=ALL-UNNAMED --add-opens=java.base/java.net=ALL-UNNAMED --add-opens=java.base/java.util.concurrent=ALL-UNNAMED --add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED --add-opens=java.xml/javax.xml.namespace=ALL-UNNAMED --add-opens=java.base/java.time=ALL-UNNAMED -Xmx1024m -Dfile.encoding=UTF-8 -Duser.country -Duser.language=en -Duser.variant -cp /home/runner/.gradle/wrapper/dists/gradle-9.8.2-bin/8wepis63pzuhrlfaiy04bagwu/gradle-9.8.2/lib/gradle-daemon-main-9.8.2.jar -javaagent:/home/runner/.gradle/wrapper/dists/gradle-9.8.2-bin/8wepis63pzuhrlfaiy04bagwu/gradle-9.8.2/lib/agents/gradle-instrumentation-agent-9.8.2.jar org.gradle.launcher.daemon.bootstrap.GradleDaemon 9.8.2
+Successfully started process 'Gradle build daemon'
+An attempt to start the daemon took 0.648 secs.
+The client will now receive all logging from the daemon (pid: 7478). The daemon log file: /home/runner/.gradle/daemon/9.8.2/daemon-7478.out.log
+Daemon will be stopped at the end of the build 
+Using 4 worker leases.
+Operational build model parameters: {cachingModelBuilding=false, configurationCache=false, configurationCacheDisabledReason=null, configurationCacheParallelLoad=false, configurationCacheParallelStore=false, configureOnDemand=false, invalidateCoupledProjects=false, isolatedProjects=false, isolatedProjectsDiagnostics=false, isolatedProjectsDangerouslyIgnoreProblems=false, modelAsProjectDependency=false, modelBuilding=false, parallelModelBuilding=false, parallelProjectConfiguration=false, parallelProjectExecution=false, vintage=true}
+Received JVM installation metadata from '/usr/lib/jvm/temurin-21-jdk-amd64': {JAVA_HOME=/usr/lib/jvm/temurin-21-jdk-amd64, JAVA_VERSION=21.0.13.1, JAVA_VENDOR=Eclipse Adoptium, RUNTIME_NAME=OpenJDK Runtime Environment, RUNTIME_VERSION=21.0.13.1+2-LTS, VM_NAME=OpenJDK 64-Bit Server VM, VM_VERSION=21.0.13.1+2-LTS, VM_VENDOR=Eclipse Adoptium, OS_ARCH=amd64}
+Watching the file system is configured to be enabled if available
+Now considering [/home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06] as hierarchies to watch
+File system watching is active
+Starting Build
+Settings evaluated using settings file '/home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/settings.gradle'.
+Projects loaded. Root project using build file '/home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/build.gradle'.
+Included projects: [root project 'Runner_Gardenia-06']
+
+> Configure project :
+Evaluating root project 'Runner_Gardenia-06' using build file '/home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/build.gradle'.
+WARNING: The option setting 'android.testoptions.manageddevices.emulator.gpu=swiftshader_indirect' is experimental.
+Add android.sync.suppressAgpWarnings=UNSUPPORTED_PROJECT_OPTION_USE to the gradle.properties file to suppress this warning.
+Build 1cdbf1b6-5f92-4e8d-84ca-88be1d41f257 is started
+Using default execution profile
+All projects evaluated.
+Task name matched 'mediumPhoneReproducibleDebugAndroidTest'
+Selected primary task 'mediumPhoneReproducibleDebugAndroidTest' from project :
+Adding -Xuse-inline-scopes-numbers Kotlin compiler flag for task :compileReproducibleDebugAndroidTestKotlin
+Adding -Xuse-inline-scopes-numbers Kotlin compiler flag for task :compileReproducibleDebugKotlin
+Tasks to be executed: [task ':preBuild', task ':preReproducibleDebugBuild', task ':dataBindingMergeDependencyArtifactsReproducibleDebug', task ':generateReproducibleDebugResValues', task ':extractReproducibleDebugSupportedLocales', task ':mapReproducibleDebugSourceSetPaths', task ':generateReproducibleDebugLocaleConfig', task ':generateReproducibleDebugResources', task ':mergeReproducibleDebugResources', task ':packageReproducibleDebugResources', task ':processReproducibleDebugNavigationResources', task ':parseReproducibleDebugLocalResources', task ':dataBindingGenBaseClassesReproducibleDebug', task ':generateReproducibleDebugBuildConfig', task ':generateReproducibleDebugRFile', task ':compileReproducibleDebugKotlin', task ':javaPreCompileReproducibleDebug', task ':compileReproducibleDebugJavaWithJavac', task ':checkReproducibleDebugAarMetadata', task ':compileReproducibleDebugNavigationResources', task ':createReproducibleDebugCompatibleScreenManifests', task ':extractDeepLinksReproducibleDebug', task ':processReproducibleDebugMainManifest', task ':processReproducibleDebugManifest', task ':processReproducibleDebugManifestForPackage', task ':processReproducibleDebugResources', task ':bundleReproducibleDebugClassesToCompileJar', task ':preReproducibleDebugAndroidTestBuild', task ':dataBindingMergeDependencyArtifactsReproducibleDebugAndroidTest', task ':generateReproducibleDebugAndroidTestResValues', task ':generateReproducibleDebugAndroidTestResources', task ':mergeReproducibleDebugAndroidTestResources', task ':dataBindingGenBaseClassesReproducibleDebugAndroidTest', task ':mergeReproducibleDebugAndroidTestManifest', task ':processReproducibleDebugAndroidTestManifest', task ':generateReproducibleDebugAndroidTestBuildConfig', task ':packageReproducibleDebugAndroidTestResources', task ':processReproducibleDebugAndroidTestNavigationResources', task ':parseReproducibleDebugAndroidTestLocalResources', task ':generateReproducibleDebugAndroidTestRFile', task ':compileReproducibleDebugAndroidTestKotlin', task ':javaPreCompileReproducibleDebugAndroidTest', task ':compileReproducibleDebugAndroidTestJavaWithJavac', task ':mediumPhoneSetup', task ':generateReproducibleDebugAssets', task ':mergeReproducibleDebugAssets', task ':compressReproducibleDebugAssets', task ':generateReproducibleDebugGlobalSynthetics', task ':l8DexDesugarLibReproducibleDebug', task ':checkReproducibleDebugDuplicateClasses', task ':desugarReproducibleDebugFileDependencies', task ':mergeExtDexReproducibleDebug', task ':mergeLibDexReproducibleDebug', task ':dexBuilderReproducibleDebug', task ':mergeProjectDexReproducibleDebug', task ':compressReproducibleDebugJavaRes', task ':mergeReproducibleDebugJavaResource', task ':mergeReproducibleDebugJniLibFolders', task ':mergeReproducibleDebugNativeLibs', task ':stripReproducibleDebugDebugSymbols', task ':validateSigningReproducibleDebug', task ':writeReproducibleDebugAppMetadata', task ':writeReproducibleDebugSigningConfigVersions', task ':packageReproducibleDebug', task ':createReproducibleDebugApkListingFileRedirect', task ':generateReproducibleDebugAndroidTestAssets', task ':mergeReproducibleDebugAndroidTestAssets', task ':compressReproducibleDebugAndroidTestAssets', task ':generateReproducibleDebugAndroidTestGlobalSynthetics', task ':checkReproducibleDebugAndroidTestDuplicateClasses', task ':desugarReproducibleDebugAndroidTestFileDependencies', task ':mergeExtDexReproducibleDebugAndroidTest', task ':mergeLibDexReproducibleDebugAndroidTest', task ':checkReproducibleDebugAndroidTestAarMetadata', task ':mapReproducibleDebugAndroidTestSourceSetPaths', task ':compileReproducibleDebugAndroidTestNavigationResources', task ':processReproducibleDebugAndroidTestResources', task ':dexBuilderReproducibleDebugAndroidTest', task ':mergeProjectDexReproducibleDebugAndroidTest', task ':compressReproducibleDebugAndroidTestJavaRes', task ':mergeReproducibleDebugAndroidTestJavaResource', task ':mergeReproducibleDebugAndroidTestJniLibFolders', task ':mergeReproducibleDebugAndroidTestNativeLibs', task ':stripReproducibleDebugAndroidTestDebugSymbols', task ':validateSigningReproducibleDebugAndroidTest', task ':writeReproducibleDebugAndroidTestSigningConfigVersions', task ':packageReproducibleDebugAndroidTest', task ':createReproducibleDebugAndroidTestApkListingFileRedirect', task ':mediumPhoneReproducibleDebugAndroidTest', task ':mergeReproducibleDebugAndroidTestTestResultProtos']
+Tasks that were excluded: []
+Resolve mutations for :preBuild (Thread[#59,Execution worker,5,main]) started.
+:preBuild (Thread[#59,Execution worker,5,main]) started.
+
+> Task :preBuild UP-TO-DATE
+Skipping task ':preBuild' as it has no actions.
+Resolve mutations for :preReproducibleDebugBuild (Thread[#58,included builds,5,main]) started.
+:preReproducibleDebugBuild (Thread[#58,included builds,5,main]) started.
+
+> Task :preReproducibleDebugBuild UP-TO-DATE
+Skipping task ':preReproducibleDebugBuild' as it has no actions.
+Resolve mutations for :dataBindingMergeDependencyArtifactsReproducibleDebug (Thread[#58,included builds,5,main]) started.
+:dataBindingMergeDependencyArtifactsReproducibleDebug (Thread[#58,included builds,5,main]) started.
+
+> Task :dataBindingMergeDependencyArtifactsReproducibleDebug UP-TO-DATE
+Caching disabled for task ':dataBindingMergeDependencyArtifactsReproducibleDebug' because:
+  Build cache is disabled
+  Caching has been disabled for the task
+Skipping task ':dataBindingMergeDependencyArtifactsReproducibleDebug' as it is up-to-date.
+Resolve mutations for :generateReproducibleDebugResValues (Thread[#59,Execution worker,5,main]) started.
+:generateReproducibleDebugResValues (Thread[#59,Execution worker,5,main]) started.
+
+> Task :generateReproducibleDebugResValues UP-TO-DATE
+Caching disabled for task ':generateReproducibleDebugResValues' because:
+  Build cache is disabled
+Skipping task ':generateReproducibleDebugResValues' as it is up-to-date.
+Resolve mutations for :extractReproducibleDebugSupportedLocales (Thread[#59,Execution worker,5,main]) started.
+:extractReproducibleDebugSupportedLocales (Thread[#59,Execution worker,5,main]) started.
+
+> Task :extractReproducibleDebugSupportedLocales UP-TO-DATE
+Caching disabled for task ':extractReproducibleDebugSupportedLocales' because:
+  Build cache is disabled
+Skipping task ':extractReproducibleDebugSupportedLocales' as it is up-to-date.
+Resolve mutations for :mapReproducibleDebugSourceSetPaths (Thread[#59,Execution worker,5,main]) started.
+:mapReproducibleDebugSourceSetPaths (Thread[#59,Execution worker,5,main]) started.
+
+> Task :mapReproducibleDebugSourceSetPaths UP-TO-DATE
+Caching disabled for task ':mapReproducibleDebugSourceSetPaths' because:
+  Build cache is disabled
+  Caching has been disabled for the task
+Skipping task ':mapReproducibleDebugSourceSetPaths' as it is up-to-date.
+Resolve mutations for :generateReproducibleDebugLocaleConfig (Thread[#60,Execution worker Thread 2,5,main]) started.
+:generateReproducibleDebugLocaleConfig (Thread[#60,Execution worker Thread 2,5,main]) started.
+
+> Task :generateReproducibleDebugLocaleConfig UP-TO-DATE
+Caching disabled for task ':generateReproducibleDebugLocaleConfig' because:
+  Build cache is disabled
+Skipping task ':generateReproducibleDebugLocaleConfig' as it is up-to-date.
+Resolve mutations for :generateReproducibleDebugResources (Thread[#59,Execution worker,5,main]) started.
+:generateReproducibleDebugResources (Thread[#59,Execution worker,5,main]) started.
+
+> Task :generateReproducibleDebugResources UP-TO-DATE
+Caching disabled for task ':generateReproducibleDebugResources' because:
+  Build cache is disabled
+Skipping task ':generateReproducibleDebugResources' as it is up-to-date.
+Resolve mutations for :mergeReproducibleDebugResources (Thread[#60,Execution worker Thread 2,5,main]) started.
+:mergeReproducibleDebugResources (Thread[#60,Execution worker Thread 2,5,main]) started.
+
+> Task :mergeReproducibleDebugResources UP-TO-DATE
+Caching disabled for task ':mergeReproducibleDebugResources' because:
+  Build cache is disabled
+Skipping task ':mergeReproducibleDebugResources' as it is up-to-date.
+Resolve mutations for :packageReproducibleDebugResources (Thread[#59,Execution worker,5,main]) started.
+:packageReproducibleDebugResources (Thread[#61,Execution worker Thread 3,5,main]) started.
+
+> Task :packageReproducibleDebugResources UP-TO-DATE
+Caching disabled for task ':packageReproducibleDebugResources' because:
+  Build cache is disabled
+Skipping task ':packageReproducibleDebugResources' as it is up-to-date.
+Resolve mutations for :processReproducibleDebugNavigationResources (Thread[#59,Execution worker,5,main]) started.
+:processReproducibleDebugNavigationResources (Thread[#59,Execution worker,5,main]) started.
+
+> Task :processReproducibleDebugNavigationResources UP-TO-DATE
+Caching disabled for task ':processReproducibleDebugNavigationResources' because:
+  Build cache is disabled
+Skipping task ':processReproducibleDebugNavigationResources' as it is up-to-date.
+Resolve mutations for :parseReproducibleDebugLocalResources (Thread[#59,Execution worker,5,main]) started.
+:parseReproducibleDebugLocalResources (Thread[#59,Execution worker,5,main]) started.
+
+> Task :parseReproducibleDebugLocalResources UP-TO-DATE
+Caching disabled for task ':parseReproducibleDebugLocalResources' because:
+  Build cache is disabled
+Skipping task ':parseReproducibleDebugLocalResources' as it is up-to-date.
+Resolve mutations for :dataBindingGenBaseClassesReproducibleDebug (Thread[#60,Execution worker Thread 2,5,main]) started.
+:dataBindingGenBaseClassesReproducibleDebug (Thread[#59,Execution worker,5,main]) started.
+
+> Task :dataBindingGenBaseClassesReproducibleDebug UP-TO-DATE
+Caching disabled for task ':dataBindingGenBaseClassesReproducibleDebug' because:
+  Build cache is disabled
+Skipping task ':dataBindingGenBaseClassesReproducibleDebug' as it is up-to-date.
+Resolve mutations for :generateReproducibleDebugBuildConfig (Thread[#59,Execution worker,5,main]) started.
+:generateReproducibleDebugBuildConfig (Thread[#59,Execution worker,5,main]) started.
+
+> Task :generateReproducibleDebugBuildConfig UP-TO-DATE
+Caching disabled for task ':generateReproducibleDebugBuildConfig' because:
+  Build cache is disabled
+Skipping task ':generateReproducibleDebugBuildConfig' as it is up-to-date.
+Resolve mutations for :generateReproducibleDebugRFile (Thread[#59,Execution worker,5,main]) started.
+:generateReproducibleDebugRFile (Thread[#59,Execution worker,5,main]) started.
+
+> Task :generateReproducibleDebugRFile UP-TO-DATE
+Caching disabled for task ':generateReproducibleDebugRFile' because:
+  Build cache is disabled
+Skipping task ':generateReproducibleDebugRFile' as it is up-to-date.
+Resolve mutations for :compileReproducibleDebugKotlin (Thread[#59,Execution worker,5,main]) started.
+:compileReproducibleDebugKotlin (Thread[#59,Execution worker,5,main]) started.
+
+> Task :compileReproducibleDebugKotlin NO-SOURCE
+file or directory '/home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/src/main/kotlin', not found
+file or directory '/home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/src/reproducible/java', not found
+file or directory '/home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/src/reproducible/kotlin', not found
+file or directory '/home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/src/debug/kotlin', not found
+file or directory '/home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/src/reproducibleDebug/java', not found
+file or directory '/home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/src/reproducibleDebug/kotlin', not found
+file or directory '/home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/src/reproducible/java', not found
+file or directory '/home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/src/reproducibleDebug/java', not found
+file or directory '/home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/src/main/kotlin', not found
+file or directory '/home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/src/reproducible/java', not found
+file or directory '/home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/src/reproducible/kotlin', not found
+file or directory '/home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/src/debug/kotlin', not found
+file or directory '/home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/src/reproducibleDebug/java', not found
+file or directory '/home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/src/reproducibleDebug/kotlin', not found
+file or directory '/home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/src/reproducible/java', not found
+file or directory '/home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/src/reproducibleDebug/java', not found
+Skipping task ':compileReproducibleDebugKotlin' as it has no source files and no previous output files.
+Resolve mutations for :javaPreCompileReproducibleDebug (Thread[#58,included builds,5,main]) started.
+:javaPreCompileReproducibleDebug (Thread[#58,included builds,5,main]) started.
+
+> Task :javaPreCompileReproducibleDebug UP-TO-DATE
+Caching disabled for task ':javaPreCompileReproducibleDebug' because:
+  Build cache is disabled
+Skipping task ':javaPreCompileReproducibleDebug' as it is up-to-date.
+Resolve mutations for :compileReproducibleDebugJavaWithJavac (Thread[#59,Execution worker,5,main]) started.
+:compileReproducibleDebugJavaWithJavac (Thread[#59,Execution worker,5,main]) started.
+
+> Task :compileReproducibleDebugJavaWithJavac UP-TO-DATE
+Custom actions are attached to task ':compileReproducibleDebugJavaWithJavac'.
+Caching disabled for task ':compileReproducibleDebugJavaWithJavac' because:
+  Build cache is disabled
+Skipping task ':compileReproducibleDebugJavaWithJavac' as it is up-to-date.
+No compile result for :compileReproducibleDebugJavaWithJavac
+Resolve mutations for :checkReproducibleDebugAarMetadata (Thread[#59,Execution worker,5,main]) started.
+:checkReproducibleDebugAarMetadata (Thread[#59,Execution worker,5,main]) started.
+
+> Task :checkReproducibleDebugAarMetadata UP-TO-DATE
+Caching disabled for task ':checkReproducibleDebugAarMetadata' because:
+  Build cache is disabled
+  Caching has been disabled for the task
+Skipping task ':checkReproducibleDebugAarMetadata' as it is up-to-date.
+Resolve mutations for :compileReproducibleDebugNavigationResources (Thread[#60,Execution worker Thread 2,5,main]) started.
+:compileReproducibleDebugNavigationResources (Thread[#60,Execution worker Thread 2,5,main]) started.
+
+> Task :compileReproducibleDebugNavigationResources UP-TO-DATE
+Caching disabled for task ':compileReproducibleDebugNavigationResources' because:
+  Build cache is disabled
+Skipping task ':compileReproducibleDebugNavigationResources' as it is up-to-date.
+Resolve mutations for :createReproducibleDebugCompatibleScreenManifests (Thread[#59,Execution worker,5,main]) started.
+:createReproducibleDebugCompatibleScreenManifests (Thread[#59,Execution worker,5,main]) started.
+
+> Task :createReproducibleDebugCompatibleScreenManifests UP-TO-DATE
+Caching disabled for task ':createReproducibleDebugCompatibleScreenManifests' because:
+  Build cache is disabled
+  Caching has been disabled for the task
+Skipping task ':createReproducibleDebugCompatibleScreenManifests' as it is up-to-date.
+Resolve mutations for :extractDeepLinksReproducibleDebug (Thread[#59,Execution worker,5,main]) started.
+:extractDeepLinksReproducibleDebug (Thread[#59,Execution worker,5,main]) started.
+
+> Task :extractDeepLinksReproducibleDebug UP-TO-DATE
+Caching disabled for task ':extractDeepLinksReproducibleDebug' because:
+  Build cache is disabled
+Skipping task ':extractDeepLinksReproducibleDebug' as it is up-to-date.
+Resolve mutations for :processReproducibleDebugMainManifest (Thread[#60,Execution worker Thread 2,5,main]) started.
+:processReproducibleDebugMainManifest (Thread[#60,Execution worker Thread 2,5,main]) started.
+
+> Task :processReproducibleDebugMainManifest UP-TO-DATE
+Caching disabled for task ':processReproducibleDebugMainManifest' because:
+  Build cache is disabled
+Skipping task ':processReproducibleDebugMainManifest' as it is up-to-date.
+Resolve mutations for :processReproducibleDebugManifest (Thread[#60,Execution worker Thread 2,5,main]) started.
+:processReproducibleDebugManifest (Thread[#60,Execution worker Thread 2,5,main]) started.
+
+> Task :processReproducibleDebugManifest UP-TO-DATE
+Caching disabled for task ':processReproducibleDebugManifest' because:
+  Build cache is disabled
+Skipping task ':processReproducibleDebugManifest' as it is up-to-date.
+Resolve mutations for :processReproducibleDebugManifestForPackage (Thread[#59,Execution worker,5,main]) started.
+:processReproducibleDebugManifestForPackage (Thread[#59,Execution worker,5,main]) started.
+
+> Task :processReproducibleDebugManifestForPackage UP-TO-DATE
+Custom actions are attached to task ':processReproducibleDebugManifestForPackage'.
+Caching disabled for task ':processReproducibleDebugManifestForPackage' because:
+  Build cache is disabled
+Skipping task ':processReproducibleDebugManifestForPackage' as it is up-to-date.
+Resolve mutations for :processReproducibleDebugResources (Thread[#59,Execution worker,5,main]) started.
+:processReproducibleDebugResources (Thread[#59,Execution worker,5,main]) started.
+
+> Task :processReproducibleDebugResources UP-TO-DATE
+Caching disabled for task ':processReproducibleDebugResources' because:
+  Build cache is disabled
+Skipping task ':processReproducibleDebugResources' as it is up-to-date.
+Resolve mutations for :bundleReproducibleDebugClassesToCompileJar (Thread[#60,Execution worker Thread 2,5,main]) started.
+:bundleReproducibleDebugClassesToCompileJar (Thread[#58,included builds,5,main]) started.
+
+> Task :bundleReproducibleDebugClassesToCompileJar UP-TO-DATE
+Caching disabled for task ':bundleReproducibleDebugClassesToCompileJar' because:
+  Build cache is disabled
+  Caching has been disabled for the task
+Skipping task ':bundleReproducibleDebugClassesToCompileJar' as it is up-to-date.
+work action resolve classes.jar (root project 'Runner_Gardenia-06') (Thread[#59,Execution worker,5,main]) started.
+Resolve mutations for :preReproducibleDebugAndroidTestBuild (Thread[#58,included builds,5,main]) started.
+:preReproducibleDebugAndroidTestBuild (Thread[#60,Execution worker Thread 2,5,main]) started.
+
+> Task :preReproducibleDebugAndroidTestBuild SKIPPED
+Skipping task ':preReproducibleDebugAndroidTestBuild' as task onlyIf 'Task is enabled' is false.
+Resolve mutations for :dataBindingMergeDependencyArtifactsReproducibleDebugAndroidTest (Thread[#61,Execution worker Thread 3,5,main]) started.
+:dataBindingMergeDependencyArtifactsReproducibleDebugAndroidTest (Thread[#61,Execution worker Thread 3,5,main]) started.
+
+> Task :dataBindingMergeDependencyArtifactsReproducibleDebugAndroidTest UP-TO-DATE
+Caching disabled for task ':dataBindingMergeDependencyArtifactsReproducibleDebugAndroidTest' because:
+  Build cache is disabled
+  Caching has been disabled for the task
+Skipping task ':dataBindingMergeDependencyArtifactsReproducibleDebugAndroidTest' as it is up-to-date.
+Resolve mutations for :generateReproducibleDebugAndroidTestResValues (Thread[#61,Execution worker Thread 3,5,main]) started.
+:generateReproducibleDebugAndroidTestResValues (Thread[#59,Execution worker,5,main]) started.
+
+> Task :generateReproducibleDebugAndroidTestResValues UP-TO-DATE
+Caching disabled for task ':generateReproducibleDebugAndroidTestResValues' because:
+  Build cache is disabled
+Skipping task ':generateReproducibleDebugAndroidTestResValues' as it is up-to-date.
+Resolve mutations for :generateReproducibleDebugAndroidTestResources (Thread[#61,Execution worker Thread 3,5,main]) started.
+:generateReproducibleDebugAndroidTestResources (Thread[#59,Execution worker,5,main]) started.
+
+> Task :generateReproducibleDebugAndroidTestResources UP-TO-DATE
+Caching disabled for task ':generateReproducibleDebugAndroidTestResources' because:
+  Build cache is disabled
+Skipping task ':generateReproducibleDebugAndroidTestResources' as it is up-to-date.
+Resolve mutations for :mergeReproducibleDebugAndroidTestResources (Thread[#61,Execution worker Thread 3,5,main]) started.
+:mergeReproducibleDebugAndroidTestResources (Thread[#61,Execution worker Thread 3,5,main]) started.
+
+> Task :mergeReproducibleDebugAndroidTestResources UP-TO-DATE
+Caching disabled for task ':mergeReproducibleDebugAndroidTestResources' because:
+  Build cache is disabled
+Skipping task ':mergeReproducibleDebugAndroidTestResources' as it is up-to-date.
+Resolve mutations for :dataBindingGenBaseClassesReproducibleDebugAndroidTest (Thread[#61,Execution worker Thread 3,5,main]) started.
+:dataBindingGenBaseClassesReproducibleDebugAndroidTest (Thread[#61,Execution worker Thread 3,5,main]) started.
+
+> Task :dataBindingGenBaseClassesReproducibleDebugAndroidTest UP-TO-DATE
+Caching disabled for task ':dataBindingGenBaseClassesReproducibleDebugAndroidTest' because:
+  Build cache is disabled
+Skipping task ':dataBindingGenBaseClassesReproducibleDebugAndroidTest' as it is up-to-date.
+Resolve mutations for :mergeReproducibleDebugAndroidTestManifest (Thread[#58,included builds,5,main]) started.
+:mergeReproducibleDebugAndroidTestManifest (Thread[#59,Execution worker,5,main]) started.
+
+> Task :mergeReproducibleDebugAndroidTestManifest UP-TO-DATE
+Caching disabled for task ':mergeReproducibleDebugAndroidTestManifest' because:
+  Build cache is disabled
+  Caching has been disabled for the task
+Skipping task ':mergeReproducibleDebugAndroidTestManifest' as it is up-to-date.
+Resolve mutations for :processReproducibleDebugAndroidTestManifest (Thread[#61,Execution worker Thread 3,5,main]) started.
+:processReproducibleDebugAndroidTestManifest (Thread[#60,Execution worker Thread 2,5,main]) started.
+
+> Task :processReproducibleDebugAndroidTestManifest UP-TO-DATE
+Caching disabled for task ':processReproducibleDebugAndroidTestManifest' because:
+  Build cache is disabled
+  Caching has been disabled for the task
+Skipping task ':processReproducibleDebugAndroidTestManifest' as it is up-to-date.
+Resolve mutations for :generateReproducibleDebugAndroidTestBuildConfig (Thread[#60,Execution worker Thread 2,5,main]) started.
+:generateReproducibleDebugAndroidTestBuildConfig (Thread[#60,Execution worker Thread 2,5,main]) started.
+
+> Task :generateReproducibleDebugAndroidTestBuildConfig UP-TO-DATE
+Caching disabled for task ':generateReproducibleDebugAndroidTestBuildConfig' because:
+  Build cache is disabled
+Skipping task ':generateReproducibleDebugAndroidTestBuildConfig' as it is up-to-date.
+Resolve mutations for :packageReproducibleDebugAndroidTestResources (Thread[#60,Execution worker Thread 2,5,main]) started.
+:packageReproducibleDebugAndroidTestResources (Thread[#60,Execution worker Thread 2,5,main]) started.
+
+> Task :packageReproducibleDebugAndroidTestResources UP-TO-DATE
+Caching disabled for task ':packageReproducibleDebugAndroidTestResources' because:
+  Build cache is disabled
+Skipping task ':packageReproducibleDebugAndroidTestResources' as it is up-to-date.
+Resolve mutations for :processReproducibleDebugAndroidTestNavigationResources (Thread[#60,Execution worker Thread 2,5,main]) started.
+:processReproducibleDebugAndroidTestNavigationResources (Thread[#60,Execution worker Thread 2,5,main]) started.
+
+> Task :processReproducibleDebugAndroidTestNavigationResources UP-TO-DATE
+Caching disabled for task ':processReproducibleDebugAndroidTestNavigationResources' because:
+  Build cache is disabled
+Skipping task ':processReproducibleDebugAndroidTestNavigationResources' as it is up-to-date.
+Resolve mutations for :parseReproducibleDebugAndroidTestLocalResources (Thread[#60,Execution worker Thread 2,5,main]) started.
+:parseReproducibleDebugAndroidTestLocalResources (Thread[#60,Execution worker Thread 2,5,main]) started.
+
+> Task :parseReproducibleDebugAndroidTestLocalResources UP-TO-DATE
+Caching disabled for task ':parseReproducibleDebugAndroidTestLocalResources' because:
+  Build cache is disabled
+Skipping task ':parseReproducibleDebugAndroidTestLocalResources' as it is up-to-date.
+Resolve mutations for :generateReproducibleDebugAndroidTestRFile (Thread[#61,Execution worker Thread 3,5,main]) started.
+:generateReproducibleDebugAndroidTestRFile (Thread[#59,Execution worker,5,main]) started.
+
+> Task :generateReproducibleDebugAndroidTestRFile UP-TO-DATE
+Caching disabled for task ':generateReproducibleDebugAndroidTestRFile' because:
+  Build cache is disabled
+Skipping task ':generateReproducibleDebugAndroidTestRFile' as it is up-to-date.
+Resolve mutations for :compileReproducibleDebugAndroidTestKotlin (Thread[#59,Execution worker,5,main]) started.
+:compileReproducibleDebugAndroidTestKotlin (Thread[#59,Execution worker,5,main]) started.
+
+> Task :compileReproducibleDebugAndroidTestKotlin NO-SOURCE
+file or directory '/home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/src/androidTest/kotlin', not found
+file or directory '/home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/src/androidTestReproducible/java', not found
+file or directory '/home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/src/androidTestReproducible/kotlin', not found
+file or directory '/home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/src/androidTestDebug/java', not found
+file or directory '/home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/src/androidTestDebug/kotlin', not found
+file or directory '/home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/src/androidTestReproducibleDebug/java', not found
+file or directory '/home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/src/androidTestReproducibleDebug/kotlin', not found
+file or directory '/home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/src/androidTestReproducible/java', not found
+file or directory '/home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/src/androidTestDebug/java', not found
+file or directory '/home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/src/androidTestReproducibleDebug/java', not found
+file or directory '/home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/src/androidTest/kotlin', not found
+file or directory '/home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/src/androidTestReproducible/java', not found
+file or directory '/home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/src/androidTestReproducible/kotlin', not found
+file or directory '/home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/src/androidTestDebug/java', not found
+file or directory '/home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/src/androidTestDebug/kotlin', not found
+file or directory '/home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/src/androidTestReproducibleDebug/java', not found
+file or directory '/home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/src/androidTestReproducibleDebug/kotlin', not found
+file or directory '/home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/src/androidTestReproducible/java', not found
+file or directory '/home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/src/androidTestDebug/java', not found
+file or directory '/home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/src/androidTestReproducibleDebug/java', not found
+Skipping task ':compileReproducibleDebugAndroidTestKotlin' as it has no source files and no previous output files.
+Resolve mutations for :javaPreCompileReproducibleDebugAndroidTest (Thread[#61,Execution worker Thread 3,5,main]) started.
+:javaPreCompileReproducibleDebugAndroidTest (Thread[#60,Execution worker Thread 2,5,main]) started.
+
+> Task :javaPreCompileReproducibleDebugAndroidTest UP-TO-DATE
+Caching disabled for task ':javaPreCompileReproducibleDebugAndroidTest' because:
+  Build cache is disabled
+Skipping task ':javaPreCompileReproducibleDebugAndroidTest' as it is up-to-date.
+Resolve mutations for :compileReproducibleDebugAndroidTestJavaWithJavac (Thread[#61,Execution worker Thread 3,5,main]) started.
+:compileReproducibleDebugAndroidTestJavaWithJavac (Thread[#60,Execution worker Thread 2,5,main]) started.
+
+> Task :compileReproducibleDebugAndroidTestJavaWithJavac UP-TO-DATE
+Custom actions are attached to task ':compileReproducibleDebugAndroidTestJavaWithJavac'.
+Caching disabled for task ':compileReproducibleDebugAndroidTestJavaWithJavac' because:
+  Build cache is disabled
+Skipping task ':compileReproducibleDebugAndroidTestJavaWithJavac' as it is up-to-date.
+No compile result for :compileReproducibleDebugAndroidTestJavaWithJavac
+Resolve mutations for :mediumPhoneSetup (Thread[#61,Execution worker Thread 3,5,main]) started.
+:mediumPhoneSetup (Thread[#59,Execution worker,5,main]) started.
+Resolve mutations for :generateReproducibleDebugAssets (Thread[#61,Execution worker Thread 3,5,main]) started.
+:generateReproducibleDebugAssets (Thread[#60,Execution worker Thread 2,5,main]) started.
+
+> Task :generateReproducibleDebugAssets UP-TO-DATE
+Skipping task ':generateReproducibleDebugAssets' as it has no actions.
+Resolve mutations for :mergeReproducibleDebugAssets (Thread[#60,Execution worker Thread 2,5,main]) started.
+:mergeReproducibleDebugAssets (Thread[#60,Execution worker Thread 2,5,main]) started.
+
+> Task :mergeReproducibleDebugAssets UP-TO-DATE
+Caching disabled for task ':mergeReproducibleDebugAssets' because:
+  Build cache is disabled
+  Simple merging task
+Skipping task ':mergeReproducibleDebugAssets' as it is up-to-date.
+Resolve mutations for :compressReproducibleDebugAssets (Thread[#60,Execution worker Thread 2,5,main]) started.
+:compressReproducibleDebugAssets (Thread[#60,Execution worker Thread 2,5,main]) started.
+
+> Task :compressReproducibleDebugAssets UP-TO-DATE
+Caching disabled for task ':compressReproducibleDebugAssets' because:
+  Build cache is disabled
+Skipping task ':compressReproducibleDebugAssets' as it is up-to-date.
+Resolve mutations for :generateReproducibleDebugGlobalSynthetics (Thread[#60,Execution worker Thread 2,5,main]) started.
+:generateReproducibleDebugGlobalSynthetics (Thread[#60,Execution worker Thread 2,5,main]) started.
+
+> Task :generateReproducibleDebugGlobalSynthetics UP-TO-DATE
+Caching disabled for task ':generateReproducibleDebugGlobalSynthetics' because:
+  Build cache is disabled
+Skipping task ':generateReproducibleDebugGlobalSynthetics' as it is up-to-date.
+Resolve mutations for :l8DexDesugarLibReproducibleDebug (Thread[#60,Execution worker Thread 2,5,main]) started.
+:l8DexDesugarLibReproducibleDebug (Thread[#60,Execution worker Thread 2,5,main]) started.
+
+> Task :l8DexDesugarLibReproducibleDebug UP-TO-DATE
+Caching disabled for task ':l8DexDesugarLibReproducibleDebug' because:
+  Build cache is disabled
+Skipping task ':l8DexDesugarLibReproducibleDebug' as it is up-to-date.
+Resolve mutations for :checkReproducibleDebugDuplicateClasses (Thread[#58,included builds,5,main]) started.
+:checkReproducibleDebugDuplicateClasses (Thread[#58,included builds,5,main]) started.
+
+> Task :checkReproducibleDebugDuplicateClasses UP-TO-DATE
+Caching disabled for task ':checkReproducibleDebugDuplicateClasses' because:
+  Build cache is disabled
+  Caching has been disabled for the task
+Skipping task ':checkReproducibleDebugDuplicateClasses' as it is up-to-date.
+Resolve mutations for :desugarReproducibleDebugFileDependencies (Thread[#58,included builds,5,main]) started.
+:desugarReproducibleDebugFileDependencies (Thread[#58,included builds,5,main]) started.
+
+> Task :desugarReproducibleDebugFileDependencies UP-TO-DATE
+Caching disabled for task ':desugarReproducibleDebugFileDependencies' because:
+  Build cache is disabled
+Skipping task ':desugarReproducibleDebugFileDependencies' as it is up-to-date.
+Resolve mutations for :mergeExtDexReproducibleDebug (Thread[#58,included builds,5,main]) started.
+:mergeExtDexReproducibleDebug (Thread[#60,Execution worker Thread 2,5,main]) started.
+
+> Task :mergeExtDexReproducibleDebug UP-TO-DATE
+Caching disabled for task ':mergeExtDexReproducibleDebug' because:
+  Build cache is disabled
+Skipping task ':mergeExtDexReproducibleDebug' as it is up-to-date.
+Resolve mutations for :mergeLibDexReproducibleDebug (Thread[#58,included builds,5,main]) started.
+:mergeLibDexReproducibleDebug (Thread[#58,included builds,5,main]) started.
+
+> Task :mergeLibDexReproducibleDebug UP-TO-DATE
+Caching disabled for task ':mergeLibDexReproducibleDebug' because:
+  Build cache is disabled
+Skipping task ':mergeLibDexReproducibleDebug' as it is up-to-date.
+Resolve mutations for :dexBuilderReproducibleDebug (Thread[#60,Execution worker Thread 2,5,main]) started.
+:dexBuilderReproducibleDebug (Thread[#61,Execution worker Thread 3,5,main]) started.
+
+> Task :dexBuilderReproducibleDebug UP-TO-DATE
+Caching disabled for task ':dexBuilderReproducibleDebug' because:
+  Build cache is disabled
+Skipping task ':dexBuilderReproducibleDebug' as it is up-to-date.
+Resolve mutations for :mergeProjectDexReproducibleDebug (Thread[#61,Execution worker Thread 3,5,main]) started.
+:mergeProjectDexReproducibleDebug (Thread[#61,Execution worker Thread 3,5,main]) started.
+
+> Task :mergeProjectDexReproducibleDebug UP-TO-DATE
+Caching disabled for task ':mergeProjectDexReproducibleDebug' because:
+  Build cache is disabled
+Skipping task ':mergeProjectDexReproducibleDebug' as it is up-to-date.
+Resolve mutations for :compressReproducibleDebugJavaRes (Thread[#61,Execution worker Thread 3,5,main]) started.
+:compressReproducibleDebugJavaRes (Thread[#60,Execution worker Thread 2,5,main]) started.
+
+> Task :compressReproducibleDebugJavaRes NO-SOURCE
+file or directory '/home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/src/main/resources', not found
+file or directory '/home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/src/reproducible/resources', not found
+file or directory '/home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/src/debug/resources', not found
+file or directory '/home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/src/reproducibleDebug/resources', not found
+Skipping task ':compressReproducibleDebugJavaRes' as it has no source files and no previous output files.
+Resolve mutations for :mergeReproducibleDebugJavaResource (Thread[#61,Execution worker Thread 3,5,main]) started.
+:mergeReproducibleDebugJavaResource (Thread[#58,included builds,5,main]) started.
+
+> Task :mergeReproducibleDebugJavaResource UP-TO-DATE
+Caching disabled for task ':mergeReproducibleDebugJavaResource' because:
+  Build cache is disabled
+  Caching has been disabled for the task
+Skipping task ':mergeReproducibleDebugJavaResource' as it is up-to-date.
+Resolve mutations for :mergeReproducibleDebugJniLibFolders (Thread[#60,Execution worker Thread 2,5,main]) started.
+:mergeReproducibleDebugJniLibFolders (Thread[#61,Execution worker Thread 3,5,main]) started.
+
+> Task :mergeReproducibleDebugJniLibFolders UP-TO-DATE
+Caching disabled for task ':mergeReproducibleDebugJniLibFolders' because:
+  Build cache is disabled
+  Simple merging task
+Skipping task ':mergeReproducibleDebugJniLibFolders' as it is up-to-date.
+Resolve mutations for :mergeReproducibleDebugNativeLibs (Thread[#60,Execution worker Thread 2,5,main]) started.
+:mergeReproducibleDebugNativeLibs (Thread[#60,Execution worker Thread 2,5,main]) started.
+
+> Task :mergeReproducibleDebugNativeLibs NO-SOURCE
+Skipping task ':mergeReproducibleDebugNativeLibs' as it has no source files and no previous output files.
+Resolve mutations for :stripReproducibleDebugDebugSymbols (Thread[#61,Execution worker Thread 3,5,main]) started.
+:stripReproducibleDebugDebugSymbols (Thread[#58,included builds,5,main]) started.
+
+> Task :stripReproducibleDebugDebugSymbols NO-SOURCE
+Skipping task ':stripReproducibleDebugDebugSymbols' as it has no source files and no previous output files.
+Resolve mutations for :validateSigningReproducibleDebug (Thread[#58,included builds,5,main]) started.
+:validateSigningReproducibleDebug (Thread[#58,included builds,5,main]) started.
+
+> Task :validateSigningReproducibleDebug UP-TO-DATE
+Caching disabled for task ':validateSigningReproducibleDebug' because:
+  Build cache is disabled
+  Caching has been disabled for the task
+Skipping task ':validateSigningReproducibleDebug' as it is up-to-date.
+Resolve mutations for :writeReproducibleDebugAppMetadata (Thread[#61,Execution worker Thread 3,5,main]) started.
+:writeReproducibleDebugAppMetadata (Thread[#61,Execution worker Thread 3,5,main]) started.
+
+> Task :writeReproducibleDebugAppMetadata UP-TO-DATE
+Caching disabled for task ':writeReproducibleDebugAppMetadata' because:
+  Build cache is disabled
+  Caching has been disabled for the task
+Skipping task ':writeReproducibleDebugAppMetadata' as it is up-to-date.
+Resolve mutations for :writeReproducibleDebugSigningConfigVersions (Thread[#61,Execution worker Thread 3,5,main]) started.
+:writeReproducibleDebugSigningConfigVersions (Thread[#61,Execution worker Thread 3,5,main]) started.
+
+> Task :writeReproducibleDebugSigningConfigVersions UP-TO-DATE
+Caching disabled for task ':writeReproducibleDebugSigningConfigVersions' because:
+  Build cache is disabled
+  Caching has been disabled for the task
+Skipping task ':writeReproducibleDebugSigningConfigVersions' as it is up-to-date.
+Resolve mutations for :packageReproducibleDebug (Thread[#58,included builds,5,main]) started.
+:packageReproducibleDebug (Thread[#58,included builds,5,main]) started.
+
+> Task :packageReproducibleDebug UP-TO-DATE
+Custom actions are attached to task ':packageReproducibleDebug'.
+Caching disabled for task ':packageReproducibleDebug' because:
+  Build cache is disabled
+  Caching has been disabled for the task
+Skipping task ':packageReproducibleDebug' as it is up-to-date.
+Resolve mutations for :createReproducibleDebugApkListingFileRedirect (Thread[#61,Execution worker Thread 3,5,main]) started.
+:createReproducibleDebugApkListingFileRedirect (Thread[#61,Execution worker Thread 3,5,main]) started.
+
+> Task :createReproducibleDebugApkListingFileRedirect UP-TO-DATE
+Caching disabled for task ':createReproducibleDebugApkListingFileRedirect' because:
+  Build cache is disabled
+  Caching has been disabled for the task
+Skipping task ':createReproducibleDebugApkListingFileRedirect' as it is up-to-date.
+Resolve mutations for :generateReproducibleDebugAndroidTestAssets (Thread[#58,included builds,5,main]) started.
+:generateReproducibleDebugAndroidTestAssets (Thread[#60,Execution worker Thread 2,5,main]) started.
+
+> Task :generateReproducibleDebugAndroidTestAssets UP-TO-DATE
+Skipping task ':generateReproducibleDebugAndroidTestAssets' as it has no actions.
+Resolve mutations for :mergeReproducibleDebugAndroidTestAssets (Thread[#60,Execution worker Thread 2,5,main]) started.
+:mergeReproducibleDebugAndroidTestAssets (Thread[#60,Execution worker Thread 2,5,main]) started.
+
+> Task :mergeReproducibleDebugAndroidTestAssets UP-TO-DATE
+Caching disabled for task ':mergeReproducibleDebugAndroidTestAssets' because:
+  Build cache is disabled
+  Simple merging task
+Skipping task ':mergeReproducibleDebugAndroidTestAssets' as it is up-to-date.
+Resolve mutations for :compressReproducibleDebugAndroidTestAssets (Thread[#58,included builds,5,main]) started.
+:compressReproducibleDebugAndroidTestAssets (Thread[#61,Execution worker Thread 3,5,main]) started.
+
+> Task :compressReproducibleDebugAndroidTestAssets UP-TO-DATE
+Caching disabled for task ':compressReproducibleDebugAndroidTestAssets' because:
+  Build cache is disabled
+Skipping task ':compressReproducibleDebugAndroidTestAssets' as it is up-to-date.
+Resolve mutations for :generateReproducibleDebugAndroidTestGlobalSynthetics (Thread[#58,included builds,5,main]) started.
+:generateReproducibleDebugAndroidTestGlobalSynthetics (Thread[#58,included builds,5,main]) started.
+
+> Task :generateReproducibleDebugAndroidTestGlobalSynthetics UP-TO-DATE
+Caching disabled for task ':generateReproducibleDebugAndroidTestGlobalSynthetics' because:
+  Build cache is disabled
+Skipping task ':generateReproducibleDebugAndroidTestGlobalSynthetics' as it is up-to-date.
+Resolve mutations for :checkReproducibleDebugAndroidTestDuplicateClasses (Thread[#61,Execution worker Thread 3,5,main]) started.
+:checkReproducibleDebugAndroidTestDuplicateClasses (Thread[#60,Execution worker Thread 2,5,main]) started.
+
+> Task :checkReproducibleDebugAndroidTestDuplicateClasses UP-TO-DATE
+Caching disabled for task ':checkReproducibleDebugAndroidTestDuplicateClasses' because:
+  Build cache is disabled
+  Caching has been disabled for the task
+Skipping task ':checkReproducibleDebugAndroidTestDuplicateClasses' as it is up-to-date.
+Resolve mutations for :desugarReproducibleDebugAndroidTestFileDependencies (Thread[#60,Execution worker Thread 2,5,main]) started.
+:desugarReproducibleDebugAndroidTestFileDependencies (Thread[#60,Execution worker Thread 2,5,main]) started.
+
+> Task :desugarReproducibleDebugAndroidTestFileDependencies UP-TO-DATE
+Caching disabled for task ':desugarReproducibleDebugAndroidTestFileDependencies' because:
+  Build cache is disabled
+Skipping task ':desugarReproducibleDebugAndroidTestFileDependencies' as it is up-to-date.
+Resolve mutations for :mergeExtDexReproducibleDebugAndroidTest (Thread[#60,Execution worker Thread 2,5,main]) started.
+:mergeExtDexReproducibleDebugAndroidTest (Thread[#60,Execution worker Thread 2,5,main]) started.
+
+> Task :mergeExtDexReproducibleDebugAndroidTest UP-TO-DATE
+Caching disabled for task ':mergeExtDexReproducibleDebugAndroidTest' because:
+  Build cache is disabled
+Skipping task ':mergeExtDexReproducibleDebugAndroidTest' as it is up-to-date.
+Resolve mutations for :mergeLibDexReproducibleDebugAndroidTest (Thread[#60,Execution worker Thread 2,5,main]) started.
+:mergeLibDexReproducibleDebugAndroidTest (Thread[#60,Execution worker Thread 2,5,main]) started.
+
+> Task :mergeLibDexReproducibleDebugAndroidTest UP-TO-DATE
+Caching disabled for task ':mergeLibDexReproducibleDebugAndroidTest' because:
+  Build cache is disabled
+Skipping task ':mergeLibDexReproducibleDebugAndroidTest' as it is up-to-date.
+Resolve mutations for :checkReproducibleDebugAndroidTestAarMetadata (Thread[#61,Execution worker Thread 3,5,main]) started.
+:checkReproducibleDebugAndroidTestAarMetadata (Thread[#61,Execution worker Thread 3,5,main]) started.
+
+> Task :checkReproducibleDebugAndroidTestAarMetadata UP-TO-DATE
+Caching disabled for task ':checkReproducibleDebugAndroidTestAarMetadata' because:
+  Build cache is disabled
+  Caching has been disabled for the task
+Skipping task ':checkReproducibleDebugAndroidTestAarMetadata' as it is up-to-date.
+Resolve mutations for :mapReproducibleDebugAndroidTestSourceSetPaths (Thread[#61,Execution worker Thread 3,5,main]) started.
+:mapReproducibleDebugAndroidTestSourceSetPaths (Thread[#61,Execution worker Thread 3,5,main]) started.
+
+> Task :mapReproducibleDebugAndroidTestSourceSetPaths UP-TO-DATE
+Caching disabled for task ':mapReproducibleDebugAndroidTestSourceSetPaths' because:
+  Build cache is disabled
+  Caching has been disabled for the task
+Skipping task ':mapReproducibleDebugAndroidTestSourceSetPaths' as it is up-to-date.
+Resolve mutations for :compileReproducibleDebugAndroidTestNavigationResources (Thread[#58,included builds,5,main]) started.
+:compileReproducibleDebugAndroidTestNavigationResources (Thread[#58,included builds,5,main]) started.
+
+> Task :compileReproducibleDebugAndroidTestNavigationResources UP-TO-DATE
+Caching disabled for task ':compileReproducibleDebugAndroidTestNavigationResources' because:
+  Build cache is disabled
+Skipping task ':compileReproducibleDebugAndroidTestNavigationResources' as it is up-to-date.
+Resolve mutations for :processReproducibleDebugAndroidTestResources (Thread[#61,Execution worker Thread 3,5,main]) started.
+:processReproducibleDebugAndroidTestResources (Thread[#61,Execution worker Thread 3,5,main]) started.
+
+> Task :processReproducibleDebugAndroidTestResources UP-TO-DATE
+Caching disabled for task ':processReproducibleDebugAndroidTestResources' because:
+  Build cache is disabled
+Skipping task ':processReproducibleDebugAndroidTestResources' as it is up-to-date.
+Resolve mutations for :dexBuilderReproducibleDebugAndroidTest (Thread[#58,included builds,5,main]) started.
+:dexBuilderReproducibleDebugAndroidTest (Thread[#60,Execution worker Thread 2,5,main]) started.
+
+> Task :dexBuilderReproducibleDebugAndroidTest UP-TO-DATE
+Caching disabled for task ':dexBuilderReproducibleDebugAndroidTest' because:
+  Build cache is disabled
+Skipping task ':dexBuilderReproducibleDebugAndroidTest' as it is up-to-date.
+Resolve mutations for :mergeProjectDexReproducibleDebugAndroidTest (Thread[#58,included builds,5,main]) started.
+:mergeProjectDexReproducibleDebugAndroidTest (Thread[#60,Execution worker Thread 2,5,main]) started.
+
+> Task :mergeProjectDexReproducibleDebugAndroidTest UP-TO-DATE
+Caching disabled for task ':mergeProjectDexReproducibleDebugAndroidTest' because:
+  Build cache is disabled
+Skipping task ':mergeProjectDexReproducibleDebugAndroidTest' as it is up-to-date.
+Resolve mutations for :compressReproducibleDebugAndroidTestJavaRes (Thread[#58,included builds,5,main]) started.
+:compressReproducibleDebugAndroidTestJavaRes (Thread[#60,Execution worker Thread 2,5,main]) started.
+
+> Task :compressReproducibleDebugAndroidTestJavaRes NO-SOURCE
+file or directory '/home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/src/androidTest/resources', not found
+file or directory '/home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/src/androidTestReproducible/resources', not found
+file or directory '/home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/src/androidTestDebug/resources', not found
+file or directory '/home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/src/androidTestReproducibleDebug/resources', not found
+Skipping task ':compressReproducibleDebugAndroidTestJavaRes' as it has no source files and no previous output files.
+Resolve mutations for :mergeReproducibleDebugAndroidTestJavaResource (Thread[#58,included builds,5,main]) started.
+:mergeReproducibleDebugAndroidTestJavaResource (Thread[#60,Execution worker Thread 2,5,main]) started.
+
+> Task :mergeReproducibleDebugAndroidTestJavaResource UP-TO-DATE
+Caching disabled for task ':mergeReproducibleDebugAndroidTestJavaResource' because:
+  Build cache is disabled
+  Caching has been disabled for the task
+Skipping task ':mergeReproducibleDebugAndroidTestJavaResource' as it is up-to-date.
+Resolve mutations for :mergeReproducibleDebugAndroidTestJniLibFolders (Thread[#60,Execution worker Thread 2,5,main]) started.
+:mergeReproducibleDebugAndroidTestJniLibFolders (Thread[#60,Execution worker Thread 2,5,main]) started.
+
+> Task :mergeReproducibleDebugAndroidTestJniLibFolders UP-TO-DATE
+Caching disabled for task ':mergeReproducibleDebugAndroidTestJniLibFolders' because:
+  Build cache is disabled
+  Simple merging task
+Skipping task ':mergeReproducibleDebugAndroidTestJniLibFolders' as it is up-to-date.
+Resolve mutations for :mergeReproducibleDebugAndroidTestNativeLibs (Thread[#60,Execution worker Thread 2,5,main]) started.
+:mergeReproducibleDebugAndroidTestNativeLibs (Thread[#61,Execution worker Thread 3,5,main]) started.
+INFO         | Android emulator version 37.3.10.0 (build_id 16970787) (CL:N/A)
+INFO         | Graphics backend: gfxstream
+INFO         | Found systemPath /usr/local/lib/android/sdk/system-images/android-35/default/x86_64/
+
+> Task :mergeReproducibleDebugAndroidTestNativeLibs NO-SOURCE
+Skipping task ':mergeReproducibleDebugAndroidTestNativeLibs' as it has no source files and no previous output files.
+Resolve mutations for :stripReproducibleDebugAndroidTestDebugSymbols (Thread[#60,Execution worker Thread 2,5,main]) started.
+:stripReproducibleDebugAndroidTestDebugSymbols (Thread[#60,Execution worker Thread 2,5,main]) started.
+
+> Task :stripReproducibleDebugAndroidTestDebugSymbols NO-SOURCE
+Skipping task ':stripReproducibleDebugAndroidTestDebugSymbols' as it has no source files and no previous output files.
+Resolve mutations for :validateSigningReproducibleDebugAndroidTest (Thread[#60,Execution worker Thread 2,5,main]) started.
+:validateSigningReproducibleDebugAndroidTest (Thread[#60,Execution worker Thread 2,5,main]) started.
+
+> Task :validateSigningReproducibleDebugAndroidTest UP-TO-DATE
+Caching disabled for task ':validateSigningReproducibleDebugAndroidTest' because:
+  Build cache is disabled
+  Caching has been disabled for the task
+Skipping task ':validateSigningReproducibleDebugAndroidTest' as it is up-to-date.
+Resolve mutations for :writeReproducibleDebugAndroidTestSigningConfigVersions (Thread[#60,Execution worker Thread 2,5,main]) started.
+:writeReproducibleDebugAndroidTestSigningConfigVersions (Thread[#60,Execution worker Thread 2,5,main]) started.
+
+> Task :writeReproducibleDebugAndroidTestSigningConfigVersions UP-TO-DATE
+Caching disabled for task ':writeReproducibleDebugAndroidTestSigningConfigVersions' because:
+  Build cache is disabled
+  Caching has been disabled for the task
+Skipping task ':writeReproducibleDebugAndroidTestSigningConfigVersions' as it is up-to-date.
+Resolve mutations for :packageReproducibleDebugAndroidTest (Thread[#60,Execution worker Thread 2,5,main]) started.
+:packageReproducibleDebugAndroidTest (Thread[#60,Execution worker Thread 2,5,main]) started.
+
+> Task :packageReproducibleDebugAndroidTest UP-TO-DATE
+Custom actions are attached to task ':packageReproducibleDebugAndroidTest'.
+Caching disabled for task ':packageReproducibleDebugAndroidTest' because:
+  Build cache is disabled
+  Caching has been disabled for the task
+Skipping task ':packageReproducibleDebugAndroidTest' as it is up-to-date.
+Resolve mutations for :createReproducibleDebugAndroidTestApkListingFileRedirect (Thread[#60,Execution worker Thread 2,5,main]) started.
+:createReproducibleDebugAndroidTestApkListingFileRedirect (Thread[#60,Execution worker Thread 2,5,main]) started.
+
+> Task :createReproducibleDebugAndroidTestApkListingFileRedirect UP-TO-DATE
+Caching disabled for task ':createReproducibleDebugAndroidTestApkListingFileRedirect' because:
+  Build cache is disabled
+  Caching has been disabled for the task
+Skipping task ':createReproducibleDebugAndroidTestApkListingFileRedirect' as it is up-to-date.
+WARNING      | Malformed memory size '0' for key 'vm.heapSize'. Only integer values between 1MB and 1TB (with optional KB, MB, GB, TB suffixes) are supported. Falling back to default value: 0
+INFO         | Increasing RAM size to 2560MB
+INFO         | Guest GLES Driver: Auto (ext controls)
+INFO         | emuglConfig_init: vulkan_mode_selected:swiftshader gles_mode_selected:swiftshader
+INFO         | Checking system compatibility:
+INFO         |   Checking: hasSufficientDiskSpace
+INFO         |      Ok: Disk space requirements to run avd: `dev35_default_x86_64_Medium_Phone` are met
+INFO         |   Checking: hasSufficientHwGpu
+INFO         |      Ok: Hardware GPU compatibility checks are not required
+INFO         |   Checking: hasSufficientSystem
+INFO         |      Ok: System requirements to run avd: `dev35_default_x86_64_Medium_Phone` are met
+WARNING      | Feature QuickbootFileBacked is disabled due to stability issues, if you really want that, the environment variable ANDROID_EMU_FORCE_QUICKBOOT_FILE_BACKED need to set to 1
+INFO         | Storing crashdata in: /tmp/android-runner/emu-crash-37.3.10.db, detection is enabled for process: 7545
+INFO         | Initializing gfxstream backend
+INFO         | startOpenglesRendererImpl: gpu info
+INFO         | 
+INFO         | initIcdPaths: ICD set to 'swiftshader', using Swiftshader ICD
+INFO         | Setting ICD filenames for the loader = /usr/local/lib/android/sdk/emulator/lib64/vulkan/vk_swiftshader_icd.json
+INFO         | SharedLibrary::open for [/usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/lib64/vulkan/libvulkan.so]
+INFO         | SharedLibrary::open for [/usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/lib64/vulkan/libvulkan.so.1]
+INFO         | SharedLibrary::open for [/usr/local/lib/android/sdk/emulator/lib64/vulkan/libvulkan.so]
+INFO         | Added library: /usr/local/lib/android/sdk/emulator/lib64/vulkan/libvulkan.so
+INFO         | Selecting Vulkan device: SwiftShader Device (Subzero), Version: 1.3.0
+INFO         | Using Vulkan externalMemoryMode: OpaqueFd for VkEmulation
+INFO         | Format VK_FORMAT_G10X6_B10X6R10X6_2PLANE_422_UNORM_3PACK16 does not support YCbCr sampler conversion
+INFO         | SharedLibrary::open for [libX11]
+WARNING      | Could not open libX11.so, try libX11.so.6
+INFO         | SharedLibrary::open for [libX11.so.6]
+INFO         | SharedLibrary::open for [libX11-xcb]
+WARNING      | Could not open libX11-xcb.so, try libX11-xcb.so.1
+INFO         | SharedLibrary::open for [libX11-xcb.so.1]
+INFO         | queryConfigs: Host EGL config 0x10 was not added
+INFO         | queryConfigs: Host EGL config 0x11 was not added
+INFO         | queryConfigs: Host EGL config 0x12 was not added
+INFO         | queryConfigs: Host EGL config 0x13 was not added
+INFO         | queryConfigs: Host EGL config 0x14 was not added
+INFO         | queryConfigs: Host EGL config 0x15 was not added
+INFO         | queryConfigs: Host EGL config 0x17 was not added
+INFO         | queryConfigs: Host EGL config 0x18 was not added
+INFO         | queryConfigs: Host EGL config 0x19 was not added
+INFO         | queryConfigs: Host EGL config 0x1a was not added
+INFO         | queryConfigs: Host EGL config 0x1b was not added
+INFO         | queryConfigs: Host EGL config 0x1c was not added
+INFO         | queryConfigs: Host EGL config 0x1d was not added
+INFO         | queryConfigs: Host EGL config 0x1e was not added
+INFO         | queryConfigs: Host EGL config 0x1f was not added
+INFO         | queryConfigs: Host EGL config 0x21 was not added
+INFO         | queryConfigs: Host EGL config 0x22 was not added
+INFO         | queryConfigs: Host EGL config 0x23 was not added
+INFO         | queryConfigs: Host EGL config 0x24 was not added
+INFO         | queryConfigs: Host EGL config 0x25 was not added
+INFO         | queryConfigs: Host EGL config 0x26 was not added
+INFO         | queryConfigs: Host EGL config 0x27 was not added
+INFO         | queryConfigs: Host EGL config 0x28 was not added
+INFO         | queryConfigs: Host EGL config 0x29 was not added
+INFO         | queryConfigs: Host EGL config 0x2a was not added
+INFO         | queryConfigs: Host EGL config 0x2b was not added
+INFO         | queryConfigs: Host EGL config 0x2c was not added
+INFO         | queryConfigs: Host EGL config 0x2d was not added
+INFO         | queryConfigs: Host EGL config 0x2e was not added
+INFO         | queryConfigs: Host EGL config 0x2f was not added
+INFO         | queryConfigs: Host EGL config 0x30 was not added
+INFO         | queryConfigs: Host EGL config 0x31 was not added
+INFO         | queryConfigs: Host EGL config 0x32 was not added
+INFO         | queryConfigs: Host EGL config 0x33 was not added
+INFO         | queryConfigs: Host EGL config 0x35 was not added
+INFO         | queryConfigs: Host EGL config 0x36 was not added
+INFO         | queryConfigs: Host EGL config 0x37 was not added
+INFO         | queryConfigs: Host EGL config 0x38 was not added
+INFO         | queryConfigs: Host EGL config 0x39 was not added
+INFO         | queryConfigs: Host EGL config 0x3a was not added
+INFO         | queryConfigs: Host EGL config 0x3b was not added
+INFO         | queryConfigs: Host EGL config 0x3c was not added
+INFO         | queryConfigs: Host EGL config 0x3d was not added
+INFO         | queryConfigs: Host EGL config 0x3f was not added
+INFO         | queryConfigs: Host EGL config 0x40 was not added
+INFO         | queryConfigs: Host EGL config 0x41 was not added
+INFO         | queryConfigs: Host EGL config 0x42 was not added
+INFO         | queryConfigs: Host EGL config 0x43 was not added
+INFO         | queryConfigs: Host EGL config 0x44 was not added
+INFO         | queryConfigs: Host EGL config 0x45 was not added
+INFO         | queryConfigs: Host EGL config 0x46 was not added
+INFO         | queryConfigs: Host EGL config 0x47 was not added
+INFO         | queryConfigs: Host EGL config 0x48 was not added
+INFO         | queryConfigs: Host EGL config 0x49 was not added
+INFO         | queryConfigs: Host EGL config 0x4a was not added
+INFO         | queryConfigs: Host EGL config 0x4b was not added
+INFO         | queryConfigs: Host EGL config 0x1 was not added
+INFO         | queryConfigs: Host EGL config 0x2 was not added
+INFO         | queryConfigs: Host EGL config 0x3 was not added
+INFO         | queryConfigs: Host EGL config 0x5 was not added
+INFO         | queryConfigs: Host EGL config 0x6 was not added
+INFO         | queryConfigs: Host EGL config 0x7 was not added
+INFO         | queryConfigs: Host EGL config 0x8 was not added
+INFO         | queryConfigs: Host EGL config 0xa was not added
+INFO         | queryConfigs: Host EGL config 0xb was not added
+INFO         | queryConfigs: Host EGL config 0xc was not added
+INFO         | queryConfigs: Host EGL config 0xd was not added
+INFO         | queryConfigs: Host EGL config 0xe was not added
+INFO         | queryConfigs: Host EGL config 0xf was not added
+INFO         | Initializing VkEmulation features:
+INFO         |     glInteropSupported: false
+INFO         |     useDeferredCommands: true
+INFO         |     createResourceWithRequirements: true
+INFO         |     useVulkanComposition: false
+INFO         |     useVulkanNativeSwapchain: false
+INFO         |     enable guestRenderDoc: false
+INFO         |     enable Ycbcr emulation: false
+INFO         |     guestVulkanOnly: false
+INFO         |     useDedicatedAllocations: false
+INFO         |     guestVulkanMaxApiVersion: 1.3.0
+INFO         |     enableProtectedMemoryEmulation: false
+INFO         |     VulkanDisableShaderFloatControls2: disabled ((vk_util::extensionSupported(mDeviceInfo.extensions, VK_KHR_SHADER_FLOAT_CONTROLS_2_EXTENSION_NAME) || mDeviceInfo.physdevProps.apiVersion >= VK_API_VERSION_1_4) && mDeviceInfo.physdevProps.vendorID == 0x1010)
+INFO         | Graphics Adapter Vendor Google (Google Inc.)
+INFO         | Graphics Adapter Android Emulator OpenGL ES Translator (Google SwiftShader)
+INFO         | Graphics API Version OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1)
+INFO         | Graphics API Extensions GL_OES_EGL_sync GL_OES_EGL_image GL_OES_EGL_image_external GL_OES_depth24 GL_OES_depth32 GL_OES_element_index_uint GL_OES_texture_float GL_OES_texture_float_linear GL_OES_compressed_paletted_texture GL_OES_compressed_ETC1_RGB8_texture GL_OES_depth_texture GL_OES_texture_half_float GL_OES_texture_half_float_linear GL_OES_packed_depth_stencil GL_OES_vertex_half_float GL_OES_standard_derivatives GL_OES_texture_npot GL_OES_rgb8_rgba8 GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT_texture_format_BGRA8888 GL_APPLE_texture_format_BGRA8888 
+INFO         | Graphics Device Extensions N/A
+INFO         | Disabling sparse binding feature support
+INFO         | Sending adb public key [QAAAALsb4FCNjh1zF2ad7AOnAzIis1iSvaZQz2Q5K3lCFv/XsmIYwiJWEkdrZxppiOo1vYtBhOgDSi4uT0wkoahkml5iHegq8sxgyPj4VeXOYNzSEdskaISPZE7QHzqS0vk4w+WlmDhmBNPsB0iR7rHtBcUEGvlUl5Rpz9qilLaNX7z2G+tKORUX8ZazQUbEi5e4COM6gJyR0A6XpqnMeyAvjgz8wXzHbBFNUjGXZ05C3Ar0MpyWDUNRoG5HJNbj5mWL87jtYOyHxxYOJN0NzhszLiRgqEjpoCH2CIKsEbFTgGsZFU6Xb+rUUhC7tRBmfnQnmcG/qY0VCNHeWYNt16Rnvk75EgGgA/PVN6+5wzuF9EonJqWWAhzAmazvd7FZjIsNYtzLoHnRrDjdGR+KcU8cWlcUqUF1OssHbPZNLa1wtmHT9qEyF7b2DledMWA2K4YDL7NqGyn2wML6+h7TCSzA4KMyQWXEvBzSlotW17JNnUzPFYZo+4o+p1/6SCXwMFNCBHWeCN3nmoaBg+empFUOqa3719BObhyrVkWQu6XA5vDBOW7e6U+ZQpnrqC+TOdNVReY4c15hprwF0ncORVQwbKhAX7gppffyMx0m+xo9SNnMI0EDoN0f9RLOPFG2o4OYTvOaMCOyK+VXs7y7cTIgsJ47x11HbtvWQd1bCgppJ5qXxeymcwEAAQA= runner@unknown]
+INFO         | Userspace boot properties:
+INFO         |   androidboot.boot_devices=pci0000:00/0000:00:03.0 pci0000:00/0000:00:06.0
+INFO         |   androidboot.dalvik.vm.heapsize=576m
+INFO         |   androidboot.debug.hwui.renderer=skiagl
+INFO         |   androidboot.debug.sf.nobootanimation=1
+INFO         |   androidboot.hardware=ranchu
+INFO         |   androidboot.hardware.gltransport=pipe
+INFO         |   androidboot.hardware.vulkan=ranchu
+INFO         |   androidboot.logcat=*:V
+INFO         |   androidboot.opengles.version=196608
+INFO         |   androidboot.qemu=1
+INFO         |   androidboot.qemu.adb.pubkey=QAAAALsb4FCNjh1zF2ad7AOnAzIis1iSvaZQz2Q5K3lCFv/XsmIYwiJWEkdrZxppiOo1vYtBhOgDSi4uT0wkoahkml5iHegq8sxgyPj4VeXOYNzSEdskaISPZE7QHzqS0vk4w+WlmDhmBNPsB0iR7rHtBcUEGvlUl5Rpz9qilLaNX7z2G+tKORUX8ZazQUbEi5e4COM6gJyR0A6XpqnMeyAvjgz8wXzHbBFNUjGXZ05C3Ar0MpyWDUNRoG5HJNbj5mWL87jtYOyHxxYOJN0NzhszLiRgqEjpoCH2CIKsEbFTgGsZFU6Xb+rUUhC7tRBmfnQnmcG/qY0VCNHeWYNt16Rnvk75EgGgA/PVN6+5wzuF9EonJqWWAhzAmazvd7FZjIsNYtzLoHnRrDjdGR+KcU8cWlcUqUF1OssHbPZNLa1wtmHT9qEyF7b2DledMWA2K4YDL7NqGyn2wML6+h7TCSzA4KMyQWXEvBzSlotW17JNnUzPFYZo+4o+p1/6SCXwMFNCBHWeCN3nmoaBg+empFUOqa3719BObhyrVkWQu6XA5vDBOW7e6U+ZQpnrqC+TOdNVReY4c15hprwF0ncORVQwbKhAX7gppffyMx0m+xo9SNnMI0EDoN0f9RLOPFG2o4OYTvOaMCOyK+VXs7y7cTIgsJ47x11HbtvWQd1bCgppJ5qXxeymcwEAAQA= runner@unknown
+INFO         |   androidboot.qemu.avd_name=dev35_default_x86_64_Medium_Phone
+INFO         |   androidboot.qemu.camera_hq_edge_processing=0
+INFO         |   androidboot.qemu.camera_protocol_ver=1
+INFO         |   androidboot.qemu.cpuvulkan.version=4206592
+INFO         |   androidboot.qemu.gltransport.drawFlushInterval=800
+INFO         |   androidboot.qemu.gltransport.name=pipe
+INFO         |   androidboot.qemu.hwcodec.avcdec=2
+INFO         |   androidboot.qemu.hwcodec.hevcdec=2
+INFO         |   androidboot.qemu.hwcodec.vpxdec=2
+INFO         |   androidboot.qemu.settings.system.screen_off_timeout=2147483647
+INFO         |   androidboot.qemu.skin=1080x2400
+INFO         |   androidboot.qemu.virtiowifi=1
+INFO         |   androidboot.qemu.vsync=60
+INFO         |   androidboot.serialno=EMULATOR37X3X10X0
+INFO         |   androidboot.vbmeta.digest=602b0c809848f3be570a96601071931225108ec3b3739d99a1dc41db38efe83c
+INFO         |   androidboot.vbmeta.hash_alg=sha256
+INFO         |   androidboot.vbmeta.size=6720
+INFO         |   androidboot.veritymode=enforcing
+snapshot name default_boot
+Loadable
+
+> Task :mediumPhoneSetup
+Caching disabled for task ':mediumPhoneSetup' because:
+  Build cache is disabled
+Task ':mediumPhoneSetup' is not up-to-date because:
+  Task has not declared any outputs despite executing actions.
+The device "mediumPhone" does not specify a "testedAbi".
+This currently defaults to "x86_64", but will change to "arm64-v8a" in AGP 10.0.
+
+The system image configured for "mediumPhone" does not support NDK translation,
+so it will be unable to run tests built for "arm64-v8a".
+
+To keep the current behavior and prevent test failures in AGP 10.0,
+explicitly set the ABI: testedAbi = "x86_64"
+Device: dev35_default_x86_64_Medium_Phone already exists. AVD creation skipped.
+Checking default_boot on device dev35_default_x86_64_Medium_Phone is loadable.
+Waiting for a process to complete (timeout 600 seconds)
+Snapshot already exists for device dev35_default_x86_64_Medium_Phone
+Resolve mutations for :mediumPhoneReproducibleDebugAndroidTest (Thread[#59,Execution worker,5,main]) started.
+:mediumPhoneReproducibleDebugAndroidTest (Thread[#60,Execution worker Thread 2,5,main]) started.
+INFO         | Android emulator version 37.3.10.0 (build_id 16970787) (CL:N/A)
+INFO         | Graphics backend: gfxstream
+INFO         | Found systemPath /usr/local/lib/android/sdk/system-images/android-35/default/x86_64/
+Waiting for dev35_default_x86_64_Medium_Phone to be attached to adb. Last attempt: com.android.build.gradle.internal.testing.AdbHelper$DeviceNotFoundException: Failed to find serial for device id: ea3fef04-f516-483f-9722-1af6dbf3a19a_GradleManagedDevice
+WARNING      | Malformed memory size '0' for key 'vm.heapSize'. Only integer values between 1MB and 1TB (with optional KB, MB, GB, TB suffixes) are supported. Falling back to default value: 0
+INFO         | Increasing RAM size to 2560MB
+INFO         | Guest GLES Driver: Auto (ext controls)
+INFO         | emuglConfig_init: vulkan_mode_selected:swiftshader gles_mode_selected:swiftshader
+INFO         | Checking system compatibility:
+INFO         |   Checking: hasSufficientDiskSpace
+INFO         |      Ok: Disk space requirements to run avd: `dev35_default_x86_64_Medium_Phone` are met
+INFO         |   Checking: hasSufficientHwGpu
+INFO         |      Ok: Hardware GPU compatibility checks are not required
+INFO         |   Checking: hasSufficientSystem
+INFO         |      Ok: System requirements to run avd: `dev35_default_x86_64_Medium_Phone` are met
+WARNING      | Feature QuickbootFileBacked is disabled due to stability issues, if you really want that, the environment variable ANDROID_EMU_FORCE_QUICKBOOT_FILE_BACKED need to set to 1
+INFO         | Storing crashdata in: /tmp/android-runner/emu-crash-37.3.10.db, detection is enabled for process: 7596
+INFO         | Initializing gfxstream backend
+INFO         | startOpenglesRendererImpl: gpu info
+INFO         | 
+INFO         | initIcdPaths: ICD set to 'swiftshader', using Swiftshader ICD
+INFO         | Setting ICD filenames for the loader = /usr/local/lib/android/sdk/emulator/lib64/vulkan/vk_swiftshader_icd.json
+INFO         | SharedLibrary::open for [/usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/lib64/vulkan/libvulkan.so]
+INFO         | SharedLibrary::open for [/usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/lib64/vulkan/libvulkan.so.1]
+INFO         | SharedLibrary::open for [/usr/local/lib/android/sdk/emulator/lib64/vulkan/libvulkan.so]
+INFO         | Added library: /usr/local/lib/android/sdk/emulator/lib64/vulkan/libvulkan.so
+INFO         | Selecting Vulkan device: SwiftShader Device (Subzero), Version: 1.3.0
+INFO         | Using Vulkan externalMemoryMode: OpaqueFd for VkEmulation
+INFO         | Format VK_FORMAT_G10X6_B10X6R10X6_2PLANE_422_UNORM_3PACK16 does not support YCbCr sampler conversion
+INFO         | SharedLibrary::open for [libX11]
+WARNING      | Could not open libX11.so, try libX11.so.6
+INFO         | SharedLibrary::open for [libX11.so.6]
+INFO         | SharedLibrary::open for [libX11-xcb]
+WARNING      | Could not open libX11-xcb.so, try libX11-xcb.so.1
+INFO         | SharedLibrary::open for [libX11-xcb.so.1]
+INFO         | queryConfigs: Host EGL config 0x10 was not added
+INFO         | queryConfigs: Host EGL config 0x11 was not added
+INFO         | queryConfigs: Host EGL config 0x12 was not added
+INFO         | queryConfigs: Host EGL config 0x13 was not added
+INFO         | queryConfigs: Host EGL config 0x14 was not added
+INFO         | queryConfigs: Host EGL config 0x15 was not added
+INFO         | queryConfigs: Host EGL config 0x17 was not added
+INFO         | queryConfigs: Host EGL config 0x18 was not added
+INFO         | queryConfigs: Host EGL config 0x19 was not added
+INFO         | queryConfigs: Host EGL config 0x1a was not added
+INFO         | queryConfigs: Host EGL config 0x1b was not added
+INFO         | queryConfigs: Host EGL config 0x1c was not added
+INFO         | queryConfigs: Host EGL config 0x1d was not added
+INFO         | queryConfigs: Host EGL config 0x1e was not added
+INFO         | queryConfigs: Host EGL config 0x1f was not added
+INFO         | queryConfigs: Host EGL config 0x21 was not added
+INFO         | queryConfigs: Host EGL config 0x22 was not added
+INFO         | queryConfigs: Host EGL config 0x23 was not added
+INFO         | queryConfigs: Host EGL config 0x24 was not added
+INFO         | queryConfigs: Host EGL config 0x25 was not added
+INFO         | queryConfigs: Host EGL config 0x26 was not added
+INFO         | queryConfigs: Host EGL config 0x27 was not added
+INFO         | queryConfigs: Host EGL config 0x28 was not added
+INFO         | queryConfigs: Host EGL config 0x29 was not added
+INFO         | queryConfigs: Host EGL config 0x2a was not added
+INFO         | queryConfigs: Host EGL config 0x2b was not added
+INFO         | queryConfigs: Host EGL config 0x2c was not added
+INFO         | queryConfigs: Host EGL config 0x2d was not added
+INFO         | queryConfigs: Host EGL config 0x2e was not added
+INFO         | queryConfigs: Host EGL config 0x2f was not added
+INFO         | queryConfigs: Host EGL config 0x30 was not added
+INFO         | queryConfigs: Host EGL config 0x31 was not added
+INFO         | queryConfigs: Host EGL config 0x32 was not added
+INFO         | queryConfigs: Host EGL config 0x33 was not added
+INFO         | queryConfigs: Host EGL config 0x35 was not added
+INFO         | queryConfigs: Host EGL config 0x36 was not added
+INFO         | queryConfigs: Host EGL config 0x37 was not added
+INFO         | queryConfigs: Host EGL config 0x38 was not added
+INFO         | queryConfigs: Host EGL config 0x39 was not added
+INFO         | queryConfigs: Host EGL config 0x3a was not added
+INFO         | queryConfigs: Host EGL config 0x3b was not added
+INFO         | queryConfigs: Host EGL config 0x3c was not added
+INFO         | queryConfigs: Host EGL config 0x3d was not added
+INFO         | queryConfigs: Host EGL config 0x3f was not added
+INFO         | queryConfigs: Host EGL config 0x40 was not added
+INFO         | queryConfigs: Host EGL config 0x41 was not added
+INFO         | queryConfigs: Host EGL config 0x42 was not added
+INFO         | queryConfigs: Host EGL config 0x43 was not added
+INFO         | queryConfigs: Host EGL config 0x44 was not added
+INFO         | queryConfigs: Host EGL config 0x45 was not added
+INFO         | queryConfigs: Host EGL config 0x46 was not added
+INFO         | queryConfigs: Host EGL config 0x47 was not added
+INFO         | queryConfigs: Host EGL config 0x48 was not added
+INFO         | queryConfigs: Host EGL config 0x49 was not added
+INFO         | queryConfigs: Host EGL config 0x4a was not added
+INFO         | queryConfigs: Host EGL config 0x4b was not added
+INFO         | queryConfigs: Host EGL config 0x1 was not added
+INFO         | queryConfigs: Host EGL config 0x2 was not added
+INFO         | queryConfigs: Host EGL config 0x3 was not added
+INFO         | queryConfigs: Host EGL config 0x5 was not added
+INFO         | queryConfigs: Host EGL config 0x6 was not added
+INFO         | queryConfigs: Host EGL config 0x7 was not added
+INFO         | queryConfigs: Host EGL config 0x8 was not added
+INFO         | queryConfigs: Host EGL config 0xa was not added
+INFO         | queryConfigs: Host EGL config 0xb was not added
+INFO         | queryConfigs: Host EGL config 0xc was not added
+INFO         | queryConfigs: Host EGL config 0xd was not added
+INFO         | queryConfigs: Host EGL config 0xe was not added
+INFO         | queryConfigs: Host EGL config 0xf was not added
+INFO         | Initializing VkEmulation features:
+INFO         |     glInteropSupported: false
+INFO         |     useDeferredCommands: true
+INFO         |     createResourceWithRequirements: true
+INFO         |     useVulkanComposition: false
+INFO         |     useVulkanNativeSwapchain: false
+INFO         |     enable guestRenderDoc: false
+INFO         |     enable Ycbcr emulation: false
+INFO         |     guestVulkanOnly: false
+INFO         |     useDedicatedAllocations: false
+INFO         |     guestVulkanMaxApiVersion: 1.3.0
+INFO         |     enableProtectedMemoryEmulation: false
+INFO         |     VulkanDisableShaderFloatControls2: disabled ((vk_util::extensionSupported(mDeviceInfo.extensions, VK_KHR_SHADER_FLOAT_CONTROLS_2_EXTENSION_NAME) || mDeviceInfo.physdevProps.apiVersion >= VK_API_VERSION_1_4) && mDeviceInfo.physdevProps.vendorID == 0x1010)
+INFO         | Graphics Adapter Vendor Google (Google Inc.)
+INFO         | Graphics Adapter Android Emulator OpenGL ES Translator (Google SwiftShader)
+INFO         | Graphics API Version OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1)
+INFO         | Graphics API Extensions GL_OES_EGL_sync GL_OES_EGL_image GL_OES_EGL_image_external GL_OES_depth24 GL_OES_depth32 GL_OES_element_index_uint GL_OES_texture_float GL_OES_texture_float_linear GL_OES_compressed_paletted_texture GL_OES_compressed_ETC1_RGB8_texture GL_OES_depth_texture GL_OES_texture_half_float GL_OES_texture_half_float_linear GL_OES_packed_depth_stencil GL_OES_vertex_half_float GL_OES_standard_derivatives GL_OES_texture_npot GL_OES_rgb8_rgba8 GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT_texture_format_BGRA8888 GL_APPLE_texture_format_BGRA8888 
+INFO         | Graphics Device Extensions N/A
+INFO         | Disabling sparse binding feature support
+INFO         | Sending adb public key [QAAAALsb4FCNjh1zF2ad7AOnAzIis1iSvaZQz2Q5K3lCFv/XsmIYwiJWEkdrZxppiOo1vYtBhOgDSi4uT0wkoahkml5iHegq8sxgyPj4VeXOYNzSEdskaISPZE7QHzqS0vk4w+WlmDhmBNPsB0iR7rHtBcUEGvlUl5Rpz9qilLaNX7z2G+tKORUX8ZazQUbEi5e4COM6gJyR0A6XpqnMeyAvjgz8wXzHbBFNUjGXZ05C3Ar0MpyWDUNRoG5HJNbj5mWL87jtYOyHxxYOJN0NzhszLiRgqEjpoCH2CIKsEbFTgGsZFU6Xb+rUUhC7tRBmfnQnmcG/qY0VCNHeWYNt16Rnvk75EgGgA/PVN6+5wzuF9EonJqWWAhzAmazvd7FZjIsNYtzLoHnRrDjdGR+KcU8cWlcUqUF1OssHbPZNLa1wtmHT9qEyF7b2DledMWA2K4YDL7NqGyn2wML6+h7TCSzA4KMyQWXEvBzSlotW17JNnUzPFYZo+4o+p1/6SCXwMFNCBHWeCN3nmoaBg+empFUOqa3719BObhyrVkWQu6XA5vDBOW7e6U+ZQpnrqC+TOdNVReY4c15hprwF0ncORVQwbKhAX7gppffyMx0m+xo9SNnMI0EDoN0f9RLOPFG2o4OYTvOaMCOyK+VXs7y7cTIgsJ47x11HbtvWQd1bCgppJ5qXxeymcwEAAQA= runner@unknown]
+INFO         | Userspace boot properties:
+INFO         |   androidboot.boot_devices=pci0000:00/0000:00:03.0 pci0000:00/0000:00:06.0
+INFO         |   androidboot.dalvik.vm.heapsize=576m
+INFO         |   androidboot.debug.hwui.renderer=skiagl
+INFO         |   androidboot.debug.sf.nobootanimation=1
+INFO         |   androidboot.hardware=ranchu
+INFO         |   androidboot.hardware.gltransport=pipe
+INFO         |   androidboot.hardware.vulkan=ranchu
+INFO         |   androidboot.logcat=*:V
+INFO         |   androidboot.opengles.version=196608
+INFO         |   androidboot.qemu=1
+INFO         |   androidboot.qemu.adb.pubkey=QAAAALsb4FCNjh1zF2ad7AOnAzIis1iSvaZQz2Q5K3lCFv/XsmIYwiJWEkdrZxppiOo1vYtBhOgDSi4uT0wkoahkml5iHegq8sxgyPj4VeXOYNzSEdskaISPZE7QHzqS0vk4w+WlmDhmBNPsB0iR7rHtBcUEGvlUl5Rpz9qilLaNX7z2G+tKORUX8ZazQUbEi5e4COM6gJyR0A6XpqnMeyAvjgz8wXzHbBFNUjGXZ05C3Ar0MpyWDUNRoG5HJNbj5mWL87jtYOyHxxYOJN0NzhszLiRgqEjpoCH2CIKsEbFTgGsZFU6Xb+rUUhC7tRBmfnQnmcG/qY0VCNHeWYNt16Rnvk75EgGgA/PVN6+5wzuF9EonJqWWAhzAmazvd7FZjIsNYtzLoHnRrDjdGR+KcU8cWlcUqUF1OssHbPZNLa1wtmHT9qEyF7b2DledMWA2K4YDL7NqGyn2wML6+h7TCSzA4KMyQWXEvBzSlotW17JNnUzPFYZo+4o+p1/6SCXwMFNCBHWeCN3nmoaBg+empFUOqa3719BObhyrVkWQu6XA5vDBOW7e6U+ZQpnrqC+TOdNVReY4c15hprwF0ncORVQwbKhAX7gppffyMx0m+xo9SNnMI0EDoN0f9RLOPFG2o4OYTvOaMCOyK+VXs7y7cTIgsJ47x11HbtvWQd1bCgppJ5qXxeymcwEAAQA= runner@unknown
+INFO         |   androidboot.qemu.avd_name=dev35_default_x86_64_Medium_Phone
+INFO         |   androidboot.qemu.camera_hq_edge_processing=0
+INFO         |   androidboot.qemu.camera_protocol_ver=1
+INFO         |   androidboot.qemu.cpuvulkan.version=4206592
+INFO         |   androidboot.qemu.gltransport.drawFlushInterval=800
+INFO         |   androidboot.qemu.gltransport.name=pipe
+INFO         |   androidboot.qemu.hwcodec.avcdec=2
+INFO         |   androidboot.qemu.hwcodec.hevcdec=2
+INFO         |   androidboot.qemu.hwcodec.vpxdec=2
+INFO         |   androidboot.qemu.settings.system.screen_off_timeout=2147483647
+INFO         |   androidboot.qemu.skin=1080x2400
+INFO         |   androidboot.qemu.virtiowifi=1
+INFO         |   androidboot.qemu.vsync=60
+INFO         |   androidboot.serialno=EMULATOR37X3X10X0
+INFO         |   androidboot.vbmeta.digest=602b0c809848f3be570a96601071931225108ec3b3739d99a1dc41db38efe83c
+INFO         |   androidboot.vbmeta.hash_alg=sha256
+INFO         |   androidboot.vbmeta.size=6720
+INFO         |   androidboot.veritymode=enforcing
+WARNING: cannnot unmap ptr 0x7f5f2c801000 as it is in the protected range from 0x7f5e8c800000 to 0x7f5f2ca00000
+INFO         | Monitoring duration of emulator setup.
+WARNING      | The emulator now requires a signed jwt token for gRPC access! Use the -grpc flag if you really want an open unprotected grpc port
+INFO         | Using security allow list from: /usr/local/lib/android/sdk/emulator/lib/emulator_access.json
+INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/7596/jwks/fbf55f8e-dfe2-4ba3-bab6-aebaa7337a99/active.jwk
+INFO         | Scanning /run/user/1001/avd/running/7596/jwks/fbf55f8e-dfe2-4ba3-bab6-aebaa7337a99 for jwk keys.
+INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
+INFO         | Advertising in: /run/user/1001/avd/running/pid_7596.ini
+INFO         | Activated packet streamer for bluetooth emulation
+INFO         | Successfully initialized netsim WiFi
+INFO         | Setting display: 0 configuration to: 1080x2400, dpi: 420x420 
+INFO         | setDisplayActiveConfig: id:0, 1080x2400
+INFO         | emulatorSetupEnvironment: Environment scene is not required
+INFO         | Loading snapshot 'default_boot'...
+
+> Task :mediumPhoneReproducibleDebugAndroidTest
+Caching disabled for task ':mediumPhoneReproducibleDebugAndroidTest' because:
+  Build cache is disabled
+  Caching has been disabled for the task
+Task ':mediumPhoneReproducibleDebugAndroidTest' is not up-to-date because:
+  Value of input property 'testData.instrumentationRunnerArguments' has changed for task ':mediumPhoneReproducibleDebugAndroidTest'
+
+WARNING      | Failed to create process resource for puid 1.
+WARNING      | Failed to create process resource for puid 2.
+WARNING      | Failed to create process resource for puid 3.
+WARNING      | Failed to create process resource for puid 6.
+WARNING      | Failed to create process resource for puid 4.
+WARNING      | Failed to create process resource for puid 5.
+WARNING      | Failed to create process resource for puid 7.
+WARNING      | Failed to create process resource for puid 8.
+INFO         | Successfully loaded snapshot 'default_boot' using 1257 ms
+[   33.818003] servicemanager: Notifying android.hardware.drm.IDrmFactory/clearkey they don't (previously: do) have clients when we now have no record of a client
+[   33.835499] servicemanager: Caller(pid=2108,uid=1013,sid=u:r:hal_drm_clearkey_aidl:s0) Unregistering android.hardware.drm.IDrmFactory/clearkey
+[   33.848696] BpBinder: onLastStrongRef automatically unlinking death recipients: 
+[   33.861391] init: Service 'vendor.drm-clearkey-service' (pid 2108) exited with status 0 oneshot service took 0.609000 seconds in background
+[   33.867765] init: Sending signal 9 to service 'vendor.drm-clearkey-service' (pid 2108) process group...
+[   33.882078] libprocessgroup: Removed cgroup /sys/fs/cgroup/uid_1013/pid_2108
+[   33.957906] clocksource: timekeeping watchdog on CPU0: Marking clocksource 'tsc' as unstable because the skew is too large:
+[   33.961166] clocksource:                       'kvm-clock' wd_nsec: 508004890 wd_now: 81a8b0ff6 wd_last: 7fc4385dc mask: ffffffffffffffff
+[   33.965155] clocksource:                       'tsc' cs_nsec: 528799245 cs_now: 16853cf238 cs_last: 16302316f2 mask: ffffffffffffffff
+[   33.969342] clocksource:                       Clocksource 'tsc' skewed 20794355 ns (20 ms) over watchdog 'kvm-clock' interval of 508004890 ns (508 ms)
+[   33.974255] clocksource:                       'kvm-clock' (not 'tsc') is current clocksource.
+[   33.977269] tsc: Marking TSC unstable due to clocksource watchdog
+Found device: emulator-5554
+dev35_default_x86_64_Medium_Phone is attached to adb (emulator-5554).
+sys.boot_completed=1
+Booting dev35_default_x86_64_Medium_Phone is completed.
+PackageManager is ready on dev35_default_x86_64_Medium_Phone.
+dev35_default_x86_64_Medium_Phone is ready to take a snapshot.
+
+> Task :mediumPhoneReproducibleDebugAndroidTest
+Starting process 'Gradle Worker Daemon 1'. Working directory: /home/runner/.gradle/workers Command: /usr/lib/jvm/temurin-21-jdk-amd64/bin/java -Dandroid-test.aapt2-path=/usr/local/lib/android/sdk/build-tools/36.0.0/aapt -Dandroid-test.adb-path=/usr/local/lib/android/sdk/platform-tools/adb -Dandroid-test.additional-test-output-dir-on-device=/sdcard/Android/media/com.fox.runner.debug/additional_test_output -Dandroid-test.additional-test-output-dir-on-host[emulator-5554]=/home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone -Dandroid-test.animations-disabled=true -Dandroid-test.coverage-dir-on-host[emulator-5554]=/home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/build/outputs/managed_device_code_coverage/debug/flavors/reproducible/mediumPhone -Dandroid-test.device-id[emulator-5554]=:mediumPhoneReproducibleDebugAndroidTest -Dandroid-test.device-serials=emulator-5554 -Dandroid-test.force-aot-compilation=false -Dandroid-test.install-timeout-ms[emulator-5554]=0 -Dandroid-test.instrument-in-pcc=false -Dandroid-test.instrumentation-args=clearPackageData=true,class=de.dennisguse.opentracks.p0.map.P07ForegroundGpsTest\,de.dennisguse.opentracks.p0.map.P061GpsPreferencesTest\,de.dennisguse.opentracks.p0.map.P06GpsOwnershipTest\,de.dennisguse.opentracks.p0.P0GpsPreparationTest\,de.dennisguse.opentracks.p0.P0RecordingUiTest\,de.dennisguse.opentracks.p0.P0SensorsTest\,de.dennisguse.opentracks.p0.P05DashboardStatusNavigationTest\,de.dennisguse.opentracks.services.P07GpsHandoffTest\,de.dennisguse.opentracks.services.P07RecoveryPermissionTest,buildCommit=eae04282039a90ec57daf46062a7df67f681e8f3,timezone=Asia/Singapore,timeout_msec=1200000 -Dandroid-test.instrumentation-runner-class=de.dennisguse.opentracks.p0.P08SettingsReturnRunner -Dandroid-test.instrumentation-target-package-id=com.fox.runner.debug -Dandroid-test.is-test-coverage-enabled=false -Dandroid-test.results-dir[emulator-5554]=/home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/build/outputs/androidTest-results/managedDevice/debug/flavors/reproducible/mediumPhone -Dandroid-test.test-apks[emulator-5554]=/home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/build/outputs/apk/androidTest/reproducible/debug/runner-gardenia_v0.1.0-p0.8.0_6782-reproducible-debug-androidTest.apk -Dandroid-test.test-package-id=com.fox.runner.debug.test -Dandroid-test.test-util-apks[emulator-5554]=/home/runner/.gradle/caches/modules-2/files-2.1/androidx.test/orchestrator/1.6.1/1bebfe617034ce61d85192c0dcebf884cff77b99/orchestrator-1.6.1.apk,/home/runner/.gradle/caches/modules-2/files-2.1/androidx.test.services/test-services/1.6.0/bb413f9b14b0bb96c17f3b1c6411845b4dcbcc03/test-services-1.6.0.apk -Dandroid-test.tested-apks[emulator-5554]=/home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/build/outputs/apk/reproducible/debug/runner-gardenia_v0.1.0-p0.8.0_6782-reproducible-debug.apk -Dandroid-test.uninstall-after-tests=false -Dandroid-test.use-test-storage-service=false -Dcom.android.junit.engine.results.dir=/home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/build/outputs/androidTest-results/managedDevice/debug/flavors/reproducible/mediumPhone -Dcom.android.junit.engine.tested.application.id=com.fox.runner.debug @/home/runner/.gradle/.tmp/gradle-worker-classpath7960872664531766643txt -Xmx512m -Dfile.encoding=UTF-8 -Duser.country -Duser.language=en -Duser.variant worker.org.gradle.process.internal.worker.GradleWorkerMain 'Gradle Worker Daemon 1'
+Successfully started process 'Gradle Worker Daemon 1'
+Started Gradle worker daemon (0.313 secs) with fork options DaemonForkOptions{executable=/usr/lib/jvm/temurin-21-jdk-amd64/bin/java, minHeapSize=null, maxHeapSize=null, jvmArgs=[], keepAliveMode=SESSION}.
+
+This JVM does not support getting OS memory, so no OS memory status updates will be broadcast
+Configuring AndroidAdditionalTestOutputCollector: hostDir=/home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone, deviceDir=/sdcard/Android/media/com.fox.runner.debug/additional_test_output, testedApplicationId=com.fox.runner.debug, useTestStorage=false
+[   42.091069] logd: logdr: UID=2000 GID=2000 PID=2192 b tail=0 logMask=11 pid=0 start=1797001643000000000ns deadline=0ns
+Disabling window animations on device emulator-5554
+Installing with command: adb install --bypass-low-target-sdk-block -t --user 0 /home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/build/outputs/apk/reproducible/debug/runner-gardenia_v0.1.0-p0.8.0_6782-reproducible-debug.apk
+[   42.271323] init: Sending signal 9 to service 'idmap2d' (pid 476) process group...
+[   42.280554] type=1400 audit(1797001643.605:25): avc:  denied  { getopt } for  comm="binder:541_10" scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0
+[   42.285087] libprocessgroup: Removed cgroup /sys/fs/cgroup/uid_1000/pid_476
+[   42.285812] type=1400 audit(1797001643.609:26): avc:  denied  { getopt } for  comm="binder:541_10" scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0
+[   42.288785] init: Control message: Processed ctl.stop for 'idmap2d' from pid: 541 (system_server)
+[   42.292441] type=1400 audit(1797001643.609:27): avc:  denied  { getopt } for  comm="binder:541_10" scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0
+[   42.294871] init: Service 'idmap2d' (pid 476) received signal 9
+[   42.301062] init: Sending signal 9 to service 'idmap2d' (pid 476) process group...
+[   42.305475] libprocessgroup: Failed to write 1 to /sys/fs/cgroup/uid_1000/pid_476/cgroup.kill: No such file or directory
+[   42.308384] libprocessgroup: Failed to open /sys/fs/cgroup/uid_1000/pid_476/cgroup.procs: No such file or directory
+[   42.348681] type=1400 audit(1797001643.673:28): avc:  denied  { getopt } for  comm="binder:541_D" scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0
+Installing with command: adb install --bypass-low-target-sdk-block -t -g --user 0 /home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/build/outputs/apk/androidTest/reproducible/debug/runner-gardenia_v0.1.0-p0.8.0_6782-reproducible-debug-androidTest.apk
+[   42.434634] type=1400 audit(1797001643.761:29): avc:  denied  { getopt } for  comm="binder:541_D" scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0
+[   42.442347] audit: audit_lost=5 audit_rate_limit=5 audit_backlog_limit=64
+[   42.444036] audit: rate limit exceeded
+[   42.445134] type=1400 audit(1797001643.761:30): avc:  denied  { getopt } for  comm="binder:541_D" scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0
+[   42.454217] type=1400 audit(1797001643.761:31): avc:  denied  { getopt } for  comm="binder:541_D" scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0
+Installing with command: adb install --bypass-low-target-sdk-block -t -g --force-queryable --user 0 /home/runner/.gradle/caches/modules-2/files-2.1/androidx.test/orchestrator/1.6.1/1bebfe617034ce61d85192c0dcebf884cff77b99/orchestrator-1.6.1.apk
+Installing with command: adb install --bypass-low-target-sdk-block -t -g --force-queryable --user 0 /home/runner/.gradle/caches/modules-2/files-2.1/androidx.test.services/test-services/1.6.0/bb413f9b14b0bb96c17f3b1c6411845b4dcbcc03/test-services-1.6.0.apk
+Preparing additional test output collector. hostDir=/home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone, deviceDir=/sdcard/Android/media/com.fox.runner.debug/additional_test_output (effective: /sdcard/Android/media/com.fox.runner.debug/additional_test_output)
+Preparing code coverage collector. hostDir=/home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/build/outputs/managed_device_code_coverage/debug/flavors/reproducible/mediumPhone/coverage_data, singleFile=null, dir=null
+Running instrumentation: /usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell "am instrument -r -w -e clearPackageData true -e class de.dennisguse.opentracks.p0.map.P07ForegroundGpsTest,de.dennisguse.opentracks.p0.map.P061GpsPreferencesTest,de.dennisguse.opentracks.p0.map.P06GpsOwnershipTest,de.dennisguse.opentracks.p0.P0GpsPreparationTest,de.dennisguse.opentracks.p0.P0RecordingUiTest,de.dennisguse.opentracks.p0.P0SensorsTest,de.dennisguse.opentracks.p0.P05DashboardStatusNavigationTest,de.dennisguse.opentracks.services.P07GpsHandoffTest,de.dennisguse.opentracks.services.P07RecoveryPermissionTest -e buildCommit eae04282039a90ec57daf46062a7df67f681e8f3 -e timezone Asia/Singapore -e timeout_msec 1200000 -e additionalTestOutputDir /sdcard/Android/media/com.fox.runner.debug/additional_test_output com.fox.runner.debug.test/de.dennisguse.opentracks.p0.P08SettingsReturnRunner"
+
+> Task :mediumPhoneReproducibleDebugAndroidTest
+Running tests on devices: mediumPhone
+Loaded LauncherSessionListener instances: []
+Discovered TestEngines:
+- android-test-engine (version: DEVELOPMENT, location: jar:file:/home/runner/.gradle/caches/modules-2/files-2.1/com.android.tools.androidtest/android-test-engine/1.0.8/f958785ee3eaf52562ce538530a953a37acaa211/android-test-engine-1.0.8.jar!/com/android/tools/androidtest/testengine/AndroidTestEngine.class)
+Loaded PostDiscoveryFilter instances: []
+Loaded LauncherDiscoveryListener instances: []
+Using ForkJoinPool with parallelism of 4
+
+[   45.138167] servicemanager: Caller(pid=2301,uid=10148,sid=u:r:untrusted_app:s0:c148,c256,c512,c768) Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest. No alternative instances declared in VINTF.
+[   46.387239] servicemanager: Caller(pid=2348,uid=10149,sid=u:r:untrusted_app:s0:c149,c256,c512,c768) Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest. No alternative instances declared in VINTF.
+[   68.819663] servicemanager: Notifying artd they don't (previously: do) have clients when we now have no record of a client
+[   68.849079] servicemanager: Caller(pid=672,uid=1082,sid=u:r:artd:s0) Unregistering artd
+[   68.857954] BpBinder: onLastStrongRef automatically unlinking death recipients: 
+[   68.883414] init: Service 'artd' (pid 672) exited with status 0 oneshot service took 51.264000 seconds in background
+[   68.898616] init: Sending signal 9 to service 'artd' (pid 672) process group...
+[   68.912820] libprocessgroup: Removed cgroup /sys/fs/cgroup/uid_1082/pid_672
+ERROR        | Failed to find ColorBuffer: 345
+ERROR        | Failed to bind to texture: invalid color buffer.
+[   73.134608] healthd: battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+ERROR        | Failed to find ColorBuffer: 455
+ERROR        | Failed to bind to texture: invalid color buffer.
+[  133.134520] healthd: battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+[  163.933285] logd: logdr: UID=1002 GID=1002 PID=2862 n tail=500 logMask=8 pid=995 start=0ns deadline=0ns
+[  163.963234] logd: logdr: UID=1002 GID=1002 PID=2862 n tail=500 logMask=1 pid=995 start=0ns deadline=0ns
+[  164.041965] init: Untracked pid 2862 exited with status 0
+[  164.043399] init: Untracked pid 2862 did not have an associated service entry and will not be reaped
+[  164.062157] init: Untracked pid 2868 exited with status 0
+[  164.063589] init: Untracked pid 2868 did not have an associated service entry and will not be reaped
+[  164.806242] servicemanager: Caller(pid=2877,uid=1002,sid=u:r:bluetooth:s0) Found android.hardware.bluetooth.IBluetoothHci/default in device VINTF manifest.
+[  164.866257] servicemanager: Caller(pid=2877,uid=1002,sid=u:r:bluetooth:s0) Could not find android.hardware.bluetooth.ranging.IBluetoothChannelSounding/default in the VINTF manifest. No alternative instances declared in VINTF.
+[  164.878119] servicemanager: Caller(pid=2877,uid=1002,sid=u:r:bluetooth:s0) Could not find android.hardware.bluetooth.ranging.IBluetoothChannelSounding/default in the VINTF manifest. No alternative instances declared in VINTF.
+[  165.417372] servicemanager: Caller(pid=2877,uid=1002,sid=u:r:bluetooth:s0) Found android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default in device VINTF manifest.
+[  165.452173] servicemanager: Caller(pid=2877,uid=1002,sid=u:r:bluetooth:s0) Found android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default in device VINTF manifest.
+[  165.545449] servicemanager: Caller(pid=2877,uid=1002,sid=u:r:bluetooth:s0) Found android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default in device VINTF manifest.
+[  165.552291] servicemanager: Caller(pid=2877,uid=1002,sid=u:r:bluetooth:s0) Found android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default in device VINTF manifest.
+ERROR        | Failed to find ColorBuffer: 759
+ERROR        | Failed to bind to texture: invalid color buffer.
+ERROR        | Failed to find ColorBuffer: 832
+ERROR        | Failed to bind to texture: invalid color buffer.
+[  193.134499] healthd: battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+[  253.172672] healthd: battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+[  261.314085] binder: 541:1685 ioctl 400c620e 7f9a0e56d354 returned -11
+[  261.323864] binder: 541:1685 ioctl 400c620e 7f9a0e56d354 returned -11
+XML test result file generated at /home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/build/outputs/androidTest-results/managedDevice/debug/flavors/reproducible/mediumPhone/TEST-_mediumPhoneReproducibleDebugAndroidTest.xml.
+[  261.379901] binder: undelivered TRANSACTION_COMPLETE
+[  261.381237] binder: undelivered transaction 215397, process died.
+Collecting additional test outputs.
+Pulling /sdcard/Android/media/com.fox.runner.debug/additional_test_output/p0-ui/p0-auto-reconnect-off.png to /home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p0-auto-reconnect-off.png
+Pulling /sdcard/Android/media/com.fox.runner.debug/additional_test_output/p0-ui/p0-heart-rate-scan-synthetic.png to /home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p0-heart-rate-scan-synthetic.png
+Pulling /sdcard/Android/media/com.fox.runner.debug/additional_test_output/p0-ui/p0-heart-rate-settings.png to /home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p0-heart-rate-settings.png
+Pulling /sdcard/Android/media/com.fox.runner.debug/additional_test_output/p0-ui/p05-status-navigation-real-idle.png to /home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p05-status-navigation-real-idle.png
+Pulling /sdcard/Android/media/com.fox.runner.debug/additional_test_output/p0-ui/p05-status-navigation-real-paused-synthetic-input.png to /home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p05-status-navigation-real-paused-synthetic-input.png
+Pulling /sdcard/Android/media/com.fox.runner.debug/additional_test_output/p0-ui/p05-status-navigation-real-recording-synthetic-input.png to /home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible/mediumPhone/p0-ui/p05-status-navigation-real-recording-synthetic-input.png
+Collecting code coverage data.
+Restoring window animations on device emulator-5554 to SavedAnimationSettings(windowAnimationScale=1.0, transitionAnimationScale=1.0, animatorDurationScale=1.0)
+INFO         | Wait for emulator (pid 7596) 600 seconds to shutdown gracefully before kill;you can set environment variable ANDROID_EMULATOR_WAIT_TIME_BEFORE_KILL(in seconds) to change the default value (20 seconds)
+
+Resolve mutations for :mergeReproducibleDebugAndroidTestTestResultProtos (Thread[#60,Execution worker Thread 2,5,main]) started.
+:mergeReproducibleDebugAndroidTestTestResultProtos (Thread[#61,Execution worker Thread 3,5,main]) started.
+
+> Task :mergeReproducibleDebugAndroidTestTestResultProtos
+Caching disabled for task ':mergeReproducibleDebugAndroidTestTestResultProtos' because:
+  Build cache is disabled
+  Caching has been disabled for the task
+Task ':mergeReproducibleDebugAndroidTestTestResultProtos' is not up-to-date because:
+  Input property 'deviceTestResultDirs' file /home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/build/outputs/androidTest-results/managedDevice/debug/flavors/reproducible/mediumPhone/logcat-de.dennisguse.opentracks.p0.map.P061GpsPreferencesTest-closingLastMapRestoresIdleHeartPreviewWithoutConnectingRemoteGps.txt has been added.
+  Input property 'deviceTestResultDirs' file /home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/build/outputs/androidTest-results/managedDevice/debug/flavors/reproducible/mediumPhone/logcat-de.dennisguse.opentracks.p0.map.P061GpsPreferencesTest-idlePreviewRecreateAndRepeatedEntryNeverWritePreferencesOrLeakOwners.txt has been added.
+  Input property 'deviceTestResultDirs' file /home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/build/outputs/androidTest-results/managedDevice/debug/flavors/reproducible/mediumPhone/logcat-de.dennisguse.opentracks.p0.map.P061GpsPreferencesTest-openingAndClosingMapKeepsLiveGpsDriverAndSevenSecondRecordingInterval.txt has been added.
+  and more...
+Test execution completed. See the report at: file:///home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/build/reports/androidTests/managedDevice/debug/flavors/reproducible/allDevices/index.html
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_13-1797001624690.json
+Build 1cdbf1b6-5f92-4e8d-84ca-88be1d41f257 is closed
+
+[Incubating] Problems report is available at: file:///home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 4m 1s
+77 actionable tasks: 3 executed, 74 up-to-date
+Stopped 1 worker daemon(s).

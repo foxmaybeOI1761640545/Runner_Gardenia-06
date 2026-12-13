@@ -1,0 +1,114 @@
+name: P0.8.1 history visualization checks
+on:
+  push:
+    branches: [feature/p0-8-1-history-visualization]
+    paths-ignore: ['docs/**', '.github/p081/release-approval.json', '.github/p081/publication-approval.json']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: p081-${{ github.ref }}
+  cancel-in-progress: false
+defaults:
+  run:
+    shell: bash
+env:
+  TZ: Asia/Singapore
+  JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+  ANDROID_HOME: /usr/local/lib/android/sdk
+  ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+jobs:
+  debug-and-api35:
+    if: github.repository == 'foxmaybeOI1761640545/Runner_Gardenia-06' && github.ref == 'refs/heads/feature/p0-8-1-history-visualization'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /.github/
+            /src/
+            /gradle/
+            /tools/
+            /docs/p0-8-1/
+            /docs/p0-8-0/evidence/recovery-2026-12-11/build-manifest.json
+            /docs/p0-8-0/evidence/recovery-2026-12-11/ATTRIBUTION.txt
+            /docs/p0-8-0/evidence/phase-C/acceptance.json
+            /docs/p0-8-0/evidence/phase-C/build/reports/p08-stage/gate.json
+            /docs/p0-8-0/evidence/stage-E-attempt12/raw-artifact.zip
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407
+        with:
+          cmdline-tools-version: '16111833'
+          packages: platform-tools
+      - run: |
+          sudo timedatectl set-timezone Asia/Singapore
+          sdkmanager 'platform-tools' 'platforms;android-37.0' 'build-tools;36.0.0' 'emulator' 'system-images;android-35;default;x86_64'
+          test -c /dev/kvm
+          sudo chmod a+rw /dev/kvm
+          mkdir -p work/p081-logs
+      - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a
+        with:
+          cache-read-only: false
+      - name: Preserve all P0.8.0 tests and protected production paths
+        run: |
+          git fetch --no-tags --filter=blob:none --depth=1 origin c14512c1f13b12a884923007a45c87a8214e31c6
+          python3 .github/scripts/p081_preserve.py
+      - name: Verify original map fixture
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/p08_map_fixture.py download work/real-map
+      - name: Install verified fixture into test APK only and set RG_REAL_MAP
+        run: python3 .github/scripts/p061_real_map.py fixture
+      - name: Unit tests
+        run: |
+          set -o pipefail
+          ./gradlew --no-daemon --no-configuration-cache --no-build-cache testReproducibleDebugUnitTest 2>&1 | tee work/p081-logs/unit.log
+      - name: Lint
+        run: |
+          set -o pipefail
+          ./gradlew --no-daemon --no-configuration-cache --no-build-cache lintReproducibleDebug 2>&1 | tee work/p081-logs/lint.log
+      - name: Android test Java compilation
+        run: |
+          set -o pipefail
+          ./gradlew --no-daemon --no-configuration-cache --no-build-cache compileReproducibleDebugAndroidTestJavaWithJavac 2>&1 | tee work/p081-logs/android-compile.log
+      - name: Debug APK
+        run: |
+          set -o pipefail
+          ./gradlew --no-daemon --no-configuration-cache --no-build-cache assembleReproducibleDebug 2>&1 | tee work/p081-logs/assemble.log
+      - name: Every original helper regression
+        run: python3 .github/scripts/p081_helpers.py > work/p081-logs/helpers.log 2>&1
+      - name: Focused P081 native data, path gaps, lifecycle and eight-theme captures
+        run: |
+          set -o pipefail
+          ./gradlew --no-daemon --no-configuration-cache --no-build-cache mediumPhoneReproducibleDebugAndroidTest -Pp08SettingsSync=true -Pandroid.testoptions.manageddevices.emulator.gpu=swiftshader_indirect -Pandroid.testInstrumentationRunnerArguments.timezone=Asia/Singapore "-Pandroid.testInstrumentationRunnerArguments.buildCommit=$GITHUB_SHA" -Pandroid.testInstrumentationRunnerArguments.class=de.dennisguse.opentracks.p0.app.P081HistoryVisualizationTest,de.dennisguse.opentracks.chart.HistorySpeedChartViewTest 2>&1 | tee work/p081-logs/focused.log
+          mkdir -p build/reports/p081-focused
+          cp -R build/outputs/androidTest-results build/reports/p081-focused/results
+          cp -R build/outputs/managed_device_android_test_additional_output build/reports/p081-focused/screenshots
+      - name: Complete API35 regression including P081 native theme captures
+        run: |
+          set -o pipefail
+          ./gradlew --no-daemon --no-configuration-cache --no-build-cache mediumPhoneReproducibleDebugAndroidTest -Pp08SettingsSync=true -Pandroid.testoptions.manageddevices.emulator.gpu=swiftshader_indirect -Pandroid.testInstrumentationRunnerArguments.timezone=Asia/Singapore "-Pandroid.testInstrumentationRunnerArguments.buildCommit=$GITHUB_SHA" -Pandroid.testInstrumentationRunnerArguments.timeout_msec=3600000 2>&1 | tee work/p081-logs/android.log
+      - name: Collect truthful JUnit counts
+        if: always()
+        run: python3 .github/scripts/p081_results.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: P081-debug-checks-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            work/p081-logs/
+            build/reports/
+            build/test-results/
+            build/outputs/androidTest-results/
+            build/outputs/managed_device_android_test_additional_output/
+            build/outputs/apk/reproducible/debug/
+          retention-days: 30

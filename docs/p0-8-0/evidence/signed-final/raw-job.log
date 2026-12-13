@@ -1,0 +1,1312 @@
+﻿2026-12-11T22:31:27.2621129Z Current runner version: '2.338.2'
+2026-12-11T22:31:27.2647754Z ##[group]Runner Image Provisioner
+2026-12-11T22:31:27.2648883Z Hosted Compute Agent
+2026-12-11T22:31:27.2649739Z Version: 20261111.635
+2026-12-11T22:31:27.2650434Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-11T22:31:27.2651234Z Build Date: 2026-11-11T01:49:01Z
+2026-12-11T22:31:27.2651963Z Worker ID: {bbe7a482-41c0-442c-92bb-bac922a87fef}
+2026-12-11T22:31:27.2652738Z Region: us-west-2
+2026-12-11T22:31:27.2653276Z Cloud: AWS
+2026-12-11T22:31:27.2653839Z ##[endgroup]
+2026-12-11T22:31:27.2655417Z ##[group]Operating System
+2026-12-11T22:31:27.2656133Z Ubuntu
+2026-12-11T22:31:27.2656782Z 24.04.5
+2026-12-11T22:31:27.2657286Z LTS
+2026-12-11T22:31:27.2657822Z ##[endgroup]
+2026-12-11T22:31:27.2658414Z ##[group]Runner Image
+2026-12-11T22:31:27.2658999Z Image: ubuntu-24.04
+2026-12-11T22:31:27.2659985Z Version: 20261129.29.1
+2026-12-11T22:31:27.2661382Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-11T22:31:27.2662952Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-11T22:31:27.2663924Z ##[endgroup]
+2026-12-11T22:31:27.2665107Z ##[group]GITHUB_TOKEN Permissions
+2026-12-11T22:31:27.2667454Z Actions: read
+2026-12-11T22:31:27.2668075Z Contents: read
+2026-12-11T22:31:27.2668670Z Metadata: read
+2026-12-11T22:31:27.2669212Z ##[endgroup]
+2026-12-11T22:31:27.2671702Z Secret source: Actions
+2026-12-11T22:31:27.2672743Z Cache mode: write
+2026-12-11T22:31:27.2673682Z Prepare workflow directory
+2026-12-11T22:31:27.3096266Z Prepare all required actions
+2026-12-11T22:31:27.3148501Z Getting action download info
+2026-12-11T22:31:27.8168858Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-11T22:31:29.7782361Z Download action repository 'actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3' (SHA:cf277c60eb25467037889841efdb72551f06f6c3)
+2026-12-11T22:31:30.1837475Z Download action repository 'android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407' (SHA:9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407)
+2026-12-11T22:31:30.4577824Z Download action repository 'gradle/actions@ed408507eac070d1f99cc633dbcf757c94c7933a' (SHA:ed408507eac070d1f99cc633dbcf757c94c7933a)
+2026-12-11T22:31:31.3659049Z Download action repository 'actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093' (SHA:d3f86a106a0bac45b974a628896c90dbdf5c8093)
+2026-12-11T22:31:31.6706066Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-11T22:31:32.0433578Z Complete job name: signed
+2026-12-11T22:31:32.1026243Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-11T22:31:32.1026789Z with:
+2026-12-11T22:31:32.1027032Z   fetch-depth: 0
+2026-12-11T22:31:32.1027287Z   persist-credentials: false
+2026-12-11T22:31:32.1027612Z   repository: foxmaybeOI1761640545/Runner_Gardenia-06
+2026-12-11T22:31:32.1030117Z   token: ***
+2026-12-11T22:31:32.1030353Z   ssh-strict: true
+2026-12-11T22:31:32.1030600Z   ssh-user: git
+2026-12-11T22:31:32.1030859Z   clean: true
+2026-12-11T22:31:32.1031094Z   sparse-checkout-cone-mode: true
+2026-12-11T22:31:32.1031375Z   fetch-tags: false
+2026-12-11T22:31:32.1031618Z   show-progress: true
+2026-12-11T22:31:32.1031869Z   lfs: false
+2026-12-11T22:31:32.1032083Z   submodules: false
+2026-12-11T22:31:32.1032365Z   set-safe-directory: true
+2026-12-11T22:31:32.1032622Z   allow-unsafe-pr-checkout: false
+2026-12-11T22:31:32.1033082Z env:
+2026-12-11T22:31:32.1033302Z   TZ: Asia/Singapore
+2026-12-11T22:31:32.1033694Z   JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+2026-12-11T22:31:32.1034027Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2026-12-11T22:31:32.1034331Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2026-12-11T22:31:32.1034627Z ##[endgroup]
+2026-12-11T22:31:35.6440765Z Syncing repository: foxmaybeOI1761640545/Runner_Gardenia-06
+2026-12-11T22:31:35.6442468Z ##[group]Getting Git version info
+2026-12-11T22:31:35.6442873Z Working directory is '/home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06'
+2026-12-11T22:31:35.6443468Z [command]/usr/bin/git version
+2026-12-11T22:31:35.9186988Z git version 2.56.1
+2026-12-11T22:31:35.9202094Z ##[endgroup]
+2026-12-11T22:31:35.9213414Z Temporarily overriding HOME='/home/runner/work/_temp/96235653-07d4-40af-afff-358178211c6c' before making global git config changes
+2026-12-11T22:31:35.9214316Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-11T22:31:35.9217175Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06
+2026-12-11T22:31:35.9607636Z Deleting the contents of '/home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06'
+2026-12-11T22:31:35.9613462Z ##[group]Initializing the repository
+2026-12-11T22:31:35.9616479Z [command]/usr/bin/git init /home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06
+2026-12-11T22:31:36.0774997Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-11T22:31:36.0775536Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-11T22:31:36.0776585Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-11T22:31:36.0776988Z hint: call:
+2026-12-11T22:31:36.0777259Z hint:
+2026-12-11T22:31:36.0777551Z hint: 	git config --global init.defaultBranch <name>
+2026-12-11T22:31:36.0777837Z hint:
+2026-12-11T22:31:36.0778187Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-11T22:31:36.0778607Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-11T22:31:36.0778995Z hint:
+2026-12-11T22:31:36.0779248Z hint: 	git branch -m <name>
+2026-12-11T22:31:36.0779683Z hint:
+2026-12-11T22:31:36.0780043Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-11T22:31:36.0783149Z Initialized empty Git repository in /home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/.git/
+2026-12-11T22:31:36.0793503Z [command]/usr/bin/git remote add origin https://github.com/foxmaybeOI1761640545/Runner_Gardenia-06
+2026-12-11T22:31:36.0842847Z ##[endgroup]
+2026-12-11T22:31:36.0843500Z ##[group]Disabling automatic garbage collection
+2026-12-11T22:31:36.0845496Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-11T22:31:36.0868295Z ##[endgroup]
+2026-12-11T22:31:36.0868767Z ##[group]Setting up auth
+2026-12-11T22:31:36.0872982Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T22:31:36.0900343Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T22:31:36.5527872Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T22:31:36.5556702Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T22:31:36.5707552Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T22:31:36.5733547Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-11T22:31:36.5882821Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-11T22:31:36.5907934Z ##[endgroup]
+2026-12-11T22:31:36.5908898Z ##[group]Fetching the repository
+2026-12-11T22:31:36.5921769Z [command]/usr/bin/git -c protocol.version=2 fetch --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+2026-12-11T22:32:03.2904048Z From https://github.com/foxmaybeOI1761640545/Runner_Gardenia-06
+2026-12-11T22:32:03.2905069Z  * [new branch]        data/region-map-gd-prd-east-fujian -> origin/data/region-map-gd-prd-east-fujian
+2026-12-11T22:32:03.2906015Z  * [new branch]        design/p0-ui-lab      -> origin/design/p0-ui-lab
+2026-12-11T22:32:03.2906697Z  * [new branch]        feature/heart-rate-monitoring -> origin/feature/heart-rate-monitoring
+2026-12-11T22:32:03.2907263Z  * [new branch]        feature/p0-2-gps-ui   -> origin/feature/p0-2-gps-ui
+2026-12-11T22:32:03.2907850Z  * [new branch]        feature/p0-5-1-gps-motion-quality -> origin/feature/p0-5-1-gps-motion-quality
+2026-12-11T22:32:03.2908936Z  * [new branch]        feature/p0-5-dashboard-settings-history -> origin/feature/p0-5-dashboard-settings-history
+2026-12-11T22:32:03.2909936Z  * [new branch]        feature/p0-6-map-real-validation -> origin/feature/p0-6-map-real-validation
+2026-12-11T22:32:03.2910646Z  * [new branch]        feature/p0-6-offline-map -> origin/feature/p0-6-offline-map
+2026-12-11T22:32:03.2911448Z  * [new branch]        feature/p0-7-to-p1-0-offline-navigation -> origin/feature/p0-7-to-p1-0-offline-navigation
+2026-12-11T22:32:03.2912327Z  * [new branch]        feature/p0-7-to-p1-0-offline-navigation-clean -> origin/feature/p0-7-to-p1-0-offline-navigation-clean
+2026-12-11T22:32:03.2913133Z  * [new branch]        feature/p0-8-0-gpx-route-follow -> origin/feature/p0-8-0-gpx-route-follow
+2026-12-11T22:32:03.2913770Z  * [new branch]        feature/p0-core-migration -> origin/feature/p0-core-migration
+2026-12-11T22:32:03.2914413Z  * [new branch]        feature/theme-system-p0-3 -> origin/feature/theme-system-p0-3
+2026-12-11T22:32:03.2915095Z  * [new branch]        feature/theme-system-p0-3-ui-refinement -> origin/feature/theme-system-p0-3-ui-refinement
+2026-12-11T22:32:03.2915842Z  * [new branch]        fix/p0-7-1-navigation-backstack -> origin/fix/p0-7-1-navigation-backstack
+2026-12-11T22:32:03.2916433Z  * [new branch]        main                  -> origin/main
+2026-12-11T22:32:03.2917057Z  * [new branch]        tools/offline-map-custom-area-build -> origin/tools/offline-map-custom-area-build
+2026-12-11T22:32:03.2917797Z  * [new tag]           test-data-mapsforge-5412067262da -> test-data-mapsforge-5412067262da
+2026-12-11T22:32:03.2918357Z  * [new tag]           test-p0-v0.1.0-p0.1   -> test-p0-v0.1.0-p0.1
+2026-12-11T22:32:03.2918841Z  * [new tag]           test-p0-v0.1.0-p0.2   -> test-p0-v0.1.0-p0.2
+2026-12-11T22:32:03.2919302Z  * [new tag]           test-p0-v0.1.0-p0.3   -> test-p0-v0.1.0-p0.3
+2026-12-11T22:32:03.2920231Z  * [new tag]           test-p0-v0.1.0-p0.4   -> test-p0-v0.1.0-p0.4
+2026-12-11T22:32:03.2920731Z  * [new tag]           test-p0-v0.1.0-p0.5   -> test-p0-v0.1.0-p0.5
+2026-12-11T22:32:03.2921313Z  * [new tag]           test-p0-v0.1.0-p0.5.1 -> test-p0-v0.1.0-p0.5.1
+2026-12-11T22:32:03.2922046Z  * [new tag]           test-p0-v0.1.0-p0.6   -> test-p0-v0.1.0-p0.6
+2026-12-11T22:32:03.2922531Z  * [new tag]           test-p0-v0.1.0-p0.6.1 -> test-p0-v0.1.0-p0.6.1
+2026-12-11T22:32:03.2923144Z  * [new tag]           test-p0-v0.1.0-p0.7.0 -> test-p0-v0.1.0-p0.7.0
+2026-12-11T22:32:03.2923606Z  * [new tag]           test-p0-v0.1.0-p0.7.1 -> test-p0-v0.1.0-p0.7.1
+2026-12-11T22:32:03.2924195Z  * [new tag]           v0.1.0-rc1.4          -> v0.1.0-rc1.4
+2026-12-11T22:32:03.2924595Z  * [new tag]           v0.1.0-rc1.5          -> v0.1.0-rc1.5
+2026-12-11T22:32:03.2924969Z  * [new tag]           v0.1.0-rc1.6          -> v0.1.0-rc1.6
+2026-12-11T22:32:03.2948287Z [command]/usr/bin/git branch --list --remote origin/feature/p0-8-0-gpx-route-follow
+2026-12-11T22:32:03.2949409Z   origin/feature/p0-8-0-gpx-route-follow
+2026-12-11T22:32:03.2951053Z [command]/usr/bin/git rev-parse refs/remotes/origin/feature/p0-8-0-gpx-route-follow
+2026-12-11T22:32:03.2972365Z c9fd5e23c819956f7fd37229f67545841a09c50f
+2026-12-11T22:32:03.2974482Z ##[endgroup]
+2026-12-11T22:32:03.2975059Z ##[group]Determining the checkout info
+2026-12-11T22:32:03.2975653Z ##[endgroup]
+2026-12-11T22:32:03.2980745Z [command]/usr/bin/git sparse-checkout disable
+2026-12-11T22:32:03.3009223Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-11T22:32:03.3034132Z ##[group]Checking out the ref
+2026-12-11T22:32:03.3036596Z [command]/usr/bin/git checkout --progress --force -B feature/p0-8-0-gpx-route-follow refs/remotes/origin/feature/p0-8-0-gpx-route-follow
+2026-12-11T22:32:04.3570250Z Updating files:  25% (2944/11610)
+2026-12-11T22:32:04.4955928Z Updating files:  26% (3019/11610)
+2026-12-11T22:32:04.5826689Z Updating files:  27% (3135/11610)
+2026-12-11T22:32:05.0820748Z Updating files:  28% (3251/11610)
+2026-12-11T22:32:05.2444029Z Updating files:  29% (3367/11610)
+2026-12-11T22:32:05.3074638Z Updating files:  30% (3483/11610)
+2026-12-11T22:32:05.3193375Z Updating files:  31% (3600/11610)
+2026-12-11T22:32:05.3636757Z Updating files:  31% (3623/11610)
+2026-12-11T22:32:05.4579464Z Updating files:  32% (3716/11610)
+2026-12-11T22:32:05.5823274Z Updating files:  33% (3832/11610)
+2026-12-11T22:32:06.0005964Z Updating files:  34% (3948/11610)
+2026-12-11T22:32:06.0091106Z Updating files:  35% (4064/11610)
+2026-12-11T22:32:06.0886692Z Updating files:  36% (4180/11610)
+2026-12-11T22:32:06.3304526Z Updating files:  37% (4296/11610)
+2026-12-11T22:32:06.4419066Z Updating files:  37% (4351/11610)
+2026-12-11T22:32:06.4911454Z Updating files:  38% (4412/11610)
+2026-12-11T22:32:06.6771666Z Updating files:  39% (4528/11610)
+2026-12-11T22:32:06.7096008Z Updating files:  40% (4644/11610)
+2026-12-11T22:32:06.7597339Z Updating files:  41% (4761/11610)
+2026-12-11T22:32:07.0667319Z Updating files:  42% (4877/11610)
+2026-12-11T22:32:07.0720694Z Updating files:  43% (4993/11610)
+2026-12-11T22:32:07.0985699Z Updating files:  44% (5109/11610)
+2026-12-11T22:32:07.1426583Z Updating files:  45% (5225/11610)
+2026-12-11T22:32:07.2067194Z Updating files:  46% (5341/11610)
+2026-12-11T22:32:07.2630295Z Updating files:  47% (5457/11610)
+2026-12-11T22:32:07.3206336Z Updating files:  48% (5573/11610)
+2026-12-11T22:32:07.3710581Z Updating files:  48% (5663/11610)
+2026-12-11T22:32:07.4831930Z Updating files:  49% (5689/11610)
+2026-12-11T22:32:07.9027408Z Updating files:  50% (5805/11610)
+2026-12-11T22:32:07.9896586Z Updating files:  51% (5922/11610)
+2026-12-11T22:32:08.2987024Z Updating files:  52% (6038/11610)
+2026-12-11T22:32:08.3429875Z Updating files:  53% (6154/11610)
+2026-12-11T22:32:08.3661440Z Updating files:  53% (6170/11610)
+2026-12-11T22:32:08.3965237Z Updating files:  54% (6270/11610)
+2026-12-11T22:32:08.4273104Z Updating files:  55% (6386/11610)
+2026-12-11T22:32:08.5636956Z Updating files:  56% (6502/11610)
+2026-12-11T22:32:08.6551146Z Updating files:  57% (6618/11610)
+2026-12-11T22:32:08.6657654Z Updating files:  58% (6734/11610)
+2026-12-11T22:32:08.6843783Z Updating files:  59% (6850/11610)
+2026-12-11T22:32:08.7192009Z Updating files:  60% (6966/11610)
+2026-12-11T22:32:08.7531506Z Updating files:  61% (7083/11610)
+2026-12-11T22:32:08.7877077Z Updating files:  62% (7199/11610)
+2026-12-11T22:32:08.8244344Z Updating files:  63% (7315/11610)
+2026-12-11T22:32:08.8618633Z Updating files:  64% (7431/11610)
+2026-12-11T22:32:08.8913655Z Updating files:  65% (7547/11610)
+2026-12-11T22:32:08.9284618Z Updating files:  66% (7663/11610)
+2026-12-11T22:32:08.9635137Z Updating files:  67% (7779/11610)
+2026-12-11T22:32:08.9963228Z Updating files:  68% (7895/11610)
+2026-12-11T22:32:09.0339390Z Updating files:  69% (8011/11610)
+2026-12-11T22:32:09.0718654Z Updating files:  70% (8127/11610)
+2026-12-11T22:32:09.1059883Z Updating files:  71% (8244/11610)
+2026-12-11T22:32:09.1412279Z Updating files:  72% (8360/11610)
+2026-12-11T22:32:09.1711696Z Updating files:  73% (8476/11610)
+2026-12-11T22:32:09.1940149Z Updating files:  74% (8592/11610)
+2026-12-11T22:32:09.2294554Z Updating files:  75% (8708/11610)
+2026-12-11T22:32:09.2646719Z Updating files:  76% (8824/11610)
+2026-12-11T22:32:09.2990283Z Updating files:  77% (8940/11610)
+2026-12-11T22:32:09.3193329Z Updating files:  78% (9056/11610)
+2026-12-11T22:32:09.3649608Z Updating files:  78% (9093/11610)
+2026-12-11T22:32:09.4158104Z Updating files:  79% (9172/11610)
+2026-12-11T22:32:09.4236729Z Updating files:  80% (9288/11610)
+2026-12-11T22:32:09.4255019Z Updating files:  81% (9405/11610)
+2026-12-11T22:32:09.4270293Z Updating files:  82% (9521/11610)
+2026-12-11T22:32:09.4507194Z Updating files:  83% (9637/11610)
+2026-12-11T22:32:09.4523581Z Updating files:  84% (9753/11610)
+2026-12-11T22:32:09.4541358Z Updating files:  85% (9869/11610)
+2026-12-11T22:32:09.4557677Z Updating files:  86% (9985/11610)
+2026-12-11T22:32:09.4575021Z Updating files:  87% (10101/11610)
+2026-12-11T22:32:09.4592071Z Updating files:  88% (10217/11610)
+2026-12-11T22:32:09.4612025Z Updating files:  89% (10333/11610)
+2026-12-11T22:32:09.4632774Z Updating files:  90% (10449/11610)
+2026-12-11T22:32:09.4649715Z Updating files:  91% (10566/11610)
+2026-12-11T22:32:09.4738393Z Updating files:  92% (10682/11610)
+2026-12-11T22:32:09.4975783Z Updating files:  93% (10798/11610)
+2026-12-11T22:32:09.5019167Z Updating files:  94% (10914/11610)
+2026-12-11T22:32:09.5058034Z Updating files:  95% (11030/11610)
+2026-12-11T22:32:09.5090016Z Updating files:  96% (11146/11610)
+2026-12-11T22:32:09.5115062Z Updating files:  97% (11262/11610)
+2026-12-11T22:32:09.5190796Z Updating files:  98% (11378/11610)
+2026-12-11T22:32:09.5232818Z Updating files:  99% (11494/11610)
+2026-12-11T22:32:09.5233164Z Updating files: 100% (11610/11610)
+2026-12-11T22:32:09.5233421Z Updating files: 100% (11610/11610), done.
+2026-12-11T22:32:09.5826748Z Switched to a new branch 'feature/p0-8-0-gpx-route-follow'
+2026-12-11T22:32:09.5827394Z branch 'feature/p0-8-0-gpx-route-follow' set up to track 'origin/feature/p0-8-0-gpx-route-follow'.
+2026-12-11T22:32:09.6065807Z ##[endgroup]
+2026-12-11T22:32:09.6103082Z [command]/usr/bin/git log -1 --format=%H
+2026-12-11T22:32:09.6124722Z c9fd5e23c819956f7fd37229f67545841a09c50f
+2026-12-11T22:32:09.6143087Z ##[group]Removing auth
+2026-12-11T22:32:09.6145642Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T22:32:09.6168515Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T22:32:09.6344304Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T22:32:09.6386692Z http.https://github.com/.extraheader
+2026-12-11T22:32:09.6393862Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-11T22:32:09.6437348Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T22:32:09.6599255Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T22:32:09.6625752Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-11T22:32:09.6782794Z ##[endgroup]
+2026-12-11T22:32:09.6959458Z ##[group]Run python3 .github/scripts/p08_signing.py context
+2026-12-11T22:32:09.6960227Z [36;1mpython3 .github/scripts/p08_signing.py context[0m
+2026-12-11T22:32:10.4354298Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-11T22:32:10.4354698Z env:
+2026-12-11T22:32:10.4354959Z   TZ: Asia/Singapore
+2026-12-11T22:32:10.4355300Z   JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+2026-12-11T22:32:10.4355637Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2026-12-11T22:32:10.4355954Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2026-12-11T22:32:10.4358411Z   GH_TOKEN: ***
+2026-12-11T22:32:10.4358661Z ##[endgroup]
+2026-12-11T22:32:11.5932900Z {"mode": "sign", "source": "c14512c1f13b12a884923007a45c87a8214e31c6", "testRunId": 48875038309}
+2026-12-11T22:32:11.6260629Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-11T22:32:11.6260991Z with:
+2026-12-11T22:32:11.6261257Z   ref: c14512c1f13b12a884923007a45c87a8214e31c6
+2026-12-11T22:32:11.6261547Z   fetch-depth: 0
+2026-12-11T22:32:11.6261816Z   persist-credentials: false
+2026-12-11T22:32:11.6262196Z   repository: foxmaybeOI1761640545/Runner_Gardenia-06
+2026-12-11T22:32:11.6264330Z   token: ***
+2026-12-11T22:32:11.6264574Z   ssh-strict: true
+2026-12-11T22:32:11.6264955Z   ssh-user: git
+2026-12-11T22:32:11.6265192Z   clean: true
+2026-12-11T22:32:11.6265561Z   sparse-checkout-cone-mode: true
+2026-12-11T22:32:11.6265890Z   fetch-tags: false
+2026-12-11T22:32:11.6266110Z   show-progress: true
+2026-12-11T22:32:11.6266363Z   lfs: false
+2026-12-11T22:32:11.6266577Z   submodules: false
+2026-12-11T22:32:11.6266799Z   set-safe-directory: true
+2026-12-11T22:32:11.6267098Z   allow-unsafe-pr-checkout: false
+2026-12-11T22:32:11.6267349Z env:
+2026-12-11T22:32:11.6267650Z   TZ: Asia/Singapore
+2026-12-11T22:32:11.6267901Z   JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+2026-12-11T22:32:11.6268251Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2026-12-11T22:32:11.6268538Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2026-12-11T22:32:11.6268841Z ##[endgroup]
+2026-12-11T22:32:11.6931406Z Syncing repository: foxmaybeOI1761640545/Runner_Gardenia-06
+2026-12-11T22:32:11.6932327Z ##[group]Getting Git version info
+2026-12-11T22:32:11.6932770Z Working directory is '/home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06'
+2026-12-11T22:32:11.6964982Z [command]/usr/bin/git version
+2026-12-11T22:32:11.6982614Z git version 2.56.1
+2026-12-11T22:32:11.6995326Z ##[endgroup]
+2026-12-11T22:32:11.7004670Z Temporarily overriding HOME='/home/runner/work/_temp/a4ed1563-4412-4fdb-b44f-f9cfdde891e1' before making global git config changes
+2026-12-11T22:32:11.7005726Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-11T22:32:11.7008386Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06
+2026-12-11T22:32:11.7086171Z [command]/usr/bin/git config --local --get remote.origin.url
+2026-12-11T22:32:11.7102073Z https://github.com/foxmaybeOI1761640545/Runner_Gardenia-06
+2026-12-11T22:32:11.7113434Z ##[group]Removing previously created refs, to avoid conflicts
+2026-12-11T22:32:11.7116384Z [command]/usr/bin/git rev-parse --symbolic-full-name --verify --quiet HEAD
+2026-12-11T22:32:11.7132914Z refs/heads/feature/p0-8-0-gpx-route-follow
+2026-12-11T22:32:11.7140964Z [command]/usr/bin/git checkout --detach
+2026-12-11T22:32:12.0173683Z HEAD is now at c9fd5e23 release(p08): approve RGB565-verified F source [p08-sign-reviewed-source]
+2026-12-11T22:32:12.0214971Z [command]/usr/bin/git branch --delete --force feature/p0-8-0-gpx-route-follow
+2026-12-11T22:32:12.0248271Z Deleted branch feature/p0-8-0-gpx-route-follow (was c9fd5e23).
+2026-12-11T22:32:12.0250061Z ##[endgroup]
+2026-12-11T22:32:12.0250511Z [command]/usr/bin/git submodule status
+2026-12-11T22:32:12.0415416Z ##[group]Cleaning the repository
+2026-12-11T22:32:12.0417652Z [command]/usr/bin/git clean -ffdx
+2026-12-11T22:32:12.0615763Z Removing .github/scripts/__pycache__/
+2026-12-11T22:32:12.0624137Z [command]/usr/bin/git reset --hard HEAD
+2026-12-11T22:32:12.0940133Z HEAD is now at c9fd5e23 release(p08): approve RGB565-verified F source [p08-sign-reviewed-source]
+2026-12-11T22:32:12.0946136Z ##[endgroup]
+2026-12-11T22:32:12.0947782Z ##[group]Disabling automatic garbage collection
+2026-12-11T22:32:12.0952591Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-11T22:32:12.0974452Z ##[endgroup]
+2026-12-11T22:32:12.0975047Z ##[group]Setting up auth
+2026-12-11T22:32:12.0980434Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T22:32:12.1004394Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T22:32:12.1172179Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T22:32:12.1194852Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T22:32:12.1359433Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T22:32:12.1382183Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-11T22:32:12.1547974Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-11T22:32:12.1573767Z ##[endgroup]
+2026-12-11T22:32:12.1574573Z ##[group]Fetching the repository
+2026-12-11T22:32:12.1581578Z [command]/usr/bin/git -c protocol.version=2 fetch --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+2026-12-11T22:32:12.4206093Z [command]/usr/bin/git rev-parse --verify --quiet c14512c1f13b12a884923007a45c87a8214e31c6^{object}
+2026-12-11T22:32:12.4229203Z c14512c1f13b12a884923007a45c87a8214e31c6
+2026-12-11T22:32:12.4232129Z ##[endgroup]
+2026-12-11T22:32:12.4232658Z ##[group]Determining the checkout info
+2026-12-11T22:32:12.4233704Z ##[endgroup]
+2026-12-11T22:32:12.4238266Z [command]/usr/bin/git sparse-checkout disable
+2026-12-11T22:32:12.4350601Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-11T22:32:12.4372150Z ##[group]Checking out the ref
+2026-12-11T22:32:12.4375423Z [command]/usr/bin/git checkout --progress --force c14512c1f13b12a884923007a45c87a8214e31c6
+2026-12-11T22:32:12.4844247Z Previous HEAD position was c9fd5e23 release(p08): approve RGB565-verified F source [p08-sign-reviewed-source]
+2026-12-11T22:32:12.4851393Z HEAD is now at c14512c1 fix(p08): observe exact Mapsforge RGB565 position marker with strict geometry gates
+2026-12-11T22:32:12.4857795Z ##[endgroup]
+2026-12-11T22:32:12.4888060Z [command]/usr/bin/git log -1 --format=%H
+2026-12-11T22:32:12.4906875Z c14512c1f13b12a884923007a45c87a8214e31c6
+2026-12-11T22:32:12.4913679Z ##[group]Removing auth
+2026-12-11T22:32:12.4916330Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T22:32:12.4939291Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T22:32:12.5111410Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T22:32:12.5130394Z http.https://github.com/.extraheader
+2026-12-11T22:32:12.5135708Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-11T22:32:12.5160616Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T22:32:12.5324382Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T22:32:12.5347178Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-11T22:32:12.5509062Z ##[endgroup]
+2026-12-11T22:32:12.5589184Z ##[group]Run python3 .github/scripts/p08_signing.py inputs
+2026-12-11T22:32:12.5589895Z [36;1mpython3 .github/scripts/p08_signing.py inputs[0m
+2026-12-11T22:32:12.5619470Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-11T22:32:12.5620118Z env:
+2026-12-11T22:32:12.5620427Z   TZ: Asia/Singapore
+2026-12-11T22:32:12.5620694Z   JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+2026-12-11T22:32:12.5621038Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2026-12-11T22:32:12.5621333Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2026-12-11T22:32:12.5623541Z   GH_TOKEN: ***
+2026-12-11T22:32:12.5623820Z ##[endgroup]
+2026-12-11T22:32:50.4590846Z ##[group]Run actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
+2026-12-11T22:32:50.4591274Z with:
+2026-12-11T22:32:50.4591516Z   distribution: temurin
+2026-12-11T22:32:50.4591768Z   java-version: 21
+2026-12-11T22:32:50.4592057Z   java-package: jdk
+2026-12-11T22:32:50.4592450Z   check-latest: false
+2026-12-11T22:32:50.4592695Z   server-id: github
+2026-12-11T22:32:50.4592978Z   server-username: GITHUB_ACTOR
+2026-12-11T22:32:50.4593228Z   server-password: GITHUB_TOKEN
+2026-12-11T22:32:50.4593535Z   overwrite-settings: true
+2026-12-11T22:32:50.4593818Z   job-status: success
+2026-12-11T22:32:50.4595845Z   token: ***
+2026-12-11T22:32:50.4596071Z env:
+2026-12-11T22:32:50.4596333Z   TZ: Asia/Singapore
+2026-12-11T22:32:50.4596652Z   JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+2026-12-11T22:32:50.4596960Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2026-12-11T22:32:50.4597328Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2026-12-11T22:32:50.4597630Z ##[endgroup]
+2026-12-11T22:32:50.6487319Z ##[warning]setup-java v4 is deprecated and will no longer receive updates. Please migrate to actions/setup-java@v5.
+2026-12-11T22:32:50.6493327Z ##[group]Installed distributions
+2026-12-11T22:32:50.7149764Z Resolved Java 21.0.13+2 from tool-cache
+2026-12-11T22:32:50.7150163Z Setting Java 21.0.13+2 as the default
+2026-12-11T22:32:50.7157537Z (node:2631) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-11T22:32:50.7158487Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-11T22:32:50.7160260Z Creating toolchains.xml for JDK version 21 from temurin
+2026-12-11T22:32:50.7212442Z Writing to /home/runner/.m2/toolchains.xml
+2026-12-11T22:32:50.7212718Z 
+2026-12-11T22:32:50.7213094Z Java configuration:
+2026-12-11T22:32:50.7213459Z   Distribution: temurin
+2026-12-11T22:32:50.7213759Z   Version: 21.0.13+2
+2026-12-11T22:32:50.7214271Z   Path: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-11T22:32:50.7214669Z 
+2026-12-11T22:32:50.7215453Z ##[endgroup]
+2026-12-11T22:32:50.7233191Z Creating settings.xml with server-id: github
+2026-12-11T22:32:50.7253581Z Writing to /home/runner/.m2/settings.xml
+2026-12-11T22:32:50.7386495Z ##[group]Run android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407
+2026-12-11T22:32:50.7387119Z with:
+2026-12-11T22:32:50.7387429Z   cmdline-tools-version: 16111833
+2026-12-11T22:32:50.7387795Z   packages: platform-tools
+2026-12-11T22:32:50.7388244Z   accept-android-sdk-licenses: true
+2026-12-11T22:32:50.7388659Z   log-accepted-android-sdk-licenses: true
+2026-12-11T22:32:50.7389046Z env:
+2026-12-11T22:32:50.7389359Z   TZ: Asia/Singapore
+2026-12-11T22:32:50.7389936Z   JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+2026-12-11T22:32:50.7390429Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2026-12-11T22:32:50.7390880Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2026-12-11T22:32:50.7391392Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-11T22:32:50.7392023Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-11T22:32:50.7392519Z ##[endgroup]
+2026-12-11T22:32:50.9570178Z Found preinstalled sdkmanager in /usr/local/lib/android/sdk/cmdline-tools/latest with following source.properties:
+2026-12-11T22:32:50.9571277Z Pkg.Revision=12.0
+2026-12-11T22:32:50.9571679Z Pkg.Path=cmdline-tools;12.0
+2026-12-11T22:32:50.9572026Z Pkg.Desc=Android SDK Command-line Tools
+2026-12-11T22:32:50.9572454Z 
+2026-12-11T22:32:50.9572606Z Wrong version in preinstalled sdkmanager
+2026-12-11T22:32:50.9573310Z Downloading commandline tools from https://dl.google.com/android/repository/commandlinetools-linux-16111833_latest.zip
+2026-12-11T22:32:52.3817109Z [command]/usr/bin/unzip -o -q /home/runner/work/_temp/bcc86d14-5e72-49db-bfb0-7c00c174201f
+2026-12-11T22:32:53.2092530Z Accepting Android SDK licenses
+2026-12-11T22:32:53.2103209Z [command]/usr/local/lib/android/sdk/cmdline-tools/16111833/bin/sdkmanager --licenses
+2026-12-11T22:32:53.2153318Z WARNING: The SDK Manager CLI tool (sdkmanager) is deprecated. Android CLI will be used instead.
+2026-12-11T22:32:53.2154305Z The 'android' binary can also be found in the cmdline-tools directory, and 'android sdk' is the replacement for 'sdkmanager'.
+2026-12-11T22:32:53.2155608Z To learn more about the Android CLI and how to use it, see the documentation (https://d.android.com/tools/agents/android-cli)
+2026-12-11T22:32:53.2156149Z 
+2026-12-11T22:32:53.2156366Z Warning: The --licenses option is no longer needed.
+2026-12-11T22:32:53.2158821Z [command]/usr/local/lib/android/sdk/cmdline-tools/16111833/bin/sdkmanager platform-tools
+2026-12-11T22:32:53.2199984Z WARNING: The SDK Manager CLI tool (sdkmanager) is deprecated. Android CLI will be used instead.
+2026-12-11T22:32:53.2200603Z The 'android' binary can also be found in the cmdline-tools directory, and 'android sdk' is the replacement for 'sdkmanager'.
+2026-12-11T22:32:53.2201381Z To learn more about the Android CLI and how to use it, see the documentation (https://d.android.com/tools/agents/android-cli)
+2026-12-11T22:32:53.2201868Z 
+2026-12-11T22:32:53.2228611Z Downloading Android CLI...
+2026-12-11T22:32:53.5978293Z Unpacking embedded installation...
+2026-12-11T22:32:54.1646217Z Picked up JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+2026-12-11T22:32:54.4809415Z 
+2026-12-11T22:32:54.4826840Z Terms of Service and License Agreement for the Android Software Development Kit
+2026-12-11T22:32:54.4831119Z 
+2026-12-11T22:32:54.4834277Z https://developer.android.com/studio/terms
+2026-12-11T22:32:54.4835957Z 
+2026-12-11T22:32:54.4838254Z Google collects usage data for the Android CLI, such as commands, sub-commands, and flags used. This data does not include custom parameters or identifiable information. This information helps improve the tool and is collected in accordance with Google's Privacy Policy.
+2026-12-11T22:32:54.4839188Z 
+2026-12-11T22:32:54.4839446Z https://policies.google.com/privacy
+2026-12-11T22:32:54.4841793Z 
+2026-12-11T22:32:54.4845028Z Disable Android CLI metrics collection by using the --no-metrics flag.
+2026-12-11T22:32:54.4845491Z 
+2026-12-11T22:32:54.4847824Z Tip: For the best experience using Android CLI with agents, we strongly recommend running android init to install the necessary skills and resources.
+2026-12-11T22:32:57.8169343Z Dec 12, 2026 6:32:57 AM java.util.prefs.FileSystemPreferences setupUserRoot
+2026-12-11T22:32:57.8176938Z INFO: Created user preferences directory.
+2026-12-11T22:32:58.2349855Z ##[group]Run sudo timedatectl set-timezone Asia/Singapore
+2026-12-11T22:32:58.2350448Z [36;1msudo timedatectl set-timezone Asia/Singapore[0m
+2026-12-11T22:32:58.2351297Z [36;1msdkmanager 'platform-tools' 'platforms;android-37.0' 'build-tools;36.0.0' 'emulator' 'system-images;android-35;default;x86_64'[0m
+2026-12-11T22:32:58.2351956Z [36;1mtest -c /dev/kvm[0m
+2026-12-11T22:32:58.2352331Z [36;1msudo chmod a+rw /dev/kvm[0m
+2026-12-11T22:32:58.2391838Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-11T22:32:58.2392492Z env:
+2026-12-11T22:32:58.2392796Z   TZ: Asia/Singapore
+2026-12-11T22:32:58.2393251Z   JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+2026-12-11T22:32:58.2393731Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2026-12-11T22:32:58.2394134Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2026-12-11T22:32:58.2394729Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-11T22:32:58.2395459Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-11T22:32:58.2395962Z ##[endgroup]
+2026-12-11T22:32:58.2930296Z WARNING: The SDK Manager CLI tool (sdkmanager) is deprecated. Android CLI will be used instead.
+2026-12-11T22:32:58.2939027Z The 'android' binary can also be found in the cmdline-tools directory, and 'android sdk' is the replacement for 'sdkmanager'.
+2026-12-11T22:32:58.2953407Z To learn more about the Android CLI and how to use it, see the documentation (https://d.android.com/tools/agents/android-cli)
+2026-12-11T22:32:58.2954128Z 
+2026-12-11T22:32:58.3085421Z Picked up JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+2026-12-11T22:33:01.1009326Z .../dl.google.com/android/repository/emulator-linux_x64-16970787.zip [##########] 100% ( 333.9 MB/ 333.9 MB) ETA: ----- 
+2026-12-11T22:33:03.4166389Z ...l.google.com/android/repository/sys-img/android/x86_64-35_r02.zip [##########] 100% ( 746.2 MB/ 746.2 MB) ETA: ----- 
+2026-12-11T22:33:07.8671785Z Unzipping emulator... [#########################################################] 100% ( 851.6 MB/ 851.6 MB) ETA: ----- 
+2026-12-11T22:33:15.1700278Z Unzipping system-images/android-35/default/x86_64... [##########################] 100% (   1.7 GB/   1.7 GB) ETA: ----- 
+2026-12-11T22:33:15.4673375Z ##[group]Run gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a
+2026-12-11T22:33:15.4673770Z with:
+2026-12-11T22:33:15.4674007Z   cache-disabled: true
+2026-12-11T22:33:15.4674330Z   cache-read-only: true
+2026-12-11T22:33:15.4674568Z   cache-write-only: false
+2026-12-11T22:33:15.4674831Z   cache-overwrite-existing: false
+2026-12-11T22:33:15.4675150Z   cache-cleanup: on-success
+2026-12-11T22:33:15.4675429Z   gradle-home-cache-includes: caches
+notifications
+
+2026-12-11T22:33:15.4675784Z   add-job-summary: always
+2026-12-11T22:33:15.4676045Z   add-job-summary-as-pr-comment: never
+2026-12-11T22:33:15.4676360Z   dependency-graph: disabled
+2026-12-11T22:33:15.4676707Z   dependency-graph-report-dir: dependency-graph-reports
+2026-12-11T22:33:15.4677053Z   dependency-graph-continue-on-failure: true
+2026-12-11T22:33:15.4677380Z   build-scan-publish: false
+2026-12-11T22:33:15.4677626Z   validate-wrappers: true
+2026-12-11T22:33:15.4677908Z   allow-snapshot-wrappers: false
+2026-12-11T22:33:15.4678278Z   gradle-home-cache-strict-match: false
+2026-12-11T22:33:15.4678613Z   workflow-job-context: null
+2026-12-11T22:33:15.4680797Z   github-token: ***
+2026-12-11T22:33:15.4681059Z env:
+2026-12-11T22:33:15.4681291Z   TZ: Asia/Singapore
+2026-12-11T22:33:15.4681627Z   JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+2026-12-11T22:33:15.4681937Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2026-12-11T22:33:15.4682217Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2026-12-11T22:33:15.4682639Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-11T22:33:15.4683068Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-11T22:33:15.4683459Z ##[endgroup]
+2026-12-11T22:33:17.9895718Z Cache is disabled: will not restore state from previous builds.
+2026-12-11T22:33:17.9906405Z Merged default JDK locations into /home/runner/.m2/toolchains.xml
+2026-12-11T22:33:18.2745419Z Fetched 10 of 78 checksums
+2026-12-11T22:33:18.3443547Z Fetched 20 of 78 checksums
+2026-12-11T22:33:18.4249091Z Fetched 30 of 78 checksums
+2026-12-11T22:33:18.7405701Z Fetched 40 of 78 checksums
+2026-12-11T22:33:18.8074985Z Fetched 50 of 78 checksums
+2026-12-11T22:33:18.8751815Z Fetched 60 of 78 checksums
+2026-12-11T22:33:18.9426718Z Fetched 70 of 78 checksums
+2026-12-11T22:33:19.0079843Z Fetched 78 of 78 checksums
+2026-12-11T22:33:19.0081428Z ##[group]All Gradle Wrapper jars are valid
+2026-12-11T22:33:19.0082570Z ✓ Found known Gradle Wrapper JAR files:
+2026-12-11T22:33:19.0083247Z   b3a875ddc1f044746e1b1a55f645584505f4a10438c1afea9f15e92a7c42ec13 gradle/wrapper/gradle-wrapper.jar
+2026-12-11T22:33:19.0084084Z ##[endgroup]
+2026-12-11T22:33:19.0183715Z ##[group]Run python3 .github/scripts/p08_signing.py existing
+2026-12-11T22:33:19.0184127Z [36;1mpython3 .github/scripts/p08_signing.py existing[0m
+2026-12-11T22:33:19.0213354Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-11T22:33:19.0213790Z env:
+2026-12-11T22:33:19.0214085Z   TZ: Asia/Singapore
+2026-12-11T22:33:19.0214349Z   JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+2026-12-11T22:33:19.0214702Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2026-12-11T22:33:19.0215023Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2026-12-11T22:33:19.0215399Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-11T22:33:19.0215875Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-11T22:33:19.0216269Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-11T22:33:19.0216578Z   GRADLE_USER_HOME: /home/runner/.gradle
+2026-12-11T22:33:19.0216878Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-11T22:33:19.0217478Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-11T22:33:19.0217856Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-11T22:33:19.0218382Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-11T22:33:19.0218685Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-11T22:33:19.0221125Z   GH_TOKEN: ***
+2026-12-11T22:33:19.0221360Z ##[endgroup]
+2026-12-11T22:33:39.5528892Z ##[group]Run set -euo pipefail
+2026-12-11T22:33:39.5529258Z [36;1mset -euo pipefail[0m
+2026-12-11T22:33:39.5529488Z [36;1mumask 077[0m
+2026-12-11T22:33:39.5530096Z [36;1mexport ANDROID_KEYSTORE_FILE="$RUNNER_TEMP/runner-gardenia-p08-signing/release.jks"[0m
+2026-12-11T22:33:39.5530732Z [36;1mmkdir -p "$(dirname "$ANDROID_KEYSTORE_FILE")"[0m
+2026-12-11T22:33:39.5531312Z [36;1mtrap 'rm -rf "$RUNNER_TEMP/runner-gardenia-p08-signing"; rm -f "$RUNNER_TEMP/p08-release-gradle.log"' EXIT[0m
+2026-12-11T22:33:39.5531806Z [36;1mpython3 .github/scripts/restore_keystore.py[0m
+2026-12-11T22:33:39.5532132Z [36;1munset ANDROID_KEYSTORE_BASE64[0m
+2026-12-11T22:33:39.5532697Z [36;1m./gradlew --no-daemon --no-configuration-cache --no-build-cache clean assembleReproducibleRelease | tee "$RUNNER_TEMP/p08-release-gradle.log"[0m
+2026-12-11T22:33:39.5533255Z [36;1mpython3 .github/scripts/p08_signing.py verify[0m
+2026-12-11T22:33:39.5562798Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-11T22:33:39.5563164Z env:
+2026-12-11T22:33:39.5563449Z   TZ: Asia/Singapore
+2026-12-11T22:33:39.5563717Z   JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+2026-12-11T22:33:39.5564023Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2026-12-11T22:33:39.5564379Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2026-12-11T22:33:39.5564766Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-11T22:33:39.5565268Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-11T22:33:39.5565640Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-11T22:33:39.5566157Z   GRADLE_USER_HOME: /home/runner/.gradle
+2026-12-11T22:33:39.5566489Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-11T22:33:39.5566761Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-11T22:33:39.5567233Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-11T22:33:39.5567645Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-11T22:33:39.5567964Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-11T22:33:39.5587196Z   ANDROID_KEYSTORE_BASE64: ***
+2026-12-11T22:33:39.5587712Z   ANDROID_KEYSTORE_PASSWORD: ***
+2026-12-11T22:33:39.5588034Z   ANDROID_KEY_ALIAS: ***
+2026-12-11T22:33:39.5588470Z   ANDROID_KEY_PASSWORD: ***
+2026-12-11T22:33:39.5588897Z   ANDROID_SIGNING_CERT_SHA256: E3:E7:D4:6B:FC:B8:69:F5:A5:21:A7:FB:A6:FD:1B:A5:79:0D:7D:BC:AF:37:F7:22:DD:C6:9D:7B:B1:43:9A:22
+2026-12-11T22:33:39.5591251Z   GH_TOKEN: ***
+2026-12-11T22:33:39.5591479Z ##[endgroup]
+2026-12-11T22:33:39.5936537Z Picked up JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+2026-12-11T22:33:40.4170197Z Downloading https://services.gradle.org/distributions/gradle-9.8.2-bin.zip
+2026-12-11T22:33:43.9908474Z ..............10%..............20%...............30%..............40%...............50%..............60%...............70%..............80%...............90%..............100%
+2026-12-11T22:33:45.4018509Z 
+2026-12-11T22:33:45.4020726Z Welcome to Gradle 9.8.2!
+2026-12-11T22:33:45.4021283Z 
+2026-12-11T22:33:45.4021558Z Here are the highlights of this release:
+2026-12-11T22:33:45.4021980Z  - Java 27 support
+2026-12-11T22:33:45.4022405Z  - Maven mirror settings reuse
+2026-12-11T22:33:45.4022907Z  - Linked problem locations in build output
+2026-12-11T22:33:45.4023230Z 
+2026-12-11T22:33:45.4023611Z For more details see https://docs.gradle.org/9.8.2/release-notes.html
+2026-12-11T22:33:45.4024022Z 
+2026-12-11T22:33:45.5012216Z To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+2026-12-11T22:33:46.6013448Z Daemon will be stopped at the end of the build 
+2026-12-11T22:34:09.8087997Z > Task :clean UP-TO-DATE
+2026-12-11T22:34:09.8088604Z > Task :preBuild UP-TO-DATE
+2026-12-11T22:34:09.8088943Z > Task :preReproducibleReleaseBuild UP-TO-DATE
+2026-12-11T22:34:09.9011353Z > Task :mergeReproducibleReleaseJniLibFolders
+2026-12-11T22:34:16.3031264Z > Task :mergeReproducibleReleaseNativeLibs NO-SOURCE
+2026-12-11T22:34:16.3061371Z > Task :stripReproducibleReleaseDebugSymbols NO-SOURCE
+2026-12-11T22:34:16.3121088Z > Task :extractReproducibleReleaseNativeSymbolTables NO-SOURCE
+2026-12-11T22:34:16.3122042Z > Task :mergeReproducibleReleaseNativeDebugMetadata NO-SOURCE
+2026-12-11T22:34:16.4051369Z > Task :mergeReproducibleReleaseArtProfile
+2026-12-11T22:34:16.8021411Z > Task :checkReproducibleReleaseDuplicateClasses
+2026-12-11T22:34:20.4011928Z > Task :expandReproducibleReleaseL8ArtProfileWildcards
+2026-12-11T22:34:20.7013724Z > Task :dataBindingMergeDependencyArtifactsReproducibleRelease
+2026-12-11T22:34:20.7014934Z > Task :generateReproducibleReleaseResValues
+2026-12-11T22:34:20.7015557Z > Task :extractReproducibleReleaseSupportedLocales
+2026-12-11T22:34:20.7016213Z > Task :mapReproducibleReleaseSourceSetPaths
+2026-12-11T22:34:21.0012544Z > Task :generateReproducibleReleaseResources
+2026-12-11T22:34:21.0054096Z > Task :generateReproducibleReleaseLocaleConfig
+2026-12-11T22:34:21.2011229Z > Task :processReproducibleReleaseNavigationResources
+2026-12-11T22:34:24.2031113Z > Task :packageReproducibleReleaseResources
+2026-12-11T22:34:24.3021954Z > Task :generateReproducibleReleaseBuildConfig
+2026-12-11T22:34:24.5021518Z > Task :javaPreCompileReproducibleRelease
+2026-12-11T22:34:24.5023581Z > Task :checkReproducibleReleaseAarMetadata
+2026-12-11T22:34:24.5046024Z > Task :compileReproducibleReleaseNavigationResources
+2026-12-11T22:34:24.5050830Z > Task :createReproducibleReleaseCompatibleScreenManifests
+2026-12-11T22:34:24.5080290Z > Task :extractDeepLinksReproducibleRelease
+2026-12-11T22:34:24.5080865Z > Task :parseReproducibleReleaseLocalResources
+2026-12-11T22:34:24.8031383Z > Task :mergeReproducibleReleaseResources
+2026-12-11T22:34:24.9010695Z > Task :processReproducibleReleaseMainManifest
+2026-12-11T22:34:25.4023480Z > Task :dataBindingGenBaseClassesReproducibleRelease
+2026-12-11T22:34:25.4024035Z > Task :generateReproducibleReleaseRFile
+2026-12-11T22:34:25.5010992Z > Task :processReproducibleReleaseManifest
+2026-12-11T22:34:25.5014314Z > Task :compileReproducibleReleaseKotlin NO-SOURCE
+2026-12-11T22:34:27.9016214Z 
+2026-12-11T22:34:27.9017318Z Picked up JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+2026-12-11T22:34:27.9017931Z > Task :compileReproducibleReleaseJavaWithJavac
+2026-12-11T22:34:27.9018330Z 
+2026-12-11T22:34:28.3015456Z Picked up JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+2026-12-11T22:34:28.3015898Z 
+2026-12-11T22:34:28.6020345Z Picked up JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+2026-12-11T22:34:28.6021226Z 
+2026-12-11T22:34:32.1025358Z Note: Some input files use or override a deprecated API.
+2026-12-11T22:34:32.1027877Z Note: Recompile with -Xlint:deprecation for details.
+2026-12-11T22:34:32.1028544Z Note: Some input files use unchecked or unsafe operations.
+2026-12-11T22:34:32.1029395Z Note: Recompile with -Xlint:unchecked for details.
+2026-12-11T22:34:34.6020498Z 
+2026-12-11T22:34:34.6043358Z > Task :extractProguardFiles
+2026-12-11T22:34:34.6081028Z > Task :compressReproducibleReleaseJavaRes NO-SOURCE
+2026-12-11T22:34:34.8054797Z > Task :processReproducibleReleaseManifestForPackage
+2026-12-11T22:34:34.8066408Z > Task :mergeReproducibleReleaseJavaResource
+2026-12-11T22:34:35.5031298Z > Task :mergeReproducibleReleaseStartupProfile
+2026-12-11T22:34:35.5060846Z > Task :generateReproducibleReleaseAssets UP-TO-DATE
+2026-12-11T22:34:35.6030926Z > Task :mergeReproducibleReleaseAssets
+2026-12-11T22:34:35.6031692Z > Task :compressReproducibleReleaseAssets
+2026-12-11T22:34:35.7015968Z > Task :extractReproducibleReleaseVersionControlInfo
+2026-12-11T22:34:36.6011666Z > Task :processReproducibleReleaseResources
+2026-12-11T22:34:37.2042750Z > Task :generateReproducibleReleaseLintVitalReportModel
+2026-12-11T22:34:37.3018041Z > Task :mergeReproducibleReleaseGeneratedProguardFiles
+2026-12-11T22:34:37.6011494Z > Task :expandReproducibleReleaseArtProfileWildcards
+2026-12-11T22:34:41.3021500Z > Task :validateSigningReproducibleRelease
+2026-12-11T22:34:41.3044289Z > Task :writeReproducibleReleaseAppMetadata
+2026-12-11T22:34:41.3067459Z > Task :writeReproducibleReleaseSigningConfigVersions
+2026-12-11T22:35:07.3031398Z > Task :lintVitalAnalyzeReproducibleRelease
+2026-12-11T22:35:09.7021309Z > Task :lintVitalReportReproducibleRelease
+2026-12-11T22:35:09.7070918Z > Task :lintVitalReproducibleRelease
+2026-12-11T22:35:10.8021385Z > Task :minifyReproducibleReleaseWithR8
+2026-12-11T22:35:35.4042054Z > Task :convertShrunkResourcesToBinaryReproducibleRelease
+2026-12-11T22:35:35.5028979Z > Task :optimizeReproducibleReleaseResources
+2026-12-11T22:35:37.3013851Z > Task :l8DexDesugarLibReproducibleRelease
+2026-12-11T22:35:37.4018183Z > Task :compileReproducibleReleaseArtProfile
+2026-12-11T22:35:37.8016094Z > Task :packageReproducibleRelease
+2026-12-11T22:35:37.8041395Z > Task :createReproducibleReleaseApkListingFileRedirect
+2026-12-11T22:35:37.8060847Z > Task :assembleReproducibleRelease
+2026-12-11T22:35:37.8081467Z gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1797028429356.json
+2026-12-11T22:35:37.8082344Z 
+2026-12-11T22:35:37.8086839Z [Incubating] Problems report is available at: file:///home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/build/reports/problems/problems-report.html
+2026-12-11T22:35:37.8087590Z 
+2026-12-11T22:35:37.8090683Z Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+2026-12-11T22:35:37.8091708Z 
+2026-12-11T22:35:37.8092704Z You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+2026-12-11T22:35:37.8093419Z 
+2026-12-11T22:35:37.8094266Z For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+2026-12-11T22:35:37.8094928Z 
+2026-12-11T22:35:37.8095304Z BUILD SUCCESSFUL in 1m 58s
+2026-12-11T22:35:37.8095840Z 50 actionable tasks: 49 executed, 1 up-to-date
+2026-12-11T22:35:56.2843248Z Picked up JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+2026-12-11T22:35:56.6364087Z Picked up JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+2026-12-11T22:35:58.0498922Z Picked up JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+2026-12-11T22:35:58.6886663Z Picked up JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+2026-12-11T22:35:59.3130674Z Picked up JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+2026-12-11T22:35:59.9775572Z Picked up JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+2026-12-11T22:36:00.6152524Z Picked up JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+2026-12-11T22:36:01.3207755Z Picked up JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+2026-12-11T22:36:02.8750884Z {
+2026-12-11T22:36:02.8751444Z   "applicationId": "com.fox.runner",
+2026-12-11T22:36:02.8752092Z   "versionName": "v0.1.0-p0.8.0",
+2026-12-11T22:36:02.8752489Z   "versionCode": 6782,
+2026-12-11T22:36:02.8752880Z   "commit": "c14512c1f13b12a884923007a45c87a8214e31c6",
+2026-12-11T22:36:02.8753267Z   "variant": "reproducibleRelease",
+2026-12-11T22:36:02.8753759Z   "certificateSha256": "E3E7D46BFCB869F5A521A7FBA6FD1BA5790D7DBCAF37F722DDC69D7BB1439A22",
+2026-12-11T22:36:02.8754239Z   "signatureVerified": true,
+2026-12-11T22:36:02.8754542Z   "alignmentVerified": true,
+2026-12-11T22:36:02.8754846Z   "debuggable": false,
+2026-12-11T22:36:02.8755274Z   "apkSha256": "ba9ff8a514f694b884e65490c9312eb3b9fc97e1fb4317a6599f94ccacbc0c6e",
+2026-12-11T22:36:02.8755674Z   "apkBytes": 3350432,
+2026-12-11T22:36:02.8756107Z   "r8MappingSha256": "2e713ec98bb998864bcba6aea91617122a814eca6865af1ceda7b048cf23acbf",
+2026-12-11T22:36:02.8756823Z   "offline": {
+2026-12-11T22:36:02.8757110Z     "applicationId": "com.fox.runner",
+2026-12-11T22:36:02.8757417Z     "permissions": [
+2026-12-11T22:36:02.8757774Z       "android.permission.ACCESS_COARSE_LOCATION",
+2026-12-11T22:36:02.8758135Z       "android.permission.ACCESS_FINE_LOCATION",
+2026-12-11T22:36:02.8758600Z       "android.permission.BLUETOOTH",
+2026-12-11T22:36:02.8758923Z       "android.permission.BLUETOOTH_ADMIN",
+2026-12-11T22:36:02.8759342Z       "android.permission.BLUETOOTH_CONNECT",
+2026-12-11T22:36:02.8760027Z       "android.permission.BLUETOOTH_SCAN",
+2026-12-11T22:36:02.8760374Z       "android.permission.FOREGROUND_SERVICE",
+2026-12-11T22:36:02.8760824Z       "android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE",
+2026-12-11T22:36:02.8761233Z       "android.permission.FOREGROUND_SERVICE_LOCATION",
+2026-12-11T22:36:02.8761659Z       "android.permission.POST_NOTIFICATIONS",
+2026-12-11T22:36:02.8761999Z       "android.permission.VIBRATE",
+2026-12-11T22:36:02.8762304Z       "android.permission.WAKE_LOCK",
+2026-12-11T22:36:02.8762728Z       "com.fox.runner.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+2026-12-11T22:36:02.8763057Z     ],
+2026-12-11T22:36:02.8763382Z     "allowBackup": false,
+2026-12-11T22:36:02.8763650Z     "components": {
+2026-12-11T22:36:02.8763905Z       "activity": [
+2026-12-11T22:36:02.8764309Z         "de.dennisguse.opentracks.introduction.IntroductionActivity",
+2026-12-11T22:36:02.8764747Z         "de.dennisguse.opentracks.p0.app.P0Activity",
+2026-12-11T22:36:02.8765204Z         "de.dennisguse.opentracks.p0.app.P0HistoryActivity",
+2026-12-11T22:36:02.8765668Z         "de.dennisguse.opentracks.p0.app.P0SensorsActivity",
+2026-12-11T22:36:02.8766209Z         "de.dennisguse.opentracks.p0.app.P0SettingsActivity",
+2026-12-11T22:36:02.8766666Z         "de.dennisguse.opentracks.p0.map.P06MapActivity",
+2026-12-11T22:36:02.8767098Z         "de.dennisguse.opentracks.p0.routes.ui.RouteDetailActivity",
+2026-12-11T22:36:02.8767597Z         "de.dennisguse.opentracks.p0.routes.ui.RouteImportActivity",
+2026-12-11T22:36:02.8768054Z         "de.dennisguse.opentracks.p0.routes.ui.RouteLibraryActivity",
+2026-12-11T22:36:02.8768566Z         "de.dennisguse.opentracks.p0.routes.ui.RouteMapActivity"
+2026-12-11T22:36:02.8768912Z       ],
+2026-12-11T22:36:02.8769174Z       "activity-alias": [],
+2026-12-11T22:36:02.8769465Z       "service": [
+2026-12-11T22:36:02.8770017Z         "androidx.appcompat.app.AppLocalesMetadataHolderService",
+2026-12-11T22:36:02.8770619Z         "de.dennisguse.opentracks.services.TrackRecordingService"
+2026-12-11T22:36:02.8770939Z       ],
+2026-12-11T22:36:02.8771211Z       "provider": [
+2026-12-11T22:36:02.8771529Z         "androidx.core.content.FileProvider",
+2026-12-11T22:36:02.8771936Z         "de.dennisguse.opentracks.data.ShareContentProvider"
+2026-12-11T22:36:02.8772266Z       ],
+2026-12-11T22:36:02.8772535Z       "receiver": []
+2026-12-11T22:36:02.8772777Z     }
+2026-12-11T22:36:02.8773008Z   },
+2026-12-11T22:36:02.8773249Z   "plan": {
+2026-12-11T22:36:02.8773505Z     "predecessor": {
+2026-12-11T22:36:02.8773799Z       "phase": "E",
+2026-12-11T22:36:02.8774109Z       "source": "874d5c2c0225671069ec06903cd7e148d6b23e5a",
+2026-12-11T22:36:02.8774465Z       "runId": 48739436997,
+2026-12-11T22:36:02.8774761Z       "artifactId": 16499820314,
+2026-12-11T22:36:02.8775197Z       "artifactSha256": "75e220c3c1164a764ca0e02693928f7d50f85a5a37b0c1e99ffda3615dc89f89",
+2026-12-11T22:36:02.8775665Z       "historicalRawGateRerun": true
+2026-12-11T22:36:02.8775926Z     },
+2026-12-11T22:36:02.8776318Z     "commit": "c14512c1f13b12a884923007a45c87a8214e31c6",
+2026-12-11T22:36:02.8776645Z     "stage": 4,
+2026-12-11T22:36:02.8776918Z     "phase": "F",
+2026-12-11T22:36:02.8777300Z     "milestone": "P0.8.0 independent GPX routes and foreground route following",
+2026-12-11T22:36:02.8777764Z     "baselineProductSource": "857c744321825a2656d77f45d57c6e43b4334962",
+2026-12-11T22:36:02.8778417Z     "baselineDeliveryHead": "f2d57b7440dca0350813313ad9e7ef4a12e55fa6",
+2026-12-11T22:36:02.8778910Z     "fullRegression": true,
+2026-12-11T22:36:02.8779219Z     "signed": false,
+2026-12-11T22:36:02.8779471Z     "publishing": false,
+2026-12-11T22:36:02.8779995Z     "branch": "feature/p0-8-0-gpx-route-follow",
+2026-12-11T22:36:02.8780391Z     "runId": "48875038309",
+2026-12-11T22:36:02.8780669Z     "versionName": "v0.1.0-p0.8.0",
+2026-12-11T22:36:02.8781066Z     "versionCode": 6782
+2026-12-11T22:36:02.8781304Z   },
+2026-12-11T22:36:02.8781743Z   "run": "https://github.com/foxmaybeOI1761640545/Runner_Gardenia-06/actions/runs/48888101979"
+2026-12-11T22:36:02.8782171Z }
+2026-12-11T22:36:02.9130143Z ##[group]Run rm -rf "$RUNNER_TEMP/runner-gardenia-p08-signing"
+2026-12-11T22:36:02.9130620Z [36;1mrm -rf "$RUNNER_TEMP/runner-gardenia-p08-signing"[0m
+2026-12-11T22:36:02.9130908Z [36;1mrm -f "$RUNNER_TEMP/p08-release-gradle.log"[0m
+2026-12-11T22:36:02.9158680Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-11T22:36:02.9158967Z env:
+2026-12-11T22:36:02.9159133Z   TZ: Asia/Singapore
+2026-12-11T22:36:02.9159339Z   JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+2026-12-11T22:36:02.9159711Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2026-12-11T22:36:02.9159943Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2026-12-11T22:36:02.9160242Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-11T22:36:02.9160595Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-11T22:36:02.9160899Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-11T22:36:02.9161181Z   GRADLE_USER_HOME: /home/runner/.gradle
+2026-12-11T22:36:02.9161397Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-11T22:36:02.9161618Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-11T22:36:02.9161939Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-11T22:36:02.9162279Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-11T22:36:02.9162514Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-11T22:36:02.9162770Z ##[endgroup]
+2026-12-11T22:36:02.9268744Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-11T22:36:02.9269067Z with:
+2026-12-11T22:36:02.9269266Z   name: RunnerGardenia-P08-Candidate-48888101979
+2026-12-11T22:36:02.9269764Z   path: dist/
+2026-12-11T22:36:02.9269951Z   if-no-files-found: error
+2026-12-11T22:36:02.9270141Z   retention-days: 90
+2026-12-11T22:36:02.9270324Z   compression-level: 6
+2026-12-11T22:36:02.9270500Z   overwrite: false
+2026-12-11T22:36:02.9270678Z   include-hidden-files: false
+2026-12-11T22:36:02.9270878Z env:
+2026-12-11T22:36:02.9271034Z   TZ: Asia/Singapore
+2026-12-11T22:36:02.9271234Z   JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+2026-12-11T22:36:02.9271502Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2026-12-11T22:36:02.9271734Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2026-12-11T22:36:02.9272030Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-11T22:36:02.9272432Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-11T22:36:02.9272752Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-11T22:36:02.9272990Z   GRADLE_USER_HOME: /home/runner/.gradle
+2026-12-11T22:36:02.9273225Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-11T22:36:02.9273454Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-11T22:36:02.9273779Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-11T22:36:02.9274133Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-11T22:36:02.9274379Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-11T22:36:02.9274589Z ##[endgroup]
+2026-12-11T22:36:03.0480120Z (node:3825) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-11T22:36:03.0480708Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-11T22:36:03.0555535Z With the provided path, there will be 3 files uploaded
+2026-12-11T22:36:03.0556969Z Artifact name is valid!
+2026-12-11T22:36:03.0557301Z Root directory input is valid!
+2026-12-11T22:36:03.6527810Z Beginning upload of artifact content to blob storage
+2026-12-11T22:36:03.7403672Z (node:3825) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-11T22:36:04.6213508Z Uploaded bytes 1895064
+2026-12-11T22:36:04.7095363Z Finished uploading artifact content to blob storage!
+2026-12-11T22:36:04.7096139Z SHA256 digest of uploaded artifact zip is 97e5506cec270a5d34d2f63245f59c0b1313bc8c4340384fb76200e507ba111e
+2026-12-11T22:36:04.7096957Z Finalizing artifact upload
+2026-12-11T22:36:05.0952933Z Artifact RunnerGardenia-P08-Candidate-48888101979.zip successfully finalized. Artifact ID 16577151198
+2026-12-11T22:36:05.0953724Z Artifact RunnerGardenia-P08-Candidate-48888101979 has been successfully uploaded! Final size is 1895064 bytes. Artifact ID is 16577151198
+2026-12-11T22:36:05.0958311Z Artifact download URL: https://github.com/foxmaybeOI1761640545/Runner_Gardenia-06/actions/runs/48888101979/artifacts/16577151198
+2026-12-11T22:36:05.1062011Z ##[group]Run python3 .github/scripts/p08_map_fixture.py download work/real-map
+2026-12-11T22:36:05.1062446Z [36;1mpython3 .github/scripts/p08_map_fixture.py download work/real-map[0m
+2026-12-11T22:36:05.1092131Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-11T22:36:05.1092408Z env:
+2026-12-11T22:36:05.1092574Z   TZ: Asia/Singapore
+2026-12-11T22:36:05.1092792Z   JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+2026-12-11T22:36:05.1093056Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2026-12-11T22:36:05.1093288Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2026-12-11T22:36:05.1093585Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-11T22:36:05.1093946Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-11T22:36:05.1094277Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-11T22:36:05.1094510Z   GRADLE_USER_HOME: /home/runner/.gradle
+2026-12-11T22:36:05.1094772Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-11T22:36:05.1095010Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-11T22:36:05.1095332Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-11T22:36:05.1095696Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-11T22:36:05.1095945Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-11T22:36:05.1097947Z   GH_TOKEN: ***
+2026-12-11T22:36:05.1098125Z ##[endgroup]
+2026-12-11T22:36:09.1889692Z {
+2026-12-11T22:36:09.1890275Z   "source": "c9fd5e23c819956f7fd37229f67545841a09c50f",
+2026-12-11T22:36:09.1890695Z   "releaseId": 477697258,
+2026-12-11T22:36:09.1890961Z   "tag": "test-data-mapsforge-5412067262da",
+2026-12-11T22:36:09.1891191Z   "files": [
+2026-12-11T22:36:09.1891352Z     {
+2026-12-11T22:36:09.1891590Z       "name": "ATTRIBUTION.txt",
+2026-12-11T22:36:09.1891814Z       "bytes": 150,
+2026-12-11T22:36:09.1892142Z       "sha256": "8d517c41e1208ba2796074806a2099b663626b07ff08ec2082d011f8ed117e8e",
+2026-12-11T22:36:09.1892487Z       "httpStatus": 200,
+2026-12-11T22:36:09.1892698Z       "assetId": 863856765,
+2026-12-11T22:36:09.1893265Z       "pinnedUrl": "https://github.com/foxmaybeOI1761640545/Runner_Gardenia-06/releases/download/test-data-mapsforge-5412067262da/ATTRIBUTION.txt"
+2026-12-11T22:36:09.1893715Z     },
+2026-12-11T22:36:09.1893872Z     {
+2026-12-11T22:36:09.1894089Z       "name": "ODbL-1.0.html",
+2026-12-11T22:36:09.1894308Z       "bytes": 51176,
+2026-12-11T22:36:09.1894636Z       "sha256": "b8d8aebb21bf405f93f6e21bbf0d8f0a749844f9812ec58692f189add6402b47",
+2026-12-11T22:36:09.1894970Z       "httpStatus": 200,
+2026-12-11T22:36:09.1895182Z       "assetId": 863872147,
+2026-12-11T22:36:09.1895721Z       "pinnedUrl": "https://github.com/foxmaybeOI1761640545/Runner_Gardenia-06/releases/download/test-data-mapsforge-5412067262da/ODbL-1.0.html"
+2026-12-11T22:36:09.1896562Z     },
+2026-12-11T22:36:09.1896710Z     {
+2026-12-11T22:36:09.1896893Z       "name": "README.md",
+2026-12-11T22:36:09.1897093Z       "bytes": 1900,
+2026-12-11T22:36:09.1897413Z       "sha256": "3c702127b98538b16739623c9b8f0907374f30f859da47b9db647150001f0aac",
+2026-12-11T22:36:09.1897718Z       "httpStatus": 200,
+2026-12-11T22:36:09.1897921Z       "assetId": 863872186,
+2026-12-11T22:36:09.1898435Z       "pinnedUrl": "https://github.com/foxmaybeOI1761640545/Runner_Gardenia-06/releases/download/test-data-mapsforge-5412067262da/README.md"
+2026-12-11T22:36:09.1898867Z     },
+2026-12-11T22:36:09.1899012Z     {
+2026-12-11T22:36:09.1899262Z       "name": "RunnerGardenia_GD_PRD_Zhangzhou_Dongshan.map",
+2026-12-11T22:36:09.1899740Z       "bytes": 105834033,
+2026-12-11T22:36:09.1900098Z       "sha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+2026-12-11T22:36:09.1900414Z       "httpStatus": 200,
+2026-12-11T22:36:09.1900627Z       "assetId": 863872224,
+2026-12-11T22:36:09.1901378Z       "pinnedUrl": "https://github.com/foxmaybeOI1761640545/Runner_Gardenia-06/releases/download/test-data-mapsforge-5412067262da/RunnerGardenia_GD_PRD_Zhangzhou_Dongshan.map"
+2026-12-11T22:36:09.1901903Z     },
+2026-12-11T22:36:09.1902060Z     {
+2026-12-11T22:36:09.1902235Z       "name": "SHA256SUMS",
+2026-12-11T22:36:09.1902440Z       "bytes": 435,
+2026-12-11T22:36:09.1902760Z       "sha256": "89432ab299635448ce7268069e11e8b729d7be98e90abc107ca80a2bc0baf66b",
+2026-12-11T22:36:09.1903086Z       "httpStatus": 200,
+2026-12-11T22:36:09.1903289Z       "assetId": 863872402,
+2026-12-11T22:36:09.1903807Z       "pinnedUrl": "https://github.com/foxmaybeOI1761640545/Runner_Gardenia-06/releases/download/test-data-mapsforge-5412067262da/SHA256SUMS"
+2026-12-11T22:36:09.1904244Z     },
+2026-12-11T22:36:09.1904396Z     {
+2026-12-11T22:36:09.1904592Z       "name": "build-manifest.json",
+2026-12-11T22:36:09.1904828Z       "bytes": 10591,
+2026-12-11T22:36:09.1905156Z       "sha256": "dafa03db3925611d2dad1c615ad80d7fd0097aab9859ef6e2090de11ffa39426",
+2026-12-11T22:36:09.1905485Z       "httpStatus": 200,
+2026-12-11T22:36:09.1905691Z       "assetId": 863872448,
+2026-12-11T22:36:09.1906250Z       "pinnedUrl": "https://github.com/foxmaybeOI1761640545/Runner_Gardenia-06/releases/download/test-data-mapsforge-5412067262da/build-manifest.json"
+2026-12-11T22:36:09.1906716Z     }
+2026-12-11T22:36:09.1906863Z   ],
+2026-12-11T22:36:09.1907048Z   "mapBytes": 105834033,
+2026-12-11T22:36:09.1907385Z   "mapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+2026-12-11T22:36:09.1907731Z   "allPinnedFilesVerified": true
+2026-12-11T22:36:09.1907928Z }
+2026-12-11T22:36:09.2018037Z ##[group]Run mkdir -p "$RUNNER_TEMP/p071-baseline"
+2026-12-11T22:36:09.2018354Z [36;1mmkdir -p "$RUNNER_TEMP/p071-baseline"[0m
+2026-12-11T22:36:09.2019005Z [36;1mgh release download test-p0-v0.1.0-p0.7.1 --repo "$GITHUB_REPOSITORY" --dir "$RUNNER_TEMP/p071-baseline" --pattern 'RunnerGardenia-P0-Release.apk' --pattern 'build-info.json' --pattern 'SHA256SUMS'[0m
+2026-12-11T22:36:09.2020170Z [36;1mpython3 .github/scripts/p08_map_fixture.py verify work/real-map[0m
+2026-12-11T22:36:09.2049037Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-11T22:36:09.2049324Z env:
+2026-12-11T22:36:09.2049808Z   TZ: Asia/Singapore
+2026-12-11T22:36:09.2050087Z   JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+2026-12-11T22:36:09.2050345Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2026-12-11T22:36:09.2050682Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2026-12-11T22:36:09.2050985Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-11T22:36:09.2051414Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-11T22:36:09.2051743Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-11T22:36:09.2051988Z   GRADLE_USER_HOME: /home/runner/.gradle
+2026-12-11T22:36:09.2052218Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-11T22:36:09.2052662Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-11T22:36:09.2052998Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-11T22:36:09.2053371Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-11T22:36:09.2053616Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-11T22:36:09.2055588Z   GH_TOKEN: ***
+2026-12-11T22:36:09.2055762Z ##[endgroup]
+2026-12-11T22:36:12.5942535Z {"mapBytes": 105834033, "mapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e", "allPinnedFilesVerified": true}
+2026-12-11T22:36:12.6037355Z ##[group]Run python3 .github/scripts/p08_release_smoke.py
+2026-12-11T22:36:12.6037690Z [36;1mpython3 .github/scripts/p08_release_smoke.py[0m
+2026-12-11T22:36:12.6066789Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-11T22:36:12.6067057Z env:
+2026-12-11T22:36:12.6067232Z   TZ: Asia/Singapore
+2026-12-11T22:36:12.6067442Z   JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+2026-12-11T22:36:12.6067721Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2026-12-11T22:36:12.6067956Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2026-12-11T22:36:12.6068263Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-11T22:36:12.6068633Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-11T22:36:12.6068966Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-11T22:36:12.6069210Z   GRADLE_USER_HOME: /home/runner/.gradle
+2026-12-11T22:36:12.6069437Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-11T22:36:12.6069941Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-11T22:36:12.6070284Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-11T22:36:12.6070662Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-11T22:36:12.6070912Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-11T22:36:12.6071173Z   P0_BASELINE_DIR: /home/runner/work/_temp/p071-baseline
+2026-12-11T22:36:12.6071410Z ##[endgroup]
+2026-12-11T22:36:12.7325594Z Picked up JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+2026-12-11T22:36:12.9399233Z Picked up JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+2026-12-11T22:36:13.4836428Z Loading local repository...                                                     
+2026-12-11T22:36:14.0479142Z [=========                              ] 25% Loading local repository...       
+2026-12-11T22:36:14.0480787Z Auto-selecting single ABI x86_64
+2026-12-11T22:36:42.5427995Z Picked up JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+2026-12-11T22:36:43.0071549Z warning: [options] source value 8 is obsolete and will be removed in a future release
+2026-12-11T22:36:43.0080709Z warning: [options] target value 8 is obsolete and will be removed in a future release
+2026-12-11T22:36:43.0081472Z warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+2026-12-11T22:36:43.7371759Z Note: .github/scripts/NativeWindowDump.java uses or overrides a deprecated API.
+2026-12-11T22:36:43.7441717Z Note: Recompile with -Xlint:deprecation for details.
+2026-12-11T22:36:43.7460528Z 3 warnings
+2026-12-11T22:36:43.7810582Z Picked up JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+2026-12-11T22:36:56.6150059Z 
+2026-12-11T22:36:56.6150714Z Installing verified fixed-key P0 APK over baseline without clearing data
+2026-12-11T22:38:47.4150964Z Picked up JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+2026-12-11T22:38:48.3391608Z Validated GPX 1.1: release-export.gpx
+2026-12-11T22:40:51.4944738Z Actual signed native page p06-release-precision-light-appearance
+2026-12-11T22:40:56.4898988Z Actual signed native page p06-release-precision-light-hub
+2026-12-11T22:41:02.7746036Z Actual signed native page p06-release-precision-light-motion
+2026-12-11T22:41:12.7968902Z Actual signed native page p06-release-precision-light-info
+2026-12-11T22:41:21.4712732Z Actual signed native page p06-release-precision-light-home
+2026-12-11T22:41:33.3366767Z Actual signed native page p06-release-precision-light-offlineMap
+2026-12-11T22:41:46.8077850Z Actual signed native page p06-release-precision-light-heart
+2026-12-11T22:41:57.7914623Z Actual signed native page p06-release-precision-light-history
+2026-12-11T22:42:07.2205023Z Actual signed native page p06-release-precision-light-selection
+2026-12-11T22:42:14.9211193Z Actual signed native page p06-release-precision-light-share
+2026-12-11T22:42:16.6603559Z Picked up JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+2026-12-11T22:42:17.4751025Z Validated GPX 1.1: p05-precision-zip-Workout-991001.gpx
+2026-12-11T22:42:17.5211627Z Picked up JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+2026-12-11T22:42:18.3540839Z Validated GPX 1.1: p05-precision-zip-Workout-991003.gpx
+2026-12-11T22:42:18.3780888Z Picked up JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+2026-12-11T22:42:19.0997071Z Validated GPX 1.1: p05-precision-zip-Workout-991002.gpx
+2026-12-11T22:42:29.1316963Z Actual signed native page p06-release-precision-light-delete
+2026-12-11T22:42:40.5610866Z Picked up JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+2026-12-11T22:42:41.3469281Z Validated GPX 1.1: p05-precision-multiple-0.gpx
+2026-12-11T22:42:41.4040911Z Picked up JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+2026-12-11T22:42:41.8263249Z Validated GPX 1.1: p05-precision-multiple-1.gpx
+2026-12-11T22:42:41.8381354Z Picked up JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+2026-12-11T22:42:42.6081761Z Validated GPX 1.1: p05-precision-multiple-2.gpx
+2026-12-11T22:43:33.8952245Z Actual signed native page p06-release-precision-dark-appearance
+2026-12-11T22:43:38.7540665Z Actual signed native page p06-release-precision-dark-hub
+2026-12-11T22:43:44.8214696Z Actual signed native page p06-release-precision-dark-motion
+2026-12-11T22:43:54.6682733Z Actual signed native page p06-release-precision-dark-info
+2026-12-11T22:44:03.1534846Z Actual signed native page p06-release-precision-dark-home
+2026-12-11T22:44:15.1241153Z Actual signed native page p06-release-precision-dark-offlineMap
+2026-12-11T22:44:28.7651305Z Actual signed native page p06-release-precision-dark-heart
+2026-12-11T22:44:39.7261177Z Actual signed native page p06-release-precision-dark-history
+2026-12-11T22:44:49.0936181Z Actual signed native page p06-release-precision-dark-selection
+2026-12-11T22:44:56.6793804Z Actual signed native page p06-release-precision-dark-share
+2026-12-11T22:45:07.3921604Z Actual signed native page p06-release-precision-dark-delete
+2026-12-11T22:46:15.7099472Z Actual signed native page p06-release-quiet-light-appearance
+2026-12-11T22:46:20.6707486Z Actual signed native page p06-release-quiet-light-hub
+2026-12-11T22:46:26.9043315Z Actual signed native page p06-release-quiet-light-motion
+2026-12-11T22:46:36.9933715Z Actual signed native page p06-release-quiet-light-info
+2026-12-11T22:46:45.6933256Z Actual signed native page p06-release-quiet-light-home
+2026-12-11T22:46:57.7332772Z Actual signed native page p06-release-quiet-light-offlineMap
+2026-12-11T22:47:11.5685716Z Actual signed native page p06-release-quiet-light-heart
+2026-12-11T22:47:22.7564607Z Actual signed native page p06-release-quiet-light-history
+2026-12-11T22:47:32.0586204Z Actual signed native page p06-release-quiet-light-selection
+2026-12-11T22:47:39.5825183Z Actual signed native page p06-release-quiet-light-share
+2026-12-11T22:47:41.3770930Z Picked up JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+2026-12-11T22:47:42.1525224Z Validated GPX 1.1: p05-quiet-zip-Workout-991001.gpx
+2026-12-11T22:47:42.1829233Z Picked up JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+2026-12-11T22:47:42.8393785Z Validated GPX 1.1: p05-quiet-zip-Workout-991003.gpx
+2026-12-11T22:47:42.8695175Z Picked up JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+2026-12-11T22:47:43.4344664Z Validated GPX 1.1: p05-quiet-zip-Workout-991002.gpx
+2026-12-11T22:47:53.1208438Z Actual signed native page p06-release-quiet-light-delete
+2026-12-11T22:48:04.6130800Z Picked up JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+2026-12-11T22:48:05.3914270Z Validated GPX 1.1: p05-quiet-multiple-0.gpx
+2026-12-11T22:48:05.4140720Z Picked up JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+2026-12-11T22:48:05.8721675Z Validated GPX 1.1: p05-quiet-multiple-1.gpx
+2026-12-11T22:48:05.8881756Z Picked up JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+2026-12-11T22:48:06.7376874Z Validated GPX 1.1: p05-quiet-multiple-2.gpx
+2026-12-11T22:48:59.1045733Z Actual signed native page p06-release-quiet-dark-appearance
+2026-12-11T22:49:04.1183905Z Actual signed native page p06-release-quiet-dark-hub
+2026-12-11T22:49:10.3849392Z Actual signed native page p06-release-quiet-dark-motion
+2026-12-11T22:49:20.5085313Z Actual signed native page p06-release-quiet-dark-info
+2026-12-11T22:49:29.2914954Z Actual signed native page p06-release-quiet-dark-home
+2026-12-11T22:49:41.4379755Z Actual signed native page p06-release-quiet-dark-offlineMap
+2026-12-11T22:49:55.2959710Z Actual signed native page p06-release-quiet-dark-heart
+2026-12-11T22:50:06.2781300Z Actual signed native page p06-release-quiet-dark-history
+2026-12-11T22:50:15.7428419Z Actual signed native page p06-release-quiet-dark-selection
+2026-12-11T22:50:23.1011272Z Actual signed native page p06-release-quiet-dark-share
+2026-12-11T22:50:33.8141141Z Actual signed native page p06-release-quiet-dark-delete
+2026-12-11T22:51:42.9615674Z Actual signed native page p06-release-explorer-light-appearance
+2026-12-11T22:51:47.9188359Z Actual signed native page p06-release-explorer-light-hub
+2026-12-11T22:51:54.1680098Z Actual signed native page p06-release-explorer-light-motion
+2026-12-11T22:52:03.8663843Z Actual signed native page p06-release-explorer-light-info
+2026-12-11T22:52:12.6204649Z Actual signed native page p06-release-explorer-light-home
+2026-12-11T22:52:24.4468653Z Actual signed native page p06-release-explorer-light-offlineMap
+2026-12-11T22:52:38.2488678Z Actual signed native page p06-release-explorer-light-heart
+2026-12-11T22:52:49.4195303Z Actual signed native page p06-release-explorer-light-history
+2026-12-11T22:52:58.7655169Z Actual signed native page p06-release-explorer-light-selection
+2026-12-11T22:53:06.2243427Z Actual signed native page p06-release-explorer-light-share
+2026-12-11T22:53:08.1171901Z Picked up JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+2026-12-11T22:53:08.8140815Z Validated GPX 1.1: p05-explorer-zip-Workout-991001.gpx
+2026-12-11T22:53:08.8399308Z Picked up JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+2026-12-11T22:53:09.4121802Z Validated GPX 1.1: p05-explorer-zip-Workout-991003.gpx
+2026-12-11T22:53:09.4470732Z Picked up JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+2026-12-11T22:53:10.0965953Z Validated GPX 1.1: p05-explorer-zip-Workout-991002.gpx
+2026-12-11T22:53:19.9621455Z Actual signed native page p06-release-explorer-light-delete
+2026-12-11T22:53:31.4991132Z Picked up JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+2026-12-11T22:53:32.2912899Z Validated GPX 1.1: p05-explorer-multiple-0.gpx
+2026-12-11T22:53:32.3135310Z Picked up JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+2026-12-11T22:53:32.7861895Z Validated GPX 1.1: p05-explorer-multiple-1.gpx
+2026-12-11T22:53:32.9901183Z Picked up JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+2026-12-11T22:53:33.5933559Z Validated GPX 1.1: p05-explorer-multiple-2.gpx
+2026-12-11T22:54:24.7706348Z Actual signed native page p06-release-explorer-dark-appearance
+2026-12-11T22:54:29.6603684Z Actual signed native page p06-release-explorer-dark-hub
+2026-12-11T22:54:35.6319964Z Actual signed native page p06-release-explorer-dark-motion
+2026-12-11T22:54:45.2441247Z Actual signed native page p06-release-explorer-dark-info
+2026-12-11T22:54:53.5642594Z Actual signed native page p06-release-explorer-dark-home
+2026-12-11T22:55:05.5577783Z Actual signed native page p06-release-explorer-dark-offlineMap
+2026-12-11T22:55:19.0230541Z Actual signed native page p06-release-explorer-dark-heart
+2026-12-11T22:55:30.0270104Z Actual signed native page p06-release-explorer-dark-history
+2026-12-11T22:55:39.1584735Z Actual signed native page p06-release-explorer-dark-selection
+2026-12-11T22:55:46.6340230Z Actual signed native page p06-release-explorer-dark-share
+2026-12-11T22:55:57.0860801Z Actual signed native page p06-release-explorer-dark-delete
+2026-12-11T22:57:04.1817574Z Actual signed native page p06-release-neon-light-appearance
+2026-12-11T22:57:09.0864978Z Actual signed native page p06-release-neon-light-hub
+2026-12-11T22:57:15.3607260Z Actual signed native page p06-release-neon-light-motion
+2026-12-11T22:57:25.2358262Z Actual signed native page p06-release-neon-light-info
+2026-12-11T22:57:33.6117743Z Actual signed native page p06-release-neon-light-home
+2026-12-11T22:57:45.4804289Z Actual signed native page p06-release-neon-light-offlineMap
+2026-12-11T22:57:58.9580747Z Actual signed native page p06-release-neon-light-heart
+2026-12-11T22:58:09.9027353Z Actual signed native page p06-release-neon-light-history
+2026-12-11T22:58:19.2046317Z Actual signed native page p06-release-neon-light-selection
+2026-12-11T22:58:26.6337013Z Actual signed native page p06-release-neon-light-share
+2026-12-11T22:58:28.2525916Z Picked up JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+2026-12-11T22:58:28.9538158Z Validated GPX 1.1: p05-neon-zip-Workout-991001.gpx
+2026-12-11T22:58:28.9958840Z Picked up JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+2026-12-11T22:58:29.7261165Z Validated GPX 1.1: p05-neon-zip-Workout-991003.gpx
+2026-12-11T22:58:29.7460925Z Picked up JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+2026-12-11T22:58:30.4110515Z Validated GPX 1.1: p05-neon-zip-Workout-991002.gpx
+2026-12-11T22:58:40.2408147Z Actual signed native page p06-release-neon-light-delete
+2026-12-11T22:58:51.2482414Z Picked up JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+2026-12-11T22:58:52.0085683Z Validated GPX 1.1: p05-neon-multiple-0.gpx
+2026-12-11T22:58:52.0410704Z Picked up JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+2026-12-11T22:58:52.4497437Z Validated GPX 1.1: p05-neon-multiple-1.gpx
+2026-12-11T22:58:52.4715502Z Picked up JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+2026-12-11T22:58:53.1590988Z Validated GPX 1.1: p05-neon-multiple-2.gpx
+2026-12-11T22:59:43.0843680Z Actual signed native page p06-release-neon-dark-appearance
+2026-12-11T22:59:47.9855744Z Actual signed native page p06-release-neon-dark-hub
+2026-12-11T22:59:53.9924222Z Actual signed native page p06-release-neon-dark-motion
+2026-12-11T23:00:03.7290141Z Actual signed native page p06-release-neon-dark-info
+2026-12-11T23:00:11.9625297Z Actual signed native page p06-release-neon-dark-home
+2026-12-11T23:00:23.6893131Z Actual signed native page p06-release-neon-dark-offlineMap
+2026-12-11T23:00:36.9362725Z Actual signed native page p06-release-neon-dark-heart
+2026-12-11T23:00:47.7162691Z Actual signed native page p06-release-neon-dark-history
+2026-12-11T23:00:57.1114103Z Actual signed native page p06-release-neon-dark-selection
+2026-12-11T23:01:04.7231802Z Actual signed native page p06-release-neon-dark-share
+2026-12-11T23:01:15.2529913Z Actual signed native page p06-release-neon-dark-delete
+2026-12-11T23:06:53.4843897Z Actual signed P08 native scene import-preview
+2026-12-11T23:07:03.2440465Z Actual signed P08 native scene library-imported
+2026-12-11T23:07:11.6316174Z Actual signed P08 native scene detail-selected
+2026-12-11T23:07:19.1944538Z Actual signed P08 native scene following
+2026-12-11T23:07:24.5527081Z Actual signed P08 native scene paused
+2026-12-11T23:07:32.3111914Z Actual signed P08 native scene resumed
+2026-12-11T23:07:37.7393786Z Actual signed P08 native scene ended
+2026-12-11T23:07:57.7620217Z Actual signed P08 native scene new-process-paused
+2026-12-11T23:08:05.4625833Z Actual signed P08 native scene explicit-resume
+2026-12-11T23:08:17.7041313Z Actual signed P08 native scene static-position
+2026-12-11T23:08:35.6389677Z Actual signed P08 native scene static-pan
+2026-12-11T23:08:52.8479920Z Actual signed P08 native scene static-no-auto-recenter
+2026-12-11T23:09:12.4416153Z Actual signed P08 native scene static-recenter
+2026-12-11T23:09:27.5938958Z Actual signed P08 native scene static-recreated
+2026-12-11T23:10:19.7610118Z Actual signed P08 native scene home-precision-light
+2026-12-11T23:10:43.2481114Z Actual signed P08 native scene home-precision-dark
+2026-12-11T23:11:16.4311251Z Actual signed P08 native scene home-quiet-light
+2026-12-11T23:11:39.6170090Z Actual signed P08 native scene home-quiet-dark
+2026-12-11T23:12:13.3414524Z Actual signed P08 native scene home-explorer-light
+2026-12-11T23:12:36.8903866Z Actual signed P08 native scene home-explorer-dark
+2026-12-11T23:13:10.7163412Z Actual signed P08 native scene home-neon-light
+2026-12-11T23:13:34.5890970Z Actual signed P08 native scene home-neon-dark
+2026-12-11T23:14:11.2268746Z Actual signed P08 native scene workout-following
+2026-12-11T23:14:31.5338144Z Actual signed P08 native scene follow-ended-workout-recording
+2026-12-11T23:14:57.9172766Z Actual signed P08 native scene workout-ended-route-retained
+2026-12-11T23:15:02.3001417Z Picked up JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+2026-12-11T23:15:03.2264400Z {
+2026-12-11T23:15:03.2264940Z   "passed": true,
+2026-12-11T23:15:03.2265528Z   "commit": "c14512c1f13b12a884923007a45c87a8214e31c6",
+2026-12-11T23:15:03.2266567Z   "apkSha256": "ba9ff8a514f694b884e65490c9312eb3b9fc97e1fb4317a6599f94ccacbc0c6e",
+2026-12-11T23:15:03.2267375Z   "installed": true,
+2026-12-11T23:15:03.2267876Z   "upgradeFromVersionCode": 6781,
+2026-12-11T23:15:03.2268476Z   "deviceConfigurationRetained": true,
+2026-12-11T23:15:03.2269089Z   "gpsSettingsUpgradeRetained": true,
+2026-12-11T23:15:03.2269912Z   "baselineMapRetained": true,
+2026-12-11T23:15:03.2270491Z   "unitAndRateUpgradeRetained": true,
+2026-12-11T23:15:03.2270929Z   "themeUpgradeRetained": true,
+2026-12-11T23:15:03.2271280Z   "nativeRateSwitchKeepsRecording": true,
+2026-12-11T23:15:03.2271650Z   "preparationCreatesNoWorkout": true,
+2026-12-11T23:15:03.2271966Z   "retainedGpsPoints": 1,
+2026-12-11T23:15:03.2272257Z   "retainedRawHeartSamples": 2,
+2026-12-11T23:15:03.2272527Z   "gpsPoints": 37,
+2026-12-11T23:15:03.2272799Z   "manualSegments": 2,
+2026-12-11T23:15:03.2273081Z   "gpsDistanceMeters": 24.5107581615448,
+2026-12-11T23:15:03.2273377Z   "activeMillis": 47248,
+2026-12-11T23:15:03.2273642Z   "wallMillis": 59883,
+2026-12-11T23:15:03.2273928Z   "forceStopRecovery": true,
+2026-12-11T23:15:03.2274296Z   "bluetoothAndNotificationPermissionDenied": true,
+2026-12-11T23:15:03.2274642Z   "timezone": "Asia/Singapore",
+2026-12-11T23:15:03.2274953Z   "physicalBleTested": false,
+2026-12-11T23:15:03.2275266Z   "gpsPreferencesRetainedAfterWorkout": true,
+2026-12-11T23:15:03.2275621Z   "liveGpsFieldsVerified": true,
+2026-12-11T23:15:03.2275933Z   "releaseGpxSchemaVerified": true,
+2026-12-11T23:15:03.2276262Z   "releaseExportGpsPoints": 1,
+2026-12-11T23:15:03.2276558Z   "releaseExportRawSamples": 2
+2026-12-11T23:15:03.2276802Z }
+2026-12-11T23:15:03.2438971Z ##[group]Run python3 .github/scripts/p08_map_fixture.py verify work/real-map
+2026-12-11T23:15:03.2439697Z [36;1mpython3 .github/scripts/p08_map_fixture.py verify work/real-map[0m
+2026-12-11T23:15:03.2522532Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-11T23:15:03.2522948Z env:
+2026-12-11T23:15:03.2523213Z   TZ: Asia/Singapore
+2026-12-11T23:15:03.2523530Z   JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+2026-12-11T23:15:03.2523936Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2026-12-11T23:15:03.2524304Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2026-12-11T23:15:03.2524780Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-11T23:15:03.2525360Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-11T23:15:03.2525851Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-11T23:15:03.2526205Z   GRADLE_USER_HOME: /home/runner/.gradle
+2026-12-11T23:15:03.2526609Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-11T23:15:03.2526959Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-11T23:15:03.2527486Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-11T23:15:03.2528059Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-11T23:15:03.2528454Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-11T23:15:03.2528970Z ##[endgroup]
+2026-12-11T23:15:03.3653316Z {"mapBytes": 105834033, "mapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e", "allPinnedFilesVerified": true}
+2026-12-11T23:15:03.3760313Z ##[group]Run python3 .github/scripts/p08_signing.py finalize
+2026-12-11T23:15:03.3760689Z [36;1mpython3 .github/scripts/p08_signing.py finalize[0m
+2026-12-11T23:15:03.3790869Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-11T23:15:03.3791140Z env:
+2026-12-11T23:15:03.3791309Z   TZ: Asia/Singapore
+2026-12-11T23:15:03.3791526Z   JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+2026-12-11T23:15:03.3791780Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2026-12-11T23:15:03.3792026Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2026-12-11T23:15:03.3792328Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-11T23:15:03.3792703Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-11T23:15:03.3793035Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-11T23:15:03.3793276Z   GRADLE_USER_HOME: /home/runner/.gradle
+2026-12-11T23:15:03.3793499Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-11T23:15:03.3793756Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-11T23:15:03.3794091Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-11T23:15:03.3794450Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-11T23:15:03.3794692Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-11T23:15:03.3796680Z   GH_TOKEN: ***
+2026-12-11T23:15:03.3796849Z ##[endgroup]
+2026-12-11T23:16:00.4795438Z Picked up JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+2026-12-11T23:16:00.7112944Z Picked up JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+2026-12-11T23:16:01.3581296Z Picked up JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+2026-12-11T23:16:02.0084649Z Picked up JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+2026-12-11T23:16:02.6663423Z Picked up JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+2026-12-11T23:16:03.2924797Z ##[group]Run python3 .github/scripts/p08_signing.py bundle
+2026-12-11T23:16:03.2925131Z [36;1mpython3 .github/scripts/p08_signing.py bundle[0m
+2026-12-11T23:16:03.2953843Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-11T23:16:03.2954105Z env:
+2026-12-11T23:16:03.2954272Z   TZ: Asia/Singapore
+2026-12-11T23:16:03.2954489Z   JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+2026-12-11T23:16:03.2954750Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2026-12-11T23:16:03.2954983Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2026-12-11T23:16:03.2955293Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-11T23:16:03.2955661Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-11T23:16:03.2955980Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-11T23:16:03.2956212Z   GRADLE_USER_HOME: /home/runner/.gradle
+2026-12-11T23:16:03.2956446Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-11T23:16:03.2956723Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-11T23:16:03.2957057Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-11T23:16:03.2957427Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-11T23:16:03.2957671Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-11T23:16:03.2959898Z   GH_TOKEN: ***
+2026-12-11T23:16:03.2960084Z ##[endgroup]
+2026-12-11T23:16:41.5805979Z Picked up JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+2026-12-11T23:16:41.7925170Z Picked up JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+2026-12-11T23:16:42.4368263Z Picked up JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+2026-12-11T23:16:43.0705345Z Picked up JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+2026-12-11T23:16:43.7262201Z Picked up JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+2026-12-11T23:16:44.3591698Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-11T23:16:44.3592128Z with:
+2026-12-11T23:16:44.3592334Z   name: RunnerGardenia-P08-Release-48888101979
+2026-12-11T23:16:44.3592618Z   path: dist/
+2026-12-11T23:16:44.3592796Z   if-no-files-found: error
+2026-12-11T23:16:44.3592986Z   retention-days: 90
+2026-12-11T23:16:44.3593172Z   compression-level: 6
+2026-12-11T23:16:44.3593351Z   overwrite: false
+2026-12-11T23:16:44.3593534Z   include-hidden-files: false
+2026-12-11T23:16:44.3593728Z env:
+2026-12-11T23:16:44.3593890Z   TZ: Asia/Singapore
+2026-12-11T23:16:44.3594145Z   JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+2026-12-11T23:16:44.3594409Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2026-12-11T23:16:44.3594648Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2026-12-11T23:16:44.3594961Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-11T23:16:44.3595363Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-11T23:16:44.3595683Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-11T23:16:44.3595937Z   GRADLE_USER_HOME: /home/runner/.gradle
+2026-12-11T23:16:44.3596163Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-11T23:16:44.3596399Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-11T23:16:44.3596725Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-11T23:16:44.3597095Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-11T23:16:44.3597343Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-11T23:16:44.3597560Z ##[endgroup]
+2026-12-11T23:16:44.4856997Z (node:19986) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-11T23:16:44.4858805Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-11T23:16:44.4945930Z With the provided path, there will be 19 files uploaded
+2026-12-11T23:16:44.4946472Z Artifact name is valid!
+2026-12-11T23:16:44.4946827Z Root directory input is valid!
+2026-12-11T23:16:44.9303839Z Beginning upload of artifact content to blob storage
+2026-12-11T23:16:45.1852826Z (node:19986) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-11T23:16:46.4610625Z Uploaded bytes 8388608
+2026-12-11T23:16:49.2709326Z Uploaded bytes 16777216
+2026-12-11T23:16:52.3286474Z Uploaded bytes 23363019
+2026-12-11T23:16:52.4201772Z Finished uploading artifact content to blob storage!
+2026-12-11T23:16:52.4202866Z SHA256 digest of uploaded artifact zip is a4791e459a28c09a4a3266b9f06dd3b14d33146773c2d4e393f38fd6ed9a5f68
+2026-12-11T23:16:52.4203534Z Finalizing artifact upload
+2026-12-11T23:16:52.9780876Z Artifact RunnerGardenia-P08-Release-48888101979.zip successfully finalized. Artifact ID 16581155424
+2026-12-11T23:16:52.9781770Z Artifact RunnerGardenia-P08-Release-48888101979 has been successfully uploaded! Final size is 23363019 bytes. Artifact ID is 16581155424
+2026-12-11T23:16:52.9784367Z Artifact download URL: https://github.com/foxmaybeOI1761640545/Runner_Gardenia-06/actions/runs/48888101979/artifacts/16581155424
+2026-12-11T23:16:52.9936439Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-11T23:16:52.9936766Z with:
+2026-12-11T23:16:52.9936946Z   name: P08-signed-reports-48888101979-3
+2026-12-11T23:16:52.9937260Z   path: build/reports/
+build/outputs/mapping/reproducibleRelease/
+
+2026-12-11T23:16:52.9937553Z   if-no-files-found: warn
+2026-12-11T23:16:52.9937742Z   retention-days: 90
+2026-12-11T23:16:52.9937930Z   compression-level: 6
+2026-12-11T23:16:52.9938118Z   overwrite: false
+2026-12-11T23:16:52.9938298Z   include-hidden-files: false
+2026-12-11T23:16:52.9938500Z env:
+2026-12-11T23:16:52.9938656Z   TZ: Asia/Singapore
+2026-12-11T23:16:52.9938869Z   JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+2026-12-11T23:16:52.9939135Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2026-12-11T23:16:52.9939378Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2026-12-11T23:16:52.9940025Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-11T23:16:52.9940432Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-11T23:16:52.9940915Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-11T23:16:52.9941165Z   GRADLE_USER_HOME: /home/runner/.gradle
+2026-12-11T23:16:52.9941408Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-11T23:16:52.9941646Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-11T23:16:52.9941976Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-11T23:16:52.9942347Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-11T23:16:52.9942602Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-11T23:16:52.9942811Z ##[endgroup]
+2026-12-11T23:16:53.1191706Z (node:20001) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-11T23:16:53.1192612Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-11T23:16:53.1478765Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-11T23:16:53.1480934Z The least common ancestor is /home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06/build. This will be the root directory of the artifact
+2026-12-11T23:16:53.1482457Z With the provided path, there will be 320 files uploaded
+2026-12-11T23:16:53.1483267Z Artifact name is valid!
+2026-12-11T23:16:53.1483676Z Root directory input is valid!
+2026-12-11T23:16:53.5664838Z Beginning upload of artifact content to blob storage
+2026-12-11T23:16:53.9942563Z (node:20001) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-11T23:16:55.0689983Z Uploaded bytes 8388608
+2026-12-11T23:16:55.3421697Z Uploaded bytes 16777216
+2026-12-11T23:16:55.5846188Z Uploaded bytes 25165824
+2026-12-11T23:16:55.7975235Z Uploaded bytes 29453636
+2026-12-11T23:16:55.8870117Z Finished uploading artifact content to blob storage!
+2026-12-11T23:16:55.8872470Z SHA256 digest of uploaded artifact zip is dd38ba1e0185c070a8a094256d7a5219e4831772f3200e417eb4e82f85a543a7
+2026-12-11T23:16:55.8874126Z Finalizing artifact upload
+2026-12-11T23:16:56.2877259Z Artifact P08-signed-reports-48888101979-3.zip successfully finalized. Artifact ID 16580750660
+2026-12-11T23:16:56.2877985Z Artifact P08-signed-reports-48888101979-3 has been successfully uploaded! Final size is 29453636 bytes. Artifact ID is 16580750660
+2026-12-11T23:16:56.2882450Z Artifact download URL: https://github.com/foxmaybeOI1761640545/Runner_Gardenia-06/actions/runs/48888101979/artifacts/16580750660
+2026-12-11T23:16:56.3104722Z Post job cleanup.
+2026-12-11T23:16:56.4955219Z In post-action step
+2026-12-11T23:16:56.4960931Z Cache is disabled: will not save state for later builds.
+2026-12-11T23:16:56.4963943Z Generating Job Summary
+2026-12-11T23:16:56.4976540Z Completed post-action step
+2026-12-11T23:16:56.5190134Z Post job cleanup.
+2026-12-11T23:16:56.6251463Z (node:20025) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-11T23:16:56.6252190Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-11T23:16:56.6417482Z Post job cleanup.
+2026-12-11T23:16:56.7110772Z [command]/usr/bin/git version
+2026-12-11T23:16:56.7150697Z git version 2.56.1
+2026-12-11T23:16:56.7181226Z Temporarily overriding HOME='/home/runner/work/_temp/7f603056-b292-440f-80b8-beddb5aa2204' before making global git config changes
+2026-12-11T23:16:56.7182297Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-11T23:16:56.7185783Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06
+2026-12-11T23:16:56.7231269Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T23:16:56.7270316Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T23:16:56.7569961Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T23:16:56.7622117Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T23:16:56.7843688Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T23:16:56.7873306Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-11T23:16:56.8153156Z Post job cleanup.
+2026-12-11T23:16:56.8830828Z [command]/usr/bin/git version
+2026-12-11T23:16:56.8858770Z git version 2.56.1
+2026-12-11T23:16:56.8883264Z Temporarily overriding HOME='/home/runner/work/_temp/de0e14d3-68f2-4523-b19a-bb63d3c426c4' before making global git config changes
+2026-12-11T23:16:56.8884328Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-11T23:16:56.8886155Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Runner_Gardenia-06/Runner_Gardenia-06
+2026-12-11T23:16:56.8932467Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T23:16:56.8968312Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T23:16:56.9193496Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T23:16:56.9224511Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T23:16:56.9476218Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T23:16:56.9499291Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-11T23:16:56.9780641Z Cleaning up orphan processes
+2026-12-11T23:16:56.9911123Z Terminate orphan process: pid (3987) (adb)
+2026-12-11T23:16:57.0026089Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02, android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407, gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

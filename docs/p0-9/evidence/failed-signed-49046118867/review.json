@@ -1,0 +1,25 @@
+{
+  "accepted": false,
+  "releasePublished": false,
+  "source": "d80c1041371b20bee0c415e59a226a17eb1475ba",
+  "workflowControlCommit": "8f25d372e665e787446273f0257fa38f5f39fcb0",
+  "runId": 49046118867,
+  "reportsArtifactId": 16647444292,
+  "reportsArtifactSha256": "da536d37b40d4ad945317a08c84cd4a08a0cda4767ff17fd59e3b6f7c27ddde9",
+  "originalP081InstallAndInstallRCompleted": true,
+  "retentionComparisonsPassed": {
+    "database": true,
+    "privateFiles": true,
+    "preferences": true,
+    "preferencesSha256": true,
+    "map": true,
+    "routeSelection": true,
+    "publicGpx": true
+  },
+  "beforeCode": 6783,
+  "afterCode": 6784,
+  "nativeHistoryDatabasePreserved": true,
+  "capturedHistoryPng": 32,
+  "newPlannerAcceptancePassed": false,
+  "cause": "Native ActionMenuItemView exposes the action title as uppercase; case-sensitive helper missed the visible action and opened overflow, which correctly contains only historical Refresh/Verify/Repair items. Actual failure window and original report retained. No acceptance assertion removed; menu title matching now accepts case-folded exact text or accessibility title and requires enabled=true."
+}

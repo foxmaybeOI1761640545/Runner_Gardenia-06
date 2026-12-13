@@ -1,0 +1,72 @@
+{
+  "package": "com.fox.runner.debug.test",
+  "uid": 10149,
+  "pid": 5871,
+  "action": "android.intent.action.SEND_MULTIPLE",
+  "mime": "application\/gpx+xml",
+  "flags": 268435457,
+  "clip": [
+    "content:\/\/com.fox.runner.debug.fileprovider\/p0_gpx\/batch-26a5f460-16f2-4929-b17a-185274ccdd3e\/Workout-1797010448476.gpx",
+    "content:\/\/com.fox.runner.debug.fileprovider\/p0_gpx\/batch-26a5f460-16f2-4929-b17a-185274ccdd3e\/Workout-1797010448477.gpx",
+    "content:\/\/com.fox.runner.debug.fileprovider\/p0_gpx\/batch-26a5f460-16f2-4929-b17a-185274ccdd3e\/Workout-1797010448478.gpx"
+  ],
+  "files": [
+    {
+      "uri": "content:\/\/com.fox.runner.debug.fileprovider\/p0_gpx\/batch-26a5f460-16f2-4929-b17a-185274ccdd3e\/Workout-1797010448476.gpx",
+      "permission": 0,
+      "sha256": "475110e00d5e207bd6498bb966c6332de936f72ee5605639c443399523779c43",
+      "bytes": 2093,
+      "read": true,
+      "gpx": {
+        "workoutId": "1797010448476",
+        "rawSamples": 3,
+        "sha256": "475110e00d5e207bd6498bb966c6332de936f72ee5605639c443399523779c43",
+        "bytes": 2093
+      }
+    },
+    {
+      "uri": "content:\/\/com.fox.runner.debug.fileprovider\/p0_gpx\/batch-26a5f460-16f2-4929-b17a-185274ccdd3e\/Workout-1797010448477.gpx",
+      "permission": 0,
+      "sha256": "79bf8ebcb3c7e1d6d5317de2a8f28400f048d747255308cead892ac1acd9979d",
+      "bytes": 2093,
+      "read": true,
+      "gpx": {
+        "workoutId": "1797010448477",
+        "rawSamples": 3,
+        "sha256": "79bf8ebcb3c7e1d6d5317de2a8f28400f048d747255308cead892ac1acd9979d",
+        "bytes": 2093
+      }
+    },
+    {
+      "uri": "content:\/\/com.fox.runner.debug.fileprovider\/p0_gpx\/batch-26a5f460-16f2-4929-b17a-185274ccdd3e\/Workout-1797010448478.gpx",
+      "permission": 0,
+      "sha256": "aa651447f311ba1fe552b3e1247a8e1b7ec3fab2aef7b1c257126a63270b7a76",
+      "bytes": 2093,
+      "read": true,
+      "gpx": {
+        "workoutId": "1797010448478",
+        "rawSamples": 3,
+        "sha256": "aa651447f311ba1fe552b3e1247a8e1b7ec3fab2aef7b1c257126a63270b7a76",
+        "bytes": 2093
+      }
+    }
+  ],
+  "permissionContractPassed": true,
+  "targetPid": 2285,
+  "api": 35,
+  "authenticatedBinderUid": 10149,
+  "targetUid": 10148,
+  "negativeControl": false,
+  "sourceCommit": "d772592310ad61c8a8746f197b5365afc01e0d8e",
+  "contentContractPassed": true,
+  "expectedWorkoutIds": [
+    1797010448476,
+    1797010448477,
+    1797010448478
+  ],
+  "expectedGpxSha256": {
+    "1797010448476": "475110e00d5e207bd6498bb966c6332de936f72ee5605639c443399523779c43",
+    "1797010448477": "79bf8ebcb3c7e1d6d5317de2a8f28400f048d747255308cead892ac1acd9979d",
+    "1797010448478": "aa651447f311ba1fe552b3e1247a8e1b7ec3fab2aef7b1c257126a63270b7a76"
+  }
+}
