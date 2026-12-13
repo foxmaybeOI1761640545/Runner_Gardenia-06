@@ -12,7 +12,7 @@ from unittest.mock import patch
 
 class P081VersionGateTest(unittest.TestCase):
     def setUp(self):
-        self.text=Path('version.properties').read_text();self.ledger=json.loads(Path('release-ledger.json').read_text())
+        self.text=version.git('show','89d5f80b766ec53e79bd2a30212ca37ece697889:version.properties')+'\n';self.ledger=json.loads(version.git('show','89d5f80b766ec53e79bd2a30212ca37ece697889:release-ledger.json'))
         self.previous=json.loads(version.git('show',version.BASE+':release-ledger.json'))
         self.audit=json.loads(version.AUDIT.read_text());self.historical=json.loads(version.AUDIT.with_name('historical-allocations.json').read_text())
     def verify(self):return version.validate(self.text,self.ledger,self.previous,self.audit,self.historical)

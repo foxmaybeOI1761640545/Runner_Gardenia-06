@@ -1,0 +1,35 @@
+{
+  "source": "0088b123afddbfc7e2107625cb37ea1715cc4b6e",
+  "unit": {
+    "tests": 382,
+    "executed": 382,
+    "passed": 382,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "api35": {
+    "tests": 11,
+    "executed": 11,
+    "passed": 9,
+    "failures": 2,
+    "errors": 0,
+    "skipped": 0
+  },
+  "passed": false,
+  "error": "ValueError: Missing/ambiguous actual Android road receipt",
+  "scope": "Focused Android11 only; full API35 regression was not executed because focused tests failed.",
+  "failures": [
+    {
+      "class": "de.dennisguse.opentracks.p0.routes.planner.P09PlannerUiTest",
+      "name": "realRoadGraphAndMultiLegRouteRenderWithoutRecording",
+      "text": "java.lang.NoSuchMethodError: No static method writeString(Ljava/nio/file/Path;Ljava/lang/CharSequence;[Ljava/nio/file/OpenOption;)Ljava/nio/file/Path; in class Ljava/nio/file/Files; or its super classes (declaration of 'java.nio.file.Files' appears in /apex/com.android.art/javalib/core-oj.jar)\n\tat de.dennisguse.opentracks.p0.routes.planner.P09PlannerUiTest.realRoadGraphAndMultiLegRouteRenderWithoutRecording(P09PlannerUiTest.java:56)\n"
+    },
+    {
+      "class": "de.dennisguse.opentracks.p0.routes.planner.P09PlannerUiTest",
+      "name": "noMatchingOfflinePoiDoesNotChangeStops",
+      "text": "java.lang.AssertionError\n\tat org.junit.Assert.fail(Assert.java:87)\n\tat org.junit.Assert.assertTrue(Assert.java:42)\n\tat org.junit.Assert.assertTrue(Assert.java:53)\n\tat de.dennisguse.opentracks.p0.routes.planner.P09PlannerUiTest.noMatchingOfflinePoiDoesNotChangeStops(P09PlannerUiTest.java:72)\n"
+    }
+  ],
+  "screenshots": "32 actual small-screen captures exist (plus a focused evidence copy); visual review found endpoint obscuration and light Precision color issues, so not approved."
+}

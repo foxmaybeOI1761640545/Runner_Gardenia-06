@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
+    <androidx.appcompat.widget.Toolbar android:id="@+id/p09_toolbar" android:layout_width="match_parent" android:layout_height="?attr/actionBarSize" />
+    <FrameLayout android:id="@+id/p09_map" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:minHeight="80dp" />
+    <ScrollView android:id="@+id/p09_panel" android:layout_width="match_parent" android:layout_height="272dp" android:fillViewport="true">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingHorizontal="12dp" android:paddingBottom="12dp">
+            <TextView android:id="@+id/p09_status" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="40dp" android:paddingVertical="6dp" android:textSize="14sp" android:accessibilityLiveRegion="polite" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+                <Spinner android:id="@+id/p09_target" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp" android:contentDescription="@string/p09_target" />
+                <Button android:id="@+id/p09_manage" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minHeight="48dp" android:text="@string/p09_waypoints" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+                <EditText android:id="@+id/p09_input" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:minHeight="48dp" android:inputType="text" android:imeOptions="actionSearch" android:singleLine="true" android:maxLength="128" android:hint="@string/p09_input_hint" />
+                <Button android:id="@+id/p09_search" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minHeight="48dp" android:text="@string/p09_search" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+                <Button android:id="@+id/p09_calculate" android:layout_marginEnd="4dp" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:minHeight="48dp" android:text="@string/p09_calculate" />
+                <Button android:id="@+id/p09_cancel" android:layout_marginEnd="4dp" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:minHeight="48dp" android:text="@android:string/cancel" />
+                <Button android:id="@+id/p09_save" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:minHeight="48dp" android:text="@string/p09_save" />
+            </LinearLayout>
+            <Button android:id="@+id/p09_segments" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="@string/p09_segments" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

@@ -1,0 +1,40 @@
+name: P0.9 append verified final delivery documents
+on:
+  push:
+    branches: [feature/p0-9-destination-route-planner]
+    paths: ['.github/p09/delivery-approval.json', '.github/workflows/p09-delivery.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: p09-final-delivery
+  cancel-in-progress: false
+jobs:
+  append-documents:
+    if: github.repository == 'foxmaybeOI1761640545/Runner_Gardenia-06' && contains(github.event.head_commit.message, '[p09-append-verified-delivery]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          sparse-checkout: |
+            .github
+            src
+            gradle
+            docs/p0-9
+      - name: Append only committed final documents after exact public validation
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/p09_delivery.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: P09-final-delivery-${{ github.run_id }}
+          path: delivery/
+          if-no-files-found: error
+          retention-days: 90

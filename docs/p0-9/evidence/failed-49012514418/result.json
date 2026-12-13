@@ -1,0 +1,36 @@
+{
+  "passed": false,
+  "source": "b06f61e9a5479be60c0993e4b79602b5f84d919e",
+  "runId": 49012514418,
+  "jvm": {
+    "tests": 380,
+    "executed": 380,
+    "passed": 380,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "api35RawXmlCases": 346,
+  "api35ActualSourceTestsExecuted": 345,
+  "api35ActualSourceFailures": 1,
+  "runLevelCrashPlaceholders": 1,
+  "completeRegression": false,
+  "lint": {
+    "Error": 0,
+    "Warning": 1149,
+    "Hint": 191
+  },
+  "failures": [
+    {
+      "class": "de.dennisguse.opentracks.p0.routes.P08RouteLibraryUiTest",
+      "name": "emptyLibraryShowsNativeImportEntryAndNormalChildBack",
+      "detail": "java.lang.IllegalArgumentException: order does not contain a valid category.\n\tat androidx.appcompat.view.menu.MenuBuilder.getOrdering(MenuBuilder.java:782)\n\tat androidx.appcompat.view.menu.MenuBuilder.addInternal(MenuBuilder.java:441)\n\tat androidx.appcompat.view.menu.MenuBuilder.add(MenuBuilder.java:481)\n\tat de.dennisguse.opentracks.p0.routes.ui.RouteLibraryActivity.onCreateOptionsMenu(RouteLibraryActivity.java:43)\n\tat android.app.Activity.onCreatePanelMenu(Activity.java:4618)\n\tat androidx.activity.ComponentActivity.onCreatePanelMenu(ComponentActivity.java:520)\n\tat androidx.appcompat.view.WindowCallbackWrapper.onCreatePanelMenu(WindowCallbackWrapper.java:93)\n\tat androidx.appcompat.app.AppCompatDelegateImpl$AppCompatWindowCallback.onCreatePanelMenu(AppCompatDelegateImpl.java:3253)\n\tat androidx.appcompat.app.ToolbarActionBar.populateOptionsMenu(ToolbarActionBar.java:459)\n\tat androidx.appcompat.app.ToolbarActionBar$1.run(ToolbarActionBar.java:59)\n\tat android.os.Handler.handleCallback(Handler.java:959)\n\tat android.os.Handler.dispatchMessage(Handler.java:100)\n\tat android.os.Looper.loopOnce(Looper.java:232)\n\tat android.os.Looper.loop(Looper.java:317)\n\tat android.app.ActivityThread.main(ActivityThread.java:8705)\n\tat java.lang.reflect.Method.invoke(Native Method)\n\tat com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:580)\n\tat com.android.internal.os.ZygoteInit.main(ZygoteInit.java:886)\n"
+    },
+    {
+      "class": "android-test",
+      "name": "testRunFailed",
+      "detail": "Test run failed to complete. Instrumentation run failed due to Process crashed."
+    }
+  ],
+  "correction": "Replace invalid negative menu order with valid nonnegative order; original test/assertions unchanged"
+}
