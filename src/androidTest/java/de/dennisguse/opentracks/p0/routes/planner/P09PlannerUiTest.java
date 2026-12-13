@@ -201,7 +201,13 @@ public class P09PlannerUiTest {
     }
     private void awaitMap(RoutePlannerActivity planner){long until=SystemClock.elapsedRealtime()+30000;boolean[] ready={false};do{main(()->ready[0]=planner.offlineMap().mapView()!=null);if(ready[0])return;SystemClock.sleep(50);}while(SystemClock.elapsedRealtime()<until);fail("No real planner map");}
     private PlannerViewModel.State awaitPlan(RoutePlannerActivity planner){long until=SystemClock.elapsedRealtime()+30000;var value=new AtomicReference<PlannerViewModel.State>();do{main(()->value.set(model(planner).state().getValue()));if(!value.get().busy())return value.get();SystemClock.sleep(50);}while(SystemClock.elapsedRealtime()<until);throw new AssertionError(value.get().status());}
-    private void mapPoint(RoutePlannerActivity planner,Geo point){main(()->{planner.offlineMap().mapView().setCenter(new LatLong(point.latitude(),point.longitude()));planner.offlineMap().mapView().setZoomLevel((byte)18);});SystemClock.sleep(500);onView(withId(R.id.p09_map)).perform(click());}
+    private void mapPoint(RoutePlannerActivity planner,Geo point){
+        int[] target={0};main(()->{target[0]=model(planner).target();planner.offlineMap().mapView().setCenter(new LatLong(point.latitude(),point.longitude()));planner.offlineMap().mapView().setZoomLevel((byte)18);});SystemClock.sleep(500);onView(withId(R.id.p09_map)).perform(click());
+        // Mapsforge confirms a single tap after its double-tap window; Espresso idle is earlier.
+        long until=SystemClock.elapsedRealtime()+5000;var selected=new AtomicReference<PlannerDraft.Stop>();
+        do{main(()->{var value=model(planner).state().getValue().draft();selected.set(target[0]==0?value.start():value.end());});if(selected.get()!=null){assertTrue("Native map tap must select the displayed road point",selected.get().point().distance(point)<5);return;}SystemClock.sleep(50);}while(SystemClock.elapsedRealtime()<until);
+        fail("Native map selection callback was not delivered for target "+target[0]);
+    }
     @Test public void createPlanSaveReturnAndReopenFromLibrary()throws Exception {
         try(var library=ActivityScenario.<RouteLibraryActivity>launch(RouteLibraryActivity.intent(app))){
             onView(withId(R.id.p08_library_create)).perform(click());var planner=resumed(RoutePlannerActivity.class);awaitMap(planner);
