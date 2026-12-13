@@ -1,13 +1,15 @@
 # P0.9.1 路线库入口与中文离线规划
 
-路线库固定显示「新建路线」和独立「导入 GPX 路线」，保留原GPX导入、路线仓库及跟随；规划菜单、状态、错误及P09详情完成中英资源化，适配原生横屏和中文大字号。
+路线库固定显示「新建路线」和独立「导入 GPX 路线」，保留原GPX导入、仓库和跟随；规划操作、状态、错误与P09详情完成中英资源化，适配中文大字号和横屏。
 
-当前验证源码`982b2afc37b01d98be4808d42e6841f33bbc5bae`，版本`v0.1.0-p0.9.1 / 6785`。[完整回归49152138329](https://github.com/foxmaybeOI1761640545/Runner_Gardenia-06/actions/runs/49152138329)及原始Artifact核验、68张实际PNG审查通过；已单独批准固定签名与实际P090覆盖升级重跑，发布审批仍关闭。未宣称新签名包、完整升级、合并或公开发布完成。
+精确源码982b2afc37b01d98be4808d42e6841f33bbc5bae，v0.1.0-p0.9.1 / 6785。完整回归49152138329及原始Artifact/68原图审查通过；固定签名及实际P090 install-r运行49158848771通过，新的3437533字节APK和35张签名原图已实际审查。APK SHA-256：65c018a8ff4a5aa44283b50292f4d2c5e455b454945bee2d8062b897b3d59a0a。
 
-- [交付执行报告与原始证据](30-final-delivery.md)
-- [入口实现与导入保护](route-library-entry.md)
-- [本地化及数据边界](localization.md)
+当前待正常PR10合并、单独发布审批及匿名公开下载验证；发布审批仍关闭，尚未宣称公开交付完成。
+
+- [完整执行报告与原始证据](30-final-delivery.md)
+- [入口及导入保护](route-library-entry.md)
+- [本地化与数据边界](localization.md)
 - [代码审查](code-review.md)
-- [真实手机待验收](40-device-test-checklist.md)
+- [真机待验收](40-device-test-checklist.md)
 
-用户明确委托Agent技术审查，independentHumanReview=false；真实GNSS、BLE、OEM、户外手势和长期稳定性均NEEDS_DEVICE_VALIDATION。P090/P081历史资产保持不变。旧失败、取消和预交付报告按各自源码/Run归档，不能当作新产物批准。
+审核为用户明确委托的Agent技术审查，independentHumanReview=false。全部真实GNSS/BLE/OEM/户外手势/长期稳定性项目仍NEEDS_DEVICE_VALIDATION。P090/P081历史资产不变。

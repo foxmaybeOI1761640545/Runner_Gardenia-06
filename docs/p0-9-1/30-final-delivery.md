@@ -1,6 +1,6 @@
 # P0.9.1 临时APK交付执行报告
 
-当前状态：源码`982b2afc37b01d98be4808d42e6841f33bbc5bae`的完整回归、原始证据核验和68张原生PNG实际审查通过。已单独批准重新执行固定密钥构建及真实P090覆盖升级。新的签名APK、完整升级验收、PR合并和公开发布尚未完成，不计通过。
+当前状态：精确源码982b2afc的完整回归、原始Artifact、68张原生图，以及全新固定签名APK、实际P090覆盖升级和35张签名原图技术审查均通过。PR #10待正常合并，发布审批仍关闭，尚未公开发布。
 
 ## 身份与精确源码测试
 
@@ -45,8 +45,38 @@
 
 当前修正仅为验收输入/显示：原生Ctrl+A/Delete和完整回读，签名重放绑定同源码实际道路成功三点，三个原生坐标标签仍精确匹配；新增实际执行未改项目Java格式器的边界回归。无原始坐标改写、算法重写、假直线、Skip新增或断言/限制放宽。全部src与05e9逐字节一致，仍重新执行当前源码完整回归。
 
-用户明确委托「参考之前的版本，由你完成审核。」本轮为用户委托Agent技术审查，`independentHumanReview=false`，不冒充独立人工。[当前精确源码/Artifact审批](evidence/release-redo/source-and-test-review-982b2afc.json)只激活固定密钥构建及真实升级；发布审批仍为false。新签名APK、完整install-r数据保留和35张实际签名PNG产生后，另行审查和批准。
+用户明确委托「参考之前的版本，由你完成审核。」本轮为用户委托Agent技术审查，independentHumanReview=false，不冒充独立人工。源码审批仅激活构建及升级；实际新签名产物已另行审查，见下文。公开发布审批仍单独关闭。
 
 20:17UTC重新核验24分支、17Tag，6785无外部分配；历史Release/Tag/资产不变，P081保持Latest Stable，PR7仍Open Draft，目标集成头fb04。历史P08专用流程在P090合并时已因旧版号约束拒绝新版本，记录在[旧流程审计](evidence/release-redo/legacy-p08-integration-ci.json)；不将其当作本轮测试执行，也不修改其历史约束。
 
-待实际完成：新固定签名构建、完整P0906784→6785 install-r及35张签名图/实际APK审查、正常PR10合并、独立Draft上传后Pre-release公开、全新环境匿名下载核验。真实GNSS/BLE/OEM/户外手势/长期稳定性仍 **NEEDS_DEVICE_VALIDATION**，见[真机清单](40-device-test-checklist.md)。
+待实际完成：正常合并PR #10、单独发布审批、独立Draft资产核对后公开Pre-release、全新环境匿名下载核验。真实GNSS/BLE/OEM/户外手势/长期稳定性仍NEEDS_DEVICE_VALIDATION。
+
+## 全新固定签名APK与实际覆盖升级
+
+[签名/升级Run49158848771](https://github.com/foxmaybeOI1761640545/Runner_Gardenia-06/actions/runs/49158848771)，scope151222712787、approved-tests151222774176、signed151223085970及export151226993011成功。审批/流程提交fd1803165349f95590758c2aec23a49b125f8ba6，实际产品/测试/APK源码仍为982b2afc37b01d98be4808d42e6841f33bbc5bae。只使用原protected android-release固定密钥，优化R8/资源任务实际执行，临时密钥清理通过；未重建任何历史版本。
+
+| 项目 | 实际结果 |
+|---|---|
+| Application ID | com.fox.runner |
+| Version Name / Code | v0.1.0-p0.9.1 / 6785 |
+| APK大小 | 3437533 bytes |
+| APK SHA-256 | 65c018a8ff4a5aa44283b50292f4d2c5e455b454945bee2d8062b897b3d59a0a |
+| 固定证书 SHA-256 | E3E7D46BFCB869F5A521A7FBA6FD1BA5790D7DBCAF37F722DDC69D7BB1439A22 |
+| APK检查 | 实际V2签名/内容摘要、二进制Manifest、非debuggable、zipalign/ZIP及无.map通过，权限/minSDK/targetSDK与P090一致 |
+| 源码ZIP | 111721252 bytes，SHA-256 55db0d40414abb96c94cdf696af434031b8a055fbf2722f4354b496501568503；2848个Git blob逐一一致 |
+| 正式Artifact | 16694628780，136386810 bytes，整个ZIP SHA-256 199b93392e0adcacc831de48c63f7b9b982d8dc0a2bee6cca42ceff938eeec03 |
+| 原始签名报告 | 16695336757，12189038 bytes，整个ZIP SHA-256 e612c1a43e05e29adf4d0fc8607615f78e832ee596c1e427536fda34018a2890 |
+
+独立API35实际先安装原公开P090/6784/SHA308135d3...，再对新固定签名6785执行adb install -r，输出Success；没有卸载、pm clear或清空数据。运行器实际从设备拉取SQLite，integrity_check=ok；即时原数据库文件SHA、逐行SHA、schema43、2条运动/88轨迹点/80心率样本，以及所有原私有文件、原始偏好及其字节SHA、地图及其选择、原已选路线、GPX均一致。原地图105834033字节和54120672...SHA不变。
+
+随后实际签名APP打开历史地图/速度/原始心率/Canvas，操作原GPX分享选择器并导出40个真实保留点，使用旧路线跟随。再从真实路线库Create进入规划、原生坐标输入精确回读并匹配三个Java标签，生成187点/5145米/2道路段，保存后返回、重启重开详情，显式选择新路线、开始及暂停跟随。最后旧DB行、计数、地图、GPX、原路线文件仍保留，仅因显式测试新增1条规划路线并改变选择，不把这次用户操作误报为升级丢失。
+
+[原始报告完整ZIP](test-results/signed-49158848771/original-signed-reports.zip)、[build-info](test-results/signed-49158848771/build-info.json)、[原始升级收据](test-results/signed-49158848771/p091-upgrade-retention.json)、[本地独立字节/数据复核](test-results/signed-49158848771/independent-technical-inspection.json)、[实际Release资源ID映射](test-results/signed-49158848771/independent-resource-mapping.json)、[35张实际签名PNG审查](evidence/release-redo/signed-visual-review-49158848771.json)。初始独立检查中的pixelReview=PENDING保留其生成时语义，后续像素批准是另一个实际操作记录，未篡改原始证据。
+
+实际查看8张联系图覆盖32个四主题明暗历史画面，及规划3图联系图和3张全尺寸原图；曲线、GPS断点、端点、地图道路、动作均可读。最终跟随图明确为测试主动暂停后的PAUSED状态，不冒称活动跟随截图。签名原生会话为英文；中文由同源码实际Locale测试及Release中75个已使用P09资源ID/语言配置逐一映射补充，唯一优化移除的是未使用p09_hint，不声称额外签名中文会话。
+
+![实际签名道路规划](evidence/release-redo/signed-ui-49158848771/p091-signed-real-road-preview.png)
+
+![实际签名保存后重开](evidence/release-redo/signed-ui-49158848771/p091-signed-saved-route.png)
+
+所有数据为独立模拟器受控历史GPS/HR/GPX/路线/偏好夹具；不把它写成真实用户手机数据或真实GNSS/BLE/OEM证明。真机清单所有物理项目继续NEEDS_DEVICE_VALIDATION。正式APK只取上述全新已通过Artifact，所有旧UNACCEPTED/失败/取消资产排除。接下来正常PR10合并及独立发布审批，尚未创建Tag/Release。

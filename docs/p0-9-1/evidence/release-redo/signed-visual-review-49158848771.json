@@ -1,0 +1,234 @@
+{
+  "source": "982b2afc37b01d98be4808d42e6841f33bbc5bae",
+  "workflowCommit": "fd1803165349f95590758c2aec23a49b125f8ba6",
+  "buildRunId": 49158848771,
+  "apkSha256": "65c018a8ff4a5aa44283b50292f4d2c5e455b454945bee2d8062b897b3d59a0a",
+  "apkBytes": 3437533,
+  "accepted": true,
+  "reviewer": "Codex — user-delegated technical reviewer",
+  "reviewerType": "agent",
+  "independentHumanReview": false,
+  "reviewedAt": "2026-12-13T20:38:40.852604+00:00",
+  "notes": [
+    "Actually opened all8 contact sheets covering all32 fresh signed map/speed/rawHR/standalone PNGs, the planner3-image sheet andall3 original full-size planner/saved-detail/follow PNGs. All35 PNG andnative XML hashes independently match the original accepted payload. Review is actual pixels, not file existence.",
+    "Four original families xLight/Dark retain readable GPS geometry, start/end markers, gaps, speed andrawHR curves/axes/labels. Scroll viewport edges clip surrounding content while dedicated target graphs/maps remain visible. Original Android system-bar behavior is retained; no OS-bar redesign is claimed.",
+    "Actual signed planner shows a curved road path, S/W1/E,5145m/2legs andthe exact raw coordinate split across multiline editor rows. No retained suffix. Allthree stops match original Java HALF_UP labels for the exact executed-test coordinate triplet, including117.4233515 to117.423352.",
+    "Actual saved detail shows original input name P09_signed_offline_road,187points/5.15km, localized planner description in English andoriginal actions. Native XML confirms W1 after save/restart/reopen. Metadata scrolls above fixed actions without overlapping action hit areas.",
+    "Old/new following observed fresh emulator GPS before explicit pause. Final new-follow image intentionally shows PAUSED,0.2m from route andretained progress; not an active-following screenshot. No extraWorkout rows were created.",
+    "Actual publicP0906784 then new6785 adb install-r Success, no uninstall/pmclear. Immediate DBfile/rows/privatefiles/prefs/map/selection/publicGPX identities match. Nativehistory,40pointGPXexport andold/newfollow preserve original rows/map/GPX/sourcefiles, addingexactlyoneplannedroute andchanging selection onlybyexplicit test actions.",
+    "Actual optimized resources.arsc maps75 used P09 IDs to defaultEnglish/genericChinese; onlyunusedp09_hint removed. Signed UI session is English; zhCN/en andlargeChinese have separate68-frame exact-source native evidence. No additional signedChinese orphysical-device session is claimed.",
+    "User explicitly delegated: 参考之前的版本，由你完成审核。 Codex user-delegated Agent review, independentHumanReview=false. All previous invalid/failed/cancelled candidates excluded. Review permits normalPR10merge andseparate publication approval ofexactbytes, no rebuild/resign."
+  ],
+  "screenshots": [
+    {
+      "file": "precision-light-map.png",
+      "sha256": "f22ca4906a12aea2b5bf9b4063d0ef437b5ca70252696bfef8b0e6029be23f89",
+      "reviewed": true,
+      "observations": "Actual signed pixels viewed; native XML/Activity/source/APK identity separately verified."
+    },
+    {
+      "file": "precision-light-speed.png",
+      "sha256": "0b127b1618a1657a888e5b6a2498e06440b139c0279df4fcd006ff5dfd63009d",
+      "reviewed": true,
+      "observations": "Actual signed pixels viewed; native XML/Activity/source/APK identity separately verified."
+    },
+    {
+      "file": "precision-light-heart.png",
+      "sha256": "2e590d2baccd98c0235d56118239c7fedee94fd4268da7b9ff611116d81a174e",
+      "reviewed": true,
+      "observations": "Actual signed pixels viewed; native XML/Activity/source/APK identity separately verified."
+    },
+    {
+      "file": "precision-light-standalone.png",
+      "sha256": "1500a7533929747e9b01b5c4f78d9c098f7bdf345296f6e5c5f58122495dc847",
+      "reviewed": true,
+      "observations": "Actual signed pixels viewed; native XML/Activity/source/APK identity separately verified."
+    },
+    {
+      "file": "precision-dark-map.png",
+      "sha256": "224fa509ac7c6b07cf1083a94e0ca590d7ee19d8da2e6fae2675540adf96b187",
+      "reviewed": true,
+      "observations": "Actual signed pixels viewed; native XML/Activity/source/APK identity separately verified."
+    },
+    {
+      "file": "precision-dark-speed.png",
+      "sha256": "0fae881d5f3addef2f0a1693b078d62c09989fa08c1d2740aec78fc1391e0d42",
+      "reviewed": true,
+      "observations": "Actual signed pixels viewed; native XML/Activity/source/APK identity separately verified."
+    },
+    {
+      "file": "precision-dark-heart.png",
+      "sha256": "d2bda10f960dd5ec4911a6ffef039f28abdfdd82144d3c34bae2ceb6b08283cb",
+      "reviewed": true,
+      "observations": "Actual signed pixels viewed; native XML/Activity/source/APK identity separately verified."
+    },
+    {
+      "file": "precision-dark-standalone.png",
+      "sha256": "23e78f6cad97c4097d90cc83662c6a42f71ae148eae96e1bb93c88825990fd67",
+      "reviewed": true,
+      "observations": "Actual signed pixels viewed; native XML/Activity/source/APK identity separately verified."
+    },
+    {
+      "file": "quiet-light-map.png",
+      "sha256": "4c8dd2bac18d676c6a2336b64b0bb18756abef3b9f94f4087af42b180ca5c611",
+      "reviewed": true,
+      "observations": "Actual signed pixels viewed; native XML/Activity/source/APK identity separately verified."
+    },
+    {
+      "file": "quiet-light-speed.png",
+      "sha256": "1611fd9eaa74710764a3543a47fc3dc4b5012fd3c67cfa06a442d5e7192ca0c6",
+      "reviewed": true,
+      "observations": "Actual signed pixels viewed; native XML/Activity/source/APK identity separately verified."
+    },
+    {
+      "file": "quiet-light-heart.png",
+      "sha256": "4846a522bd8a40e2d657faf2e2f2873d8a891e97993b6b0cfb162192ef00240a",
+      "reviewed": true,
+      "observations": "Actual signed pixels viewed; native XML/Activity/source/APK identity separately verified."
+    },
+    {
+      "file": "quiet-light-standalone.png",
+      "sha256": "d8ed521ec3b601df1d7a35cd948c5e36180123703248eb9dd5cd373b91ad0d07",
+      "reviewed": true,
+      "observations": "Actual signed pixels viewed; native XML/Activity/source/APK identity separately verified."
+    },
+    {
+      "file": "quiet-dark-map.png",
+      "sha256": "72ed32f21f4744e3024365148666383c498c4111d6af72103aca5d072094676a",
+      "reviewed": true,
+      "observations": "Actual signed pixels viewed; native XML/Activity/source/APK identity separately verified."
+    },
+    {
+      "file": "quiet-dark-speed.png",
+      "sha256": "b779a1d1838aae23cbe3415617739e3662dc0e658393ddceb78e0d046e969878",
+      "reviewed": true,
+      "observations": "Actual signed pixels viewed; native XML/Activity/source/APK identity separately verified."
+    },
+    {
+      "file": "quiet-dark-heart.png",
+      "sha256": "8475cc4bead87d06be4b1dc6126f6d370ad76d63a529f60f423e57cc4a374354",
+      "reviewed": true,
+      "observations": "Actual signed pixels viewed; native XML/Activity/source/APK identity separately verified."
+    },
+    {
+      "file": "quiet-dark-standalone.png",
+      "sha256": "68662def21c3f1b56aea3eb385682667c3de12e4a5aa6ceee6e9d900af983957",
+      "reviewed": true,
+      "observations": "Actual signed pixels viewed; native XML/Activity/source/APK identity separately verified."
+    },
+    {
+      "file": "explorer-light-map.png",
+      "sha256": "c51dbeb5fbee604b37b3cb10217d435c85fb3732072e19c8ca5e114680bbf37b",
+      "reviewed": true,
+      "observations": "Actual signed pixels viewed; native XML/Activity/source/APK identity separately verified."
+    },
+    {
+      "file": "explorer-light-speed.png",
+      "sha256": "bfe34aeea54016dcbb4b61f9725978206ff77a44a1d74eefb1bcefb7fd06f59b",
+      "reviewed": true,
+      "observations": "Actual signed pixels viewed; native XML/Activity/source/APK identity separately verified."
+    },
+    {
+      "file": "explorer-light-heart.png",
+      "sha256": "6fbfbd620c861e19382825e7aa88a4ef3e4c1e4ffa233edfeeb9678a6a3f12c0",
+      "reviewed": true,
+      "observations": "Actual signed pixels viewed; native XML/Activity/source/APK identity separately verified."
+    },
+    {
+      "file": "explorer-light-standalone.png",
+      "sha256": "437832d6c7f42274c559f3149aef6aace196fa41f1e228fe09a04fa49cffd8c5",
+      "reviewed": true,
+      "observations": "Actual signed pixels viewed; native XML/Activity/source/APK identity separately verified."
+    },
+    {
+      "file": "explorer-dark-map.png",
+      "sha256": "66b6e6356317e3dd0dfb42a0072dc6e098f78eeef907b504e787ebf56ef202f8",
+      "reviewed": true,
+      "observations": "Actual signed pixels viewed; native XML/Activity/source/APK identity separately verified."
+    },
+    {
+      "file": "explorer-dark-speed.png",
+      "sha256": "ac7d5876f3a67c4e371f9088836d2420d13be79d76e15c1b4f4b45c47aa7d795",
+      "reviewed": true,
+      "observations": "Actual signed pixels viewed; native XML/Activity/source/APK identity separately verified."
+    },
+    {
+      "file": "explorer-dark-heart.png",
+      "sha256": "68e997340a6ba6823ba5069769654878433de305c02f4059fdeba62eb5db49e3",
+      "reviewed": true,
+      "observations": "Actual signed pixels viewed; native XML/Activity/source/APK identity separately verified."
+    },
+    {
+      "file": "explorer-dark-standalone.png",
+      "sha256": "2784135c3536c521688187b8036d675f5140439148033f2426a6c7f24ec5ab59",
+      "reviewed": true,
+      "observations": "Actual signed pixels viewed; native XML/Activity/source/APK identity separately verified."
+    },
+    {
+      "file": "neon-light-map.png",
+      "sha256": "aa2478e2805f9d3d0fbe76c4eb51ce4bf3920d5997efbd2dff651a0d53ee7877",
+      "reviewed": true,
+      "observations": "Actual signed pixels viewed; native XML/Activity/source/APK identity separately verified."
+    },
+    {
+      "file": "neon-light-speed.png",
+      "sha256": "b96dd2308ffe22f8c623e02bffc8acccf64d7088c6ae627ef25a5ddfd7222445",
+      "reviewed": true,
+      "observations": "Actual signed pixels viewed; native XML/Activity/source/APK identity separately verified."
+    },
+    {
+      "file": "neon-light-heart.png",
+      "sha256": "6627989c59e026022a2d6050b7ee06f99b324a7b0a1b1d35e7fb3318a179217e",
+      "reviewed": true,
+      "observations": "Actual signed pixels viewed; native XML/Activity/source/APK identity separately verified."
+    },
+    {
+      "file": "neon-light-standalone.png",
+      "sha256": "16d75c0ef76da893094f06afa9a214662d7cd01412dcde5e0a12846046fbe76a",
+      "reviewed": true,
+      "observations": "Actual signed pixels viewed; native XML/Activity/source/APK identity separately verified."
+    },
+    {
+      "file": "neon-dark-map.png",
+      "sha256": "6df8c7ac8e477cef20647cfe6ba3b8f5b1d4b5ae4d5e2a503c58943ad5f76806",
+      "reviewed": true,
+      "observations": "Actual signed pixels viewed; native XML/Activity/source/APK identity separately verified."
+    },
+    {
+      "file": "neon-dark-speed.png",
+      "sha256": "6429a4bfe543cd89f69d18f1ebf00f875b1c839233a5f3f17716b2305aec2ca4",
+      "reviewed": true,
+      "observations": "Actual signed pixels viewed; native XML/Activity/source/APK identity separately verified."
+    },
+    {
+      "file": "neon-dark-heart.png",
+      "sha256": "9057ef93fadb759fb54c8172c2bff908523b929aca5ae3f4f55763a6c4465c09",
+      "reviewed": true,
+      "observations": "Actual signed pixels viewed; native XML/Activity/source/APK identity separately verified."
+    },
+    {
+      "file": "neon-dark-standalone.png",
+      "sha256": "2791c5b2e32709ca155c618c7a3c8dcfc7d61d019cfdf08f8b87e7e222b374d3",
+      "reviewed": true,
+      "observations": "Actual signed pixels viewed; native XML/Activity/source/APK identity separately verified."
+    },
+    {
+      "file": "p091-signed-real-road-preview.png",
+      "sha256": "3ce3cbff4d35d0bb733504a6970d9df526661d2da1c9d3bfc540870772a41de2",
+      "reviewed": true,
+      "observations": "Actual signed pixels viewed; native XML/Activity/source/APK identity separately verified."
+    },
+    {
+      "file": "p091-signed-saved-route.png",
+      "sha256": "83b4193130cb7763a4d5ff7368aa048aedb1d21d5307204c6005e2e1e693c08c",
+      "reviewed": true,
+      "observations": "Actual signed pixels viewed; native XML/Activity/source/APK identity separately verified."
+    },
+    {
+      "file": "p091-signed-route-follow.png",
+      "sha256": "8cb808140f25b660aeef656c6c517feb8b0dd4e0661e850ea518f0d517786961",
+      "reviewed": true,
+      "observations": "Actual signed pixels viewed; native XML/Activity/source/APK identity separately verified."
+    }
+  ]
+}

@@ -23,8 +23,8 @@
 | 旧版 | com.fox.runner / v0.1.0-p0.9.0 / 6784 |
 | 旧APK SHA-256 | 308135d3aa297ba88c13e8c4ff55ae73d3debdad3908ba4372a12e5ce889796b |
 | 固定证书 SHA-256 | E3E7D46BFCB869F5A521A7FBA6FD1BA5790D7DBCAF37F722DDC69D7BB1439A22 |
-| P0.9.1 候选 | v0.1.0-p0.9.1 / 6785；固定签名APK待审批后生成 |
-| 新APK SHA-256、来源、测试提交 | 等待签名和覆盖升级证据，不填写Debug APK身份 |
+| P0.9.1 候选 | v0.1.0-p0.9.1 / 6785；固定签名3437533 bytes，API35已验证，真机待验 |
+| 新APK SHA-256、来源、测试提交 | 65c018a8ff4a5aa44283b50292f4d2c5e455b454945bee2d8062b897b3d59a0a；源码982b2afc；实际签名/升级Run49158848771 |
 | 本表结论 | NEEDS_DEVICE_VALIDATION |
 
 ## 覆盖升级记录步骤
