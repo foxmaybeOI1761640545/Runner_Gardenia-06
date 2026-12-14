@@ -46,7 +46,7 @@ public final class PlannerViewModel extends AndroidViewModel {
         locator.request((fix,status)->{
             if(cleared||request!=locationRequest)return;
             var old=location.getValue();var retained=fix==null?old.fix():fix;
-            boolean busy=status==PlannerLocation.Status.LOCATION_REQUESTING||(fix!=null&&(fix.accuracy()>150||fix.approximate()));
+            boolean busy=status==PlannerLocation.Status.LOCATION_REQUESTING||(fix!=null&&(fix.cached()||fix.accuracy()>150||fix.approximate()));
             if(fix!=null){
                 Bundle b=new Bundle();b.putDouble("lat",fix.point().latitude());b.putDouble("lon",fix.point().longitude());b.putFloat("accuracy",fix.accuracy());b.putString("provider",fix.provider());b.putLong("time",fix.timeMillis());b.putLong("elapsed",fix.elapsedNanos());b.putBoolean("approximate",fix.approximate());handle.set("p092.location",b);
                 if(asStart&&revision[0]==draftRevision){
