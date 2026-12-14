@@ -46,6 +46,7 @@ final class PlannerPointsLayer extends Layer {
     }
     private void marker(Canvas c,Geo p,String label,Paint fill,long size,Point origin){
         int x=(int)Math.round(MercatorProjection.longitudeToPixelX(p.longitude(),size)-origin.x),y=(int)Math.round(MercatorProjection.latitudeToPixelY(p.latitude(),size)-origin.y),r=Math.round(15*density);
+        if(label.equals("S")&&location!=null&&p.distance(location.point())<.5){x+=2*r;y-=2*r;}
         if(x< -r||y< -r||x>c.getWidth()+r||y>c.getHeight()+r)return;
         c.drawCircle(x,y,r+Math.round(2*density),border);c.drawCircle(x,y,r,fill);c.drawText(label,x-text.getTextWidth(label)/2,y+Math.round(4*density),text);
     }

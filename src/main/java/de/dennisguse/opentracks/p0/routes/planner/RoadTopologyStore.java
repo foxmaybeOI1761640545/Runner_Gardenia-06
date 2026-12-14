@@ -20,11 +20,11 @@ public final class RoadTopologyStore {
             try(var db=SQLiteDatabase.openDatabase(temporary.getPath(),null,SQLiteDatabase.OPEN_READONLY)){validate(db,mapSha);}
             String sha=PersistentPlaceIndex.sha256(temporary);
             Files.move(temporary.toPath(),target.toPath(),StandardCopyOption.ATOMIC_MOVE,StandardCopyOption.REPLACE_EXISTING);
-            Files.writeString(new File(target.getPath()+".sha256").toPath(),sha);
+            Files.write(new File(target.getPath()+".sha256").toPath(),sha.getBytes(java.nio.charset.StandardCharsets.UTF_8));
         }finally{temporary.delete();}
     }
     public static MapsforgeRoadReader.Extracted read(File file,String mapSha,List<Geo> stops,Budget budget)throws Exception{
-        String hash=Files.readString(new File(file.getPath()+".sha256").toPath()).strip();if(!hash.equals(PersistentPlaceIndex.sha256(file)))throw new Failure(Reason.MAP_FILE_INVALID,-1,"Topology checksum differs; reimport");
+        String hash=new String(Files.readAllBytes(new File(file.getPath()+".sha256").toPath()),java.nio.charset.StandardCharsets.UTF_8).strip();if(!hash.equals(PersistentPlaceIndex.sha256(file)))throw new Failure(Reason.MAP_FILE_INVALID,-1,"Topology checksum differs; reimport");
         double minLat=90,maxLat=-90,minLon=180,maxLon=-180;for(var stop:stops){minLat=Math.min(minLat,stop.latitude());maxLat=Math.max(maxLat,stop.latitude());minLon=Math.min(minLon,stop.longitude());maxLon=Math.max(maxLon,stop.longitude());}double dLat=1500/111195.0,dLon=dLat/Math.max(.01,Math.cos(Math.toRadians((minLat+maxLat)/2)));
         var builder=new RoadGraph.Builder(budget);int ways=0,walkable=0;
         try(var db=SQLiteDatabase.openDatabase(file.getPath(),null,SQLiteDatabase.OPEN_READONLY)){

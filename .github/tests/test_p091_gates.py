@@ -30,7 +30,7 @@ class P091Gates(unittest.TestCase):
             with self.subTest(code=code),self.assertRaises(ValueError):validate({'versionCode':code},{'versionCode':6785},6785)
     def test_signing_approvals_start_closed_and_have_separate_paths(self):
         for name in ['release','publication']:
-            historical=json.loads(Path('.github/p091/'+name+'-approval.json').read_text());self.assertTrue(historical['approved']);approval=json.loads(Path('.github/p092/'+name+'-approval.json').read_text());self.assertFalse(approval['approved'])
+            historical=json.loads(Path('.github/p091/'+name+'-approval.json').read_text());self.assertEqual(name=='release',historical['approved']);approval=json.loads(Path('.github/p092/'+name+'-approval.json').read_text());self.assertFalse(approval['approved'])
         workflow=Path('.github/workflows/p091-release.yml').read_text();self.assertIn('environment: android-release',workflow);self.assertIn('p091_release.py context',workflow)
     def test_activation_cannot_sneak_product_or_workflow_changes(self):
         for path in ['src/main/a.java','.github/workflows/p091-release.yml','version.properties','release-ledger.json']:

@@ -24,7 +24,7 @@ final class PlannerLocator {
     @SuppressWarnings("MissingPermission")
     void request(BiConsumer<Fix,Status> callback){
         cancel();if(!permitted()){callback.accept(null,Status.LOCATION_PERMISSION_DENIED);return;}
-        if(manager==null||!manager.isLocationEnabled()){callback.accept(null,Status.LOCATION_SERVICE_DISABLED);return;}
+        if(manager==null||!androidx.core.location.LocationManagerCompat.isLocationEnabled(manager)){callback.accept(null,Status.LOCATION_SERVICE_DISABLED);return;}
         if(!gpsAvailable()){callback.accept(null,Status.LOCATION_UNAVAILABLE);return;}
         try {
             Location old=manager.getLastKnownLocation(LocationManager.GPS_PROVIDER);

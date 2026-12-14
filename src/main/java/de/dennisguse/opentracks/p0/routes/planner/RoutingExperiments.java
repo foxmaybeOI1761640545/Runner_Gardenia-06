@@ -22,6 +22,7 @@ public final class RoutingExperiments {
         return "INTERNAL_ERROR";
     }
     public static List<Row> run(File map,List<Geo> stops,String sha,String source,Float accuracy,Consumer<Row> progress)throws IOException{
+        try{var digest=java.security.MessageDigest.getInstance("SHA-256");try(var input=new FileInputStream(map)){byte[] bytes=new byte[65536];int n;while((n=input.read(bytes))>=0){if(Thread.currentThread().isInterrupted())return List.of();digest.update(bytes,0,n);}}var actual=new StringBuilder();for(byte b:digest.digest())actual.append(String.format(java.util.Locale.ROOT,"%02x",b&255));if(!sha.equals(actual.toString()))throw new IOException("Map SHA differs before experiments");}catch(java.security.NoSuchAlgorithmException impossible){throw new IOException(impossible);}
         var results=new ArrayList<Row>();synchronized(EXCLUSIVE){boolean enabled=MapFile.wayFilterEnabled;int distance=MapFile.wayFilterDistance;
             try{for(var filter:FILTERS)for(int radius:RADII){
                 if(Thread.currentThread().isInterrupted())return List.copyOf(results);

@@ -57,6 +57,8 @@ public final class MapsforgeRoadReader {
                 }
                 for(var poi:data.pois){String name=name(poi.tags).strip();if(!name.isEmpty()&&places.size()<20000){var p=new Geo(poi.position.latitude,poi.position.longitude);places.putIfAbsent(name+":"+p,new Place(name,p));}}
             }
+            if(ways==0)throw new Failure(Reason.NO_ROAD_DATA,-1,"No highway geometry returned; coverage polygon remains unverified");
+            if(walkable==0)throw new Failure(Reason.NO_WALKABLE_ROAD,-1,"Highways returned but none allow walking");
             boolean foot=Arrays.stream(file.getMapFileInfo().wayTags).anyMatch(t->t.key.equals("foot"));
             return new Extracted(builder.build(),new ArrayList<>(places.values()),tiles,ways,walkable,foot);
         }catch(Failure failure){throw failure;}
