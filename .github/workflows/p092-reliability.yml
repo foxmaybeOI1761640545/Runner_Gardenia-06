@@ -91,7 +91,21 @@ jobs:
         if: ${{ !cancelled() }}
         run: |
           set -o pipefail
-          ./gradlew --no-daemon mediumPhoneReproducibleDebugAndroidTest -Pp08SettingsSync=true -Pandroid.testoptions.manageddevices.emulator.gpu=swiftshader_indirect -Pandroid.testInstrumentationRunnerArguments.timezone=Asia/Singapore "-Pandroid.testInstrumentationRunnerArguments.buildCommit=$GITHUB_SHA" -Pandroid.testInstrumentationRunnerArguments.timeout_msec=3600000 2>&1 | tee work/p092-logs/android.log
+          ./gradlew --no-daemon mediumPhoneReproducibleDebugAndroidTest -Pp08SettingsSync=true -Pandroid.testoptions.manageddevices.emulator.gpu=swiftshader_indirect -Pandroid.testInstrumentationRunnerArguments.timezone=Asia/Singapore "-Pandroid.testInstrumentationRunnerArguments.buildCommit=$GITHUB_SHA" -Pandroid.testInstrumentationRunnerArguments.notAnnotation=de.dennisguse.opentracks.p0.routes.planner.P092ProcessOnly -Pandroid.testInstrumentationRunnerArguments.timeout_msec=3600000 2>&1 | tee work/p092-logs/android.log
+      - name: Preserve full native reports before the separate process probe
+        if: always()
+        run: |
+          python3 - <<'PYTHON'
+          from pathlib import Path
+          import shutil
+          for root,target in [('build/outputs/androidTest-results','build/reports/p092/full-native-results'),('build/outputs/managed_device_android_test_additional_output','build/reports/p092/full-native-captures')]:
+              if Path(root).exists():shutil.copytree(root,target,dirs_exist_ok=True)
+          PYTHON
+      - name: Actual POI process restart with Orchestrator and retained app files
+        if: ${{ !cancelled() }}
+        run: |
+          set -o pipefail
+          ./gradlew --no-daemon mediumPhoneDiagnosticDebugAndroidTest -Pp092Orchestrator=true -Pandroid.testoptions.manageddevices.emulator.gpu=swiftshader_indirect -Pandroid.testInstrumentationRunnerArguments.clearPackageData=false -Pandroid.testInstrumentationRunnerArguments.timezone=Asia/Singapore "-Pandroid.testInstrumentationRunnerArguments.buildCommit=$GITHUB_SHA" -Pandroid.testInstrumentationRunnerArguments.class=de.dennisguse.opentracks.p0.routes.planner.P092IndexProcessProbe 2>&1 | tee work/p092-logs/process-restart.log
       - name: Full Python helper regression as JUnit XML
         if: ${{ !cancelled() }}
         run: python3 .github/scripts/p092_helpers.py > work/p092-logs/python.log 2>&1
