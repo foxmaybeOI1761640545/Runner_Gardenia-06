@@ -41,8 +41,8 @@ public final class RoutePlannerActivity extends AbstractActivity {
     private void renderLocation(PlannerViewModel.LocationState value){
         if(value==null)return;var fix=value.fix();String label;
         if(fix!=null&&PlannerLocation.recent(fix,SystemClock.elapsedRealtimeNanos())){
-            int type=fix.approximate()?R.string.p092_approximate:fix.cached()?R.string.p092_cached:R.string.p092_fresh;
-            label=getString(R.string.p092_accuracy,fix.accuracy(),getString(type),android.text.format.DateFormat.getTimeFormat(this).format(new java.util.Date(fix.timeMillis())));
+            String origin=getString(fix.cached()?R.string.p092_cached:R.string.p092_fresh);if(fix.approximate())origin+=" · "+getString(R.string.p092_approximate);
+            label=getString(R.string.p092_accuracy,fix.accuracy(),origin,android.text.format.DateFormat.getTimeFormat(this).format(new java.util.Date(fix.timeMillis())));
             if(fix.accuracy()>150||fix.approximate())label+="\n"+getString(R.string.p092_warning);
             if(map.mapView()!=null&&!model.mapMoved()&&map.isFollowing()){
                 map.mapView().setCenter(new LatLong(fix.point().latitude(),fix.point().longitude()));map.mapView().setZoomLevel((byte)16);
