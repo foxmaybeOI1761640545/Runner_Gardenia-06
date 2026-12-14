@@ -50,6 +50,7 @@ public final class PlannerViewModel extends AndroidViewModel {
             if(fix!=null){
                 Bundle b=new Bundle();b.putDouble("lat",fix.point().latitude());b.putDouble("lon",fix.point().longitude());b.putFloat("accuracy",fix.accuracy());b.putString("provider",fix.provider());b.putLong("time",fix.timeMillis());b.putLong("elapsed",fix.elapsedNanos());b.putBoolean("approximate",fix.approximate());handle.set("p092.location",b);
                 if(asStart&&revision[0]==draftRevision){
+                    if(target()==0)target(1);
                     update(state.getValue().draft().replace(0,new PlannerDraft.Stop(fix.point(),text(R.string.p092_my_location))));
                     revision[0]=draftRevision;
                 }
