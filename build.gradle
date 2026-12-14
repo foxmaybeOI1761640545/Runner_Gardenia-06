@@ -80,7 +80,7 @@ android {
                         : providers.gradleProperty('p08SettingsSync').getOrElse('false') == 'true'
                         ? 'de.dennisguse.opentracks.p0.P08SettingsReturnRunner'
                         : 'de.dennisguse.opentracks.TestRunner')
-        testInstrumentationRunnerArguments clearPackageData: 'true'
+        testInstrumentationRunnerArguments clearPackageData: (providers.gradleProperty('p092Orchestrator').orNull == 'true' ? 'false' : 'true')
     }
     testOptions {
         if (providers.gradleProperty("p092Orchestrator").orNull == "true") execution = "ANDROIDX_TEST_ORCHESTRATOR"
