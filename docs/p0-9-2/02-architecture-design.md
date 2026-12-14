@@ -10,4 +10,4 @@ RoadGraph 保留原A*和步行方向规则。新增显式OSM ID身份、弱连�
 
 诊断 flavor 使用 com.fox.runner.diagnostic；FileProvider/ContentProvider 均使用 ${applicationId} 权限名，私有文件目录隔离。诊断界面在 :routing_lab 进程，不启动MapView。静态Way Filter设置在该进程独占锁内串行运行并finally恢复，不触碰主渲染进程。
 
-限制：精确OSM拓扑仍需要与现有地图同源的PBF；旧.map无法补回已丢失ID。矩形范围不证明行政区polygon内部实际覆盖。当前sidecar checksum伴随文件在异常中断时会失败关闭，尚需真实sidecar导入/替换的设备测试。
+限制：精确OSM拓扑仍需要与现有地图同源的PBF；旧.map无法补回已丢失ID。矩形范围不证明行政区polygon内部实际覆盖。sidecar使用带SHA的不可变数据库文件与AtomicFile选择器发布，导入失败保留上一个选择；仍需真实同源sidecar的设备导入验证。

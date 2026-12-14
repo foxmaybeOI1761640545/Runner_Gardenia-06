@@ -22,6 +22,12 @@ def main():
    ran={n for (c,n),v in cases.items() if c.endswith('P092LocationTest') and v.find('skipped') is None};missing=required-ran
    groups['missingLocationTests']=sorted(missing);failed|=bool(missing)
  if not {'jvm','android','python'}<=set(groups):failed=True
+ for name,minimum in [('jvm',402),('android',631),('python',278)]:
+  if groups.get(name,{}).get('tests',0)<minimum:failed=True
+ if 'android' in groups:
+  _,native_cases=counts('build/outputs/androidTest-results')
+  skips={key for key,case in native_cases.items() if case.find('skipped') is not None}
+  if skips!={('de.dennisguse.opentracks.services.TrackRecordingServiceStateMachineTest','recording_stopGPS_noop')}:failed=True
  lint={}
  for path in Path('build/reports').glob('lint-results-*.xml'):
   severities={}
