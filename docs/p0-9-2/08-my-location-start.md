@@ -9,3 +9,5 @@
 SavedStateHandle保存原始经纬度、精度、来源、时间和缓存信息，草稿随旋转/短暂进程重建恢复。前台监听30秒超时，页面停止/取消/销毁释放；不创建Workout、不调用TrackRecordingService、不接触BLE/心率或运动数据库，不增加背景定位/网络/Google依赖。
 
 原Manifest已含FINE/COARSE，无需新权限。系统关闭、GPS不存在、拒绝、近似、过期、低精度、超时、取消分别处理。真实GNSS、OEM权限对话框、拒绝后重授和户外首次定位均NEEDS_DEVICE_VALIDATION；模拟provider结果不能升级为GNSS验收。
+
+权限专项通过测试Application显式模拟拒绝/仅粗略权限，真实启动规划Activity并点击原生定位/坐标搜索按钮，验证打开时不请求、点击后拒绝状态、手动规划仍可用及“缓存+近似+精度警告”同时显示。这验证软件策略与UI，并非真实系统权限弹窗或真实GNSS验收。
