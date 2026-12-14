@@ -1,0 +1,9 @@
+# 原真实地图验证
+
+地图：RunnerGardenia_GD_PRD_Zhangzhou_Dongshan.map，105834033字节，SHA256 5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e。来自仓库已锁定test-data-mapsforge-5412067262da Release，未替换正式地图。map-manifest.json记录实测身份。
+
+原RealMapRoutingTest三个测试已在本地实际执行：真实道路图非直线路径、实际POI查询和无结果、bounds与瓦片资源上限；前后SHA相同。提取2385节点/2620段/641 raw ways/36查询瓦片；原路径186点、5249.3711105367975米，footTagsAvailable=false。该路径是测试从真实大分量节点中选取，绝非截图失败坐标复现。
+
+新增72组对照使用同一真实.map。坐标是公开东山示例，无GPS；道路拓扑专项的合成图只验证算法，不代替真实地图。地图矩形内仍可能存在coverage polygon空洞，状态BBOX_ONLY_POLYGON_UNVERIFIED。
+
+地图生产对照已建立独立workflow_dispatch。必须提供固定PBF与原覆盖GeoJSON及各自SHA，检验后才建baseline/way-clipping/polygon-clipping/simplification/tag-values/tag-conf六种实验图，独立输出不替换正式图。当前无固定源PBF，故未运行生产对照，尚未验证新tag-conf配置与Reader统计；不能标记通过。

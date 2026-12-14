@@ -35,7 +35,7 @@ public final class RoutingExperiments {
                 long readMillis=(System.nanoTime()-start)/1000000;
                 for(int k:KS){
                     if(Thread.currentThread().isInterrupted())return List.copyOf(results);
-                    var row=new LinkedHashMap<String,Object>();row.put("mapSha256",sha);row.put("sourceCommit",source);row.put("filterConfiguration",filter.label());row.put("filterEnabled",filter.enabled);row.put("filterMeters",filter.enabled?filter.meters:null);row.put("filterPredicateActive",predicate);row.put("filterEffectiveStatus",predicate?(filter.enabled?"ACTIVE_PREDICATE":"DISABLED_CONTROL"):"NOT_TRIGGERED");row.put("queryRadius",radius);row.put("snapCandidateK",k);row.put("gpsAccuracy",accuracy);row.put("readTimeMs",readMillis);row.put("coverageEvidence","BBOX_ONLY_POLYGON_UNVERIFIED");
+                    var row=new LinkedHashMap<String,Object>();row.put("mapSha256",sha);row.put("inputCoordinatesFingerprint",fingerprint(stops));row.put("sourceCommit",source);row.put("filterConfiguration",filter.label());row.put("filterEnabled",filter.enabled);row.put("filterMeters",filter.enabled?filter.meters:null);row.put("filterPredicateActive",predicate);row.put("filterEffectiveStatus",predicate?(filter.enabled?"ACTIVE_PREDICATE":"DISABLED_CONTROL"):"NOT_TRIGGERED");row.put("queryRadius",radius);row.put("snapCandidateK",k);row.put("gpsAccuracy",accuracy);row.put("readTimeMs",readMillis);row.put("coverageEvidence","BBOX_ONLY_POLYGON_UNVERIFIED");
                     row.put("roadWaysCount",extracted==null?0:extracted.roadWays());row.put("walkableWaysCount",extracted==null?0:extracted.walkableWays());
                     row.put("nodeCount",0);row.put("edgeCount",0);row.put("connectedComponentCount",0);row.put("largestComponentRatio",0);row.put("isolatedNodeCount",0);row.put("danglingEndpointCount",0);row.put("snapDistance",List.of());row.put("routeDistance",null);
                     start=System.nanoTime();
@@ -52,6 +52,7 @@ public final class RoutingExperiments {
             }}finally{MapFile.wayFilterEnabled=enabled;MapFile.wayFilterDistance=distance;}
         }return List.copyOf(results);
     }
+    private static String fingerprint(List<Geo> stops)throws IOException{try{var hash=java.security.MessageDigest.getInstance("SHA-256");var text=new StringBuilder();for(var p:stops)text.append(p.latitude()).append(',').append(p.longitude()).append(';');var result=new StringBuilder();for(byte b:hash.digest(text.toString().getBytes(StandardCharsets.UTF_8)))result.append(String.format(java.util.Locale.ROOT,"%02x",b&255));return result.toString();}catch(java.security.NoSuchAlgorithmException impossible){throw new IOException(impossible);}}
     public static String json(Object value){
         if(value==null)return "null";if(value instanceof Number||value instanceof Boolean)return value.toString();
         if(value instanceof Map<?,?> m){var parts=new ArrayList<String>();for(var e:m.entrySet())parts.add(json(e.getKey().toString())+":"+json(e.getValue()));return "{"+String.join(",",parts)+"}";}

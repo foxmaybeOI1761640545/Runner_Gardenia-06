@@ -29,7 +29,8 @@ public final class PlannerViewModel extends AndroidViewModel {
     private Future<?> calculation,lookup;
     private long generation,searchGeneration;
     private volatile boolean cleared;private boolean saving;
-    private MapsforgeRoadReader.PoiIndex poiIndex;private String poiKey;
+    private List<List<Candidate>> snapCandidates=List.of();
+    public List<List<Candidate>> snapCandidates(){return snapCandidates;}
     public record LocationState(PlannerLocation.Fix fix,PlannerLocation.Status status,boolean busy,long sequence) {}
     private final MutableLiveData<LocationState> location=new MutableLiveData<>(new LocationState(null,PlannerLocation.Status.LOCATION_UNAVAILABLE,false,0));
     private PlannerLocator locator;
@@ -79,7 +80,7 @@ public final class PlannerViewModel extends AndroidViewModel {
     public void wholeMapSearch(boolean value){handle.set("p09.wholeMapSearch",value);}
     public void clearSearch(){searchGeneration++;if(lookup!=null)lookup.cancel(true);search.setValue(new Search(List.of(),"",false));}
     public void update(PlannerDraft draft){
-        if(saving)return;draftRevision++;cancelCalculation();var rows=new ArrayList<String>();rows.add(encode(draft.start()));rows.add(encode(draft.end()));for(var p:draft.vias())rows.add(encode(p));handle.set("p09.stops",rows);
+        if(saving)return;draftRevision++;snapCandidates=List.of();cancelCalculation();var rows=new ArrayList<String>();rows.add(encode(draft.start()));rows.add(encode(draft.end()));for(var p:draft.vias())rows.add(encode(p));handle.set("p09.stops",rows);
         state.setValue(new State(draft,text(R.string.p09_points_changed),false,null,null,null));
         if(draft.complete())calculate();
     }
@@ -97,18 +98,20 @@ public final class PlannerViewModel extends AndroidViewModel {
         if(saving)return;var draft=state.getValue().draft();if(!draft.complete()){state.setValue(new State(draft,text(R.string.p09_select_points),false,null,null,null));return;}
         cancelCalculation();long token=generation;state.setValue(new State(draft,text(R.string.p09_calculating),true,null,null,null));
         calculation=worker.submit(()->{
-            MapFile file=null;
+            MapFile file=null;List<List<Candidate>> candidates=List.of();
             try{
                 var budget=new Budget(Limits.DEFAULT);var opened=openSelected();file=opened.file();var stops=draft.ordered().stream().map(PlannerDraft.Stop::point).toList();
                 String sha=PersistentPlaceIndex.sha256(opened.path());File topology=RoadTopologyStore.path(getApplication().getFilesDir(),sha);
                 MapsforgeRoadReader.inside(file,stops);
                 var extracted=topology.isFile()?RoadTopologyStore.read(topology,sha,stops,budget):new MapsforgeRoadReader().read(file,stops,budget);
+                var candidateRows=new ArrayList<List<Candidate>>();for(var stop:stops)candidateRows.add(extracted.graph().candidates(stop,3,budget));candidates=List.copyOf(candidateRows);
+                var snapshot=candidates;main.post(()->{if(!cleared&&token==generation)snapCandidates=snapshot;});
                 var plan=extracted.graph().plan(stops,budget,3);var preview=PlannerRoutes.create(draft,plan,text(R.string.p09_default_name),System.currentTimeMillis());
                 String status=text(R.string.p09_road_ready,plan.meters(),plan.legs().size());
                 if(!extracted.footTagsAvailable())status+="\n"+text(R.string.p09_access_hint);
                 String ready=status;main.post(()->{if(!cleared&&token==generation)state.setValue(new State(draft,ready,false,plan,preview,null));});
             }catch(Exception problem){
-                try{var opened=openSelected();try{FailedRouteCapture.save(getApplication(),draft,PersistentPlaceIndex.sha256(opened.path()),problem,location.getValue().fix());}finally{opened.file().close();}}catch(Exception captureFailure){/* Evidence failure must not hide the routing error. */}
+                try{var opened=openSelected();try{FailedRouteCapture.save(getApplication(),draft,PersistentPlaceIndex.sha256(opened.path()),problem,location.getValue().fix(),candidates);}finally{opened.file().close();}}catch(Exception captureFailure){/* Evidence failure must not hide the routing error. */}
                 postFailure(token,draft,problem);
             }finally{if(file!=null)file.close();}
         });

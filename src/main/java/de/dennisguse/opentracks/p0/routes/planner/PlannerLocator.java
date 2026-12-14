@@ -13,9 +13,11 @@ final class PlannerLocator {
     private final Context context;
     private final LocationManager manager;
     private final Handler main=new Handler(Looper.getMainLooper());
+    private final long timeoutMillis;
     private LocationListener listener;
     private Runnable timeout;
-    PlannerLocator(Context context){this.context=context;manager=context.getSystemService(LocationManager.class);}
+    PlannerLocator(Context context){this(context,30000);}
+    PlannerLocator(Context context,long timeoutMillis){this.context=context;this.timeoutMillis=timeoutMillis;manager=context.getSystemService(LocationManager.class);if(timeoutMillis<=0)throw new IllegalArgumentException("Invalid timeout");}
     boolean permitted(){return context.checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION)==PackageManager.PERMISSION_GRANTED||precise();}
     boolean precise(){return context.checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION)==PackageManager.PERMISSION_GRANTED;}
     boolean gpsAvailable(){return manager!=null&&manager.getAllProviders().contains(LocationManager.GPS_PROVIDER);}
@@ -44,7 +46,7 @@ final class PlannerLocator {
                 @Override public void onStatusChanged(String provider,int status,Bundle extras){}
             };
             manager.requestLocationUpdates(LocationManager.GPS_PROVIDER,1000,0,listener,Looper.getMainLooper());
-            timeout=()->{cancel();callback.accept(null,Status.LOCATION_TIMEOUT);};main.postDelayed(timeout,30000);
+            timeout=()->{cancel();callback.accept(null,Status.LOCATION_TIMEOUT);};main.postDelayed(timeout,timeoutMillis);
         } catch(SecurityException denied){cancel();callback.accept(null,Status.LOCATION_PERMISSION_DENIED);}
           catch(IllegalArgumentException unavailable){cancel();callback.accept(null,Status.LOCATION_UNAVAILABLE);}
     }

@@ -53,7 +53,9 @@ public final class RoutingLabActivity extends AbstractActivity {
         final String expected=capturedSha;final Float gpsAccuracy=accuracy;run.setEnabled(false);
         task=worker.submit(()->{try{
             File path=selected();String sha=PersistentPlaceIndex.sha256(path);if(expected!=null&&!expected.equals(sha))throw new IOException("Captured map SHA differs; import the exact map");
-            lastReport=new File(getFilesDir(),"routing-lab/history/"+System.currentTimeMillis());var partial=new ArrayList<RoutingExperiments.Row>();
+            lastReport=new File(getFilesDir(),"routing-lab/history/"+System.currentTimeMillis());if(!lastReport.mkdirs())throw new IOException("Cannot create history");
+            var privateStops=new JSONArray();for(var stop:stops)privateStops.put(new JSONObject().put("lat",stop.latitude()).put("lon",stop.longitude()));
+            Files.write(new File(lastReport,"private-input.json").toPath(),new JSONObject().put("mapSha256",sha).put("containsPreciseLocation",true).put("stops",privateStops).toString().getBytes(StandardCharsets.UTF_8));var partial=new ArrayList<RoutingExperiments.Row>();
             rows=RoutingExperiments.run(path,stops,sha,BuildConfig.SOURCE_COMMIT,gpsAccuracy,row->{partial.add(row);try{RoutingExperiments.export(lastReport,partial);}catch(IOException failure){throw new java.io.UncheckedIOException(failure);}show(partial.size()+"/72 · "+row.values().get("routeStatus"));});
             RoutingExperiments.export(lastReport,rows);show("Completed "+rows.size()+"/72; data failures are recorded individually.");
         }catch(Exception failure){show("Lab failure: "+failure.getMessage());}finally{main.post(()->{if(!closed)run.setEnabled(true);});}});
