@@ -69,6 +69,7 @@ public final class RoutePlannerActivity extends AbstractActivity {
         model=new ViewModelProvider(this).get(PlannerViewModel.class);map=new OfflineMapView(this);binding.p09Map.addView(map,new FrameLayout.LayoutParams(-1,-1));
         binding.getRoot().getViewTreeObserver().addOnGlobalLayoutListener(()->{
             float density=getResources().getDisplayMetrics().density;int available=binding.getRoot().getHeight()-binding.getRoot().getPaddingTop()-binding.getRoot().getPaddingBottom()-binding.p09Toolbar.getHeight();
+            if(getResources().getConfiguration().orientation!=android.content.res.Configuration.ORIENTATION_LANDSCAPE)available-=((View)binding.p092Locate.getParent()).getHeight()+binding.p092LocationStatus.getHeight();
             int height=getResources().getConfiguration().orientation==android.content.res.Configuration.ORIENTATION_LANDSCAPE?ViewGroup.LayoutParams.MATCH_PARENT:Math.min(Math.round(272*density),Math.max(Math.round(96*density),available-Math.round(100*density)));var params=binding.p09Panel.getLayoutParams();
             if(params.height!=height){params.height=height;binding.p09Panel.setLayoutParams(params);}
         });
