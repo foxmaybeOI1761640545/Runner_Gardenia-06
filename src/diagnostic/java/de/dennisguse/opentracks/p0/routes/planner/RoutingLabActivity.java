@@ -45,7 +45,13 @@ public final class RoutingLabActivity extends AbstractActivity {
     }
     private void show(String text){main.post(()->{if(!closed)status.setText(text);});}
     private void message(String text){var view=new TextView(this);view.setText(text);view.setTextIsSelectable(true);var scroll=new ScrollView(this);scroll.addView(view);new AlertDialog.Builder(this).setView(scroll).setPositiveButton(android.R.string.ok,null).show();}
-    private File selected()throws Exception{var repo=new OfflineMapRepository(this);var entry=repo.read().current();if(entry==null)throw new IOException("Import/select the SAME map in this diagnostic app first");return new File(getFilesDir(),"offline-maps/"+entry.id()+".map");}
+    private File selected()throws Exception{
+        // Cross-process read only: repository.read() reclaims .pending imports using a process-local lock.
+        // Read the published base index directly, never AtomicFile recovery or cleanup in the Lab.
+        var bytes=new ByteArrayOutputStream();try(var in=new FileInputStream(new File(getFilesDir(),"offline-maps/index.json"))){byte[] block=new byte[4096];int n;while((n=in.read(block))>=0){if(bytes.size()+n>1024*1024)throw new IOException("Map index exceeds limit");bytes.write(block,0,n);}}
+        var index=new JSONObject(bytes.toString(StandardCharsets.UTF_8.name()));String id=index.optString("selected","");boolean present=false;var maps=index.getJSONArray("maps");for(int i=0;i<maps.length();i++)if(id.equals(maps.getJSONObject(i).getString("id")))present=true;
+        if(index.getInt("schema")!=1||!present||!id.matches("[0-9a-f-]{36}"))throw new IOException("Import/select the SAME map in this diagnostic app first");File file=new File(getFilesDir(),"offline-maps/"+id+".map");if(!file.isFile())throw new IOException("Selected map unavailable; retry after import completes");return file;
+    }
     private void inspect(){worker.execute(()->{try{File path=selected();String sha=PersistentPlaceIndex.sha256(path);var map=new org.mapsforge.map.reader.MapFile(path);try{show("Map bytes="+path.length()+"\nSHA-256="+sha+"\nzoomMax="+map.getMapFileInfo().zoomLevelMax+"\ncoverage=BBOX_ONLY_POLYGON_UNVERIFIED\nMapsforge does not expose OSM node IDs. No polygon coverage assertion.");}finally{map.close();}}catch(Exception failure){show(failure.getMessage());}});}
     private void run(){
         if(task!=null&&!task.isDone())return;var stops=new ArrayList<Geo>();for(String line:input.getText().toString().split("\n")){var stop=PlannerDraft.coordinates(line);if(stop==null){show("Invalid lat,lon input");return;}stops.add(stop.point());}if(stops.size()<2||stops.size()>22){show("Use 2..22 ordered stops");return;}
