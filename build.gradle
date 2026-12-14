@@ -59,6 +59,8 @@ android {
         versionCode releaseVersion.VERSION_CODE.toInteger()
         versionName releaseVersion.VERSION_NAME
 
+        buildConfigField "String", "SOURCE_COMMIT", "\"${System.getenv('GITHUB_SHA') ?: providers.exec { commandLine 'git', 'rev-parse', 'HEAD' }.standardOutput.asText.get().trim()}\""
+        buildConfigField "boolean", "ROUTING_LAB", "false"
         buildConfigField "String", "VERSION_NAME_FULL", "\"${gitDescription()}\""
 
         minSdk = 26
@@ -120,6 +122,12 @@ android {
         debug {
             applicationIdSuffix '.debug'
         }
+        diagnosticBuild {
+            initWith debug
+            applicationIdSuffix ''
+            matchingFallbacks = ['debug']
+            signingConfig signingConfigs.debug
+        }
         release {
             crunchPngs = false
             minifyEnabled = true
@@ -131,6 +139,12 @@ android {
 
     flavorDimensions 'version'
     productFlavors {
+        diagnostic {
+            dimension 'version'
+            applicationId 'com.fox.runner.diagnostic'
+            versionNameSuffix '-diagnostic'
+            buildConfigField "boolean", "ROUTING_LAB", "true"
+        }
         nightly {
             dimension 'version'
             applicationId 'com.fox.runner.nightly'

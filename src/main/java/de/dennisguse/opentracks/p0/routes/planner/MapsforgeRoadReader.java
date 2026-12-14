@@ -14,15 +14,15 @@ public final class MapsforgeRoadReader {
     public record PoiIndex(List<Place> places,int blocks,long totalBlocks) {
         public PoiIndex {places=List.copyOf(places);}
         public PoiSearch find(String query,Budget budget)throws Failure{
-            String text=query.strip().toLowerCase(Locale.ROOT);if(text.isEmpty()||text.length()>128)throw new IllegalArgumentException("Enter up to 128 search characters");
+            String text=PlaceNames.normalize(query);if(text.isEmpty()||text.length()>128)throw new IllegalArgumentException("Enter up to 128 search characters");
             var matches=new LinkedHashMap<String,Place>();int checked=0;
-            for(var p:places){if((checked++&255)==0)budget.check();if(p.name().toLowerCase(Locale.ROOT).contains(text)){
+            for(var p:places){if((checked++&255)==0)budget.check();if(PlaceNames.normalize(p.name()).contains(text)){
                 String key=p.name()+":"+Math.round(p.position().latitude()*1e6)+":"+Math.round(p.position().longitude()*1e6);matches.putIfAbsent(key,p);
                 if(matches.size()>=100)return new PoiSearch(List.copyOf(matches.values()),false,blocks,totalBlocks);
             }}return new PoiSearch(List.copyOf(matches.values()),true,blocks,totalBlocks);
         }
     }
-    public record Extracted(RoadGraph graph,List<Place> places,int tiles,int roadWays,boolean footTagsAvailable) {
+    public record Extracted(RoadGraph graph,List<Place> places,int tiles,int roadWays,int walkableWays,boolean footTagsAvailable) {
         public Extracted { places=List.copyOf(places); }
     }
     private static Map<String,String> tags(List<Tag> tags){var result=new HashMap<String,String>();for(var t:tags)result.put(t.key,t.value);return result;}
@@ -32,7 +32,11 @@ public final class MapsforgeRoadReader {
         for(int i=0;i<points.size();i++){var p=points.get(i);if(!b.contains(p.latitude(),p.longitude()))throw new Failure(Reason.OUTSIDE_MAP,i,"Point "+(i+1)+" is outside the installed map");}
     }
     public Extracted read(MapFile file,List<Geo> stops,Budget budget)throws Failure{
-        inside(file,stops);var box=region(file,stops,1500);var builder=new RoadGraph.Builder(budget);var places=new LinkedHashMap<String,Place>();int tiles=0,ways=0;
+        return read(file,stops,budget,1500);
+    }
+    public Extracted read(MapFile file,List<Geo> stops,Budget budget,int radius)throws Failure{
+        if(!Set.of(1500,3000,5000).contains(radius))throw new IllegalArgumentException("Unsupported query radius");
+        inside(file,stops);var box=region(file,stops,radius);var builder=new RoadGraph.Builder(budget);var places=new LinkedHashMap<String,Place>();int tiles=0,ways=0,walkable=0;
         // Bound the geographic work on a zoom16 grid, but request the map's highest detail
         // so a writer's min-zoom rule cannot silently hide steps or minor footpaths.
         byte zoom=16;int left=MercatorProjection.longitudeToTileX(box.minLongitude,zoom),right=MercatorProjection.longitudeToTileX(box.maxLongitude,zoom);
@@ -45,7 +49,7 @@ public final class MapsforgeRoadReader {
                 if(data==null)throw new Failure(Reason.CORRUPT_MAP,-1,"Offline map tile cannot be read");
                 if(data.ways.size()>100000||data.pois.size()>100000)throw new Failure(Reason.RESOURCE_LIMIT,-1,"Map tile exceeds resource limit");
                 for(var way:data.ways){
-                    budget.check();var t=tags(way.tags);if(!t.containsKey("highway"))continue;ways++;
+                    budget.check();var t=tags(way.tags);if(!t.containsKey("highway"))continue;ways++;if(RoadGraph.walkable(t))walkable++;
                     for(var line:way.latLongs){
                         if(line.length>budget.limits.nodes())throw new Failure(Reason.RESOURCE_LIMIT,-1,"Road geometry exceeds resource limit");
                         var points=new ArrayList<Geo>();for(var p:line)points.add(new Geo(p.latitude,p.longitude));builder.add(new Road(points,t,way.layer));
@@ -54,13 +58,13 @@ public final class MapsforgeRoadReader {
                 for(var poi:data.pois){String name=name(poi.tags).strip();if(!name.isEmpty()&&places.size()<20000){var p=new Geo(poi.position.latitude,poi.position.longitude);places.putIfAbsent(name+":"+p,new Place(name,p));}}
             }
             boolean foot=Arrays.stream(file.getMapFileInfo().wayTags).anyMatch(t->t.key.equals("foot"));
-            return new Extracted(builder.build(),new ArrayList<>(places.values()),tiles,ways,foot);
+            return new Extracted(builder.build(),new ArrayList<>(places.values()),tiles,ways,walkable,foot);
         }catch(Failure failure){throw failure;}
         catch(RuntimeException invalid){throw new Failure(Reason.CORRUPT_MAP,-1,"Offline map is damaged or unsupported: "+invalid.getClass().getSimpleName());}
     }
     /** POI search deliberately independent of road availability. Search the displayed map region, never a geocoder. */
     public List<Place> search(MapFile file,BoundingBox viewport,String query,Budget budget)throws Failure{
-        String text=query.strip().toLowerCase(Locale.ROOT);if(text.isEmpty())return List.of();if(text.length()>128)throw new IllegalArgumentException("Search text too long");
+        String text=PlaceNames.normalize(query);if(text.isEmpty())return List.of();if(text.length()>128)throw new IllegalArgumentException("Search text too long");
         byte zoom=16;var map=file.boundingBox();
         double minLon=Math.max(map.minLongitude,viewport.minLongitude),maxLon=Math.min(map.maxLongitude,viewport.maxLongitude);
         double minLat=Math.max(map.minLatitude,viewport.minLatitude),maxLat=Math.min(map.maxLatitude,viewport.maxLatitude);
@@ -70,14 +74,18 @@ public final class MapsforgeRoadReader {
         var result=new LinkedHashMap<String,Place>();
         try{
             for(int y=top;y<=bottom;y++)for(int x=left;x<=right;x++){
-                budget.check();byte detail=(byte)Math.max(zoom,file.getMapFileInfo().zoomLevelMax);int scale=1<<(detail-zoom);var data=file.readPoiData(new Tile(x*scale,y*scale,detail,256),new Tile((x+1)*scale-1,(y+1)*scale-1,detail,256));if(data==null)throw new Failure(Reason.CORRUPT_MAP,-1,"Offline POI tile cannot be read");
-                for(var poi:data.pois){String name=name(poi.tags);if(name.toLowerCase(Locale.ROOT).contains(text)&&viewport.contains(poi.position)){
-                    var p=new Geo(poi.position.latitude,poi.position.longitude);result.putIfAbsent(name+":"+p,new Place(name,p));if(result.size()>=100)return List.copyOf(result.values());
-                }}
+                budget.check();byte detail=(byte)Math.max(zoom,file.getMapFileInfo().zoomLevelMax);int scale=1<<(detail-zoom);var data=file.readNamedItems(new Tile(x*scale,y*scale,detail,256),new Tile((x+1)*scale-1,(y+1)*scale-1,detail,256));if(data==null)throw new Failure(Reason.CORRUPT_MAP,-1,"Offline POI tile cannot be read");
+                for(var place:namedPlaces(data))if(PlaceNames.normalize(place.name()).contains(text)&&viewport.contains(place.position().latitude(),place.position().longitude()))result.putIfAbsent(place.name()+":"+place.position(),place);
             }
         }catch(Failure failure){throw failure;}catch(RuntimeException invalid){throw new Failure(Reason.CORRUPT_MAP,-1,"Offline POI data cannot be read");}
-        return List.copyOf(result.values());
+        return result.values().stream().sorted(Comparator.comparing((Place p)->PlaceNames.normalize(p.name())).thenComparingDouble(p->p.position().latitude()).thenComparingDouble(p->p.position().longitude())).limit(100).toList();
     }
+    public static List<Place> namedPlaces(org.mapsforge.map.datastore.MapReadResult data){
+        var result=new ArrayList<Place>();for(var poi:data.pois)addNames(result,poi.tags,new Geo(poi.position.latitude,poi.position.longitude));
+        for(var way:data.ways){LatLong position=way.labelPosition;if(position==null&&way.latLongs.length>0&&way.latLongs[0].length>0)position=way.latLongs[0][way.latLongs[0].length/2];if(position!=null)addNames(result,way.tags,new Geo(position.latitude,position.longitude));}
+        return result;
+    }
+    private static void addNames(List<Place> result,List<Tag> tags,Geo point){for(var tag:tags)if(Set.of("name","name:zh","name:zh-Hans","name:en","alt_name","official_name","short_name","int_name","loc_name","ref").contains(tag.key))for(var value:tag.value.split(";"))if(!value.isBlank()&&value.length()<=256)result.add(new Place(value.strip(),point));}
     /** Build once on the POI worker, streaming small batches at maximum map detail. */
     public PoiIndex indexAll(MapFile file,Budget budget)throws Failure{return indexAll(file,budget,(blocks,total)->{});}
     public PoiIndex indexAll(MapFile file,Budget budget,java.util.function.BiConsumer<Integer,Long> progress)throws Failure{

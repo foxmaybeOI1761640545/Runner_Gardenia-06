@@ -19,6 +19,13 @@ public final class PlannerMessages {
             case DISCONNECTED -> R.string.p09_error_disconnected;
             case RESOURCE_LIMIT -> R.string.p09_error_limit;
             case CANCELLED -> R.string.p09_error_cancelled;
+            case SNAP_TOO_FAR -> R.string.p09_error_snap;
+            case MAP_FILE_INVALID -> R.string.p09_error_corrupt_map;
+            case MAP_COVERAGE_LIMIT -> R.string.p09_error_outside_map;
+            case NO_ROAD_DATA, NO_WALKABLE_ROAD -> R.string.p09_error_no_roads;
+            case SNAP_CANDIDATES_DISCONNECTED, GRAPH_DISCONNECTED, NO_LEGAL_PATH -> R.string.p09_error_disconnected;
+            case MEMORY_LIMIT, TIMEOUT -> R.string.p09_error_limit;
+            default -> R.string.p09_error_unknown;
         };
         String description = context.getString(text);
         return failure.pointIndex < 0
