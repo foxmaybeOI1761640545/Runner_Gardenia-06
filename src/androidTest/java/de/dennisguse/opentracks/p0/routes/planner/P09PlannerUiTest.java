@@ -45,7 +45,7 @@ public class P09PlannerUiTest {
         PreferencesUtils.setGardeniaTheme(theme);main(()->AppCompatDelegate.setDefaultNightMode(night));SystemThemeTestUtils.restore(systemNight);
     }
     private void mapReady(ActivityScenario<RoutePlannerActivity> screen){
-        long end=SystemClock.elapsedRealtime()+30000;boolean[] ready={false};do{screen.onActivity(a->{var map=a.offlineMap();if(map.mapView()!=null){map.mapView().setCenter(new LatLong(CENTER.latitude(),CENTER.longitude()));map.mapView().setZoomLevel((byte)16);ready[0]=true;}});if(ready[0]){tilesReady(screen);return;}SystemClock.sleep(50);}while(SystemClock.elapsedRealtime()<end);fail("No native offline renderer");
+        long end=SystemClock.elapsedRealtime()+30000;boolean[] ready={false};do{screen.onActivity(a->{var map=a.offlineMap();if(map.mapView()!=null){map.setFollowing(false);model(a).mapMoved(true);map.mapView().setCenter(new LatLong(CENTER.latitude(),CENTER.longitude()));map.mapView().setZoomLevel((byte)16);ready[0]=true;}});if(ready[0]){tilesReady(screen);return;}SystemClock.sleep(50);}while(SystemClock.elapsedRealtime()<end);fail("No native offline renderer");
     }
     private void tilesReady(ActivityScenario<RoutePlannerActivity> screen){
         long end=SystemClock.elapsedRealtime()+30000;boolean[] ready={false};do{screen.onActivity(a->{var d=a.offlineMap().diagnosticViewport();ready[0]=d!=null&&!d.tiles().isEmpty()&&d.tiles().stream().allMatch(OfflineMapView.TileState::cached);});if(ready[0])return;SystemClock.sleep(100);}while(SystemClock.elapsedRealtime()<end);fail("Visible real map tiles did not complete");

@@ -34,7 +34,7 @@ public final class PlannerViewModel extends AndroidViewModel {
     public record LocationState(PlannerLocation.Fix fix,PlannerLocation.Status status,boolean busy,long sequence) {}
     private final MutableLiveData<LocationState> location=new MutableLiveData<>(new LocationState(null,PlannerLocation.Status.LOCATION_UNAVAILABLE,false,0));
     private PlannerLocator locator;
-    private long draftRevision,locationSequence,locationRequest;
+    private long draftRevision,locationSequence,locationRequest,locationStartedNanos;
     public LiveData<LocationState> location(){return location;}
     public boolean locationPermitted(){return locator.permitted();}
     public boolean locationPrecise(){return locator.precise();}
@@ -42,7 +42,7 @@ public final class PlannerViewModel extends AndroidViewModel {
     public boolean mapMoved(){return Boolean.TRUE.equals(handle.get("p092.mapMoved"));}
     public void mapMoved(boolean value){handle.set("p092.mapMoved",value);}
     public void requestLocation(boolean asStart){
-        final long[] revision={draftRevision};final long request=++locationRequest;
+        final long[] revision={draftRevision};final long request=++locationRequest;locationStartedNanos=SystemClock.elapsedRealtimeNanos();
         locator.request((fix,status)->{
             if(cleared||request!=locationRequest)return;
             var old=location.getValue();var retained=fix==null?old.fix():fix;
@@ -55,6 +55,11 @@ public final class PlannerViewModel extends AndroidViewModel {
                 }
             }
             location.setValue(new LocationState(retained,status,busy,++locationSequence));
+            try{var diagnostics=new org.json.JSONObject().put("permission",locator.permitted()).put("precise",locator.precise()).put("gpsProvider",locator.gpsAvailable()).put("status",status.name()).put("requestElapsedMillis",(SystemClock.elapsedRealtimeNanos()-locationStartedNanos)/1000000);
+                if(retained!=null)diagnostics.put("fixTimeMillis",retained.timeMillis()).put("ageMillis",Math.max(0,(SystemClock.elapsedRealtimeNanos()-retained.elapsedNanos())/1000000)).put("accuracyMeters",retained.accuracy()).put("provider",retained.provider()).put("cached",retained.cached()).put("approximate",retained.approximate());
+                String report=diagnostics.toString();worker.execute(()->{try{File folder=new File(getApplication().getFilesDir(),"routing-lab");if(folder.isDirectory()||folder.mkdirs()){var atomic=new android.util.AtomicFile(new File(folder,"location-diagnostics.json"));java.io.FileOutputStream output=null;try{output=atomic.startWrite();output.write(report.getBytes(java.nio.charset.StandardCharsets.UTF_8));atomic.finishWrite(output);}catch(Exception failure){if(output!=null)atomic.failWrite(output);}}}catch(Exception ignored){}});
+            }catch(org.json.JSONException ignored){}
+
         });
     }
     public void cancelLocation(){locationRequest++;locator.cancel();var old=location.getValue();if(old.busy())location.setValue(new LocationState(old.fix(),PlannerLocation.Status.LOCATION_CANCELLED,false,++locationSequence));}
