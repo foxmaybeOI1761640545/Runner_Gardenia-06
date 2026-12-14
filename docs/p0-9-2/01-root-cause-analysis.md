@@ -67,3 +67,10 @@ evidence warrants replacing it. Screen line crossings alone are not junctions.
 No evidence establishes that increasing snapping distance is correct.
 Sidecar for the existing map cannot be truthfully reconstructed without the
 fixed original PBF. This remains an external-data gate, not a claimed fix.
+
+## Additional confirmed localization loss
+
+MapDataStore.extractLocalized returns only the selected language from the encoded
+name. A default-language reader alone cannot index both stored zh/en variants.
+Persistent index v3 reads default, en and zh per checkpoint transaction; absent
+source aliases remain unavailable. This does not invent translated names.

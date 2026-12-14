@@ -15,6 +15,7 @@ public final class RoutingExperiments {
     public static final List<Integer> RADII=List.of(1500,3000,5000),KS=List.of(1,3,5,10);
     public record Row(Map<String,Object> values){public Row{values=Collections.unmodifiableMap(new LinkedHashMap<>(values));}}
     public static String error(Throwable failure){
+        if(failure instanceof org.mapsforge.map.reader.header.MapFileException)return "MAP_FILE_INVALID";
         if(failure instanceof OutOfMemoryError)return "MEMORY_LIMIT";
         if(failure instanceof Failure f)return switch(f.reason){
             case CORRUPT_MAP->"MAP_FILE_INVALID";case OUTSIDE_MAP->"MAP_COVERAGE_LIMIT";case NO_ROADS->"NO_WALKABLE_ROAD";case SNAP_FAILED->"SNAP_TOO_FAR";case DISCONNECTED->"GRAPH_DISCONNECTED";

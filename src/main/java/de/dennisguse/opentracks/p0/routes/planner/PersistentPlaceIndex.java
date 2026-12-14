@@ -12,7 +12,7 @@ import de.dennisguse.opentracks.p0.routes.planner.RoadGraph.*;
 
 /** Worker only. Checkpoint + batch rows commit together. Incomplete indexes never answer searches. */
 public final class PersistentPlaceIndex implements AutoCloseable {
-    public static final int VERSION=2;
+    public static final int VERSION=3;
     private final SQLiteDatabase db;
     private final boolean wasReady;
     public static String sha256(File file)throws Exception{
@@ -31,7 +31,12 @@ public final class PersistentPlaceIndex implements AutoCloseable {
     public boolean cached(){return wasReady;}
     public boolean ready(){try(var c=db.rawQuery("SELECT ready FROM meta WHERE id=1",null)){return c.moveToFirst()&&c.getInt(0)==1;}}
     public int count(){try(var c=db.rawQuery("SELECT count(*) FROM places",null)){c.moveToFirst();return c.getInt(0);}}
-    public void build(MapFile map,Budget budget,BiConsumer<Integer,Long> progress)throws Failure{
+    public void build(MapFile map,Budget budget,BiConsumer<Integer,Long> progress)throws Failure{build(map,null,budget,progress);}
+    public void build(MapFile map,File source,Budget budget,BiConsumer<Integer,Long> progress)throws Failure{
+        MapFile english=null,chinese=null;
+        try{if(source!=null){english=new MapFile(source,"en");chinese=new MapFile(source,"zh");}buildLanguages(map,english,chinese,budget,progress);}finally{if(english!=null)english.close();if(chinese!=null)chinese.close();}
+    }
+    private void buildLanguages(MapFile map,MapFile english,MapFile chinese,Budget budget,BiConsumer<Integer,Long> progress)throws Failure{
         if(ready())return;var info=map.getMapFileInfo();byte zoom=info.zoomLevelMax;var sub=map.getMapFileHeader().getSubFileParameter(zoom);
         if(sub==null||zoom<sub.baseZoomLevel||zoom-sub.baseZoomLevel>16)throw new Failure(Reason.MAP_FILE_INVALID,-1,"Invalid name-index subfile");
         int resume;try(var c=db.rawQuery("SELECT next_batch FROM meta WHERE id=1",null)){c.moveToFirst();resume=c.getInt(0);}
@@ -43,7 +48,9 @@ public final class PersistentPlaceIndex implements AutoCloseable {
             if(data==null)throw new Failure(Reason.MAP_FILE_INVALID,-1,"Unreadable named block");
             if(data.pois.size()+data.ways.size()>200000)throw new Failure(Reason.MEMORY_LIMIT,-1,"Named batch limit");
             db.beginTransaction();try{
-                for(var place:MapsforgeRoadReader.namedPlaces(data)){budget.check();var row=new ContentValues();row.put("name",place.name());row.put("norm",PlaceNames.normalize(place.name()));row.put("lat",place.position().latitude());row.put("lon",place.position().longitude());db.insertWithOnConflict("places",null,row,SQLiteDatabase.CONFLICT_IGNORE);}
+                var named=new java.util.LinkedHashSet<>(MapsforgeRoadReader.namedPlaces(data));
+                for(var localized:new MapFile[]{english,chinese})if(localized!=null){budget.check();var local=localized.readNamedItems(new Tile(Math.toIntExact(x*scale),Math.toIntExact(y*scale),zoom,256),new Tile(Math.toIntExact((ex+1)*scale-1),Math.toIntExact((ey+1)*scale-1),zoom,256));if(local==null)throw new Failure(Reason.MAP_FILE_INVALID,-1,"Unreadable localized named block");if(local.pois.size()+local.ways.size()>200000)throw new Failure(Reason.MEMORY_LIMIT,-1,"Localized batch limit");named.addAll(MapsforgeRoadReader.namedPlaces(local));}
+                for(var place:named){budget.check();var row=new ContentValues();row.put("name",place.name());row.put("norm",PlaceNames.normalize(place.name()));row.put("lat",place.position().latitude());row.put("lon",place.position().longitude());db.insertWithOnConflict("places",null,row,SQLiteDatabase.CONFLICT_IGNORE);}
                 db.execSQL("UPDATE meta SET next_batch=? WHERE id=1",new Object[]{batch});db.setTransactionSuccessful();
             }finally{db.endTransaction();}
             progress.accept((int)done,total);if(new File(db.getPath()).length()>256L*1024*1024)throw new Failure(Reason.MEMORY_LIMIT,-1,"Name index disk limit");

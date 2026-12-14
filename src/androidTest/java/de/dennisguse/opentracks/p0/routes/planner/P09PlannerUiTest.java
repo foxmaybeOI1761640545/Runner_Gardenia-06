@@ -27,7 +27,7 @@ public class P09PlannerUiTest {
     private String sha(File file)throws Exception{try(var input=new FileInputStream(file)){var hash=MessageDigest.getInstance("SHA-256");byte[] block=new byte[65536];int n;while((n=input.read(block))!=-1)hash.update(block,0,n);var out=new StringBuilder();for(byte b:hash.digest())out.append(String.format(Locale.ROOT,"%02x",b&255));return out.toString();}}
     @Before public void before()throws Exception{
         theme=PreferencesUtils.getGardeniaTheme();night=AppCompatDelegate.getDefaultNightMode();systemNight=SystemThemeTestUtils.savedMode();
-        for(String name:List.of("offline-maps","route-library")){var live=new File(app.getFilesDir(),name);var backup=new File(app.getFilesDir(),"p09-backup-"+UUID.randomUUID());if(live.exists())Files.move(live.toPath(),backup.toPath(),StandardCopyOption.ATOMIC_MOVE);backups.add(new File[]{live,backup});}
+        for(String name:List.of("offline-maps","route-library","place-index")){var live=new File(app.getFilesDir(),name);var backup=new File(app.getFilesDir(),"p09-backup-"+UUID.randomUUID());if(live.exists())Files.move(live.toPath(),backup.toPath(),StandardCopyOption.ATOMIC_MOVE);backups.add(new File[]{live,backup});}
         var repository=new OfflineMapRepository(app);OfflineMapRepository.Entry entry;
         try(var input=InstrumentationRegistry.getInstrumentation().getContext().getAssets().open("p061/real.map")){entry=repository.importMap(input,"P09 original Dongshan map").current();}
         mapFile=new File(app.getFilesDir(),"offline-maps/"+entry.id()+".map");assertEquals(105834033,mapFile.length());assertEquals(SHA,sha(mapFile));
