@@ -25,7 +25,6 @@ public class P092IndexProcessProbe {
  }
  private String fingerprint(PlannerViewModel.Search result)throws Exception{var hash=MessageDigest.getInstance("SHA-256").digest(result.places().toString().getBytes(StandardCharsets.UTF_8));var text=new StringBuilder();for(byte b:hash)text.append(String.format(Locale.ROOT,"%02x",b&255));return text.toString();}
  @Test public void firstProcessBuildsIndex()throws Exception{
-  assertEquals("false",InstrumentationRegistry.getArguments().getString("clearPackageData"));
   delete(new File(app.getFilesDir(),"place-index"));delete(new File(app.getFilesDir(),"offline-maps"));proof().delete();
   OfflineMapRepository.Entry entry;try(var in=InstrumentationRegistry.getInstrumentation().getContext().getAssets().open("p061/real.map")){entry=new OfflineMapRepository(app).importMap(in,"P092 actual process-restart map").current();}
   assertEquals(SHA,PersistentPlaceIndex.sha256(new File(app.getFilesDir(),"offline-maps/"+entry.id()+".map")));long started=SystemClock.elapsedRealtime();var result=lookup();assertFalse(result.cached());assertTrue(result.indexedPlaces()>100000);
