@@ -25,6 +25,7 @@ public final class RoutePlannerActivity extends AbstractActivity {
     private final ExecutorService loader=Executors.newSingleThreadExecutor();
     private final Handler main=new Handler(Looper.getMainLooper());
     private volatile boolean closed;
+    private final Runnable locationExpiry=()->{if(!closed&&model!=null)renderLocation(model.location().getValue());};
     private boolean bindingTarget;
     private Bundle viewport;
     private List<Integer> targetValues=List.of();
@@ -39,8 +40,9 @@ public final class RoutePlannerActivity extends AbstractActivity {
         else locationPermission.launch(new String[]{android.Manifest.permission.ACCESS_FINE_LOCATION,android.Manifest.permission.ACCESS_COARSE_LOCATION});
     }
     private void renderLocation(PlannerViewModel.LocationState value){
-        if(value==null)return;var fix=value.fix();String label;
+        main.removeCallbacks(locationExpiry);if(value==null)return;var fix=value.fix();String label;
         if(fix!=null&&PlannerLocation.recent(fix,SystemClock.elapsedRealtimeNanos())){
+            long remaining=PlannerLocation.MAX_AGE_NANOS-(SystemClock.elapsedRealtimeNanos()-fix.elapsedNanos());main.postDelayed(locationExpiry,Math.max(1,remaining/1000000+1));
             String origin=getString(fix.cached()?R.string.p092_cached:R.string.p092_fresh);if(fix.approximate())origin+=" · "+getString(R.string.p092_approximate);
             label=getString(R.string.p092_accuracy,fix.accuracy(),origin,android.text.format.DateFormat.getTimeFormat(this).format(new java.util.Date(fix.timeMillis())));
             if(fix.accuracy()>150||fix.approximate())label+="\n"+getString(R.string.p092_warning);
@@ -69,7 +71,6 @@ public final class RoutePlannerActivity extends AbstractActivity {
         model=new ViewModelProvider(this).get(PlannerViewModel.class);map=new OfflineMapView(this);binding.p09Map.addView(map,new FrameLayout.LayoutParams(-1,-1));
         binding.getRoot().getViewTreeObserver().addOnGlobalLayoutListener(()->{
             float density=getResources().getDisplayMetrics().density;int available=binding.getRoot().getHeight()-binding.getRoot().getPaddingTop()-binding.getRoot().getPaddingBottom()-binding.p09Toolbar.getHeight();
-            if(getResources().getConfiguration().orientation!=android.content.res.Configuration.ORIENTATION_LANDSCAPE)available-=((View)binding.p092Locate.getParent()).getHeight()+binding.p092LocationStatus.getHeight();
             int height=getResources().getConfiguration().orientation==android.content.res.Configuration.ORIENTATION_LANDSCAPE?ViewGroup.LayoutParams.MATCH_PARENT:Math.min(Math.round(272*density),Math.max(Math.round(96*density),available-Math.round(100*density)));var params=binding.p09Panel.getLayoutParams();
             if(params.height!=height){params.height=height;binding.p09Panel.setLayoutParams(params);}
         });
@@ -80,8 +81,8 @@ public final class RoutePlannerActivity extends AbstractActivity {
         model.location().observe(this,this::renderLocation);
         model.state().observe(this,this::render);model.search().observe(this,this::showSearch);
     }
-    @Override protected void onResume(){super.onResume();loadMap();if(model.locationPermitted())model.requestLocation(false);}
-    @Override protected void onStop(){model.cancelLocation();super.onStop();}
+    @Override protected void onResume(){super.onResume();renderLocation(model.location().getValue());loadMap();if(model.locationPermitted())model.requestLocation(false);}
+    @Override protected void onStop(){model.cancelLocation();main.removeCallbacks(locationExpiry);super.onStop();}
     private void loadMap(){
         if(map.mapView()!=null){var position=map.mapView().getModel().mapViewPosition;viewport=new Bundle();viewport.putDouble("p09.lat",position.getCenter().latitude);viewport.putDouble("p09.lon",position.getCenter().longitude);viewport.putByte("p09.zoom",position.getZoomLevel());}
         loader.execute(()->{
@@ -182,6 +183,6 @@ public final class RoutePlannerActivity extends AbstractActivity {
     @Override public boolean onPrepareOptionsMenu(Menu menu){menu.findItem(4).setVisible(model.state().getValue().saved()!=null);return super.onPrepareOptionsMenu(menu);}
     @Override public boolean onOptionsItemSelected(MenuItem item){if(item.getItemId()==9){var groups=model.snapCandidates();if(groups.isEmpty()||groups.get(0).isEmpty()){message(getString(R.string.p092_no_candidates));return true;}var candidates=groups.get(0);new AlertDialog.Builder(this).setTitle(R.string.p092_nearby).setItems(candidates.stream().map(c->getString(R.string.p092_candidate,c.meters())).toArray(String[]::new),(d,index)->select(candidates.get(index).road(),0,getString(R.string.p092_road_start))).setNegativeButton(android.R.string.cancel,null).show();return true;}if(item.getItemId()==8){importTopology.launch(new String[]{"application/octet-stream","application/x-sqlite3","application/vnd.sqlite3","*/*"});return true;}if(item.getItemId()==6){startActivity(new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,android.net.Uri.parse("package:"+getPackageName())));return true;}if(item.getItemId()==7&&de.dennisguse.opentracks.BuildConfig.ROUTING_LAB){try{startActivity(new Intent().setClassName(this,"de.dennisguse.opentracks.p0.routes.planner.RoutingLabActivity"));}catch(android.content.ActivityNotFoundException missing){message("Routing Lab unavailable");}return true;}if(item.getItemId()==1){model.mapMoved(true);fit();return true;}if(item.getItemId()==2){if(getIntent().getBooleanExtra("p09.fromLibrary",false))finish();else startActivity(RouteLibraryActivity.intent(this));return true;}if(item.getItemId()==3){item.setChecked(!item.isChecked());model.wholeMapSearch(!item.isChecked());return true;}if(item.getItemId()==5){startActivity(new Intent(this,P06MapActivity.class));return true;}if(item.getItemId()==4){var id=model.state().getValue().saved();if(id!=null)startActivity(RouteDetailActivity.intent(this,id));return true;}return super.onOptionsItemSelected(item);}
     @Override protected void onSaveInstanceState(Bundle out){if(map.mapView()!=null){var v=map.mapView().getModel().mapViewPosition;out.putBoolean("p092.pendingStart",pendingLocationStart);out.putDouble("p09.lat",v.getCenter().latitude);out.putDouble("p09.lon",v.getCenter().longitude);out.putByte("p09.zoom",v.getZoomLevel());}super.onSaveInstanceState(out);}
-    @Override protected void onDestroy(){closed=true;loader.shutdownNow();if(searchDialog!=null)searchDialog.dismiss();map.clear();super.onDestroy();}
+    @Override protected void onDestroy(){closed=true;main.removeCallbacks(locationExpiry);loader.shutdownNow();if(searchDialog!=null)searchDialog.dismiss();map.clear();super.onDestroy();}
     public OfflineMapView offlineMap(){return map;}
 }
