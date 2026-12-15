@@ -1,7 +1,6 @@
 package de.dennisguse.opentracks.p0.routes.planner;
 
 import android.database.sqlite.*;
-import android.content.ContentValues;
 import org.mapsforge.map.reader.MapFile;
 import org.mapsforge.core.model.*;
 import java.io.*;
@@ -13,6 +12,7 @@ import de.dennisguse.opentracks.p0.routes.planner.RoadGraph.*;
 /** Worker only. Checkpoint + batch rows commit together. Incomplete indexes never answer searches. */
 public final class PersistentPlaceIndex implements AutoCloseable {
     public static final int VERSION=3;
+    private static final java.util.concurrent.locks.ReentrantLock BUILD_LOCK=new java.util.concurrent.locks.ReentrantLock();
     private final SQLiteDatabase db;
     private final boolean wasReady;
     public static String sha256(File file)throws Exception{
@@ -23,24 +23,28 @@ public final class PersistentPlaceIndex implements AutoCloseable {
         File file=new File(directory,sha+"-v"+VERSION+".sqlite");SQLiteDatabase opened;
         try{opened=SQLiteDatabase.openOrCreateDatabase(file,null);try(var c=opened.rawQuery("PRAGMA quick_check",null)){if(!c.moveToFirst()||!"ok".equals(c.getString(0)))throw new SQLiteDatabaseCorruptException();}}
         catch(SQLiteException invalid){SQLiteDatabase.deleteDatabase(file);opened=SQLiteDatabase.openOrCreateDatabase(file,null);}
-        db=opened;db.execSQL("CREATE TABLE IF NOT EXISTS meta (id INTEGER PRIMARY KEY CHECK(id=1), next_batch INTEGER NOT NULL, ready INTEGER NOT NULL)");
+        db=opened;db.enableWriteAheadLogging();db.execSQL("CREATE TABLE IF NOT EXISTS meta (id INTEGER PRIMARY KEY CHECK(id=1), next_batch INTEGER NOT NULL, ready INTEGER NOT NULL)");
         db.execSQL("INSERT OR IGNORE INTO meta VALUES(1,0,0)");
         db.execSQL("CREATE TABLE IF NOT EXISTS places (name TEXT NOT NULL,norm TEXT NOT NULL,lat REAL NOT NULL,lon REAL NOT NULL,PRIMARY KEY(name,lat,lon)) WITHOUT ROWID");
-        db.execSQL("CREATE INDEX IF NOT EXISTS place_order ON places(norm,lat,lon)");wasReady=ready();
+        wasReady=ready();
     }
     public boolean cached(){return wasReady;}
     public boolean ready(){try(var c=db.rawQuery("SELECT ready FROM meta WHERE id=1",null)){return c.moveToFirst()&&c.getInt(0)==1;}}
     public int count(){try(var c=db.rawQuery("SELECT count(*) FROM places",null)){c.moveToFirst();return c.getInt(0);}}
     public void build(MapFile map,Budget budget,BiConsumer<Integer,Long> progress)throws Failure{build(map,null,budget,progress);}
     public void build(MapFile map,File source,Budget budget,BiConsumer<Integer,Long> progress)throws Failure{
-        MapFile english=null,chinese=null;
-        try{if(source!=null){english=new MapFile(source,"en");chinese=new MapFile(source,"zh");}buildLanguages(map,english,chinese,budget,progress);}finally{if(english!=null)english.close();if(chinese!=null)chinese.close();}
+        try{while(!BUILD_LOCK.tryLock(100,java.util.concurrent.TimeUnit.MILLISECONDS))budget.check();}catch(InterruptedException cancelled){Thread.currentThread().interrupt();throw new Failure(Reason.CANCELLED,-1,"Name index cancelled");}
+        try{
+            budget.check();MapFile english=null,chinese=null;
+            try{if(source!=null){english=new MapFile(source,"en");chinese=new MapFile(source,"zh");}buildLanguages(map,english,chinese,budget,progress);}finally{if(english!=null)english.close();if(chinese!=null)chinese.close();}
+        }finally{BUILD_LOCK.unlock();}
     }
     private void buildLanguages(MapFile map,MapFile english,MapFile chinese,Budget budget,BiConsumer<Integer,Long> progress)throws Failure{
-        if(ready())return;var info=map.getMapFileInfo();byte zoom=info.zoomLevelMax;var sub=map.getMapFileHeader().getSubFileParameter(zoom);
+        if(ready())return;db.execSQL("DROP INDEX IF EXISTS place_order");var info=map.getMapFileInfo();byte zoom=info.zoomLevelMax;var sub=map.getMapFileHeader().getSubFileParameter(zoom);
         if(sub==null||zoom<sub.baseZoomLevel||zoom-sub.baseZoomLevel>16)throw new Failure(Reason.MAP_FILE_INVALID,-1,"Invalid name-index subfile");
         int resume;try(var c=db.rawQuery("SELECT next_batch FROM meta WHERE id=1",null)){c.moveToFirst();resume=c.getInt(0);}
         int scale=1<<(zoom-sub.baseZoomLevel),batch=0;long done=0,total=sub.numberOfBlocks;
+        try(var insert=db.compileStatement("INSERT OR IGNORE INTO places(name,norm,lat,lon) VALUES(?,?,?,?)")){
         for(long y=sub.boundaryTileTop;y<=sub.boundaryTileBottom;y+=8)for(long x=sub.boundaryTileLeft;x<=sub.boundaryTileRight;x+=8){
             budget.check();long ex=Math.min(x+7,sub.boundaryTileRight),ey=Math.min(y+7,sub.boundaryTileBottom);done+=(ex-x+1)*(ey-y+1);
             if(batch++<resume)continue;
@@ -50,13 +54,15 @@ public final class PersistentPlaceIndex implements AutoCloseable {
             db.beginTransaction();try{
                 var named=new java.util.LinkedHashSet<>(MapsforgeRoadReader.namedPlaces(data));
                 for(var localized:new MapFile[]{english,chinese})if(localized!=null){budget.check();var local=localized.readNamedItems(new Tile(Math.toIntExact(x*scale),Math.toIntExact(y*scale),zoom,256),new Tile(Math.toIntExact((ex+1)*scale-1),Math.toIntExact((ey+1)*scale-1),zoom,256));if(local==null)throw new Failure(Reason.MAP_FILE_INVALID,-1,"Unreadable localized named block");if(local.pois.size()+local.ways.size()>200000)throw new Failure(Reason.MEMORY_LIMIT,-1,"Localized batch limit");named.addAll(MapsforgeRoadReader.namedPlaces(local));}
-                for(var place:named){budget.check();var row=new ContentValues();row.put("name",place.name());row.put("norm",PlaceNames.normalize(place.name()));row.put("lat",place.position().latitude());row.put("lon",place.position().longitude());db.insertWithOnConflict("places",null,row,SQLiteDatabase.CONFLICT_IGNORE);}
+                for(var place:named){budget.check();insert.bindString(1,place.name());insert.bindString(2,PlaceNames.normalize(place.name()));insert.bindDouble(3,place.position().latitude());insert.bindDouble(4,place.position().longitude());insert.execute();}
                 db.execSQL("UPDATE meta SET next_batch=? WHERE id=1",new Object[]{batch});db.setTransactionSuccessful();
             }finally{db.endTransaction();}
-            progress.accept((int)done,total);if(new File(db.getPath()).length()>256L*1024*1024)throw new Failure(Reason.MEMORY_LIMIT,-1,"Name index disk limit");
+            progress.accept((int)done,total);checkDiskLimit();
         }
-        budget.check();db.execSQL("UPDATE meta SET ready=1 WHERE id=1");
+        }
+        budget.check();db.execSQL("CREATE INDEX IF NOT EXISTS place_order ON places(norm,lat,lon)");checkDiskLimit();budget.check();db.execSQL("UPDATE meta SET ready=1 WHERE id=1");
     }
+    private void checkDiskLimit()throws Failure{long bytes=0;for(String suffix:new String[]{"","-wal","-shm"})bytes+=new File(db.getPath()+suffix).length();if(bytes>256L*1024*1024)throw new Failure(Reason.MEMORY_LIMIT,-1,"Name index disk limit");}
     public MapsforgeRoadReader.PoiSearch find(String query,BoundingBox viewport,Budget budget)throws Failure{
         if(!ready())throw new IllegalStateException("Incomplete index");String norm=PlaceNames.normalize(query);if(norm.isEmpty()||query.length()>128)throw new IllegalArgumentException("Invalid query");
         var args=new ArrayList<String>();args.add(norm);String scope="";if(viewport!=null){scope=" AND lat>=? AND lat<=? AND lon>=? AND lon<=?";args.add(""+viewport.minLatitude);args.add(""+viewport.maxLatitude);args.add(""+viewport.minLongitude);args.add(""+viewport.maxLongitude);}args.add(norm);

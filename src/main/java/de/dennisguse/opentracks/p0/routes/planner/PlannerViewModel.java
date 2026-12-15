@@ -146,7 +146,8 @@ public final class PlannerViewModel extends AndroidViewModel {
                 var opened=openSelected();file=opened.file();String sha=PersistentPlaceIndex.sha256(opened.path());
                 var budget=new Budget(new Limits(120000,240000,80000,20,180000,150));
                 try(var index=new PersistentPlaceIndex(new File(getApplication().getFilesDir(),"place-index"),sha)){
-                    index.build(file,opened.path(),budget,(blocks,total)->{String progress=text(R.string.p09_index_progress,blocks*100L/Math.max(1,total));main.post(()->{if(!cleared&&token==searchGeneration)search.setValue(new Search(List.of(),progress,true,0,blocks,false));});});
+                    final long[] reportedPercent={-1};
+                    index.build(file,opened.path(),budget,(blocks,total)->{long percent=blocks*100L/Math.max(1,total);if(percent==reportedPercent[0])return;reportedPercent[0]=percent;String progress=text(R.string.p09_index_progress,blocks*100L/Math.max(1,total));main.post(()->{if(!cleared&&token==searchGeneration)search.setValue(new Search(List.of(),progress,true,0,blocks,false));});});
                     var result=index.find(query,viewport,budget);int count=index.count();boolean cached=index.cached();int scanned=Math.toIntExact(file.getMapFileHeader().getSubFileParameter(file.getMapFileInfo().zoomLevelMax).numberOfBlocks);
                     String status=result.complete()?(result.places().isEmpty()?text(viewport==null?R.string.p09_no_map_poi:R.string.p09_no_area_poi):text(R.string.p09_choose_map_poi)):text(R.string.p09_first_pois);
                     main.post(()->{if(!cleared&&token==searchGeneration)search.setValue(new Search(result.places(),status,false,count,scanned,cached));});

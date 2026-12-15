@@ -16,7 +16,7 @@ import java.util.*;
 import java.util.concurrent.*;
 import org.mapsforge.core.model.LatLong;
 
-/** Static destination planning. No location request, recording service, workout or follow-state mutation. */
+/** Foreground destination planning. Own location listener; no recording, workout or follow-state mutation. */
 public final class RoutePlannerActivity extends AbstractActivity {
     private P09RoutePlannerBinding binding;
     private PlannerViewModel model;
@@ -176,7 +176,7 @@ public final class RoutePlannerActivity extends AbstractActivity {
         for(var snap:state.plan().snaps())text.append("\n"+getString(R.string.p09_snap_distance,++i,snap.meters()));message(text.toString());
     }
     private void message(String text){var view=new TextView(this);view.setText(text);view.setTextIsSelectable(true);view.setPadding(24,16,24,16);var scroll=new ScrollView(this);scroll.addView(view);new AlertDialog.Builder(this).setView(scroll).setPositiveButton(android.R.string.ok,null).show();}
-    public void fit(){model.mapMoved(true);if(map.mapView()==null)return;var state=model.state().getValue();var stops=state.draft().ordered();if(stops.isEmpty())return;var geometry=state.plan()==null?stops.stream().map(PlannerDraft.Stop::point).toList():state.plan().geometry();var points=geometry.stream().map(p->new de.dennisguse.opentracks.p0.app.RouteGeometry.Point(p.latitude(),p.longitude(),false)).toList();int controlsInset=Math.round(80*getResources().getDisplayMetrics().density);var fit=MapViewport.fit(points,Math.max(97,map.getWidth()-controlsInset),Math.max(97,map.getHeight()-controlsInset),map.mapView().getModel().displayModel.getTileSize());map.mapView().setCenter(new LatLong(fit.latitude(),fit.longitude()));map.mapView().setZoomLevel(fit.zoom());}
+    public void fit(){model.mapMoved(true);if(map.mapView()==null)return;var state=model.state().getValue();var stops=state.draft().ordered();if(stops.isEmpty())return;var geometry=state.plan()==null?stops.stream().map(PlannerDraft.Stop::point).toList():state.plan().geometry();var points=geometry.stream().map(p->new de.dennisguse.opentracks.p0.app.RouteGeometry.Point(p.latitude(),p.longitude(),false)).toList();var fit=MapViewport.fit(points,Math.max(97,map.getWidth()),Math.max(97,map.getHeight()),map.mapView().getModel().displayModel.getTileSize());map.mapView().setCenter(new LatLong(fit.latitude(),fit.longitude()));map.mapView().setZoomLevel(fit.zoom());}
     @Override public boolean onCreateOptionsMenu(Menu menu){menu.add(0,1,0,R.string.p09_fit);menu.add(0,2,1,R.string.p09_library);menu.add(0,3,2,R.string.p09_search_area).setCheckable(true).setChecked(!model.wholeMapSearch());menu.add(0,4,3,R.string.p09_open_saved);menu.add(0,5,4,R.string.p09_maps);menu.add(0,6,5,R.string.p092_settings);menu.add(0,8,7,R.string.p092_import_topology);menu.add(0,9,8,R.string.p092_nearby);
         if(de.dennisguse.opentracks.BuildConfig.ROUTING_LAB)menu.add(0,7,6,"Offline Routing Lab");return true;}
     @Override public boolean onPrepareOptionsMenu(Menu menu){menu.findItem(4).setVisible(model.state().getValue().saved()!=null);return super.onPrepareOptionsMenu(menu);}

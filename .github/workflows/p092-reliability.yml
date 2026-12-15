@@ -87,25 +87,45 @@ jobs:
         run: |
           set -o pipefail
           python3 tools/routing-lab/run_host.py matrix 2>&1 | tee work/p092-logs/matrix.log
-      - name: P0.9.2 Instrumentation Tests and Location Tests (API35 simulated provider)
+      - name: Focused planner, POI, location and topology native regression
+        id: nativefocus
         if: ${{ !cancelled() }}
         run: |
           set -o pipefail
-          ./gradlew --no-daemon mediumPhoneReproducibleDebugAndroidTest -Pp08SettingsSync=true -Pandroid.testoptions.manageddevices.emulator.gpu=swiftshader_indirect -Pandroid.testInstrumentationRunnerArguments.timezone=Asia/Singapore "-Pandroid.testInstrumentationRunnerArguments.buildCommit=$GITHUB_SHA" -Pandroid.testInstrumentationRunnerArguments.notAnnotation=de.dennisguse.opentracks.p0.routes.planner.P092ProcessOnly -Pandroid.testInstrumentationRunnerArguments.timeout_msec=3600000 2>&1 | tee work/p092-logs/android.log
-      - name: Preserve full native reports before the separate process probe
+          ./gradlew --no-daemon mediumPhoneReproducibleDebugAndroidTest -Pp08SettingsSync=true -Pandroid.testoptions.manageddevices.emulator.gpu=swiftshader_indirect -Pandroid.testInstrumentationRunnerArguments.timezone=Asia/Singapore "-Pandroid.testInstrumentationRunnerArguments.buildCommit=$GITHUB_SHA" -Pandroid.testInstrumentationRunnerArguments.class=de.dennisguse.opentracks.p0.routes.planner.P09PlannerUiTest,de.dennisguse.opentracks.p0.routes.planner.P092PoiPersistenceTest,de.dennisguse.opentracks.p0.routes.planner.P092LocationTest,de.dennisguse.opentracks.p0.routes.planner.P092TopologyStoreTest -Pandroid.testInstrumentationRunnerArguments.timeout_msec=900000 2>&1 | tee work/p092-logs/android-focused.log
+      - name: Preserve focused raw XML
         if: always()
         run: |
           python3 - <<'PYTHON'
           from pathlib import Path
           import shutil
-          for root,target in [('build/outputs/androidTest-results','build/reports/p092/full-native-results'),('build/outputs/managed_device_android_test_additional_output','build/reports/p092/full-native-captures')]:
-              if Path(root).exists():shutil.copytree(root,target,dirs_exist_ok=True)
+          source=Path('build/outputs/androidTest-results/managedDevice/debug/flavors/reproducible')
+          for file in source.rglob('TEST-*.xml'):
+              target=Path('build/reports/p092/focused-native-results')/file.relative_to(source)
+              target.parent.mkdir(parents=True,exist_ok=True)
+              shutil.copyfile(file,target)
           PYTHON
       - name: Actual POI process restart with Orchestrator and retained app files
+        id: processprobe
         if: ${{ !cancelled() }}
         run: |
           set -o pipefail
           ./gradlew --no-daemon mediumPhoneDiagnosticDebugAndroidTest -Pp092Orchestrator=true -Pandroid.testoptions.manageddevices.emulator.gpu=swiftshader_indirect -Pandroid.testInstrumentationRunnerArguments.clearPackageData=false -Pandroid.testInstrumentationRunnerArguments.timezone=Asia/Singapore "-Pandroid.testInstrumentationRunnerArguments.buildCommit=$GITHUB_SHA" -Pandroid.testInstrumentationRunnerArguments.class=de.dennisguse.opentracks.p0.routes.planner.P092IndexProcessProbe 2>&1 | tee work/p092-logs/process-restart.log
+      - name: P0.9.2 Instrumentation Tests and Location Tests (API35 simulated provider)
+        id: fullnative
+        if: ${{ !cancelled() && steps.nativefocus.outcome == 'success' && steps.processprobe.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          ./gradlew --no-daemon mediumPhoneReproducibleDebugAndroidTest -Pp08SettingsSync=true -Pandroid.testoptions.manageddevices.emulator.gpu=swiftshader_indirect -Pandroid.testInstrumentationRunnerArguments.timezone=Asia/Singapore "-Pandroid.testInstrumentationRunnerArguments.buildCommit=$GITHUB_SHA" -Pandroid.testInstrumentationRunnerArguments.notAnnotation=de.dennisguse.opentracks.p0.routes.planner.P092ProcessOnly -Pandroid.testInstrumentationRunnerArguments.timeout_msec=3600000 2>&1 | tee work/p092-logs/android.log
+      - name: Preserve full native reports separately from focused checks
+        if: ${{ always() && steps.fullnative.outcome != 'skipped' }}
+        run: |
+          python3 - <<'PYTHON'
+          from pathlib import Path
+          import shutil
+          for root,target in [('build/outputs/androidTest-results/managedDevice/debug/flavors/reproducible','build/reports/p092/full-native-results'),('build/outputs/managed_device_android_test_additional_output/debug/flavors/reproducible','build/reports/p092/full-native-captures')]:
+              if Path(root).exists():shutil.copytree(root,target,dirs_exist_ok=True)
+          PYTHON
       - name: Full Python helper regression as JUnit XML
         if: ${{ !cancelled() }}
         run: python3 .github/scripts/p092_helpers.py > work/p092-logs/python.log 2>&1
