@@ -2,7 +2,7 @@ package de.dennisguse.opentracks.p0.routes.planner;
 
 import android.database.sqlite.*;
 import org.mapsforge.map.reader.MapFile;
-import org.mapsforge.core.model.*;
+import org.mapsforge.core.model.BoundingBox;
 import java.io.*;
 import java.security.*;
 import java.util.*;
@@ -43,17 +43,17 @@ public final class PersistentPlaceIndex implements AutoCloseable {
         if(ready())return;db.execSQL("DROP INDEX IF EXISTS place_order");var info=map.getMapFileInfo();byte zoom=info.zoomLevelMax;var sub=map.getMapFileHeader().getSubFileParameter(zoom);
         if(sub==null||zoom<sub.baseZoomLevel||zoom-sub.baseZoomLevel>16)throw new Failure(Reason.MAP_FILE_INVALID,-1,"Invalid name-index subfile");
         int resume;try(var c=db.rawQuery("SELECT next_batch FROM meta WHERE id=1",null)){c.moveToFirst();resume=c.getInt(0);}
-        int scale=1<<(zoom-sub.baseZoomLevel),batch=0;long done=0,total=sub.numberOfBlocks;
+        int batch=0;long done=0,total=sub.numberOfBlocks;
         try(var insert=db.compileStatement("INSERT OR IGNORE INTO places(name,norm,lat,lon) VALUES(?,?,?,?)")){
         for(long y=sub.boundaryTileTop;y<=sub.boundaryTileBottom;y+=8)for(long x=sub.boundaryTileLeft;x<=sub.boundaryTileRight;x+=8){
             budget.check();long ex=Math.min(x+7,sub.boundaryTileRight),ey=Math.min(y+7,sub.boundaryTileBottom);done+=(ex-x+1)*(ey-y+1);
             if(batch++<resume)continue;
-            var data=map.readNamedItems(new Tile(Math.toIntExact(x*scale),Math.toIntExact(y*scale),zoom,256),new Tile(Math.toIntExact((ex+1)*scale-1),Math.toIntExact((ey+1)*scale-1),zoom,256));
+            var data=MapsforgeRoadReader.readNameBlocks(map,x,y,ex,ey);
             if(data==null)throw new Failure(Reason.MAP_FILE_INVALID,-1,"Unreadable named block");
             if(data.pois.size()+data.ways.size()>200000)throw new Failure(Reason.MEMORY_LIMIT,-1,"Named batch limit");
             db.beginTransaction();try{
                 var named=new java.util.LinkedHashSet<>(MapsforgeRoadReader.namedPlaces(data));
-                for(var localized:new MapFile[]{english,chinese})if(localized!=null){budget.check();var local=localized.readNamedItems(new Tile(Math.toIntExact(x*scale),Math.toIntExact(y*scale),zoom,256),new Tile(Math.toIntExact((ex+1)*scale-1),Math.toIntExact((ey+1)*scale-1),zoom,256));if(local==null)throw new Failure(Reason.MAP_FILE_INVALID,-1,"Unreadable localized named block");if(local.pois.size()+local.ways.size()>200000)throw new Failure(Reason.MEMORY_LIMIT,-1,"Localized batch limit");named.addAll(MapsforgeRoadReader.namedPlaces(local));}
+                for(var localized:new MapFile[]{english,chinese})if(localized!=null){budget.check();var local=MapsforgeRoadReader.readNameBlocks(localized,x,y,ex,ey);if(local==null)throw new Failure(Reason.MAP_FILE_INVALID,-1,"Unreadable localized named block");if(local.pois.size()+local.ways.size()>200000)throw new Failure(Reason.MEMORY_LIMIT,-1,"Localized batch limit");named.addAll(MapsforgeRoadReader.namedPlaces(local));}
                 for(var place:named){budget.check();insert.bindString(1,place.name());insert.bindString(2,PlaceNames.normalize(place.name()));insert.bindDouble(3,place.position().latitude());insert.bindDouble(4,place.position().longitude());insert.execute();}
                 db.execSQL("UPDATE meta SET next_batch=? WHERE id=1",new Object[]{batch});db.setTransactionSuccessful();
             }finally{db.endTransaction();}

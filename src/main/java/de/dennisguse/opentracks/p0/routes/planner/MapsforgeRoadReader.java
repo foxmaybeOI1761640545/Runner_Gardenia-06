@@ -82,12 +82,21 @@ public final class MapsforgeRoadReader {
         }catch(Failure failure){throw failure;}catch(RuntimeException invalid){throw new Failure(Reason.CORRUPT_MAP,-1,"Offline POI data cannot be read");}
         return result.values().stream().sorted(Comparator.comparing((Place p)->PlaceNames.normalize(p.name())).thenComparingDouble(p->p.position().latitude()).thenComparingDouble(p->p.position().longitude())).limit(100).toList();
     }
+    /** Worker-owned MapFile only: retain maximum detail without enumerating every high-zoom child tile. */
+    public static org.mapsforge.map.datastore.MapReadResult readNameBlocks(MapFile file,long left,long top,long right,long bottom){
+        var info=file.getMapFileInfo();byte detail=info.zoomLevelMax;var sub=file.getMapFileHeader().getSubFileParameter(detail);
+        if(sub==null||sub.baseZoomLevel<info.zoomLevelMin)throw new IllegalArgumentException("Unsupported name-index base zoom");
+        var previous=file.getMapCallback();file.setMapCallback(ignored->detail);
+        try{return file.readNamedItems(new Tile(Math.toIntExact(left),Math.toIntExact(top),sub.baseZoomLevel,256),new Tile(Math.toIntExact(right),Math.toIntExact(bottom),sub.baseZoomLevel,256));}
+        finally{file.setMapCallback(previous);}
+    }
     public static List<Place> namedPlaces(org.mapsforge.map.datastore.MapReadResult data){
         var result=new ArrayList<Place>();for(var poi:data.pois)addNames(result,poi.tags,new Geo(poi.position.latitude,poi.position.longitude));
         for(var way:data.ways){LatLong position=way.labelPosition;if(position==null&&way.latLongs.length>0&&way.latLongs[0].length>0)position=way.latLongs[0][way.latLongs[0].length/2];if(position!=null)addNames(result,way.tags,new Geo(position.latitude,position.longitude));}
         return result;
     }
-    private static void addNames(List<Place> result,List<Tag> tags,Geo point){for(var tag:tags)if(Set.of("name","name:zh","name:zh-Hans","name:en","alt_name","official_name","short_name","int_name","loc_name","ref").contains(tag.key))for(var value:tag.value.split(";"))if(!value.isBlank()&&value.length()<=256)result.add(new Place(value.strip(),point));}
+    private static final Set<String> NAME_TAGS=Set.of("name","name:zh","name:zh-Hans","name:en","alt_name","official_name","short_name","int_name","loc_name","ref");
+    private static void addNames(List<Place> result,List<Tag> tags,Geo point){for(var tag:tags)if(NAME_TAGS.contains(tag.key))for(var value:tag.value.split(";"))if(!value.isBlank()&&value.length()<=256)result.add(new Place(value.strip(),point));}
     /** Build once on the POI worker, streaming small batches at maximum map detail. */
     public PoiIndex indexAll(MapFile file,Budget budget)throws Failure{return indexAll(file,budget,(blocks,total)->{});}
     public PoiIndex indexAll(MapFile file,Budget budget,java.util.function.BiConsumer<Integer,Long> progress)throws Failure{

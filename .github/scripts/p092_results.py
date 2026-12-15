@@ -23,7 +23,7 @@ def main():
    ran={n for (c,n),v in cases.items() if c.endswith('P092LocationTest') and v.find('skipped') is None};missing=required-ran
    groups['missingLocationTests']=sorted(missing);failed|=bool(missing)
  if not {'jvm','android','python'}<=set(groups):failed=True
- for name,minimum in [('jvm',402),('android',631),('python',278)]:
+ for name,minimum in [('jvm',403),('android',631),('python',278)]:
   if groups.get(name,{}).get('tests',0)<minimum:failed=True
  if 'android' in groups:
   _,native_cases=counts('build/reports/p092/full-native-results')
