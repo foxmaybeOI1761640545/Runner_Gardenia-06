@@ -1,0 +1,75 @@
+name: P0.9.2 verified APK delivery
+on:
+  push:
+    branches: [delivery/p0-9-2-apks-634a5dd8]
+    paths: [.github/workflows/p092-apk-delivery.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  split-verified-apks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Require the completed exact-source validation run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p work
+          gh api repos/foxmaybeOI1761640545/Runner_Gardenia-06/actions/runs/49471542804 > work/source-run.json
+          python3 - <<'PYTHON'
+          import json
+          r=json.load(open('work/source-run.json'))
+          assert r['head_sha']=='634a5dd854d4d8e2989966d05889fb8522b09cd7'
+          assert r['status']=='completed' and r['conclusion']=='success'
+          PYTHON
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49471542804
+          name: 'P092-634a5dd854d4d8e2989966d05889fb8522b09cd7-49471542804-1'
+          path: work/source
+      - name: Preserve the tested APK bytes without rebuilding or signing
+        run: |
+          python3 - <<'PYTHON'
+          import pathlib,json,hashlib,shutil,os
+          source=pathlib.Path('work/source')
+          manifest=json.loads((source/'output/p092/build-manifest.json').read_text())
+          tests=json.loads((source/'build/reports/p092/test-summary.json').read_text())
+          assert manifest['sourceCommit']==tests['sourceCommit']=='634a5dd854d4d8e2989966d05889fb8522b09cd7'
+          assert str(manifest['runId'])==str(tests['runId'])=='49471542804' and tests['passed'] is True
+          assert manifest['fixedSigningApproval'] is False and len(manifest['artifacts'])==2
+          identities=[]
+          for row in manifest['artifacts']:
+              assert row['kind'] in {'diagnostic-debug-certificate','candidate-unsigned'}
+              assert pathlib.Path(row['file']).name==row['file']
+              p=source/'output/p092'/row['file']
+              assert p.stat().st_size==row['bytes'] and hashlib.sha256(p.read_bytes()).hexdigest()==row['sha256']
+              kind='diagnostic' if row['kind']=='diagnostic-debug-certificate' else 'candidate'
+              target=pathlib.Path('output')/kind;target.mkdir(parents=True,exist_ok=True)
+              shutil.copyfile(p,target/p.name)
+              identity={**row,'sourceCommit':manifest['sourceCommit'],'sourceRunId':49471542804,'packagingRunId':os.environ['GITHUB_RUN_ID'],'packagingHead':os.environ['GITHUB_SHA'],'rebuilt':False,'resigned':False,'fixedSigningApproval':False,'physicalGnss':'NEEDS_DEVICE_VALIDATION'}
+              (target/'delivery-origin.json').write_text(json.dumps(identity,indent=2)+'\n')
+              (target/'SHA256SUMS.txt').write_text(row['sha256']+'  '+p.name+'\n')
+              identities.append(identity)
+          path=pathlib.Path('output/identity');path.mkdir(parents=True)
+          (path/'delivery-manifest.json').write_text(json.dumps(identities,indent=2)+'\n')
+          shutil.copyfile(source/'build/reports/p092/test-summary.json',path/'test-summary.json')
+          shutil.copyfile('work/source-run.json',path/'source-run.json')
+          PYTHON
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: RunnerGardenia-P092-Diagnostic-634a5dd8
+          path: output/diagnostic/
+          retention-days: 90
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: RunnerGardenia-P092-Unsigned-RC-634a5dd8
+          path: output/candidate/
+          retention-days: 90
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: P092-Delivery-Identity-634a5dd8
+          path: output/identity/
+          retention-days: 90
