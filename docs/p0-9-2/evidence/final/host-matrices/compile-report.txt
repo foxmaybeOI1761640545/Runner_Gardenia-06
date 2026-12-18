@@ -1,0 +1,17 @@
+----------
+1. WARNING in /workspace/Runner_Gardenia-06/src/main/java/de/dennisguse/opentracks/p0/routes/planner/RoadGraph.java (at line 23)
+	public static final class Failure extends IOException {
+	                          ^^^^^^^
+The serializable class Failure does not declare a static final serialVersionUID field of type long
+----------
+2. WARNING in /workspace/Runner_Gardenia-06/src/main/java/de/dennisguse/opentracks/p0/routes/planner/RoadGraph.java (at line 113)
+	var arcs=new ArrayList<List<Arc>>();for(var ignored:points)arcs.add(new ArrayList<>());
+	                                            ^^^^^^^
+The value of the local variable ignored is not used
+----------
+3. WARNING in /workspace/Runner_Gardenia-06/src/main/java/de/dennisguse/opentracks/p0/routes/planner/RoadGraph.java (at line 165)
+	int[] ids=new int[nodes.size()];Arrays.fill(ids,-1);var rows=new ArrayList<List<Integer>>();for(var ignored:nodes)rows.add(new ArrayList<>());
+	                                                                                                    ^^^^^^^
+The value of the local variable ignored is not used
+----------
+3 problems (3 warnings)

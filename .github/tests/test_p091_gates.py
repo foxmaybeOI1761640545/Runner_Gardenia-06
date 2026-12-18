@@ -15,7 +15,7 @@ class P091Gates(unittest.TestCase):
         self.assertEqual('离线路线规划',catalogs[1]['p09_title'])
         self.assertTrue(all('p09_error_'+x in catalogs[1] for x in ['no_map','corrupt_map','outside_map','no_roads','snap','disconnected','limit','cancelled']))
     def test_new_reservation_does_not_disable_old_readers(self):
-        rows=release_policy.ledger_history();self.assertEqual(6785,rows[-1]['versionCode']);self.assertEqual(6784,rows[-2]['versionCode'])
+        all_rows=release_policy.ledger_history();rows=[r for r in all_rows if r['versionCode']<=6785];self.assertEqual(6785,rows[-1]['versionCode']);self.assertEqual(6784,rows[-2]['versionCode']);self.assertEqual(6786,all_rows[-1]['versionCode'])
         original=json.loads(Path('release-ledger.json').read_text());invalid=copy.deepcopy(original);invalid['allocations'][-1]['versionName']='v0.1.0-p0.9.9'
         with patch.object(Path,'read_text',return_value=json.dumps(invalid)),self.assertRaises(SystemExit):release_policy.ledger_history()
     def test_release_rejects_missing_or_new_skips(self):
@@ -30,7 +30,7 @@ class P091Gates(unittest.TestCase):
             with self.subTest(code=code),self.assertRaises(ValueError):validate({'versionCode':code},{'versionCode':6785},6785)
     def test_signing_approvals_start_closed_and_have_separate_paths(self):
         for name in ['release','publication']:
-            approval=json.loads(Path('.github/p091/'+name+'-approval.json').read_text());self.assertFalse(approval['approved'])
+            historical=json.loads(Path('.github/p091/'+name+'-approval.json').read_text());self.assertEqual(name=='release',historical['approved']);approval=json.loads(Path('.github/p092/'+name+'-approval.json').read_text());self.assertFalse(approval['approved'])
         workflow=Path('.github/workflows/p091-release.yml').read_text();self.assertIn('environment: android-release',workflow);self.assertIn('p091_release.py context',workflow)
     def test_activation_cannot_sneak_product_or_workflow_changes(self):
         for path in ['src/main/a.java','.github/workflows/p091-release.yml','version.properties','release-ledger.json']:

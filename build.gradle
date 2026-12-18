@@ -59,6 +59,8 @@ android {
         versionCode releaseVersion.VERSION_CODE.toInteger()
         versionName releaseVersion.VERSION_NAME
 
+        buildConfigField "String", "SOURCE_COMMIT", "\"${System.getenv('GITHUB_SHA') ?: providers.exec { commandLine 'git', 'rev-parse', 'HEAD' }.standardOutput.asText.get().trim()}\""
+        buildConfigField "boolean", "ROUTING_LAB", "false"
         buildConfigField "String", "VERSION_NAME_FULL", "\"${gitDescription()}\""
 
         minSdk = 26
@@ -78,9 +80,10 @@ android {
                         : providers.gradleProperty('p08SettingsSync').getOrElse('false') == 'true'
                         ? 'de.dennisguse.opentracks.p0.P08SettingsReturnRunner'
                         : 'de.dennisguse.opentracks.TestRunner')
-        testInstrumentationRunnerArguments clearPackageData: 'true'
+        testInstrumentationRunnerArguments clearPackageData: (providers.gradleProperty('p092Orchestrator').orNull == 'true' ? 'false' : 'true')
     }
     testOptions {
+        if (providers.gradleProperty("p092Orchestrator").orNull == "true") execution = "ANDROIDX_TEST_ORCHESTRATOR"
         // Keep native evidence out of OS window-transition intermediate frames.
         // This affects test devices only; production animations remain unchanged.
         animationsDisabled = true
@@ -120,6 +123,12 @@ android {
         debug {
             applicationIdSuffix '.debug'
         }
+        diagnosticBuild {
+            initWith debug
+            applicationIdSuffix ''
+            matchingFallbacks = ['debug']
+            signingConfig signingConfigs.debug
+        }
         release {
             crunchPngs = false
             minifyEnabled = true
@@ -131,6 +140,12 @@ android {
 
     flavorDimensions 'version'
     productFlavors {
+        diagnostic {
+            dimension 'version'
+            applicationId 'com.fox.runner.diagnostic'
+            versionNameSuffix '-diagnostic'
+            buildConfigField "boolean", "ROUTING_LAB", "true"
+        }
         nightly {
             dimension 'version'
             applicationId 'com.fox.runner.nightly'

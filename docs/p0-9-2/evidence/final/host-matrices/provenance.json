@@ -1,0 +1,31 @@
+{
+  "sourceCommit": "634a5dd854d4d8e2989966d05889fb8522b09cd7",
+  "sourceHashes": {
+    "RoadGraph": "9dd43ee5dd5784c8f40a2db7743530bdb238428a798a271fbe6faaadb290d9bd",
+    "PlaceNames": "568f5382f18a788102545f3ca20c75bfe7b3af9f1904967ddcb7a01afd9896a7",
+    "MapsforgeRoadReader": "068312f8fcf8a803b558f64cb0d1fdaba9959d72e009a7aa373cb9bfa96cf3cc",
+    "RoutingExperiments": "6313893a2cbd0a861b07f78bc0b1a81859b031891533112d61161c5a24d27a4f"
+  },
+  "compiler": "ECJ3.42 Java17 bytecode",
+  "java": "OpenJDK21 dedicated JVM -Xmx768m",
+  "mapsforge": "0.25.0",
+  "mapSha256": "5412067262dace98d9f95b02621446516e7d98e1debbb6a314d575cae022ee1e",
+  "rows": 144,
+  "statuses": {
+    "SUCCESS": 126,
+    "GRAPH_DISCONNECTED": 18
+  },
+  "gpsAccuracy": null,
+  "originalPhoneFailureReplay": false,
+  "publicFixturesOnly": true,
+  "checks": [
+    "72 unique settings per case",
+    "one input fingerprint per case",
+    "exact source/map identities",
+    "effective filter predicate",
+    "150m unchanged",
+    "expected K1 control failure",
+    "finite positive bounded route distances",
+    "known K3 fixture distances"
+  ]
+}
