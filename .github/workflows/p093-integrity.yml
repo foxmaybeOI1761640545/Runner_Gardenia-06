@@ -9,7 +9,7 @@ permissions:
   actions: read
 concurrency:
   group: p093-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 defaults:
   run:
     shell: bash
@@ -119,3 +119,131 @@ jobs:
             build/outputs/apk/reproducible/release/
             output/p093/
           retention-days: 90
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: Gate-build
+          path: |
+            build/test-results/testReproducibleDebugUnitTest/**/TEST-*.xml
+            build/reports/lint-results-*.xml
+            build/reports/p092/python/*.xml
+            build/reports/p092/matrix/
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: RunnerGardenia-6787-Diagnostic
+          path: output/p093/*diagnostic*.apk
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: RunnerGardenia-6787-Unsigned-RC
+          path: output/p093/*unsigned.apk
+          if-no-files-found: error
+
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, restart]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /.github/
+            /src/
+            /gradle/
+            /tools/
+            /docs/p0-9/
+            /docs/p0-9-1/
+            /docs/p0-9-2/
+            /docs/p0-9-3/
+            /docs/p0-8-1/evidence/final/version-audit.json
+            /docs/p0-8-1/evidence/final/historical-allocations.json
+            /docs/p0-8-0/evidence/recovery-2026-12-11/build-manifest.json
+            /docs/p0-8-0/evidence/recovery-2026-12-11/ATTRIBUTION.txt
+            /docs/p0-8-0/evidence/phase-C/acceptance.json
+            /docs/p0-8-0/evidence/phase-C/build/reports/p08-stage/gate.json
+            /docs/p0-8-0/evidence/stage-E-attempt12/raw-artifact.zip
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407
+        with:
+          cmdline-tools-version: '16111833'
+          packages: platform-tools
+      - run: |
+          sudo timedatectl set-timezone Asia/Singapore
+          sdkmanager 'platform-tools' 'platforms;android-37.0' 'build-tools;36.0.0' 'emulator' 'system-images;android-35;default;x86_64'
+          test -c /dev/kvm
+          sudo chmod a+rw /dev/kvm
+          mkdir -p work/p092-logs
+      - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a
+        with:
+          cache-read-only: false
+      - name: Verify immutable original real map
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 .github/scripts/p08_map_fixture.py download work/real-map
+          python3 .github/scripts/p061_real_map.py fixture
+      - name: API 35 full class shard or isolated process evidence
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -o pipefail
+          if [[ "$SHARD" == restart ]]; then
+            task=mediumPhoneDiagnosticDebugAndroidTest
+            args=(-Pp0DurabilityRunner=true -Pp092Orchestrator=true -Pandroid.testInstrumentationRunnerArguments.clearPackageData=false)
+            classes=de.dennisguse.opentracks.p0.routes.planner.P092IndexProcessProbe,de.dennisguse.opentracks.p0.P093ProcessProbe
+          else
+            task=mediumPhoneReproducibleDebugAndroidTest
+            args=(-Pp08SettingsSync=true)
+            classes=$(python3 tools/p093/shards.py "$SHARD")
+          fi
+          ./gradlew --no-daemon "$task" "${args[@]}" -Pandroid.testoptions.manageddevices.emulator.gpu=swiftshader_indirect -Pandroid.testInstrumentationRunnerArguments.timezone=Asia/Singapore "-Pandroid.testInstrumentationRunnerArguments.buildCommit=$GITHUB_SHA" "-Pandroid.testInstrumentationRunnerArguments.class=$classes" -Pandroid.testInstrumentationRunnerArguments.timeout_msec=3600000 2>&1 | tee work/p092-logs/api35.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: Gate-native-${{ matrix.shard }}
+          if-no-files-found: error
+          path: |
+            build/outputs/androidTest-results/**/TEST-*.xml
+            build/outputs/managed_device_android_test_additional_output/**/process-restart.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: Native-evidence-${{ matrix.shard }}
+          path: |
+            work/p092-logs/
+            build/outputs/androidTest-results/
+            build/outputs/managed_device_android_test_additional_output/
+
+  verify:
+    needs: [native, complete-regression]
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/scripts
+            tools/p093
+            docs/p0-9-2/evidence/final/junit
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: Gate-*
+          path: receipts
+      - run: python3 tools/p093/results.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: P093-raw-JUnit-and-lint
+          path: receipts

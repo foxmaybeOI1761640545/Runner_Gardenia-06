@@ -78,6 +78,34 @@ public class P0RecordingUiTest {
             assertEquals(ActivityType.CYCLING,new ContentProviderUtils(context).getTrack(new Track.Id(id.get())).activityType());
         }
     }
+    @Test public void drivingFinishImmediatelyAllowsSingleAndThreeFileExports() throws Exception {
+        var first=P05HistoryFixtures.create(context,"one",true);
+        var second=P05HistoryFixtures.create(context,"two",true);
+        try(var screen=ActivityScenario.launch(P0Activity.class)) {
+            onView(withId(R.id.p093_drive)).perform(click());
+            onView(withId(R.id.p0_start)).perform(scrollTo(),click());
+            prepare(screen); phase(screen,R.string.p0_recording);
+            Track.Id key=service().getRecordingStatus().trackId();
+            onView(withId(R.id.p0_pause)).perform(scrollTo(),click()); phase(screen,R.string.p0_paused);
+            onView(withId(R.id.p0_resume)).perform(scrollTo(),click()); phase(screen,R.string.p0_recording);
+            onView(withId(R.id.p0_finish)).perform(scrollTo(),click()); phase(screen,R.string.p0_finished);
+            screen.onActivity(activity->assertTrue(activity.findViewById(R.id.p0_start).isEnabled()));
+            assertEquals(ActivityType.DRIVING,new ContentProviderUtils(context).getTrack(key).activityType());
+            var files=new de.dennisguse.opentracks.p0.export.P0GpxFiles(context);
+            try(var history=ActivityScenario.launch(de.dennisguse.opentracks.p0.app.P0HistoryActivity.intent(context,key.id()))) {
+                for(var ids:java.util.List.of(java.util.List.of(key),java.util.List.of(first,second,key))) {
+                    boolean zip=ids.size()>1;
+                    try(var batch=files.prepareBatch(ids,zip,(n,t,packing)->{})) {
+                        assertEquals(zip?"application/zip":"application/gpx+xml",files.share(batch).getType());
+                        var target=new java.io.File(batch.directory(),zip?"result.zip":"result.gpx");
+                        files.save(zip?batch.zip():batch.gpx().get(0),android.net.Uri.fromFile(target));
+                        assertTrue(target.length()>0);
+                    }
+                }
+            }
+        }
+    }
+
     private void prepare(ActivityScenario<P0Activity> screen) throws Exception {
         phase(screen,R.string.p02_acquiring_gps);
         TrackRecordingService core=service();

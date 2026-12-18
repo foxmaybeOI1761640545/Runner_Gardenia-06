@@ -34,8 +34,8 @@ public final class P0GpxExporter {
             boolean split=boundary(point);
             if(previousGps!=null&&gpsPoint(point)) {
                 var elapsed=java.time.Duration.between(previousGps,point.getTime());
-                // Match the existing 30-second lost-fix horizon, without fabricating a bridge.
-                split|=elapsed.isNegative()||elapsed.compareTo(java.time.Duration.ofSeconds(30))>0;
+                // Match the recording 15-second lost-fix horizon, without fabricating a bridge.
+                split|=elapsed.isNegative()||elapsed.compareTo(java.time.Duration.ofSeconds(15))>0;
             }
             if(split){number++;previousGps=null;}
             if(gpsPoint(point))previousGps=point.getTime();
@@ -52,7 +52,9 @@ public final class P0GpxExporter {
         if(value!=null)xml.attribute(null,key,String.valueOf(value));
     }
     private static String decimal(double value) {return java.math.BigDecimal.valueOf(value).toPlainString();}
-    public void write(Track.Id id,OutputStream output) throws IOException {
+    public record Counts(int points,int segments,int samples,String activity) {}
+    public Counts write(Track.Id id,OutputStream output) throws IOException {
+        int[] counts = new int[3];
         if(repository.isProtected(id))throw new IOException("Finish the workout before exporting");
         var workout=repository.find(id);
         if(workout==null)throw new IOException("Recording no longer exists");
@@ -85,7 +87,8 @@ public final class P0GpxExporter {
                     Position position=point.position();
                     if(!Double.isFinite(position.latitude())||!Double.isFinite(position.longitude())||Math.abs(position.latitude())>90||Math.abs(position.longitude())>180)
                         throw new IOException("Invalid GPS coordinates");
-                    if(!open[0]){xml.startTag(GPX,"trkseg");open[0]=true;}
+                    if(!open[0]){xml.startTag(GPX,"trkseg");open[0]=true;counts[1]++;}
+                    counts[0]++;
                     xml.startTag(GPX,"trkpt");attribute(xml,"lat",decimal(position.latitude()));attribute(xml,"lon",decimal(position.longitude()==180?-180:position.longitude()));
                     if(position.hasAltitude()&&Double.isFinite(position.altitude().toM()))text(xml,GPX,"ele",decimal(position.altitude().toM()));
                     text(xml,GPX,"time",point.getTime());xml.startTag(GPX,"extensions");
@@ -111,7 +114,7 @@ public final class P0GpxExporter {
             attribute(xml,"matching","nearest-within-1000ms-inside-gps-segment;ties-earlier;all-samples-retained");
             repository.forEachHeartRate(id,heart->{
                 try {
-                    interrupted();var sample=heart.sample();xml.startTag(RAW,"sample");
+                    interrupted();counts[2]++;var sample=heart.sample();xml.startTag(RAW,"sample");
                     attribute(xml,"id",sample.sampleId());attribute(xml,"time",sample.capturedAt());attribute(xml,"bpm",Math.round(heart.getBPM()));
                     attribute(xml,"source",sample.source());attribute(xml,"deviceName",sample.deviceName());attribute(xml,"deviceAddress",sample.deviceAddress());attribute(xml,"connectionId",sample.connectionId());
                     attribute(xml,"contact",sample.contactDetected());attribute(xml,"energyExpended",sample.energyExpended());
@@ -131,6 +134,8 @@ public final class P0GpxExporter {
                 });
             }
             xml.endTag(RAW,"workout");xml.endTag(GPX,"extensions");xml.endTag(GPX,"gpx");xml.endDocument();xml.flush();
+            if(counts[0]!=anchors.size() || repository.isProtected(id)) throw new IOException("Workout changed");
+            return new Counts(counts[0],counts[1],counts[2],workout.track().activityType().name());
         }catch(UncheckedIOException failure){throw failure.getCause();}
     }
 }

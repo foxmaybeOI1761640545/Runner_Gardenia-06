@@ -79,9 +79,15 @@ public final class WorkoutRepository {
         heartRate.forEach(id,consumer);
     }
     public List<HeartRate> heartRates(Track.Id id) { return heartRate.read(id); }
-    public boolean isProtected(Track.Id id) {
-        Long journal=new SessionStore(context).recover().trackId();
-        return (journal!=null&&journal==id.id())||id.equals(de.dennisguse.opentracks.services.TrackRecordingService.activeTrackId(context));
+    public boolean isProtected(Track.Id id) { return protection(id) != null; }
+
+    /** Metadata only. The worker repeats this check immediately before publication. */
+    public String protection(Track.Id id) {
+        if (id.equals(de.dennisguse.opentracks.services.TrackRecordingService.activeTrackId(context)))
+            return context.getString(de.dennisguse.opentracks.R.string.p093_active);
+        Long journal = new SessionStore(context).recover().trackId();
+        return journal != null && journal == id.id() ?
+                context.getString(de.dennisguse.opentracks.R.string.p093_paused) : null;
     }
     public void delete(Track.Id id) {
         if(isProtected(id))throw new IllegalStateException("Finish the active or paused workout before deleting it");

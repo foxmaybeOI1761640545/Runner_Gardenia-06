@@ -104,7 +104,12 @@ public final class P0GpxFiles {
             List<String> names=new ArrayList<>();
             for(Track.Id id:ids){
                 current=id.id();check(repository,id);String name="Workout-"+id.id()+".gpx";File target=new File(pending,name);
-                try(FileOutputStream output=new FileOutputStream(target)){new P0GpxExporter(context).write(id,output);output.getFD().sync();}
+                P0GpxExporter.Counts counts;
+                try(FileOutputStream output=new FileOutputStream(target)){
+                    counts=new P0GpxExporter(context).write(id,output);
+                    output.getFD().sync();
+                }
+                ExportChecks.gpx(target, counts);
                 names.add(name);progress.completed(names.size(),ids.size(),false);interrupted();
             }
             String zipName=null;
@@ -119,8 +124,10 @@ public final class P0GpxFiles {
                     }
                     interrupted();archive.finish();archive.flush();file.getFD().sync();
                 }
+                ExportChecks.zip(pending, zipName, names);
             }
             for(Track.Id id:ids)check(repository,id);interrupted();
+            de.dennisguse.opentracks.p0.gps.GpsDiagnostics.export = "verified files=" + ids.size() + " zip=" + zip;
             File ready=new File(root,"batch-"+unique);if(!pending.renameTo(ready))throw new IOException(context.getString(R.string.p05_cache_failed));
             List<File> values=new ArrayList<>();for(String name:names)values.add(new File(ready,name));
             Batch result=new Batch(ready,values,zipName==null?null:new File(ready,zipName));complete=true;return result;
