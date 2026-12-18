@@ -29,6 +29,9 @@ public class TrackDeletionWorker extends Worker {
     @NonNull
     @Override
     public Result doWork() {
+        // A workout can have been resumed since the confirmation dialog.
+        var workouts = new de.dennisguse.opentracks.p0.data.WorkoutRepository(getApplicationContext());
+        if (trackIds.isEmpty() || trackIds.stream().anyMatch(workouts::isProtected)) return Result.failure();
         new ContentProviderUtils(getApplicationContext()).deleteTracks(getApplicationContext(), trackIds);
 
         return Result.success();

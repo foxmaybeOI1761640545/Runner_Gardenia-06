@@ -2,7 +2,7 @@ package de.dennisguse.opentracks.ui;
 
 import android.content.Intent;
 import android.text.TextUtils;
-import android.util.SparseBooleanArray;
+import android.util.LongSparseArray;
 import android.view.LayoutInflater;
 import android.view.Menu;
 import android.view.MenuItem;
@@ -34,7 +34,8 @@ public class TrackListAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
 
     private final AppCompatActivity context;
     private final RecyclerView recyclerView;
-    private final SparseBooleanArray selection = new SparseBooleanArray();
+    // SQLite row IDs may exceed 32 bits. Truncation could select an unrelated workout.
+    private final LongSparseArray<Boolean> selection = new LongSparseArray<>();
     private RecordingStatus recordingStatus;
     private UnitSystem unitSystem;
     private TrackListIterator trackIterator;
@@ -133,7 +134,7 @@ public class TrackListAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
         if (isSelected) {
             trackIterator.moveToFirst();
             while (trackIterator.hasNext()) {
-                selection.put((int) trackIterator.get().id().id(), true);
+                selection.put(trackIterator.get().id().id(), true);
                 trackIterator.next();
             }
         } else {
@@ -151,7 +152,7 @@ public class TrackListAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
 
         for (int i = 0; i < selection.size(); i++) {
             if (selection.valueAt(i)) {
-                ids.add((long) selection.keyAt(i));
+                ids.add(selection.keyAt(i));
             }
         }
 
@@ -217,11 +218,12 @@ public class TrackListAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
             viewBinding.trackListItemDescription.setText(tracksListItem.description());
             viewBinding.trackListItemDescription.setVisibility(TextUtils.isEmpty(tracksListItem.description()) ? View.GONE : View.VISIBLE);
 
-            setSelected(selection.get((int) trackId.id()));
+            viewBinding.getRoot().setActivated(selection.get(trackId.id(), false));
         }
 
         public void setSelected(boolean isSelected) {
-            selection.put((int) trackId.id(), isSelected);
+            if (isSelected) selection.put(trackId.id(), true);
+            else selection.remove(trackId.id());
             viewBinding.getRoot().setActivated(isSelected);
         }
 

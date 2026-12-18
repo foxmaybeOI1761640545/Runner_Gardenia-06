@@ -64,7 +64,42 @@ public class GpsInternal implements Driver {
                     + " Galileo=" + galileo + " GLONASS=" + glonass + " mean C/N0 dB-Hz=" + (n==0 ? "—" : Math.round(cn/n));
         }
     };
-    private boolean observing;
+    // Keep optional GNSS binder calls out of the service lifecycle on the main thread.
+    // Serialize register/unregister even if the provider reconnects immediately.
+    private static final java.util.concurrent.Executor SKY_OPERATIONS =
+            java.util.concurrent.Executors.newSingleThreadExecutor();
+    private volatile int generation;
+    private boolean observing; // only on SKY_OPERATIONS
+
+    @SuppressWarnings({"MissingPermission"})
+    private void observeSky(LocationManager manager, Handler handler) {
+        int token = ++generation;
+        handler.post(() -> {
+            if (token != generation) return;
+            SKY_OPERATIONS.execute(() -> {
+                if (token != generation || observing) return;
+                try {
+                    observing = manager.registerGnssStatusCallback(sky, handler);
+                } catch (RuntimeException unavailable) {
+                    GpsDiagnostics.satellites = "GNSS unavailable";
+                }
+            });
+        });
+    }
+
+    private void stopSky(LocationManager manager) {
+        generation++;
+        SKY_OPERATIONS.execute(() -> {
+            if (!observing) return;
+            try {
+                manager.unregisterGnssStatusCallback(sky);
+            } catch (RuntimeException unavailable) {
+                GpsDiagnostics.satellites = "GNSS unavailable";
+            } finally {
+                observing = false;
+            }
+        });
+    }
     private final DriverObserver<Location> driverObserver;
     private final java.util.function.LongSupplier intervalMillis;
 
@@ -95,10 +130,7 @@ public class GpsInternal implements Driver {
                 Log.i(TAG, "Register for location updates");
                 driverObserver.onConnected(null, null);
                 LocationManagerCompat.requestLocationUpdates(locationManager, LOCATION_PROVIDER, createLocationRequest(), handler::post, locationListenerCompat);
-                if (BuildConfig.ROUTING_LAB && !observing) {
-                    try { observing = locationManager.registerGnssStatusCallback(sky, handler); }
-                    catch (RuntimeException ignored) { GpsDiagnostics.satellites = "GNSS unavailable"; }
-                }
+                if (BuildConfig.ROUTING_LAB) observeSky(locationManager, handler);
                 if (!locationManager.isProviderEnabled(LOCATION_PROVIDER)) GpsDiagnostics.event(GpsEvent.GPS_PROVIDER_DISABLED);
                 return;
             } catch (SecurityException e) {
@@ -125,10 +157,7 @@ public class GpsInternal implements Driver {
     public void disconnect() {
         if (!isConnected()) return;
 
-        if (observing) {
-            locationManager.unregisterGnssStatusCallback(sky);
-            observing = false;
-        }
+        if (BuildConfig.ROUTING_LAB) stopSky(locationManager);
         LocationManagerCompat.removeUpdates(locationManager, locationListenerCompat);
 
         locationManager = null;
