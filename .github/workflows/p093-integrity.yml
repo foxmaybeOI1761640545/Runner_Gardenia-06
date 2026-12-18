@@ -95,6 +95,9 @@ jobs:
             "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging "$file" > "$file.badging.txt"
             "$ANDROID_HOME/build-tools/36.0.0/zipalign" -c 4 "$file"
             grep -q "versionCode='6787'" "$file.badging.txt"
+            if [[ "$file" == *diagnostic* ]]; then
+              grep -Fq "name='com.fox.runner.diagnostic'" "$file.badging.txt"
+            fi
             if [[ "$file" == *unsigned* ]]; then
               grep -q "name='com.fox.runner'" "$file.badging.txt"
               if "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify "$file"; then exit 1; fi
@@ -128,16 +131,24 @@ jobs:
             build/reports/lint-results-*.xml
             build/reports/p092/python/*.xml
             build/reports/p092/matrix/
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
-          name: RunnerGardenia-6787-Diagnostic
-          path: output/p093/*diagnostic*.apk
+          archive: false
+          path: output/p093/RunnerGardenia-P093-diagnostic-debug-certificate.apk
           if-no-files-found: error
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+          retention-days: 90
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
-          name: RunnerGardenia-6787-Unsigned-RC
-          path: output/p093/*unsigned.apk
+          archive: false
+          path: output/p093/RunnerGardenia-P093-candidate-unsigned.apk
           if-no-files-found: error
+          retention-days: 90
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          archive: false
+          path: output/p093/RunnerGardenia-P093-debug.apk
+          if-no-files-found: error
+          retention-days: 90
 
   native:
     strategy:

@@ -10,6 +10,7 @@ public final class GpsDiagnostics {
     private GpsDiagnostics() {}
     private static final EnumMap<GpsEvent,Long> rejected = new EnumMap<>(GpsEvent.class);
     private static GpsEvent status = GPS_ACQUIRING;
+    private static long started;
     private static long first, raw, valid, callbacks, accepted, writes, dbErrors, map;
     private static float speed, speedAccuracy, accuracy;
     private static String profile = "preview";
@@ -20,6 +21,8 @@ public final class GpsDiagnostics {
 
     public static synchronized void begin(String activity) {
         rejected.clear();
+        started = SystemClock.elapsedRealtime();
+        speed = speedAccuracy = accuracy = Float.NaN;
         first = raw = valid = callbacks = accepted = writes = dbErrors = map = 0;
         status = GPS_ACQUIRING;
         recovering = false;
@@ -58,9 +61,10 @@ public final class GpsDiagnostics {
     public static synchronized void displayed() { map = valid; }
     public static synchronized void storageError() { dbErrors++; status = GPS_STORAGE_FAILURE; }
     public static synchronized GpsEvent state() {
+        if (dbErrors > 0) return GPS_STORAGE_FAILURE;
         if (status == GPS_PROVIDER_DISABLED || status == GPS_PERMISSION_DENIED || status == GPS_STORAGE_FAILURE) return status;
         long gap = SystemClock.elapsedRealtime() - raw;
-        if (raw == 0) return status;
+        if (raw == 0) return started > 0 && SystemClock.elapsedRealtime() - started > 5000 ? GPS_NO_CALLBACK : status;
         if (gap > 15000) return GPS_SIGNAL_LOST;
         if (gap > 5000) return GPS_NO_CALLBACK;
         return status;

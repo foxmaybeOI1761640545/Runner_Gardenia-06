@@ -149,6 +149,11 @@ public class TrackRecordingService extends Service implements TrackPointCreator.
         return areSensorsStarted() && trackPointCreator.getSensorManager().getGpsHandler().hasFreshPreview();
     }
     private ActivityType acquiringType;
+    public void setPreviewActivity(ActivityType type) {
+        if (!isRecording() && !isAcquiringGps() && areSensorsStarted())
+            trackPointCreator.getSensorManager().getGpsHandler().usePreviewProfile(GpsActivityProfile.forActivity(type.name()));
+    }
+
     public void beginGpsAcquisition() {
         beginGpsAcquisition(ActivityType.findByLocalizedString(this,
                 de.dennisguse.opentracks.settings.PreferencesUtils.getDefaultActivityTypeLocalized()));

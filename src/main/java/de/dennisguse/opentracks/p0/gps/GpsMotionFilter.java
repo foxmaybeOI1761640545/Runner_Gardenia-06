@@ -93,7 +93,8 @@ public final class GpsMotionFilter {
                 // A run of rejected updates is not a period of GPS silence.
                 // Do not let its growing age eventually legitimize an arbitrary jump.
                 double plausibilitySeconds = jumpRejections > 0
-                        ? receivedGap / 1_000_000_000.0 : secondsFromPrevious;
+                        ? Math.min(secondsFromPrevious, Math.max(3, receivedGap / 1_000_000_000.0))
+                        : secondsFromPrevious;
                 double allowed = Math.max(BASE_JUMP_ALLOWANCE_METERS, accuracyAllowance)
                         + policy.speedLimit() * plausibilitySeconds;
                 GpsEvent reason = distanceFromPrevious > allowed ? GpsEvent.GPS_JUMP_REJECTED
@@ -144,7 +145,7 @@ public final class GpsMotionFilter {
                         && fromAnchor >= Math.max(START_RADIUS_METERS,
                         Math.min(10, stationaryAnchor.accuracyMeters() + fix.accuracyMeters())));
             } else {
-                movementEvidence = (policy == GpsActivityProfile.CAR && fromAnchor > 2 * Math.max(8, fix.accuracyMeters()))
+                movementEvidence = (policy.equals(GpsActivityProfile.CAR) && fromAnchor > 2 * Math.max(8, fix.accuracyMeters()))
                         || fromAnchor >= START_WITHOUT_SPEED_METERS
                         && fix.elapsedRealtimeNanos() - stationaryAnchor.elapsedRealtimeNanos()
                         >= START_WITHOUT_SPEED_NANOS;

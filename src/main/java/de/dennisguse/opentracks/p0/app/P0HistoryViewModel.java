@@ -180,7 +180,7 @@ public class P0HistoryViewModel extends AndroidViewModel {
                 if(batch!=null&&(!keep||closed))batch.close();
             }
             if (finished==0) {
-                de.dennisguse.opentracks.p0.gps.GpsDiagnostics.export = cancelling ? "cancelled" : "failed";
+                de.dennisguse.opentracks.p0.gps.GpsDiagnostics.export = cancelling ? "cancelled" : batch == null ? "GPX/ZIP preparation failed" : destination == null ? "share failed" : "save failed";
                 if (destination!=null && android.provider.DocumentsContract.isDocumentUri(getApplication(),destination)) {
                     // This URI came from ACTION_CREATE_DOCUMENT. Never delete source records or a reused file.
                     try { android.provider.DocumentsContract.deleteDocument(getApplication().getContentResolver(),destination); }

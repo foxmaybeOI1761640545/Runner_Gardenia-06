@@ -22,7 +22,7 @@ for name,paths in [('android',[root/f'Gate-native-{x}' for x in range(9)]),
     allowed=[('de.dennisguse.opentracks.services.TrackRecordingServiceStateMachineTest','recording_stopGPS_noop')] if name=='android' else []
     missing=set(base.counts(old/name)[1])-set(cases) if name!='restart' else set()
     if failed or errors or skipped!=allowed or missing: issues.append(name)
-    if len(cases)<dict(android=647,jvm=420,python=278,restart=5)[name]:issues.append('count '+name)
+    if len(cases)<dict(android=649,jvm=421,python=278,restart=5)[name]:issues.append('count '+name)
     summary[name]=dict(tests=len(cases),executed=len(cases)-len(skipped),skipped=skipped,
                        failures=failed,errors=errors,missing=sorted(missing))
 receipts=list((root/'Gate-native-restart').rglob('process-restart.json'))

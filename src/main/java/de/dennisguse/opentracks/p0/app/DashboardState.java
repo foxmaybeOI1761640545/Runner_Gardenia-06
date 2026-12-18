@@ -26,7 +26,9 @@ public record DashboardState(RecordingSession.Phase phase,boolean busy,boolean t
         if (Double.isFinite(speed) && speed <= MotionFormat.MIN_DISPLAY_SPEED_MPS) speed = 0;
         boolean timeout=phase==RecordingSession.Phase.ACQUIRING_GPS&&value.preparation().state()==GpsPreparation.State.TIMED_OUT;
         int explanation=switch(phase){case IDLE->R.string.p02_idle_detail;case ACQUIRING_GPS->timeout?R.string.p02_gps_timeout:R.string.p02_acquiring_detail;case RECORDING->fix?R.string.p02_gps_ready:R.string.p02_gps_weak;case PAUSED->R.string.p02_paused_detail;case FINISHING->R.string.p093_finishing;case FINISHED->R.string.p02_finished_detail;};
-        if (recording && !fix) explanation = switch (de.dennisguse.opentracks.p0.gps.GpsDiagnostics.state()) {
+        var event = de.dennisguse.opentracks.p0.gps.GpsDiagnostics.state();
+        if (recording && (!fix || event == de.dennisguse.opentracks.p0.gps.GpsEvent.GPS_STORAGE_FAILURE
+                || event == de.dennisguse.opentracks.p0.gps.GpsEvent.GPS_RECOVERED)) explanation = switch (event) {
             case GPS_PROVIDER_DISABLED -> R.string.gps_disabled_msg;
             case GPS_PERMISSION_DENIED -> R.string.p0_location_needed;
             case GPS_LOW_ACCURACY -> R.string.p093_accuracy;

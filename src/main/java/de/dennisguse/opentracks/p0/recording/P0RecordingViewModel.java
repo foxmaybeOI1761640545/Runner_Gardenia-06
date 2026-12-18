@@ -112,6 +112,9 @@ public class P0RecordingViewModel extends AndroidViewModel {
         observed.getGpsStatusObservable().removeObserver(gpsObserver);
         observed.getGpsPreparationObservable().removeObserver(preparationObserver);observed=null;
     }
+    public void previewActivity(ActivityType type) {
+        if (observed != null) observed.setPreviewActivity(type);
+    }
     public void pendingStart(ActivityType type) {pendingSport=type;pendingResume=false;}
     public void pendingResume() {pendingSport=null;pendingResume=true;}
     public void completePermission(boolean granted) {

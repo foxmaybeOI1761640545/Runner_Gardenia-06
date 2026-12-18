@@ -83,6 +83,10 @@ public class P0RecordingUiTest {
         var second=P05HistoryFixtures.create(context,"two",true);
         try(var screen=ActivityScenario.launch(P0Activity.class)) {
             onView(withId(R.id.p093_drive)).perform(click());
+            screen.onActivity(a -> {
+                assertTrue(((android.widget.RadioButton)a.findViewById(R.id.p093_drive)).isChecked());
+                assertFalse(((android.widget.RadioButton)a.findViewById(R.id.p0_running)).isChecked());
+            });
             onView(withId(R.id.p0_start)).perform(scrollTo(),click());
             prepare(screen); phase(screen,R.string.p0_recording);
             Track.Id key=service().getRecordingStatus().trackId();

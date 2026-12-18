@@ -37,6 +37,13 @@ public class P093DrivingTest {
         assertEquals(GpsEvent.GPS_JUMP_REJECTED,filter.decision());
         assertTrue(filter.update(point(60,30,3)).accepted());
     }
+    @Test public void singleReflectionDoesNotBreakHighwayContinuity() {
+        filter.update(point(0,55,1));
+        assertFalse(filter.update(point(2000,55,2)).accepted());
+        var result=filter.update(point(110,55,3));
+        assertTrue(result.accepted());
+        assertFalse(result.segmentStart());
+    }
     @Test public void drivingRejectsInvalidSpeed() {
         for(double v:new double[]{-1, Double.NaN, Double.POSITIVE_INFINITY,71}) assertFalse(filter.update(point(0,v,1)).accepted());
         filter.update(point(0,0,1));

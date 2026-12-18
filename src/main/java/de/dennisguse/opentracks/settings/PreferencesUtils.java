@@ -263,7 +263,10 @@ public class PreferencesUtils {
         String currentStatsRate = getString(R.string.stats_rate_key, STATS_RATE_DEFAULT);
         if (currentStatsRate.equals(STATS_RATE_DEFAULT)) {
             ActivityType activity = ActivityType.findByLocalizedString(resources, activityTypeLocalized);
-            return activity != ActivityType.CYCLING && activity.isShowSpeedPreferred();
+            String override = sharedPreferences.getString("p093_rate_" + activity.name(), STATS_RATE_DEFAULT);
+            if (STATS_RATE_DEFAULT.equals(override))
+                return activity != ActivityType.CYCLING && activity.isShowSpeedPreferred();
+            return resources.getString(R.string.stats_rate_speed).equals(override);
         }
 
         return currentStatsRate.equals(resources.getString(R.string.stats_rate_speed));

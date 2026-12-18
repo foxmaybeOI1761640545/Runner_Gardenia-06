@@ -34,6 +34,12 @@ public class GpsHandler extends SensorHandler<Location, Position> {
 
     public void useProfile(GpsActivityProfile profile) {
         motionFilter = new GpsMotionFilter(profile);
+    }
+
+    private GpsActivityProfile previewProfile = GpsActivityProfile.RUN;
+    public void usePreviewProfile(GpsActivityProfile profile) {
+        if (previewProfile.equals(profile)) return;
+        previewProfile = profile;
         previewMotionFilter = new GpsMotionFilter(profile);
     }
 
@@ -147,7 +153,8 @@ public class GpsHandler extends SensorHandler<Location, Position> {
             var filtered = previewMotionFilter.update(new GpsMotionFilter.Fix(
                     location.getLatitude(), location.getLongitude(), location.hasAccuracy(), location.getAccuracy(),
                     location.hasSpeed(), location.hasSpeed() ? location.getSpeed() : Double.NaN,
-                    location.getElapsedRealtimeNanos()));
+                    location.getElapsedRealtimeNanos(),
+                    location.hasSpeedAccuracy() ? location.getSpeedAccuracyMetersPerSecond() : Double.NaN));
             if (!filtered.accepted()) {
                 GpsDiagnostics.reject(previewMotionFilter.decision());
                 trackPointCreator.sendGpsStatus(GpsStatusValue.GPS_SIGNAL_BAD);

@@ -25,8 +25,29 @@ env:
   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
 
 jobs:
+  p093-allocation:
+    if: github.event_name == 'pull_request' && github.head_ref == 'feature/p0-9-3-driving-gps-recording-integrity'
+    name: Verify P0.9.3 reserved identity without allocating an RC
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/scripts
+      - run: |
+          PYTHONPATH=.github/scripts python3 - <<'PYTHON'
+          from pathlib import Path
+          from release_policy import ledger_history, properties
+          version = properties(Path('version.properties').read_text())
+          entries = ledger_history()
+          assert version['VERSION_NAME'] == version['VERSION_NAME_FULL'] == 'v0.1.0-p0.9.3'
+          assert int(version['VERSION_CODE']) == max(row['versionCode'] for row in entries) == 6787
+          assert [(row['versionName'],row['versionCode']) for row in entries[-2:]] == [
+              ('v0.1.0-p0.9.2',6786), ('v0.1.0-p0.9.3',6787)]
+          PYTHON
   prepare:
-    if: github.head_ref != 'feature/p0-5-1-gps-motion-quality' && github.head_ref != 'feature/p0-6-offline-map' && github.head_ref != 'feature/p0-7-to-p1-0-offline-navigation-clean' && github.head_ref != 'fix/p0-7-1-navigation-backstack' && github.head_ref != 'feature/p0-8-0-gpx-route-follow' && github.head_ref != 'feature/p0-8-1-history-visualization' && github.head_ref != 'feature/p0-9-destination-route-planner' && github.head_ref != 'feature/p0-9-1-route-library-entry-localization'
+    if: github.head_ref != 'feature/p0-5-1-gps-motion-quality' && github.head_ref != 'feature/p0-6-offline-map' && github.head_ref != 'feature/p0-7-to-p1-0-offline-navigation-clean' && github.head_ref != 'fix/p0-7-1-navigation-backstack' && github.head_ref != 'feature/p0-8-0-gpx-route-follow' && github.head_ref != 'feature/p0-8-1-history-visualization' && github.head_ref != 'feature/p0-9-destination-route-planner' && github.head_ref != 'feature/p0-9-1-route-library-entry-localization' && github.head_ref != 'feature/p0-9-3-driving-gps-recording-integrity'
     name: Allocate immutable version plan
     runs-on: ubuntu-24.04
     timeout-minutes: 10

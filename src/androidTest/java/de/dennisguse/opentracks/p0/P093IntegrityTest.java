@@ -134,6 +134,46 @@ public class P093IntegrityTest {
         assertEquals(0,new File(context.getCacheDir(),"p0_exports").listFiles(f->f.getName().startsWith(".pending-")).length);
         export();
     }
+    @Test public void automaticRateAndActivityOverrideRespectGlobalChoices() {
+        var prefs = androidx.preference.PreferenceManager.getDefaultSharedPreferences(context);
+        var global = context.getString(de.dennisguse.opentracks.R.string.stats_rate_key);
+        var original = prefs.getString(global,null);
+        var previous = prefs.getString("p093_rate_DRIVING",null);
+        try {
+            prefs.edit().putString(global,"ACTIVITY_TYPE").remove("p093_rate_DRIVING").apply();
+            for (ActivityType type : List.of(ActivityType.WALKING,ActivityType.RUNNING,ActivityType.CYCLING,ActivityType.DRIVING))
+                assertEquals(type==ActivityType.DRIVING,rate(type));
+            prefs.edit().putString("p093_rate_DRIVING","PACE").apply();
+            assertFalse(rate(ActivityType.DRIVING));
+            prefs.edit().putString(global,"SPEED").apply();
+            assertTrue(rate(ActivityType.DRIVING));
+            assertTrue(rate(ActivityType.WALKING));
+            assertEquals(ActivityType.DRIVING,repo.find(id).track().activityType());
+        } finally {
+            prefs.edit().putString(global,original).putString("p093_rate_DRIVING",previous).apply();
+        }
+    }
+    private boolean rate(ActivityType type) {
+        return de.dennisguse.opentracks.settings.PreferencesUtils.isReportSpeed(context.getString(type.getLocalizedStringId()));
+    }
+    @Test public void actualSegmentBreakAddsNoGpsDistance() throws Exception {
+        double before=repo.find(id).track().statistics().totalDistance().toM();
+        assertTrue(before>0);
+        SystemClock.sleep(560);
+        main(()->{
+            var creator=core.getTrackPointCreator();
+            creator.requestAutomaticSegmentStart();
+            var next=new Location("gps");
+            next.setAccuracy(3); next.setSpeed(33.333f);
+            next.setLatitude(1.3+4*.00017); next.setLongitude(103.8);
+            next.setTime(System.currentTimeMillis());
+            next.setElapsedRealtimeNanos(SystemClock.elapsedRealtimeNanos());
+            creator.getSensorManager().getGpsHandler().onDataReceived(next);
+        });
+        finish();
+        assertEquals(before,repo.find(id).track().statistics().totalDistance().toM(),.01);
+        assertEquals(3,new String(export(),java.nio.charset.StandardCharsets.UTF_8).split("<trkseg",-1).length);
+    }
     @Test public void drivingSurvivesPauseResume(){
         pause();main(()->core.resumeP0Track(id));
         assertEquals(id,core.getRecordingStatus().trackId());
