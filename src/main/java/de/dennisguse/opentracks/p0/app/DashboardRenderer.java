@@ -24,18 +24,20 @@ public final class DashboardRenderer {
         if(family==ThemeUtils.Family.NEON)((TextView)b.getRoot().findViewById(R.id.p04_page_title)).setTypeface(Typeface.create("sans-serif-light",Typeface.NORMAL));
         if(family==ThemeUtils.Family.QUIET){b.p02DistanceValue.setTypeface(Typeface.create("sans-serif-light",Typeface.NORMAL));for(int id:new int[]{R.id.p02_time_value,R.id.p02_pace_value,R.id.p0_heart_rate,R.id.p04_accuracy})((TextView)b.getRoot().findViewById(id)).setGravity(android.view.Gravity.CENTER);}
     }
+    private de.dennisguse.opentracks.data.models.ActivityType sport;
+    void sport(de.dennisguse.opentracks.data.models.ActivityType type) { sport = type; }
     private DashboardState latest;
     private final int[] containers={R.id.p05_secondary_1,R.id.p05_secondary_2,R.id.p05_secondary_3};
     private final int[] labels={R.id.p05_primary_label,R.id.p05_secondary_1_label,R.id.p05_secondary_2_label,R.id.p05_secondary_3_label};
     public void bind(DashboardState value){
         latest=value;
         var phase=value.phase();boolean idle=phase==RecordingSession.Phase.IDLE||phase==RecordingSession.Phase.FINISHED,acquiring=phase==RecordingSession.Phase.ACQUIRING_GPS,recording=phase==RecordingSession.Phase.RECORDING,paused=phase==RecordingSession.Phase.PAUSED;
-        int title=switch(phase){case IDLE->R.string.p02_idle;case ACQUIRING_GPS->value.timedOut()?R.string.p02_gps_waiting:R.string.p02_acquiring_gps;case RECORDING->R.string.p0_recording;case PAUSED->R.string.p0_paused;case FINISHED->R.string.p0_finished;};
+        int title=switch(phase){case IDLE->R.string.p02_idle;case ACQUIRING_GPS->value.timedOut()?R.string.p02_gps_waiting:R.string.p02_acquiring_gps;case RECORDING->R.string.p0_recording;case PAUSED->R.string.p0_paused;case FINISHING->R.string.p093_finishing;case FINISHED->R.string.p0_finished;};
         b.p0RecordingState.setText(title);b.p02StatusDetail.setText(value.detail());
         // A fixed GPS chip already states readiness; retain all warnings and preparation detail.
         show(b.p02StatusDetail,!(family==ThemeUtils.Family.NEON&&recording&&value.currentGps()!=null));
-        show(b.p0Start,idle);show(b.p0Pause,recording);show(b.p0Resume,paused);show(b.p0Finish,recording||paused);show(b.p0Sport,idle);show(b.p0CancelGps,acquiring);show(b.p0ContinueGps,value.timedOut());show(b.p0LocationSettings,acquiring);
-        for(View v:new View[]{b.p0Start,b.p0Pause,b.p0Resume,b.p0Finish,b.p0CancelGps,b.p0ContinueGps,b.p0Running,b.p0Cycling})v.setEnabled(!value.busy());
+        show(b.p0Start,idle);show(b.p0Pause,recording);show(b.p0Resume,paused);show(b.p0Finish,recording||paused);show(b.p0Sport,idle);show(b.p093Modes,idle);show(b.p0CancelGps,acquiring);show(b.p0ContinueGps,value.timedOut());show(b.p0LocationSettings,acquiring);
+        for(View v:new View[]{b.p0Start,b.p0Pause,b.p0Resume,b.p0Finish,b.p0CancelGps,b.p0ContinueGps,b.p093Walk,b.p093Drive,b.p0Running,b.p0Cycling})v.setEnabled(!value.busy());
         bindMetrics(value);
         b.p02HeartState.setText(value.heartState());b.p02HeartDevice.setText(value.device());b.p02HeartUpdated.setText(value.updated());b.p02HeartReconnect.setText(value.reconnect());
         b.p02HeartState.setTextColor(ThemeUtils.color(activity,value.heartFresh()?R.attr.gardeniaSuccess:R.attr.gardeniaWarning));
@@ -53,7 +55,9 @@ public final class DashboardRenderer {
     private void bindMetrics(DashboardState value){
         var layout=PreferencesUtils.getDashboardMetricLayout(family);
         TextView[] views=family==ThemeUtils.Family.NEON?new TextView[]{b.p0HeartRate,b.p02DistanceValue,b.p02TimeValue,b.p02PaceValue}:new TextView[]{b.p02DistanceValue,b.p02TimeValue,b.p02PaceValue,b.p0HeartRate};
-        boolean speed=PreferencesUtils.isReportSpeed(PreferencesUtils.getDefaultActivityTypeLocalized());
+        boolean speed=PreferencesUtils.isReportSpeed(sport==null ? PreferencesUtils.getDefaultActivityTypeLocalized() : activity.getString(sport.getLocalizedStringId()));
+        if (sport==de.dennisguse.opentracks.data.models.ActivityType.DRIVING && speed && layout.primary()!=DashboardMetric.PACE_SPEED)
+            layout=layout.swapSecondary(layout.positions().indexOf(DashboardMetric.PACE_SPEED)-1);
         for(int i=0;i<4;i++){
             var metric=layout.positions().get(i);
             String text=switch(metric){case DISTANCE->value.distance();case DURATION->value.duration();case PACE_SPEED->speed?value.speed():value.pace();case HEART_RATE->value.heartFresh()?value.bpm():"--";};

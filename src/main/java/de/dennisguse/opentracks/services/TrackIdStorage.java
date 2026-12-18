@@ -49,7 +49,7 @@ class TrackIdStorage {
         SharedPreferences.Editor editor = sharedPreferences.edit();
         editor.putLong(KEY, trackId.id());
         editor.putBoolean(P0_GPS, p0GpsSession);
-        editor.commit();
+        if (!editor.commit()) throw new IllegalStateException("Active ID commit failed");
     }
 
     public static boolean isP0GpsSession(Context context) {
@@ -62,7 +62,7 @@ class TrackIdStorage {
         SharedPreferences.Editor editor = sharedPreferences.edit();
         editor.remove(KEY);
         editor.remove(P0_GPS);
-        editor.commit();
+        if (!editor.commit()) throw new IllegalStateException("Active ID commit failed");
     }
 
 }

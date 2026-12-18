@@ -112,10 +112,25 @@ public final class PlannerViewModel extends AndroidViewModel {
                 var extracted=topology.isFile()?RoadTopologyStore.read(topology,sha,stops,budget):new MapsforgeRoadReader().read(file,stops,budget);
                 var candidateRows=new ArrayList<List<Candidate>>();for(var stop:stops)candidateRows.add(extracted.graph().candidates(stop,3,budget));candidates=List.copyOf(candidateRows);
                 var snapshot=candidates;main.post(()->{if(!cleared&&token==generation)snapCandidates=snapshot;});
-                var plan=extracted.graph().plan(stops,budget,3);var preview=PlannerRoutes.create(draft,plan,text(R.string.p09_default_name),System.currentTimeMillis());
+                Plan plan;
+                try { plan = extracted.graph().planWalking(stops, budget); }
+                catch (Failure first) {
+                    if (topology.isFile() || (first.reason != Reason.SNAP_CANDIDATES_DISCONNECTED
+                            && first.reason != Reason.NO_LEGAL_PATH)) throw first;
+                    // A detour may have been clipped. Keep the same absolute time and tile budgets.
+                    try {
+                        var wider = new MapsforgeRoadReader().read(file,stops,budget,3000);
+                        plan = wider.graph().planWalking(stops, budget);
+                    } catch (Failure wide) {
+                        if (wide.reason == Reason.RESOURCE_LIMIT) throw first;
+                        throw wide;
+                    }
+                }
+                var resolved = plan;
+                var preview=PlannerRoutes.create(draft,plan,text(R.string.p09_default_name),System.currentTimeMillis());
                 String status=text(R.string.p09_road_ready,plan.meters(),plan.legs().size());
                 if(!extracted.footTagsAvailable())status+="\n"+text(R.string.p09_access_hint);
-                String ready=status;main.post(()->{if(!cleared&&token==generation)state.setValue(new State(draft,ready,false,plan,preview,null));});
+                String ready=status;main.post(()->{if(!cleared&&token==generation)state.setValue(new State(draft,ready,false,resolved,preview,null));});
             }catch(Exception problem){
                 try{var opened=openSelected();try{FailedRouteCapture.save(getApplication(),draft,PersistentPlaceIndex.sha256(opened.path()),problem,location.getValue().fix(),candidates);}finally{opened.file().close();}}catch(Exception captureFailure){/* Evidence failure must not hide the routing error. */}
                 postFailure(token,draft,problem);

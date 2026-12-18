@@ -25,7 +25,20 @@ public record DashboardState(RecordingSession.Phase phase,boolean busy,boolean t
         double speed=fix&&p.hasSpeed()?p.speed().toMPS():Double.NaN;
         if (Double.isFinite(speed) && speed <= MotionFormat.MIN_DISPLAY_SPEED_MPS) speed = 0;
         boolean timeout=phase==RecordingSession.Phase.ACQUIRING_GPS&&value.preparation().state()==GpsPreparation.State.TIMED_OUT;
-        int explanation=switch(phase){case IDLE->R.string.p02_idle_detail;case ACQUIRING_GPS->timeout?R.string.p02_gps_timeout:R.string.p02_acquiring_detail;case RECORDING->fix?R.string.p02_gps_ready:R.string.p02_gps_weak;case PAUSED->R.string.p02_paused_detail;case FINISHED->R.string.p02_finished_detail;};
+        int explanation=switch(phase){case IDLE->R.string.p02_idle_detail;case ACQUIRING_GPS->timeout?R.string.p02_gps_timeout:R.string.p02_acquiring_detail;case RECORDING->fix?R.string.p02_gps_ready:R.string.p02_gps_weak;case PAUSED->R.string.p02_paused_detail;case FINISHING->R.string.p093_finishing;case FINISHED->R.string.p02_finished_detail;};
+        if (recording && !fix) explanation = switch (de.dennisguse.opentracks.p0.gps.GpsDiagnostics.state()) {
+            case GPS_PROVIDER_DISABLED -> R.string.gps_disabled_msg;
+            case GPS_PERMISSION_DENIED -> R.string.p0_location_needed;
+            case GPS_LOW_ACCURACY -> R.string.p093_accuracy;
+            case GPS_SPEED_REJECTED -> R.string.p093_speed;
+            case GPS_JUMP_REJECTED, GPS_ACCELERATION_REJECTED, GPS_DIRECTION_REJECTED -> R.string.p093_jump;
+            case GPS_DUPLICATE, GPS_TIME_REVERSED, GPS_STALE_FIX, GPS_INVALID_COORDINATES -> R.string.p093_stale;
+            case GPS_STORAGE_FAILURE -> R.string.p093_db;
+            case GPS_NO_CALLBACK -> R.string.p093_signal;
+            case GPS_SIGNAL_LOST -> R.string.p093_lost;
+            case GPS_RECOVERED -> R.string.p093_back;
+            default -> explanation;
+        };
         var status=value.preview().status();var hr=value.preview().value();var withoutAddress=new HeartRateStatus(status.state(),status.lastReceived(),status.observedAt(),null,status.contactLost());
         var described=HeartRatePanel.describe(context,hr,withoutAddress);boolean fresh=!described.bpm().equals(context.getString(R.string.hr_empty_value));
         boolean connected=status.state()==BleConnectionSession.State.CONNECTED;

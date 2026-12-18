@@ -15,7 +15,7 @@ class P091Gates(unittest.TestCase):
         self.assertEqual('离线路线规划',catalogs[1]['p09_title'])
         self.assertTrue(all('p09_error_'+x in catalogs[1] for x in ['no_map','corrupt_map','outside_map','no_roads','snap','disconnected','limit','cancelled']))
     def test_new_reservation_does_not_disable_old_readers(self):
-        all_rows=release_policy.ledger_history();rows=[r for r in all_rows if r['versionCode']<=6785];self.assertEqual(6785,rows[-1]['versionCode']);self.assertEqual(6784,rows[-2]['versionCode']);self.assertEqual(6786,all_rows[-1]['versionCode'])
+        all_rows=release_policy.ledger_history();rows=[r for r in all_rows if r['versionCode']<=6785];self.assertEqual(6785,rows[-1]['versionCode']);self.assertEqual(6784,rows[-2]['versionCode']);self.assertEqual(6786,all_rows[-2]['versionCode']);self.assertEqual(6787,all_rows[-1]['versionCode'])
         original=json.loads(Path('release-ledger.json').read_text());invalid=copy.deepcopy(original);invalid['allocations'][-1]['versionName']='v0.1.0-p0.9.9'
         with patch.object(Path,'read_text',return_value=json.dumps(invalid)),self.assertRaises(SystemExit):release_policy.ledger_history()
     def test_release_rejects_missing_or_new_skips(self):

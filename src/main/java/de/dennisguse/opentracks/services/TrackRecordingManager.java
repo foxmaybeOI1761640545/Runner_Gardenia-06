@@ -72,14 +72,21 @@ public class TrackRecordingManager implements SharedPreferences.OnSharedPreferen
         contentProviderUtils = new ContentProviderUtils(context);
     }
 
-    synchronized Track.Id startNewTrack() {
+    private ActivityType recordedType;
+    ActivityType recordedType() { return recordedType; }
+
+    synchronized Track.Id startNewTrack() { return startNewTrack(null); }
+
+    synchronized Track.Id startNewTrack(ActivityType requested) {
         TrackPoint segmentStartTrackPoint = trackPointCreator.createSegmentStartManual();
 
         ZoneOffset zoneOffset = ZoneOffset.systemDefault().getRules().getOffset(segmentStartTrackPoint.getTime());
         trackStatisticsUpdater = new TrackStatisticsUpdater(segmentStartTrackPoint);
 
         Statistics initialStatistics = trackStatisticsUpdater.getTrackStatistics();
-        String activityTypeLocalized = PreferencesUtils.getDefaultActivityTypeLocalized();
+        String activityTypeLocalized = requested == null ? PreferencesUtils.getDefaultActivityTypeLocalized()
+                : context.getString(requested.getLocalizedStringId());
+        recordedType = requested == null ? ActivityType.findByLocalizedString(context, activityTypeLocalized) : requested;
 
         trackId = contentProviderUtils.insertTrack(
                 new Track(
@@ -88,7 +95,7 @@ public class TrackRecordingManager implements SharedPreferences.OnSharedPreferen
                         "",
                         "",
                         activityTypeLocalized,
-                        ActivityType.findByLocalizedString(context, activityTypeLocalized),
+                        recordedType,
                         zoneOffset,
                         initialStatistics
                 )
@@ -116,6 +123,7 @@ public class TrackRecordingManager implements SharedPreferences.OnSharedPreferen
             return false;
         }
 
+        recordedType = track.activityType();
         trackStatisticsUpdater = new TrackStatisticsUpdater(track.statistics());
         onNewTrackPoint(trackPointCreator.createSegmentStartManual());
 
@@ -284,13 +292,15 @@ public class TrackRecordingManager implements SharedPreferences.OnSharedPreferen
 
     private void insertTrackPointHelper(@NonNull TrackPoint trackPoint) {
         try {
-            contentProviderUtils.insertTrackPoint(trackPoint, trackId);
+            if (contentProviderUtils.insertTrackPoint(trackPoint, trackId) == null)
+                throw new SQLiteException("Missing inserted point");
             trackStatisticsUpdater.addTrackPoint(trackPoint);
 
             contentProviderUtils.updateTrackStatistics(trackId, trackStatisticsUpdater.getTrackStatistics());
             lastStoredTrackPoint = trackPoint;
             if (trackPoint.position().hasLocation()) {
                 lastStoredTrackPointWithLocation = lastStoredTrackPoint;
+                de.dennisguse.opentracks.p0.gps.GpsDiagnostics.stored();
             }
         } catch (SQLiteException e) {
             // TODO Remove; if this is a problem; use a synchronized method.
@@ -298,7 +308,9 @@ public class TrackRecordingManager implements SharedPreferences.OnSharedPreferen
              * Insert failed, most likely because of SqlLite error code 5 (SQLite_BUSY).
              * This is expected to happen extremely rarely (if our listener gets invoked twice at about the same time).
              */
-            Log.w(TAG, "SQLiteException", e);
+            de.dennisguse.opentracks.p0.gps.GpsDiagnostics.storageError();
+            if (trackPoint.isSegmentManualEnd()) throw e;
+            Log.w(TAG, "Track point storage failed", e);
         }
     }
 

@@ -12,7 +12,7 @@ import de.dennisguse.opentracks.settings.UnitSystem;
 final class HistoryVisualization {
     private HistoryVisualization() {}
     static HistoryTrackData load(WorkoutRepository repository, Track.Id id, Runnable checkCancelled) {
-        HistoryTrackData data = new HistoryTrackData();
+        HistoryTrackData data = new HistoryTrackData(repository.find(id).track().activityType().name());
         TrackStatisticsUpdater[] clock = {null};
         Instant[] last = {null}; boolean[] paused = {false};
         repository.forEachPoint(id, point -> {

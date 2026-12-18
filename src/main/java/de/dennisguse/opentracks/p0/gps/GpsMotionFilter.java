@@ -18,7 +18,18 @@ public final class GpsMotionFilter {
     private static final double START_WITHOUT_SPEED_METERS = 10.0;
     private static final long START_WITHOUT_SPEED_NANOS = 5_000_000_000L;
     private static final long MAX_FIX_GAP_NANOS = 15_000_000_000L;
-    private static final double MAX_SPEED_MPS = 20.0;
+    private final GpsActivityProfile policy;
+    private GpsEvent decision = GpsEvent.GPS_ACQUIRING;
+    private Fix penultimate;
+
+    public GpsMotionFilter() { this(GpsActivityProfile.RUN); }
+    public GpsMotionFilter(GpsActivityProfile policy) { this.policy = policy; }
+    public synchronized GpsEvent decision() { return decision; }
+
+    private Result reject(GpsEvent reason) {
+        decision = reason;
+        return Result.rejected();
+    }
     private static final double BASE_JUMP_ALLOWANCE_METERS = 8.0;
     private static final double MAX_ACCURACY_ALLOWANCE_METERS = 15.0;
     private static final int STOP_CONFIRMATION_FIXES = 4;
@@ -28,7 +39,16 @@ public final class GpsMotionFilter {
     private enum State { UNKNOWN, STATIONARY, MOVING }
 
     public record Fix(double latitude, double longitude, boolean hasAccuracy, double accuracyMeters,
-                      boolean hasSpeed, double speedMetersPerSecond, long elapsedRealtimeNanos) {}
+                      boolean hasSpeed, double speedMetersPerSecond, long elapsedRealtimeNanos,
+                      double speedAccuracy) {
+        public Fix(double lat, double lon, boolean accurate, double accuracy, boolean speed,
+                   double mps, long elapsed) {
+            this(lat, lon, accurate, accuracy, speed, mps, elapsed, Double.NaN);
+        }
+        boolean trustedSpeed() {
+            return hasSpeed && (Double.isNaN(speedAccuracy) || (speedAccuracy >= 0 && speedAccuracy <= 3));
+        }
+    }
 
     public record Result(boolean accepted, boolean stationary, double latitude, double longitude,
                          boolean hasSpeed, double speedMetersPerSecond, boolean segmentStart) {
@@ -48,7 +68,11 @@ public final class GpsMotionFilter {
     private long lastSeenNanos;
 
     public synchronized Result update(Fix fix) {
-        if (!valid(fix) || fix.elapsedRealtimeNanos() <= lastSeenNanos) return Result.rejected();
+        GpsEvent invalid = validate(fix);
+        if (invalid != null) return reject(invalid);
+        if (fix.elapsedRealtimeNanos() <= lastSeenNanos)
+            return reject(fix.elapsedRealtimeNanos() == lastSeenNanos ? GpsEvent.GPS_DUPLICATE : GpsEvent.GPS_TIME_REVERSED);
+        decision = GpsEvent.GPS_FIX_ACCEPTED;
         long receivedGap = lastSeenNanos == 0 ? 0 : fix.elapsedRealtimeNanos() - lastSeenNanos;
         lastSeenNanos = fix.elapsedRealtimeNanos();
 
@@ -71,9 +95,10 @@ public final class GpsMotionFilter {
                 double plausibilitySeconds = jumpRejections > 0
                         ? receivedGap / 1_000_000_000.0 : secondsFromPrevious;
                 double allowed = Math.max(BASE_JUMP_ALLOWANCE_METERS, accuracyAllowance)
-                        + MAX_SPEED_MPS * plausibilitySeconds;
-                boolean impossibleSpeed = fix.hasSpeed() && fix.speedMetersPerSecond() > MAX_SPEED_MPS;
-                if (distanceFromPrevious > allowed || impossibleSpeed) {
+                        + policy.speedLimit() * plausibilitySeconds;
+                GpsEvent reason = distanceFromPrevious > allowed ? GpsEvent.GPS_JUMP_REJECTED
+                        : dynamics(previous, fix, secondsFromPrevious, distanceFromPrevious, accuracyAllowance);
+                if (reason != null) {
                     // Count a relocation only when the rejected fixes themselves form
                     // a credible local sequence. Three unrelated jumps are not a new track.
                     if (relocationCandidate == null || !consistent(relocationCandidate, fix)) {
@@ -82,7 +107,7 @@ public final class GpsMotionFilter {
                         jumpRejections++;
                     }
                     relocationCandidate = fix;
-                    if (jumpRejections < MAX_JUMP_REJECTIONS) return Result.rejected();
+                    if (jumpRejections < MAX_JUMP_REJECTIONS) return reject(reason);
                     // Three consecutive, spatially consistent fixes at a new location are
                     // treated as a real relocation. The recorder marks a segment boundary.
                     resetState();
@@ -95,7 +120,9 @@ public final class GpsMotionFilter {
         }
 
         lastSeenNanos = fix.elapsedRealtimeNanos();
-        double observedSpeed = fix.hasSpeed() ? fix.speedMetersPerSecond()
+        penultimate = previous;
+        if (segmentStart) decision = GpsEvent.GPS_RECOVERED;
+        double observedSpeed = fix.trustedSpeed() ? fix.speedMetersPerSecond()
                 : previous != null && secondsFromPrevious > 0
                 ? distanceFromPrevious / secondsFromPrevious : Double.NaN;
 
@@ -111,13 +138,14 @@ public final class GpsMotionFilter {
         if (state == State.STATIONARY) {
             double fromAnchor = distanceMeters(stationaryAnchor, fix);
             boolean movementEvidence;
-            if (fix.hasSpeed()) {
+            if (fix.trustedSpeed()) {
                 movementEvidence = observedSpeed >= START_SPEED_MPS
                         || (observedSpeed >= SLOW_START_SPEED_MPS
                         && fromAnchor >= Math.max(START_RADIUS_METERS,
                         Math.min(10, stationaryAnchor.accuracyMeters() + fix.accuracyMeters())));
             } else {
-                movementEvidence = fromAnchor >= START_WITHOUT_SPEED_METERS
+                movementEvidence = (policy == GpsActivityProfile.CAR && fromAnchor > 2 * Math.max(8, fix.accuracyMeters()))
+                        || fromAnchor >= START_WITHOUT_SPEED_METERS
                         && fix.elapsedRealtimeNanos() - stationaryAnchor.elapsedRealtimeNanos()
                         >= START_WITHOUT_SPEED_NANOS;
             }
@@ -168,6 +196,7 @@ public final class GpsMotionFilter {
     private void resetState() {
         state = State.UNKNOWN;
         previous = null;
+        penultimate = null;
         stationaryAnchor = null;
         stopCandidateStart = null;
         lowSpeedFixes = 0;
@@ -177,22 +206,45 @@ public final class GpsMotionFilter {
         lastSeenNanos = 0;
     }
 
-    private static boolean consistent(Fix first, Fix next) {
+    private boolean consistent(Fix first, Fix next) {
         long gap = next.elapsedRealtimeNanos() - first.elapsedRealtimeNanos();
         double allowance = Math.max(BASE_JUMP_ALLOWANCE_METERS,
                 Math.min(MAX_ACCURACY_ALLOWANCE_METERS, first.accuracyMeters() + next.accuracyMeters()));
         return gap > 0 && gap <= MAX_FIX_GAP_NANOS
-                && distanceMeters(first, next) <= allowance + MAX_SPEED_MPS * gap / 1_000_000_000.0;
+                && distanceMeters(first, next) <= allowance + policy.speedLimit() * gap / 1_000_000_000.0;
     }
 
-    private static boolean valid(Fix fix) {
-        return fix != null && Double.isFinite(fix.latitude()) && Math.abs(fix.latitude()) <= 90
-                && Double.isFinite(fix.longitude()) && Math.abs(fix.longitude()) <= 180
-                && fix.hasAccuracy() && Double.isFinite(fix.accuracyMeters())
-                && fix.accuracyMeters() >= 0
-                && (!fix.hasSpeed() || (Double.isFinite(fix.speedMetersPerSecond())
-                && fix.speedMetersPerSecond() >= 0 && fix.speedMetersPerSecond() <= MAX_SPEED_MPS))
-                && fix.elapsedRealtimeNanos() > 0;
+    public GpsEvent validate(Fix f) {
+        if (f == null || !Double.isFinite(f.latitude) || Math.abs(f.latitude) > 90
+                || !Double.isFinite(f.longitude) || Math.abs(f.longitude) > 180)
+            return GpsEvent.GPS_INVALID_COORDINATES;
+        if (f.elapsedRealtimeNanos <= 0) return GpsEvent.GPS_STALE_FIX;
+        if (!f.hasAccuracy || !Double.isFinite(f.accuracyMeters) || f.accuracyMeters < 0
+                || f.accuracyMeters > policy.accuracyLimit()) return GpsEvent.GPS_LOW_ACCURACY;
+        if (f.hasSpeed && (!Double.isFinite(f.speedMetersPerSecond)
+                || f.speedMetersPerSecond < 0 || f.speedMetersPerSecond > policy.speedLimit()))
+            return GpsEvent.GPS_SPEED_REJECTED;
+        return null;
+    }
+
+    private GpsEvent dynamics(Fix a, Fix b, double seconds, double distance, double uncertainty) {
+        double dv = policy.accelerationLimit() * seconds;
+        if (a.trustedSpeed() && b.trustedSpeed()) {
+            double delta = Math.abs(b.speedMetersPerSecond - a.speedMetersPerSecond);
+            if (delta > dv + 5) return GpsEvent.GPS_ACCELERATION_REJECTED;
+            double expected = (a.speedMetersPerSecond + b.speedMetersPerSecond) * seconds / 2;
+            if (distance > expected + Math.max(15, uncertainty * 2) + dv * seconds / 2)
+                return GpsEvent.GPS_JUMP_REJECTED;
+        }
+        // A high speed reversal in one sample is characteristic of a reflected fix.
+        if (penultimate != null && seconds <= 2 && distance > Math.max(18, uncertainty * 2)) {
+            double before = distanceMeters(penultimate, a);
+            double dt = (a.elapsedRealtimeNanos - penultimate.elapsedRealtimeNanos) / 1e9;
+            if (dt > 0 && dt <= 2 && before > 18 && distanceMeters(penultimate, b) < .5 * (before + distance)
+                    && before / dt + distance / seconds > dv + 15)
+                return GpsEvent.GPS_DIRECTION_REJECTED;
+        }
+        return null;
     }
 
     private static Result stationary(Fix anchor, boolean segmentStart) {

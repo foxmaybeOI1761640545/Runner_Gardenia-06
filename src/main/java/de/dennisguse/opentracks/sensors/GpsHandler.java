@@ -8,7 +8,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.VisibleForTesting;
 
 import de.dennisguse.opentracks.R;
-import de.dennisguse.opentracks.p0.gps.GpsMotionFilter;
+import de.dennisguse.opentracks.p0.gps.*;
 import de.dennisguse.opentracks.data.models.Distance;
 import de.dennisguse.opentracks.data.models.Position;
 import de.dennisguse.opentracks.sensors.driver.Driver;
@@ -29,8 +29,13 @@ public class GpsHandler extends SensorHandler<Location, Position> {
     private GpsStatusManager gpsStatusManager;
     private Distance thresholdHorizontalAccuracy;
     private volatile long latestElapsedNanos;
-    private final GpsMotionFilter motionFilter = new GpsMotionFilter();
-    private final GpsMotionFilter previewMotionFilter = new GpsMotionFilter();
+    private GpsMotionFilter motionFilter = new GpsMotionFilter();
+    private GpsMotionFilter previewMotionFilter = new GpsMotionFilter();
+
+    public void useProfile(GpsActivityProfile profile) {
+        motionFilter = new GpsMotionFilter(profile);
+        previewMotionFilter = new GpsMotionFilter(profile);
+    }
 
     /** A manual recording boundary can occur while a visible map keeps GPS connected. */
     public void beginRecordingSegment() {
@@ -89,7 +94,7 @@ public class GpsHandler extends SensorHandler<Location, Position> {
     /** Last actual GPS measurement, with its original timestamp/accuracy; never consumes recording data. */
     public Position latestPosition() {
         Position current = latestRecordingPosition;
-        return current != null ? current : gpsStatusManager.latestPosition();
+        return current;
     }
 
     @Override
@@ -119,17 +124,20 @@ public class GpsHandler extends SensorHandler<Location, Position> {
         // Unregistering a driver cannot turn an already queued callback into
         // data for a new sensor lifetime, including rapid foreground re-entry.
         if (aggregator == null || sensorManager.getGpsHandler() != this) return;
+        GpsDiagnostics.raw(location);
         if (!trackPointCreator.acceptGpsLocation(location, thresholdHorizontalAccuracy)) return;
 
         // Keep the status path honest: invalid/weak fixes remain visible as GPS warnings,
         // but they are never sent to the recorder or motion filter.
         Position rawPosition = Position.of(location, trackPointCreator.getNow());
-        gpsStatusManager.onNewTrackPoint(rawPosition);
+
         if (!rawPosition.hasValidLocation()) {
+            GpsDiagnostics.reject(GpsEvent.GPS_INVALID_COORDINATES);
             Log.w(TAG, "Ignore newTrackPoint. Location is invalid.");
             return;
         }
         if (!rawPosition.fulfillsAccuracy(thresholdHorizontalAccuracy)) {
+            GpsDiagnostics.reject(GpsEvent.GPS_LOW_ACCURACY);
             Log.d(TAG, "Ignore newTrackPoint. Poor accuracy.");
             return;
         }
@@ -141,6 +149,7 @@ public class GpsHandler extends SensorHandler<Location, Position> {
                     location.hasSpeed(), location.hasSpeed() ? location.getSpeed() : Double.NaN,
                     location.getElapsedRealtimeNanos()));
             if (!filtered.accepted()) {
+                GpsDiagnostics.reject(previewMotionFilter.decision());
                 trackPointCreator.sendGpsStatus(GpsStatusValue.GPS_SIGNAL_BAD);
                 return;
             }
@@ -157,21 +166,25 @@ public class GpsHandler extends SensorHandler<Location, Position> {
                     location.getLatitude(), location.getLongitude(),
                     location.hasAccuracy(), location.getAccuracy(),
                     location.hasSpeed(), location.hasSpeed() ? location.getSpeed() : Double.NaN,
-                    elapsed));
+                    elapsed, location.hasSpeedAccuracy() ? location.getSpeedAccuracyMetersPerSecond() : Double.NaN));
             if (!filtered.accepted()) {
-                Log.w(TAG, "Ignore GPS outlier; waiting for a stable fix.");
+                GpsDiagnostics.reject(motionFilter.decision());
+                trackPointCreator.sendGpsStatus(GpsStatusValue.GPS_SIGNAL_BAD);
                 return;
             }
 
             recordingLocation = new Location(location);
             recordingLocation.setLatitude(filtered.latitude());
             recordingLocation.setLongitude(filtered.longitude());
-            if (filtered.hasSpeed()) recordingLocation.setSpeed((float) filtered.speedMetersPerSecond());
+            if (location.hasSpeed() && filtered.hasSpeed() && filtered.speedMetersPerSecond() == 0)
+                recordingLocation.setSpeed(0);
+            // Missing measurements stay missing in SQLite. History marks its own estimates.
             if (filtered.segmentStart() || segmentAfterReconnect) trackPointCreator.requestAutomaticSegmentStart();
             segmentAfterReconnect = false;
             recordingFixSeen = true;
         }
 
+        GpsDiagnostics.accept(trackPointCreator.isRecording() && motionFilter.decision() == GpsEvent.GPS_RECOVERED);
         Position position = Position.of(recordingLocation, trackPointCreator.getNow());
         latestRecordingPosition = position;
         long elapsed = recordingLocation.getElapsedRealtimeNanos();
