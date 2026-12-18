@@ -1,0 +1,60 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="31" failures="1" errors="0" skipped="0" time="0.000" timestamp="2026-12-15T05:23:44" hostname="localhost">
+  <testsuite name="de.dennisguse.opentracks.p0.routes.planner.P09PlannerUiTest" tests="18" failures="1" errors="0" skipped="0" time="331.545" timestamp="2026-12-15T05:23:44" hostname="localhost">
+    <properties>
+      <property name="device" value="_mediumPhoneReproducibleDebugAndroidTest" />
+    </properties>
+    <testcase name="createRouteButtonLaunchesPlanner" classname="de.dennisguse.opentracks.p0.routes.planner.P09PlannerUiTest" time="6.215" />
+    <testcase name="realRoadGraphAndMultiLegRouteRenderWithoutRecording" classname="de.dennisguse.opentracks.p0.routes.planner.P09PlannerUiTest" time="5.048" />
+    <testcase name="chineseAndEnglishPlannerResourcesAndDialogs" classname="de.dennisguse.opentracks.p0.routes.planner.P09PlannerUiTest" time="23.824" />
+    <testcase name="createRouteButtonPreventsDuplicateLaunch" classname="de.dennisguse.opentracks.p0.routes.planner.P09PlannerUiTest" time="3.958" />
+    <testcase name="dragAndPinchDoNotCreateSelections" classname="de.dennisguse.opentracks.p0.routes.planner.P09PlannerUiTest" time="6.536" />
+    <testcase name="cancellationRotationAndBoundsFailureDoNotBlockMainThread" classname="de.dennisguse.opentracks.p0.routes.planner.P09PlannerUiTest" time="11.129" />
+    <testcase name="twentyViaOrderReplacementDeletionAndUiReorder" classname="de.dennisguse.opentracks.p0.routes.planner.P09PlannerUiTest" time="13.579" />
+    <testcase name="eightThemeRealMapScreenshotsAndSavedDetails" classname="de.dennisguse.opentracks.p0.routes.planner.P09PlannerUiTest" time="38.015">
+      <failure>java.lang.AssertionError: Actual map framebuffer not ready: p09-precision-light-preview sampledS/E/W/roads/raster/path=[625, 350, 628, 294, 2521, 0] emptyBackground=36/25320
+	at org.junit.Assert.fail(Assert.java:89)
+	at de.dennisguse.opentracks.p0.routes.planner.P09PlannerUiTest.captureRenderedMap(P09PlannerUiTest.java:91)
+	at de.dennisguse.opentracks.p0.routes.planner.P09PlannerUiTest.eightThemeRealMapScreenshotsAndSavedDetails(P09PlannerUiTest.java:164)
+</failure>
+    </testcase>
+    <testcase name="coordinateInputAndActualOfflinePoiSearch" classname="de.dennisguse.opentracks.p0.routes.planner.P09PlannerUiTest" time="43.783" />
+    <testcase name="missingAndCorruptMapKeepStopsAndNoFakeRoute" classname="de.dennisguse.opentracks.p0.routes.planner.P09PlannerUiTest" time="4.532" />
+    <testcase name="createPlanSaveReturnAndReopenFromLibrary" classname="de.dennisguse.opentracks.p0.routes.planner.P09PlannerUiTest" time="18.272" />
+    <testcase name="importGpxButtonStillLaunchesImporter" classname="de.dennisguse.opentracks.p0.routes.planner.P09PlannerUiTest" time="3.778" />
+    <testcase name="eightThemeLibraryActionsAndLargeChineseSmallScreens" classname="de.dennisguse.opentracks.p0.routes.planner.P09PlannerUiTest" time="75.675" />
+    <testcase name="activeWorkoutKeepsItsGpsOwnerAndHistoryDuringPlanning" classname="de.dennisguse.opentracks.p0.routes.planner.P09PlannerUiTest" time="5.548" />
+    <testcase name="saveReopenLibraryDetailAndExistingFollowGeometry" classname="de.dennisguse.opentracks.p0.routes.planner.P09PlannerUiTest" time="9.294" />
+    <testcase name="noMatchingOfflinePoiDoesNotChangeStops" classname="de.dennisguse.opentracks.p0.routes.planner.P09PlannerUiTest" time="42.007" />
+    <testcase name="routeLibraryShowsCreateAndImportActions" classname="de.dennisguse.opentracks.p0.routes.planner.P09PlannerUiTest" time="4.396" />
+    <testcase name="tapAndLongPressSelectStartEndAndVia" classname="de.dennisguse.opentracks.p0.routes.planner.P09PlannerUiTest" time="15.956" />
+  </testsuite>
+  <testsuite name="de.dennisguse.opentracks.p0.routes.planner.P092PoiPersistenceTest" tests="2" failures="0" errors="0" skipped="0" time="35.910" timestamp="2026-12-15T05:23:44" hostname="localhost">
+    <properties>
+      <property name="device" value="_mediumPhoneReproducibleDebugAndroidTest" />
+    </properties>
+    <testcase name="realMapNamesPersistAcrossIndexReopenAndSearchScope" classname="de.dennisguse.opentracks.p0.routes.planner.P092PoiPersistenceTest" time="35.892" />
+    <testcase name="corruptIndexIsRebuiltWithoutServingPartialRows" classname="de.dennisguse.opentracks.p0.routes.planner.P092PoiPersistenceTest" time="0.018" />
+  </testsuite>
+  <testsuite name="de.dennisguse.opentracks.p0.routes.planner.P092LocationTest" tests="10" failures="0" errors="0" skipped="0" time="27.081" timestamp="2026-12-15T05:23:44" hostname="localhost">
+    <properties>
+      <property name="device" value="_mediumPhoneReproducibleDebugAndroidTest" />
+    </properties>
+    <testcase name="locationPermissionRequestedOnlyOnUserAction" classname="de.dennisguse.opentracks.p0.routes.planner.P092LocationTest" time="3.230" />
+    <testcase name="approximateLocationShowsAccuracyWarning" classname="de.dennisguse.opentracks.p0.routes.planner.P092LocationTest" time="2.514" />
+    <testcase name="locationStartSurvivesConfigurationChange" classname="de.dennisguse.opentracks.p0.routes.planner.P092LocationTest" time="3.476" />
+    <testcase name="newLocationDoesNotOverwriteManualStart" classname="de.dennisguse.opentracks.p0.routes.planner.P092LocationTest" time="3.071" />
+    <testcase name="staleLocationIsNotPresentedAsFresh" classname="de.dennisguse.opentracks.p0.routes.planner.P092LocationTest" time="0.793" />
+    <testcase name="plannerCentersOnLastKnownLocation" classname="de.dennisguse.opentracks.p0.routes.planner.P092LocationTest" time="2.540" />
+    <testcase name="locationPermissionDeniedKeepsManualPlanning" classname="de.dennisguse.opentracks.p0.routes.planner.P092LocationTest" time="3.865" />
+    <testcase name="locationTimeoutCanBeCancelled" classname="de.dennisguse.opentracks.p0.routes.planner.P092LocationTest" time="1.022" />
+    <testcase name="locationDoesNotStartWorkout" classname="de.dennisguse.opentracks.p0.routes.planner.P092LocationTest" time="2.869" />
+    <testcase name="useMyLocationSetsStartPoint" classname="de.dennisguse.opentracks.p0.routes.planner.P092LocationTest" time="3.701" />
+  </testsuite>
+  <testsuite name="de.dennisguse.opentracks.p0.routes.planner.P092TopologyStoreTest" tests="1" failures="0" errors="0" skipped="0" time="0.112" timestamp="2026-12-15T05:23:44" hostname="localhost">
+    <properties>
+      <property name="device" value="_mediumPhoneReproducibleDebugAndroidTest" />
+    </properties>
+    <testcase name="invalidReplacementKeepsPreviouslyVerifiedTopology" classname="de.dennisguse.opentracks.p0.routes.planner.P092TopologyStoreTest" time="0.112" />
+  </testsuite>
+</testsuites>

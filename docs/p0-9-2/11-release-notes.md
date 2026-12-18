@@ -5,3 +5,5 @@
 候选版com.fox.runner；诊断版com.fox.runner.diagnostic，数据隔离，需单独导入同SHA地图。正式候选不暴露实验参数。原运动记录、BLE、schema43、GPX和跟随实现保留。
 
 固定证书签名、P0.9.1原位升级、真实GNSS与全部户外可靠性尚未批准/验收。当前不是公开Release，不创建Tag，不更改历史APK及证据。
+
+最终自动化Run49471542804成功；403 JVM/630已执行原生/278 Python/2进程专项全通过，1既有跳过不计通过。轻量双下载包Run49482474297保持同一受测APK字节；Release Candidate仍unsigned。详见30-final-delivery.md。

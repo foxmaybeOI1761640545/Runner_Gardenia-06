@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="2" failures="2" errors="0" skipped="0" time="0.000" timestamp="2026-12-14T16:05:52" hostname="localhost">
+  <testsuite name="de.dennisguse.opentracks.p0.routes.planner.P092IndexProcessProbe" tests="2" failures="2" errors="0" skipped="0" time="181.734" timestamp="2026-12-14T16:05:52" hostname="localhost">
+    <properties>
+      <property name="device" value="_mediumPhoneDiagnosticDebugAndroidTest" />
+    </properties>
+    <testcase name="firstProcessBuildsIndex" classname="de.dennisguse.opentracks.p0.routes.planner.P092IndexProcessProbe" time="181.714">
+      <failure>java.lang.AssertionError: RESOURCE_LIMIT · Offline resource limit reached. Reduce the area or number of points and try again.
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at org.junit.Assert.assertFalse(Assert.java:65)
+	at de.dennisguse.opentracks.p0.routes.planner.P092IndexProcessProbe.lookup(P092IndexProcessProbe.java:24)
+	at de.dennisguse.opentracks.p0.routes.planner.P092IndexProcessProbe.firstProcessBuildsIndex(P092IndexProcessProbe.java:30)
+</failure>
+    </testcase>
+    <testcase name="secondProcessReusesIdenticalIndex" classname="de.dennisguse.opentracks.p0.routes.planner.P092IndexProcessProbe" time="0.020">
+      <failure>java.lang.AssertionError: Orchestrator must retain files and execute first method first
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at de.dennisguse.opentracks.p0.routes.planner.P092IndexProcessProbe.secondProcessReusesIdenticalIndex(P092IndexProcessProbe.java:35)
+</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

@@ -74,3 +74,25 @@ MapDataStore.extractLocalized returns only the selected language from the encode
 name. A default-language reader alone cannot index both stored zh/en variants.
 Persistent index v3 reads default, en and zh per checkpoint transaction; absent
 source aliases remain unavailable. This does not invent translated names.
+
+## Confirmed real-map candidate defect
+
+The public P091 three-stop fixture was replayed under all 72 configurations.
+K1 failed all 18 filter/radius settings; K3/K5/K10 succeeded all 54, about
+5145.335 m. The nearest destination candidate at 0.01186 m belongs to weak
+component9; the second at 0.05471 m belongs to component3 containing the prior
+stops. No artificial cross-component edge was added. See full experiment JSON.
+This is a confirmed single-candidate root cause, not a claimed reproduction of
+the user's Jieyang screenshots or a proof that the source OSM itself is broken.
+
+## Android evidence: full-map name-query allocation defect
+
+Run49314620788 executed all631 native cases:626 passed,4 failed,1 legacy skip; all10 location cases passed. The standalone persistent name-index test took290.404s; production's180s limit and old UI120s deadline failed. Its raw log recorded about1950 GC events, repeatedly reclaiming80+MB. This is actual emulator evidence, not a physical-phone benchmark.
+
+Mapsforge0.25 QueryCalculations.calculateTileBitmask(upperLeft,lowerRight,difference) creates a Tile for every high-zoom child in the requested range. On the fixed map maxZoom21/baseZoom14/67808blocks, this means1110966272 child Tile allocations per language, over3.3billion for three language views. SQL batching alone does not remove this cause.
+
+Fix: request whole base tiles and use a per-MapFile MapCallback to keep queryZoomLevel at21. QueryParameters then bypasses child-bitmask enumeration while processBlock still selects the highest-detail zoom-table row. The callback is restored in finally; no static filter or renderer setting changes. A real Dongshan batch returned identical99 Named Ways/70 POIs/116 unique name records; dedicated JVM regression compares default/zh/en and callback/filter restoration. The sample JVM query was36ms vs3ms, not a phone performance claim. Run49468966049 subsequently verified34324ms cold build and514ms cached search across distinct PIDs; this resolved the index budget failures. Its remaining map-frame failure is separately documented.
+
+## Fixed-map source name mismatch for the screenshot query
+
+A full highest-detail readNamedItems scan in default/zh/en on the fixed SHA map contains `揭东区政府`, but no name/available alias contains the complete query `揭东区人民政府`. Each view returned425311 named-way records and269580 POI records before persistent deduplication. Raw name-only JSON/driver are in evidence/government-name-audit; no precise coordinates exported. The shorter stored name can be searched. No geographic/official alias is invented. This is a confirmed property of the pinned map, not proof that the phone screenshot used the same map SHA or a complete replay of its interaction.

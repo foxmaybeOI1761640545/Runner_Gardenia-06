@@ -7,3 +7,7 @@
 新增72组对照使用同一真实.map。坐标是公开东山示例，无GPS；道路拓扑专项的合成图只验证算法，不代替真实地图。地图矩形内仍可能存在coverage polygon空洞，状态BBOX_ONLY_POLYGON_UNVERIFIED。
 
 地图生产对照已建立独立workflow_dispatch。必须提供固定PBF与原覆盖GeoJSON及各自SHA，检验后才建baseline/way-clipping/polygon-clipping/simplification/tag-values/tag-conf六种实验图，独立输出不替换正式图。当前无固定源PBF，故未运行生产对照，尚未验证新tag-conf配置与Reader统计；不能标记通过。
+
+补充实际多边形证据：历史Git blob6cfaf0…保留了经同源PBF重建验收的覆盖GeoJSON，SHA c1dcdece…58161e。它的source SHA和全部行政区relation选择与原地图manifest逐项相同。射线法（含内环）检验两组共五个公开输入点，全部位于该polygon内。详见intended-polygon-validation.json；这只排除这些点位于预期区域外的假设，不证明每条源道路或瓦片完整。原PBF日期链接返回404，没有使用今天的数据代替。
+
+最终源码634a5dd854d4d8e2989966d05889fb8522b09cd7的Run49471542804再次通过真实地图JVM/原生回归；原始real-map-jvm.json在报告ZIP，仍为2385节点/2620段/641ways/36瓦片，186点/5249.3711105367975米，前后SHA相同。最新144行两案例矩阵与交付APK同一源码，原较早矩阵保留。16个八主题选点/预览原生帧绑定PNG SHA、包含8条实际路径，见evidence/final/map-frame-audit.json。

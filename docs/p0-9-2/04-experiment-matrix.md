@@ -13,3 +13,5 @@
 指标包括raw road ways（跨查询重复计数）、walkable ways、节点、边、弱连通分量、最大分量占比、孤立/悬挂端点、候选道路/层/结构/分量/接受原因、吸附距离、GPS精度（无GPS则null）、路径距离、计算/读图耗时、Java已用堆内存与失败原因。内存不是RSS或峰值。
 
 错误使用稳定分类，未知错误不伪装成DISCONNECTED。旧K=1接口错误经实验适配器映射；无向弱分量不能证明有向步行路径存在。
+
+Mapsforge候选的layer为渲染编码（OSM layer+5）；sidecar候选为原OSM layer。wayId=0和osmIdAvailable=false表示.map未提供OSM身份，不把segment序号冒充Way ID。候选reason描述其是否通过几何/距离筛选；最终联合路线选择由路线状态和吸附距离体现。
