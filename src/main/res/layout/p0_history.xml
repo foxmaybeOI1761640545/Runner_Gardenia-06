@@ -1,5 +1,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="?android:attr/colorBackground">
   <androidx.appcompat.widget.Toolbar android:id="@+id/p0_history_toolbar" android:layout_width="match_parent" android:layout_height="?attr/actionBarSize" />
+  <Button android:id="@+id/p093_retry" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/p093_retry" />
+  <Button android:id="@+id/p093_cancel" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/p093_cancel" />
   <TextView android:id="@+id/p0_history_status" android:accessibilityLiveRegion="polite" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="16dp" />
   <LinearLayout android:id="@+id/p05_batch_toolbar" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingHorizontal="12dp" android:visibility="gone">
     <TextView android:id="@+id/p05_selected_count" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="8dp" android:accessibilityLiveRegion="polite" android:textAppearance="?attr/textAppearanceTitleMedium" />

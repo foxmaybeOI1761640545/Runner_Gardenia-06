@@ -56,7 +56,7 @@ public class P0RecordingViewModel extends AndroidViewModel {
         } else if (session.phase()==RecordingSession.Phase.ACQUIRING_GPS) {
             if (observed!=null && observed.isRecording()) {
                 session=RecordingSession.recover(observed.getRecordingStatus().trackId().id(),true);
-                store.save(session);reloadHistory();
+                reloadHistory();
             } else session=RecordingSession.ready();
         }
         if (value!=null && value.state()==GpsPreparation.State.UNAVAILABLE)
@@ -64,10 +64,13 @@ public class P0RecordingViewModel extends AndroidViewModel {
         emit();
     }
     private void onStatus(RecordingStatus value) {
+        if (session.phase()==RecordingSession.Phase.FINISHING) return;
         if(value!=null&&value.isRecording()) {
-            session=RecordingSession.recover(value.trackId().id(),true);store.save(session);
-        } else if(session.phase()==RecordingSession.Phase.RECORDING) {
-            session=session.finish();store.save(session);reloadHistory();
+            session=RecordingSession.recover(value.trackId().id(),true);
+        } else if(session.phase()==RecordingSession.Phase.RECORDING || session.phase()==RecordingSession.Phase.PAUSED) {
+            var persisted = store.recover();
+            session = persisted.trackId() == null ? session.finish() : persisted;
+            reloadHistory();
         }
         emit();
     }
@@ -109,6 +112,9 @@ public class P0RecordingViewModel extends AndroidViewModel {
         observed.getGpsStatusObservable().removeObserver(gpsObserver);
         observed.getGpsPreparationObservable().removeObserver(preparationObserver);observed=null;
     }
+    public void previewActivity(ActivityType type) {
+        if (observed != null) observed.setPreviewActivity(type);
+    }
     public void pendingStart(ActivityType type) {pendingSport=type;pendingResume=false;}
     public void pendingResume() {pendingSport=null;pendingResume=true;}
     public void completePermission(boolean granted) {
@@ -121,7 +127,7 @@ public class P0RecordingViewModel extends AndroidViewModel {
         command(true,service->{
             PreferencesUtils.setDefaultActivityLocalized(getApplication().getString(type.getLocalizedStringId()));
             if(service.isRecording())return;
-            service.beginGpsAcquisition();
+            service.beginGpsAcquisition(type);
             if(service.isAcquiringGps())session=new RecordingSession(RecordingSession.Phase.ACQUIRING_GPS,null);
             data=RecordingData.NOT_RECORDING;
         });
@@ -130,21 +136,39 @@ public class P0RecordingViewModel extends AndroidViewModel {
     public void continueGpsAcquisition() { command(false,TrackRecordingService::continueGpsAcquisition); }
     public void pause() {
         if(session.phase()!=RecordingSession.Phase.RECORDING)return;
-        command(false,service->{session=session.pause();service.endCurrentTrack();service.stopIdleSensors();store.save(session);reloadHistory();});
+        long id = session.trackId();
+        command(false,service->{
+            service.closeWorkout(id,true);
+            session=store.recover();
+            reloadHistory();
+            service.stopIdleSensors();
+        });
     }
     public void resume() {
         if(session.phase()!=RecordingSession.Phase.PAUSED)return;
         command(true,service->{
             Track.Id id=new Track.Id(session.trackId());
+            if (!session.trackId().equals(store.recover().trackId())) throw new IllegalStateException("Stale resume");
             if(!service.isRecording())service.resumeP0Track(id);
             if(!service.isRecording())throw new IllegalStateException("Recording no longer exists");
-            session=session.resume();store.save(session);reloadHistory();
+            session=RecordingSession.recover(id.id(),true);reloadHistory();
         });
     }
     public void finish() {
         if(session.phase()!=RecordingSession.Phase.RECORDING&&session.phase()!=RecordingSession.Phase.PAUSED)return;
+        long id = session.trackId();
         command(false,service->{
-            session=session.finish();service.endCurrentTrack();service.stopIdleSensors();store.save(session);reloadHistory();
+            session=session.finishing();
+            emit();
+            try {
+                service.closeWorkout(id,false);
+                session=session.finish();
+                reloadHistory();
+            } catch (RuntimeException failure) {
+                session=service.isRecording() ? RecordingSession.recover(service.getRecordingStatus().trackId().id(),true) : store.recover();
+                throw failure;
+            }
+            service.stopIdleSensors();
         });
     }
     public void previewHeartRate(boolean reconnect) {

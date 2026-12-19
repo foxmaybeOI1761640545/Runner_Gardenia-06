@@ -29,6 +29,20 @@ import de.dennisguse.opentracks.settings.PreferencesUtils;
 /** P0 rendering and permission prompts; service and database work live behind the ViewModel. */
 public class P0Activity extends AbstractActivity {
     private P0HomeBinding binding;
+    private boolean changingSport;
+
+    // RadioGroup.clearCheck() can notify the previous id while unchecking it.
+    // Only the initiating group may change the other group's selection.
+    private void chooseSport(android.widget.RadioGroup other, int id) {
+        if (changingSport || id == View.NO_ID) return;
+        changingSport = true;
+        try {
+            other.clearCheck();
+        } finally {
+            changingSport = false;
+        }
+        updateSport();
+    }
     private P0RecordingViewModel model;
     private PreviewChartModel chartModel;
     private ActivityResultLauncher<String[]> locationRequest;
@@ -43,8 +57,17 @@ public class P0Activity extends AbstractActivity {
         notificationRequest=registerForActivityResult(new ActivityResultContracts.RequestPermission(),result->updateLocationPermission());
         binding.p0LocationPermission.setOnClickListener(view->locationRequest.launch(P0PermissionPolicy.location().toArray(new String[0])));
         binding.p0NotificationPermission.setOnClickListener(view->{if(android.os.Build.VERSION.SDK_INT>=33)notificationRequest.launch(Manifest.permission.POST_NOTIFICATIONS);});
+        binding.p0Sport.setOnCheckedChangeListener((group,id)->chooseSport(binding.p093Modes,id));
+        binding.p093Modes.setOnCheckedChangeListener((group,id)->chooseSport(binding.p0Sport,id));
+        if (de.dennisguse.opentracks.BuildConfig.ROUTING_LAB) {
+            var diagnostics = new android.widget.Button(this);
+            diagnostics.setText("GNSS Diagnostics");
+            diagnostics.setOnClickListener(v -> startActivity(new android.content.Intent().setClassName(this,
+                    "de.dennisguse.opentracks.p0.gps.GnssActivity")));
+            ((android.view.ViewGroup)findViewById(R.id.p03_content)).addView(diagnostics);
+        }
         binding.p0Start.setOnClickListener(view->{
-            ActivityType type=binding.p0Cycling.isChecked()?ActivityType.CYCLING:ActivityType.RUNNING;
+            ActivityType type=selectedSport();
             if(hasLocation())model.start(type);
             else {model.pendingStart(type);locationRequest.launch(P0PermissionPolicy.location().toArray(new String[0]));}
         });
@@ -86,9 +109,30 @@ public class P0Activity extends AbstractActivity {
     private RoutePreviewModel routeModel;
     private de.dennisguse.opentracks.data.models.Position currentGps;
     private RoutePreviewModel.Result currentRoute=new RoutePreviewModel.Result(java.util.List.of(),false,false);
+    private ActivityType selectedSport() {
+        if (binding.p093Drive.isChecked()) return ActivityType.DRIVING;
+        if (binding.p093Walk.isChecked()) return ActivityType.WALKING;
+        return binding.p0Cycling.isChecked() ? ActivityType.CYCLING : ActivityType.RUNNING;
+    }
+    private void updateSport() {
+        if (dashboard != null && model.snapshot().getValue()!=null) render(model.snapshot().getValue());
+    }
     private void render(P0RecordingViewModel.Snapshot value) {
+        var track = value.data().track();
+        boolean saved = track != null && value.session().trackId() != null && track.id().id() == value.session().trackId();
+        var type = saved && value.session().phase()!=RecordingSession.Phase.FINISHED ? track.activityType() : selectedSport();
+        dashboard.sport(type);
+        model.previewActivity(type);
+        boolean driving = saved && track.activityType()==ActivityType.DRIVING;
+        binding.p093Average.setVisibility(driving ? View.VISIBLE : View.GONE);
+        if (driving) {
+            var stats = value.data().trackStatistics();
+            double seconds = stats.totalDuration().toMillis()/1000d;
+            binding.p093Average.setText(getString(R.string.p093_average, MotionFormat.speed(seconds>0 ? stats.totalDistance().toM()/seconds : 0)));
+        }
         DashboardState state=DashboardState.from(this,value);dashboard.bind(state);
         currentGps=state.currentGps();
+        if (currentGps != null) de.dennisguse.opentracks.p0.gps.GpsDiagnostics.displayed();
         chartModel.bind(this,binding.p03HeartChart,value.preview());routeModel.refresh(value.session().trackId());
         binding.p04Route.bind(currentRoute,currentGps);updateLocationPermission();
     }

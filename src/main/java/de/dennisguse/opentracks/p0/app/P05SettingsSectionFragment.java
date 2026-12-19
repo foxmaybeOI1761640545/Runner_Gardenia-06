@@ -1,6 +1,7 @@
 package de.dennisguse.opentracks.p0.app;
 
 import android.content.Intent;
+import de.dennisguse.opentracks.data.models.ActivityType;
 import android.os.Bundle;
 import android.widget.Toast;
 import androidx.preference.ListPreference;
@@ -31,10 +32,31 @@ public class P05SettingsSectionFragment extends PreferenceFragmentCompat {
     private void motion(){
         ListPreference units=list(R.string.stats_units_key,R.string.settings_stats_units_title,R.array.stats_units_options,R.array.stats_units_values,R.string.stats_units_default);
         ListPreference rate=list(R.string.stats_rate_key,R.string.settings_stats_rate_title,rateEntries(units.getValue()),R.array.stats_rate_values,R.string.stats_rate_default);
-        units.setOnPreferenceChangeListener((preference,value)->{rate.setEntries(rateEntries((String)value));return true;});
+        java.util.List<ListPreference> overrides = new java.util.ArrayList<>();
+        units.setOnPreferenceChangeListener((preference,value)->{
+            rate.setEntries(rateEntries((String)value));
+            for (ListPreference option:overrides) option.setEntries(rateEntries((String)value));
+            return true;
+        });
+        rate.setOnPreferenceChangeListener((preference,value)->{
+            for (ListPreference option:overrides) option.setEnabled(getString(R.string.stats_rate_default).equals(value));
+            return true;
+        });
         Preference reset=P05SettingsHubFragment.row(requireContext());reset.setKey("p05_reset_metrics");reset.setTitle(R.string.p05_reset_metrics);
         reset.setSummary(R.string.p05_reset_metrics_summary);
         reset.setOnPreferenceClickListener(p->{PreferencesUtils.resetDashboardMetricLayout(PreferencesUtils.getGardeniaTheme());Toast.makeText(requireContext(),R.string.p05_metrics_reset,Toast.LENGTH_SHORT).show();return true;});getPreferenceScreen().addPreference(reset);
+        for (ActivityType sport:java.util.List.of(ActivityType.WALKING,ActivityType.RUNNING,ActivityType.CYCLING,ActivityType.DRIVING)) {
+            ListPreference option = new ListPreference(requireContext());
+            option.setKey("p093_rate_" + sport.name());
+            option.setTitle(sport.getLocalizedStringId());
+            option.setEntries(rateEntries(units.getValue()));
+            option.setEntryValues(R.array.stats_rate_values);
+            option.setDefaultValue(getString(R.string.stats_rate_default));
+            option.setEnabled(getString(R.string.stats_rate_default).equals(rate.getValue()));
+            option.setSummaryProvider(ListPreference.SimpleSummaryProvider.getInstance());
+            getPreferenceScreen().addPreference(option);
+            overrides.add(option);
+        }
     }
     private int rateEntries(String units){return "NAUTICAL".equals(units)?R.array.stats_rate_nautical_options:"METRIC".equals(units)?R.array.stats_rate_metric_options:R.array.stats_rate_imperial_options;}
     private ListPreference list(int key,int title,int entries,int values,int fallback){

@@ -14,6 +14,11 @@
           <com.google.android.material.button.MaterialButton android:id="@+id/p04_gps_status" style="@style/P05CompactStatus" android:text="@string/p05_gps_unavailable" app:icon="@drawable/p04_gps" />
           <com.google.android.material.button.MaterialButton android:id="@+id/p0_devices" style="@style/P05CompactStatus" android:text="@string/p05_heart_disconnected" app:icon="@drawable/p04_bluetooth" />
         </LinearLayout>
+        <RadioGroup android:id="@+id/p093_modes" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+          <RadioButton android:id="@+id/p093_walk" style="@style/P05SportChoice" android:text="@string/p093_walk" />
+          <RadioButton android:id="@+id/p093_drive" style="@style/P05SportChoice" android:text="@string/p093_drive" />
+        </RadioGroup>
+        <TextView android:id="@+id/p093_average" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/P04Label" android:visibility="gone" />
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:id="@+id/p03_state_card" android:paddingTop="10dp" android:paddingBottom="10dp">
           <TextView android:id="@+id/p0_recording_state" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/P04Label" android:text="@string/p02_idle" android:textColor="?attr/gardeniaAccentText" android:textSize="12sp" android:textStyle="bold" android:accessibilityLiveRegion="polite" android:gravity="center" />
           <TextView android:id="@+id/p02_status_detail" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/P04Label" android:text="@string/p02_idle_detail" android:textSize="11sp" android:layout_marginTop="3dp" android:gravity="center" />

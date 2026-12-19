@@ -72,14 +72,21 @@ public class TrackRecordingManager implements SharedPreferences.OnSharedPreferen
         contentProviderUtils = new ContentProviderUtils(context);
     }
 
-    synchronized Track.Id startNewTrack() {
+    private ActivityType recordedType;
+    ActivityType recordedType() { return recordedType; }
+
+    synchronized Track.Id startNewTrack() { return startNewTrack(null); }
+
+    synchronized Track.Id startNewTrack(ActivityType requested) {
         TrackPoint segmentStartTrackPoint = trackPointCreator.createSegmentStartManual();
 
         ZoneOffset zoneOffset = ZoneOffset.systemDefault().getRules().getOffset(segmentStartTrackPoint.getTime());
         trackStatisticsUpdater = new TrackStatisticsUpdater(segmentStartTrackPoint);
 
         Statistics initialStatistics = trackStatisticsUpdater.getTrackStatistics();
-        String activityTypeLocalized = PreferencesUtils.getDefaultActivityTypeLocalized();
+        String activityTypeLocalized = requested == null ? PreferencesUtils.getDefaultActivityTypeLocalized()
+                : context.getString(requested.getLocalizedStringId());
+        recordedType = requested == null ? ActivityType.findByLocalizedString(context, activityTypeLocalized) : requested;
 
         trackId = contentProviderUtils.insertTrack(
                 new Track(
@@ -88,7 +95,7 @@ public class TrackRecordingManager implements SharedPreferences.OnSharedPreferen
                         "",
                         "",
                         activityTypeLocalized,
-                        ActivityType.findByLocalizedString(context, activityTypeLocalized),
+                        recordedType,
                         zoneOffset,
                         initialStatistics
                 )
@@ -116,6 +123,7 @@ public class TrackRecordingManager implements SharedPreferences.OnSharedPreferen
             return false;
         }
 
+        recordedType = track.activityType();
         trackStatisticsUpdater = new TrackStatisticsUpdater(track.statistics());
         onNewTrackPoint(trackPointCreator.createSegmentStartManual());
 
@@ -124,10 +132,21 @@ public class TrackRecordingManager implements SharedPreferences.OnSharedPreferen
         return true;
     }
 
+    private boolean finishing;
+
     synchronized void endCurrentTrack() {
         handler.removeCallbacks(ON_IDLE);
         TrackPoint segmentEnd = trackPointCreator.createSegmentEnd();
-        insertTrackPoint(segmentEnd, true);
+        // Propagate failures for BOTH the buffered GPS sample and the end marker.
+        // Preserve the pending sample if its insert failed so a retry can flush it.
+        finishing = true;
+        try {
+            if (lastStoredTrackPoint != null && lastStoredTrackPoint.isSegmentManualEnd() && lastTrackPoint == null)
+                contentProviderUtils.updateTrackStatistics(trackId, trackStatisticsUpdater.getTrackStatistics());
+            else insertTrackPoint(segmentEnd, true);
+        } finally {
+            finishing = false;
+        }
 
         trackId = null;
         trackStatisticsUpdater = null;
@@ -284,21 +303,27 @@ public class TrackRecordingManager implements SharedPreferences.OnSharedPreferen
 
     private void insertTrackPointHelper(@NonNull TrackPoint trackPoint) {
         try {
-            contentProviderUtils.insertTrackPoint(trackPoint, trackId);
-            trackStatisticsUpdater.addTrackPoint(trackPoint);
+            if (contentProviderUtils.insertTrackPoint(trackPoint, trackId) == null)
+                throw new SQLiteException("Missing inserted point");
+            trackStatisticsUpdater.addTrackPoint(trackPoint, p0GpsSession);
 
-            contentProviderUtils.updateTrackStatistics(trackId, trackStatisticsUpdater.getTrackStatistics());
+            // The point already exists even if updating the summary fails. Retrying
+            // the final flush must never duplicate its distance or its GPS sample.
             lastStoredTrackPoint = trackPoint;
             if (trackPoint.position().hasLocation()) {
                 lastStoredTrackPointWithLocation = lastStoredTrackPoint;
+                de.dennisguse.opentracks.p0.gps.GpsDiagnostics.stored();
             }
+            contentProviderUtils.updateTrackStatistics(trackId, trackStatisticsUpdater.getTrackStatistics());
         } catch (SQLiteException e) {
             // TODO Remove; if this is a problem; use a synchronized method.
             /*
              * Insert failed, most likely because of SqlLite error code 5 (SQLite_BUSY).
              * This is expected to happen extremely rarely (if our listener gets invoked twice at about the same time).
              */
-            Log.w(TAG, "SQLiteException", e);
+            de.dennisguse.opentracks.p0.gps.GpsDiagnostics.storageError();
+            if (finishing || trackPoint.isSegmentManualEnd()) throw e;
+            Log.w(TAG, "Track point storage failed", e);
         }
     }
 

@@ -1,0 +1,131 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="53" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-12-18T17:42:47" hostname="localhost">
+  <testsuite name="de.dennisguse.opentracks.p0.P02HomeUiTest" tests="2" failures="0" errors="0" skipped="0" time="133.976" timestamp="2026-12-18T17:42:47" hostname="localhost">
+    <properties>
+      <property name="device" value="_mediumPhoneReproducibleDebugAndroidTest" />
+    </properties>
+    <testcase name="homeStateMatrixUsesRealRenderingInBothThemesAndScreenSizes" classname="de.dennisguse.opentracks.p0.P02HomeUiTest" time="128.740" />
+    <testcase name="homeHistoryAndSensorEntriesNavigateWithoutCreatingAWorkout" classname="de.dennisguse.opentracks.p0.P02HomeUiTest" time="5.236" />
+  </testsuite>
+  <testsuite name="de.dennisguse.opentracks.ui.HeartRateUiScreenshotTest" tests="1" failures="0" errors="0" skipped="0" time="79.145" timestamp="2026-12-18T17:42:47" hostname="localhost">
+    <properties>
+      <property name="device" value="_mediumPhoneReproducibleDebugAndroidTest" />
+    </properties>
+    <testcase name="realPagesInLightDarkAndTwoWindowSizes" classname="de.dennisguse.opentracks.ui.HeartRateUiScreenshotTest" time="79.145" />
+  </testsuite>
+  <testsuite name="de.dennisguse.opentracks.p0.P0ResponsiveUiTest" tests="1" failures="0" errors="0" skipped="0" time="54.140" timestamp="2026-12-18T17:42:47" hostname="localhost">
+    <properties>
+      <property name="device" value="_mediumPhoneReproducibleDebugAndroidTest" />
+    </properties>
+    <testcase name="actualP0PagesInBothThemesAndSmallAndLargeWindows" classname="de.dennisguse.opentracks.p0.P0ResponsiveUiTest" time="54.140" />
+  </testsuite>
+  <testsuite name="de.dennisguse.opentracks.EspressoDeleteTrackTest" tests="2" failures="0" errors="0" skipped="0" time="17.690" timestamp="2026-12-18T17:42:47" hostname="localhost">
+    <properties>
+      <property name="device" value="_mediumPhoneReproducibleDebugAndroidTest" />
+    </properties>
+    <testcase name="deleteTrackFromTrackStoppedActivity" classname="de.dennisguse.opentracks.EspressoDeleteTrackTest" time="3.515" />
+    <testcase name="deleteTrackFromSelectedTrackInTrackList" classname="de.dennisguse.opentracks.EspressoDeleteTrackTest" time="14.175" />
+  </testsuite>
+  <testsuite name="de.dennisguse.opentracks.EspressoUITest" tests="3" failures="0" errors="0" skipped="0" time="10.671" timestamp="2026-12-18T17:42:47" hostname="localhost">
+    <properties>
+      <property name="device" value="_mediumPhoneReproducibleDebugAndroidTest" />
+    </properties>
+    <testcase name="selectAndDeleteTrack" classname="de.dennisguse.opentracks.EspressoUITest" time="1.697" />
+    <testcase name="record_move_through_tabs" classname="de.dennisguse.opentracks.EspressoUITest" time="4.683" />
+    <testcase name="record_stop_resume_stop_finish" classname="de.dennisguse.opentracks.EspressoUITest" time="4.291" />
+  </testsuite>
+  <testsuite name="de.dennisguse.opentracks.p0.P0GpsRecordingTest" tests="13" failures="0" errors="0" skipped="0" time="5.311" timestamp="2026-12-18T17:42:47" hostname="localhost">
+    <properties>
+      <property name="device" value="_mediumPhoneReproducibleDebugAndroidTest" />
+    </properties>
+    <testcase name="gpsReconnectDoesNotBridgeAndKeepsHeartSamplesAndGpxSegments" classname="de.dennisguse.opentracks.p0.P0GpsRecordingTest" time="0.600" />
+    <testcase name="pauseResumeDoesNotBridgeFarCoordinatesOrAccumulatePausedTime" classname="de.dennisguse.opentracks.p0.P0GpsRecordingTest" time="0.201" />
+    <testcase name="halfMeterPerSecondIsPreservedThroughRealRecordingChain" classname="de.dennisguse.opentracks.p0.P0GpsRecordingTest" time="0.400" />
+    <testcase name="stoppingDriftCannotIncreaseDistanceDuringHysteresisOrAfterward" classname="de.dennisguse.opentracks.p0.P0GpsRecordingTest" time="0.428" />
+    <testcase name="realDriverRequestTargetsOneHertzWithoutBatching" classname="de.dennisguse.opentracks.p0.P0GpsRecordingTest" time="0.006" />
+    <testcase name="deniedBluetoothDoesNotAddConnectedDeviceForegroundType" classname="de.dennisguse.opentracks.p0.P0GpsRecordingTest" time="0.007" />
+    <testcase name="sessionIntentReopensPausedWithoutInventingRunningService" classname="de.dennisguse.opentracks.p0.P0GpsRecordingTest" time="0.010" />
+    <testcase name="stationaryNoiseRetainsAll255TimestampsAndHeartSamplesInDatabaseAndGpx" classname="de.dennisguse.opentracks.p0.P0GpsRecordingTest" time="2.228" />
+    <testcase name="pendingAutomaticSegmentIsNotConsumedByAnInterleavedBleEvent" classname="de.dennisguse.opentracks.p0.P0GpsRecordingTest" time="0.151" />
+    <testcase name="normalCyclingIsPreservedThroughRealRecordingChain" classname="de.dennisguse.opentracks.p0.P0GpsRecordingTest" time="0.381" />
+    <testcase name="normalRunningIsPreservedThroughRealRecordingChain" classname="de.dennisguse.opentracks.p0.P0GpsRecordingTest" time="0.347" />
+    <testcase name="longGapAndTrustedRelocationExcludeJumpDistanceAndSplitGpx" classname="de.dennisguse.opentracks.p0.P0GpsRecordingTest" time="0.147" />
+    <testcase name="slowWalkingIsPreservedThroughRealRecordingChain" classname="de.dennisguse.opentracks.p0.P0GpsRecordingTest" time="0.405" />
+  </testsuite>
+  <testsuite name="de.dennisguse.opentracks.services.TrackRecordingServiceUITest" tests="1" failures="0" errors="0" skipped="0" time="1.029" timestamp="2026-12-18T17:42:47" hostname="localhost">
+    <properties>
+      <property name="device" value="_mediumPhoneReproducibleDebugAndroidTest" />
+    </properties>
+    <testcase name="getDataForUI_gps" classname="de.dennisguse.opentracks.services.TrackRecordingServiceUITest" time="1.029" />
+  </testsuite>
+  <testsuite name="de.dennisguse.opentracks.p0.P0RecordingDataTest" tests="1" failures="0" errors="0" skipped="0" time="0.281" timestamp="2026-12-18T17:42:47" hostname="localhost">
+    <properties>
+      <property name="device" value="_mediumPhoneReproducibleDebugAndroidTest" />
+    </properties>
+    <testcase name="gpsAndEveryRawNotificationStayAlignedAcrossPausePreviewAndResume" classname="de.dennisguse.opentracks.p0.P0RecordingDataTest" time="0.281" />
+  </testsuite>
+  <testsuite name="de.dennisguse.opentracks.ui.HeartRatePanelTest" tests="4" failures="0" errors="0" skipped="0" time="0.089" timestamp="2026-12-18T17:42:47" hostname="localhost">
+    <properties>
+      <property name="device" value="_mediumPhoneReproducibleDebugAndroidTest" />
+    </properties>
+    <testcase name="exactFreshnessBoundaryDoesNotShowOldBpm" classname="de.dennisguse.opentracks.ui.HeartRatePanelTest" time="0.059" />
+    <testcase name="everyConnectionStateIsReadableWithoutInventingMeasurements" classname="de.dennisguse.opentracks.ui.HeartRatePanelTest" time="0.013" />
+    <testcase name="contactLossHidesBpmAndExplainsContactProblem" classname="de.dennisguse.opentracks.ui.HeartRatePanelTest" time="0.015" />
+    <testcase name="manualDisconnectClearsTheOldDeviceFromLiveStatus" classname="de.dennisguse.opentracks.ui.HeartRatePanelTest" time="0.002" />
+  </testsuite>
+  <testsuite name="de.dennisguse.opentracks.services.announcement.VoiceAnnouncementManagerTest" tests="2" failures="0" errors="0" skipped="0" time="0.127" timestamp="2026-12-18T17:42:47" hostname="localhost">
+    <properties>
+      <property name="device" value="_mediumPhoneReproducibleDebugAndroidTest" />
+    </properties>
+    <testcase name="calculateNextTotalTime" classname="de.dennisguse.opentracks.services.announcement.VoiceAnnouncementManagerTest" time="0.076" />
+    <testcase name="calculateNextTaskDistance" classname="de.dennisguse.opentracks.services.announcement.VoiceAnnouncementManagerTest" time="0.051" />
+  </testsuite>
+  <testsuite name="de.dennisguse.opentracks.settings.bluetooth.BluetoothLeAdapterTest" tests="3" failures="0" errors="0" skipped="0" time="0.009" timestamp="2026-12-18T17:42:47" hostname="localhost">
+    <properties>
+      <property name="device" value="_mediumPhoneReproducibleDebugAndroidTest" />
+    </properties>
+    <testcase name="allResultsAreRetainedAndDeduplicatedByAddress" classname="de.dennisguse.opentracks.settings.bluetooth.BluetoothLeAdapterTest" time="0.002" />
+    <testcase name="deviceRowShowsNameMacSignalAndConnection" classname="de.dennisguse.opentracks.settings.bluetooth.BluetoothLeAdapterTest" time="0.006" />
+    <testcase name="unnamedDeviceUsesAddressAndSavedRowsHaveNoFakeSignal" classname="de.dennisguse.opentracks.settings.bluetooth.BluetoothLeAdapterTest" time="0.001" />
+  </testsuite>
+  <testsuite name="de.dennisguse.opentracks.util.FileUtilsTest" tests="9" failures="0" errors="0" skipped="0" time="0.010" timestamp="2026-12-18T17:42:47" hostname="localhost">
+    <properties>
+      <property name="device" value="_mediumPhoneReproducibleDebugAndroidTest" />
+    </properties>
+    <testcase name="testBuildUniqueFileName_exist" classname="de.dennisguse.opentracks.util.FileUtilsTest" time="0.003" />
+    <testcase name="testBuildUniqueFileName_new" classname="de.dennisguse.opentracks.util.FileUtilsTest" time="0.002" />
+    <testcase name="testSanitizeFileName_i18n" classname="de.dennisguse.opentracks.util.FileUtilsTest" time="0.001" />
+    <testcase name="testSanitizeFileName_collapse" classname="de.dennisguse.opentracks.util.FileUtilsTest" time="0.003" />
+    <testcase name="testTruncateFileName" classname="de.dennisguse.opentracks.util.FileUtilsTest" time="0.001" />
+    <testcase name="testSanitizeFileName_emoji" classname="de.dennisguse.opentracks.util.FileUtilsTest" time="0.000" />
+    <testcase name="testSanitizeFileName_special_characters" classname="de.dennisguse.opentracks.util.FileUtilsTest" time="0.000" />
+    <testcase name="testSanitizeFileName" classname="de.dennisguse.opentracks.util.FileUtilsTest" time="0.000" />
+    <testcase name="testSanitizeFileNameWithSuffix" classname="de.dennisguse.opentracks.util.FileUtilsTest" time="0.000" />
+  </testsuite>
+  <testsuite name="de.dennisguse.opentracks.sensors.UintUtilsTest" tests="5" failures="0" errors="0" skipped="0" time="0.006" timestamp="2026-12-18T17:42:47" hostname="localhost">
+    <properties>
+      <property name="device" value="_mediumPhoneReproducibleDebugAndroidTest" />
+    </properties>
+    <testcase name="diff_uint16_valid" classname="de.dennisguse.opentracks.sensors.UintUtilsTest" time="0.004" />
+    <testcase name="realData" classname="de.dennisguse.opentracks.sensors.UintUtilsTest" time="0.001" />
+    <testcase name="diff_uint16_invalid" classname="de.dennisguse.opentracks.sensors.UintUtilsTest" time="0.001" />
+    <testcase name="diff_uint32" classname="de.dennisguse.opentracks.sensors.UintUtilsTest" time="0.000" />
+    <testcase name="diff_unint32_invalid" classname="de.dennisguse.opentracks.sensors.UintUtilsTest" time="0.000" />
+  </testsuite>
+  <testsuite name="de.dennisguse.opentracks.io.file.TrackFilenameGeneratorTest" tests="5" failures="0" errors="0" skipped="0" time="0.002" timestamp="2026-12-18T17:42:47" hostname="localhost">
+    <properties>
+      <property name="device" value="_mediumPhoneReproducibleDebugAndroidTest" />
+    </properties>
+    <testcase name="testFilenameTemplate[0]" classname="de.dennisguse.opentracks.io.file.TrackFilenameGeneratorTest" time="0.002" />
+    <testcase name="testFilenameTemplate[1]" classname="de.dennisguse.opentracks.io.file.TrackFilenameGeneratorTest" time="0.000" />
+    <testcase name="testFilenameTemplate[2]" classname="de.dennisguse.opentracks.io.file.TrackFilenameGeneratorTest" time="0.000" />
+    <testcase name="testFilenameTemplate[3]" classname="de.dennisguse.opentracks.io.file.TrackFilenameGeneratorTest" time="0.000" />
+    <testcase name="testFilenameTemplate[4]" classname="de.dennisguse.opentracks.io.file.TrackFilenameGeneratorTest" time="0.000" />
+  </testsuite>
+  <testsuite name="de.dennisguse.opentracks.sensors.driver.RunningSpeedAndCadenceBluetoothTest" tests="1" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-12-18T17:42:47" hostname="localhost">
+    <properties>
+      <property name="device" value="_mediumPhoneReproducibleDebugAndroidTest" />
+    </properties>
+    <testcase name="parseRunningSpeedAndCadence_with_distance" classname="de.dennisguse.opentracks.sensors.driver.RunningSpeedAndCadenceBluetoothTest" time="0.000" />
+  </testsuite>
+</testsuites>

@@ -14,7 +14,11 @@ public final class HistoryTrackData {
     private Sample gps;
     private boolean routeGap = true, speedGap = true;
     private long lastSpeedTime = Long.MIN_VALUE;
-    // Same 15 s, 20 m/s, 8 m + capped accuracy plausibility envelope as GpsMotionFilter.
+    private final double limit;
+    public HistoryTrackData() { this("RUNNING"); }
+    public HistoryTrackData(String activity) {
+        limit = de.dennisguse.opentracks.p0.gps.GpsActivityProfile.forActivity(activity).speedLimit();
+    }
     // History does not run its stationary pinning/hysteresis over already recorded positions.
     public void accept(Sample p) {
         if (p.type() == 1 || p.type() == 3) { gap(); return; }
@@ -30,7 +34,7 @@ public final class HistoryTrackData {
         double distance = nearby ? distance(gps, p) : 0;
         double seconds = nearby ? (p.timeMillis() - gps.timeMillis()) / 1000d : 0;
         double allowance = Math.max(8, Math.min(15, accuracy(gps) + accuracy(p)));
-        if (hasCoordinates && (!valid || (nearby && distance > allowance + 20 * seconds))) {
+        if (hasCoordinates && (!valid || (nearby && distance > allowance + limit * seconds))) {
             routeGap = true; speedGap = true; return;
         }
         if (valid && gps != null && !connected) speedGap = true;
@@ -55,7 +59,7 @@ public final class HistoryTrackData {
         if (valid) { gps = p; routeGap = false; }
     }
     public void gap() { routeGap = true; speedGap = true; gps = null; }
-    private static boolean reliable(double speed) { return Double.isFinite(speed) && speed >= 0 && speed <= 20; }
+    private boolean reliable(double speed) { return Double.isFinite(speed) && speed >= 0 && speed <= limit; }
     private static double accuracy(Sample p) { return p == null || p.accuracy() == null || !Double.isFinite(p.accuracy()) ? 0 : Math.max(0, p.accuracy()); }
     private static double distance(Sample a, Sample b) {
         double lat1 = Math.toRadians(a.latitude()), lat2 = Math.toRadians(b.latitude());

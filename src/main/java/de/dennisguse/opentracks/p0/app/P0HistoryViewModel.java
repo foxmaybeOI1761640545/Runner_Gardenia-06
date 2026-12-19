@@ -142,10 +142,29 @@ public class P0HistoryViewModel extends AndroidViewModel {
             main.post(()->{if(!closed&&token==operationToken){chosen.removeAll(deleted);if(selectedId!=null&&deleted.contains(selectedId))selectedId=null;publishSelection(selection.getValue().active()&&!chosen.isEmpty());operation.setValue(new Operation(false,deleted.size(),ids.size(),false));refresh();if(failed)operationError.setValue(message);exported.setValue(new ExportResult(null,message));}});
         });
     }
+    public record Retry(List<Long> ids, boolean zip, boolean save) {}
+    private Retry retry;
+    public Retry retry() { return retry; }
+    private volatile boolean cancelling;
+    private volatile Thread exportThread;
+    private boolean exporting;
+    public boolean exporting() { return exporting; }
+    public synchronized void cancelExport() {
+        if (!exporting) return;
+        cancelling=true;
+        if (exportThread!=null) exportThread.interrupt();
+    }
+    public String protection(long id) { return repository.protection(new Track.Id(id)); }
     public void exportSelected(Uri destination){if(selectedId!=null&&!state.getValue().loading()&&!state.getValue().protectedWorkout())exportSnapshot(List.of(selectedId),false,destination);}
     public void exportSnapshot(List<Long> selected,boolean zip,Uri destination){
-        List<Long> ids=List.copyOf(selected);if(!begin(ids.size()))return;int token=operationToken;
+        List<Long> ids=List.copyOf(selected);
+        if (busy() || closed || ids.isEmpty()) return;
+        if (!zip && destination!=null && ids.size()>1) throw new IllegalArgumentException("ZIP required for multiple records");
+        retry=null; exporting=true; cancelling=false;
+        if(!begin(ids.size()))return;
+        int token=operationToken;
         worker.execute(()->{
+            synchronized(this) { exportThread=Thread.currentThread(); if(cancelling) exportThread.interrupt(); }
             P0GpxFiles.Batch batch=null;boolean keep=false;android.content.Intent share=null;String message;int finished=0;
             try{
                 P0GpxFiles files=new P0GpxFiles(getApplication());List<Track.Id> keys=ids.stream().map(Track.Id::new).toList();
@@ -156,9 +175,20 @@ public class P0HistoryViewModel extends AndroidViewModel {
             }catch(java.io.InterruptedIOException failure){message=getApplication().getString(R.string.p05_interrupted);}
             catch(P0GpxFiles.BatchFailure failure){message=getApplication().getString(R.string.p05_record_error,failure.workoutId==null?"—":Long.toString(failure.workoutId),reason(failure));}
             catch(java.io.IOException|RuntimeException failure){message=destination==null?getApplication().getString(R.string.p0_export_failed):getApplication().getString(R.string.p05_document_failed);}
-            finally{if(batch!=null&&(!keep||closed))batch.close();}
+            finally{
+                synchronized(this) { exportThread=null; Thread.interrupted(); }
+                if(batch!=null&&(!keep||closed))batch.close();
+            }
+            if (finished==0) {
+                de.dennisguse.opentracks.p0.gps.GpsDiagnostics.export = cancelling ? "cancelled" : batch == null ? "GPX/ZIP preparation failed" : destination == null ? "share failed" : "save failed";
+                if (destination!=null && android.provider.DocumentsContract.isDocumentUri(getApplication(),destination)) {
+                    // This URI came from ACTION_CREATE_DOCUMENT. Never delete source records or a reused file.
+                    try { android.provider.DocumentsContract.deleteDocument(getApplication().getContentResolver(),destination); }
+                    catch (Exception ignored) { message=getApplication().getString(R.string.p05_document_failed); }
+                }
+            }
             ExportResult result=new ExportResult(share,message);int done=finished;
-            main.post(()->{if(!closed&&token==operationToken){operation.setValue(new Operation(false,done,ids.size(),false));if(done!=ids.size())operationError.setValue(result.message());exported.setValue(result);}});
+            main.post(()->{if(!closed&&token==operationToken){exporting=false;retry=done==ids.size()?null:new Retry(ids,zip,destination!=null);operation.setValue(new Operation(false,done,ids.size(),false));if(done!=ids.size())operationError.setValue(result.message());exported.setValue(result);}});
         });
     }
     @Override protected void onCleared(){closed=true;generation++;operationToken++;discardPendingMap();worker.shutdownNow();super.onCleared();}

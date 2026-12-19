@@ -101,11 +101,16 @@ public class P0HistoryActivity extends AbstractActivity {
         binding.p0HistoryList.setAdapter(adapter);
         binding.p0HistoryList.setOnItemClickListener((parent,view,index,id)->{long key=rows.get(index).track().id().id();if(model.selection().getValue().active())model.toggle(key);else model.open(key);});
         binding.p0HistoryList.setOnItemLongClickListener((parent,view,index,id)->{if(!model.busy())model.toggle(rows.get(index).track().id().id());return true;});
+        binding.p093Retry.setOnClickListener(v->{
+            var retry=model.retry();
+            if (retry!=null) requestExport(retry.ids(),retry.zip(),retry.save());
+        });
+        binding.p093Cancel.setOnClickListener(v->model.cancelExport());
         binding.p05BatchSelectAll.setOnClickListener(v->model.selectAllLoaded());binding.p05BatchCancel.setOnClickListener(v->model.exitSelection());
-        binding.p05BatchShare.setOnClickListener(v->{var ids=model.selection().getValue().ids();if(ids.size()==1)model.exportSnapshot(ids,false,null);else P05BatchDialog.create(array(ids),false).show(getSupportFragmentManager(),"p05-batch-dialog");});
-        binding.p05BatchExport.setOnClickListener(v->saveSelection(model.selection().getValue().ids()));
+        binding.p05BatchShare.setOnClickListener(v->{var ids=model.selection().getValue().ids();if(ids.size()==1)requestExport(ids,false,false);else P05BatchDialog.create(array(ids),false).show(getSupportFragmentManager(),"p05-batch-dialog");});
+        binding.p05BatchExport.setOnClickListener(v->requestExport(model.selection().getValue().ids(),true,true));
         binding.p05BatchDelete.setOnClickListener(v->P05BatchDialog.create(array(model.selection().getValue().ids()),true).show(getSupportFragmentManager(),"p05-batch-dialog"));
-        getSupportFragmentManager().setFragmentResultListener("p05-batch-action",this,(key,result)->{var ids=list(result.getLongArray("ids"));if("delete".equals(result.getString("action")))model.deleteSnapshot(ids);else model.exportSnapshot(ids,"zip".equals(result.getString("action")),null);});
+        getSupportFragmentManager().setFragmentResultListener("p05-batch-action",this,(key,result)->{var ids=list(result.getLongArray("ids"));if("delete".equals(result.getString("action")))model.deleteSnapshot(ids);else requestExport(ids,"zip".equals(result.getString("action")),false);});
         binding.p0LoadMore.setOnClickListener(view->model.more());
         binding.p0SaveGpx.setOnClickListener(view->saveGpx());
         binding.p03ExportOptions.setOnClickListener(view->new GpxExportDialog().show(getSupportFragmentManager(),"gardenia-gpx-export"));
@@ -146,10 +151,30 @@ public class P0HistoryActivity extends AbstractActivity {
     @Override protected void onStart(){super.onStart();if(firstStart)firstStart=false;else model.refresh();}
     @Override protected void onDestroy(){clearHistoryMap();super.onDestroy();}
     @Override protected void onSaveInstanceState(@NonNull Bundle out){out.putLong(WORKOUT_ID,model.selectedId()==null?0:model.selectedId());out.putBoolean(MODE,model.selection().getValue().active());out.putLongArray(CHOSEN,array(model.selection().getValue().ids()));out.putLongArray(PENDING,pendingIds);out.putBoolean(PENDING_ZIP,pendingZip);super.onSaveInstanceState(out);}
+    private void requestExport(List<Long> ids,boolean zip,boolean save) {
+        if (model.busy() || ids.isEmpty()) return;
+        var available=new java.util.ArrayList<Long>();
+        var blocked=new StringBuilder();
+        for(long id:ids) {
+            String reason=model.protection(id);
+            if(reason==null) available.add(id);
+            else blocked.append("#").append(id).append(" · ").append(reason).append("\n");
+        }
+        if (blocked.length()>0) {
+            var dialog=new AlertDialog.Builder(this).setTitle(R.string.p093_protected)
+                    .setMessage(blocked.toString()).setNegativeButton(android.R.string.cancel,null);
+            if (!available.isEmpty()) dialog.setPositiveButton(getString(R.string.p093_subset,available.size()),
+                    (d,w)->requestExport(available,zip,save));
+            dialog.show();
+        } else if (save) saveSelection(ids);
+        else model.exportSnapshot(ids,zip,null);
+    }
     private void saveGpx(){if(model.selectedId()!=null)saveSelection(java.util.List.of(model.selectedId()));}
     private void saveSelection(java.util.List<Long> ids){if(ids.isEmpty()||pendingIds!=null||model.busy())return;pendingIds=array(ids);pendingZip=ids.size()>1;if(pendingZip)zipDocument.launch("RunnerGardenia-Export.zip");else document.launch("RunnerGardenia-"+ids.get(0)+".gpx");render(model.state().getValue());}
     private void render(P0HistoryViewModel.State state) {
         boolean detail=model.selectedId()!=null;boolean selecting=!detail&&model.selection().getValue().active(),busy=model.busy();int selectedCount=model.selection().getValue().ids().size();boolean actionable=selectedCount>0&&!busy&&!state.loading()&&pendingIds==null;
+        binding.p093Retry.setVisibility(!busy && model.retry()!=null && pendingIds==null ? View.VISIBLE : View.GONE);
+        binding.p093Cancel.setVisibility(model.exporting()?View.VISIBLE:View.GONE);
         binding.p05BatchToolbar.setVisibility(selecting?View.VISIBLE:View.GONE);binding.p05SelectedCount.setText(getString(R.string.p05_selected_count,selectedCount));
         binding.p05BatchShare.setEnabled(actionable);binding.p05BatchExport.setEnabled(actionable);binding.p05BatchDelete.setEnabled(actionable);binding.p05BatchSelectAll.setEnabled(!busy&&!state.loading()&&!state.rows().isEmpty());binding.p05BatchCancel.setEnabled(!busy);
         for(int id:new int[]{R.id.p04_nav_run,R.id.p0_all_history,R.id.p04_nav_heart,R.id.p03_settings})findViewById(id).setEnabled(!busy);

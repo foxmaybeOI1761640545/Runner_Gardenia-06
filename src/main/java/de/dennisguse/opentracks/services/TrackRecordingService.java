@@ -42,6 +42,10 @@ import de.dennisguse.opentracks.p0.gps.GpsPreparation;
 
 import de.dennisguse.opentracks.data.ContentProviderUtils;
 import de.dennisguse.opentracks.data.models.Distance;
+import de.dennisguse.opentracks.data.models.ActivityType;
+import de.dennisguse.opentracks.p0.gps.*;
+import de.dennisguse.opentracks.p0.data.SessionStore;
+import de.dennisguse.opentracks.p0.recording.RecordingSession;
 import de.dennisguse.opentracks.data.models.Marker;
 import de.dennisguse.opentracks.data.models.Track;
 import de.dennisguse.opentracks.data.models.TrackPoint;
@@ -103,6 +107,7 @@ public class TrackRecordingService extends Service implements TrackPointCreator.
 
     /** Application visibility is a demand flag, never a second map owner or GPS listener. */
     public void setForegroundGpsPreview(boolean requested) {
+        GpsDiagnostics.foreground=requested;
         requested = requested && de.dennisguse.opentracks.util.PermissionRequester.GPS.hasPermission(this);
         if (foregroundGpsPreview == requested) return;
         foregroundGpsPreview = requested;
@@ -143,13 +148,25 @@ public class TrackRecordingService extends Service implements TrackPointCreator.
     public boolean hasFreshGpsPreview() {
         return areSensorsStarted() && trackPointCreator.getSensorManager().getGpsHandler().hasFreshPreview();
     }
+    private ActivityType acquiringType;
+    public void setPreviewActivity(ActivityType type) {
+        if (!isRecording() && !isAcquiringGps() && areSensorsStarted())
+            trackPointCreator.getSensorManager().getGpsHandler().usePreviewProfile(GpsActivityProfile.forActivity(type.name()));
+    }
+
     public void beginGpsAcquisition() {
+        beginGpsAcquisition(ActivityType.findByLocalizedString(this,
+                de.dennisguse.opentracks.settings.PreferencesUtils.getDefaultActivityTypeLocalized()));
+    }
+    public void beginGpsAcquisition(ActivityType type) {
         if (isRecording() || isAcquiringGps()) return;
         if (!de.dennisguse.opentracks.util.PermissionRequester.GPS.hasPermission(this))
             throw new SecurityException("Fine location permission required for GPS preparation");
         previewBeforePreparation = areSensorsStarted() && (!foregroundGpsPreview || explicitHeartPreview);
         long started = SystemClock.elapsedRealtimeNanos();
-        gpsReadiness = new GpsReadiness(started);
+        acquiringType = type;
+        gpsReadiness = new GpsReadiness(started, GpsActivityProfile.forActivity(type.name()).readiness());
+        GpsDiagnostics.begin(type.name());
         p0GpsGuard = true;
         gpsPreparationObservable.setValue(new GpsPreparation(GpsPreparation.State.ACQUIRING, started));
         try {
@@ -187,12 +204,25 @@ public class TrackRecordingService extends Service implements TrackPointCreator.
                 location.getAccuracy(), location.getElapsedRealtimeNanos());
         long now = SystemClock.elapsedRealtimeNanos();
         if (gpsReadiness != null) {
+            var profile = GpsActivityProfile.forActivity(acquiringType.name());
+            if (location.hasSpeed() && (!Float.isFinite(location.getSpeed()) || location.getSpeed() < 0
+                    || location.getSpeed() > profile.speedLimit())) {
+                GpsDiagnostics.reject(GpsEvent.GPS_SPEED_REJECTED);
+                gpsReadiness.add(null, now);
+                return false;
+            }
             if (!de.dennisguse.opentracks.util.PermissionRequester.GPS.hasPermission(this)) {
+                GpsDiagnostics.reject(GpsEvent.GPS_PERMISSION_DENIED);
                 cancelGpsAcquisition();
                 gpsPreparationObservable.setValue(new GpsPreparation(GpsPreparation.State.UNAVAILABLE, 0));
                 return false;
             }
-            if (!gpsReadiness.add(fix, now)) return false;
+            if (!gpsReadiness.add(fix, now)) {
+                if (!GpsReadiness.usable(fix, now, getGpsPreparation().startedElapsedNanos(), profile.readiness()))
+                    GpsDiagnostics.reject(GpsDiagnostics.invalid(fix, profile.accuracyLimit()));
+                else GpsDiagnostics.event(GpsEvent.GPS_ACQUIRING);
+                return false;
+            }
             // No workout/clock/raw HR association exists before this exact transition.
             gpsReadiness = null;
             handler.removeCallbacks(gpsPreparationTimeout);
@@ -210,6 +240,7 @@ public class TrackRecordingService extends Service implements TrackPointCreator.
             return true; // The newest validated fix initializes the existing recorder.
         }
         if ((p0GpsGuard && isRecording() || !mapGpsOwners.isEmpty() || foregroundGpsPreview && !isRecording()) && !GpsReadiness.usable(fix, now, 0, GpsReadiness.DEFAULT)) {
+            GpsDiagnostics.reject(GpsDiagnostics.invalid(fix, 30));
             newGpsStatus(GpsStatusValue.GPS_SIGNAL_BAD);
             return false;
         }
@@ -229,6 +260,7 @@ public class TrackRecordingService extends Service implements TrackPointCreator.
     @Override
     public synchronized void onCreate() {
         super.onCreate();
+        GpsDiagnostics.service = true;
         Log.d(TAG, "Create");
 
         handler = new Handler(Looper.getMainLooper());
@@ -275,6 +307,7 @@ public class TrackRecordingService extends Service implements TrackPointCreator.
         recordingDataObservable = null;
 
         Log.d(TAG, "Destroyed");
+        GpsDiagnostics.service = false;
         super.onDestroy();
     }
 
@@ -322,7 +355,7 @@ public class TrackRecordingService extends Service implements TrackPointCreator.
         Log.i(TAG, "startNewTrack");
 
         // Set recording status
-        Track.Id trackId = trackRecordingManager.startNewTrack();
+        Track.Id trackId = trackRecordingManager.startNewTrack(p0GpsGuard ? acquiringType : null);
         startRecording(trackId);
         return trackId;
     }
@@ -353,8 +386,9 @@ public class TrackRecordingService extends Service implements TrackPointCreator.
     }
 
     private void startRecording(Track.Id trackId) {
-        updateRecordingStatus(RecordingStatus.record(trackId));
         TrackIdStorage.set(this, trackId, p0GpsGuard);
+        updateRecordingStatus(RecordingStatus.record(trackId));
+        if (p0GpsGuard) new SessionStore(this).save(RecordingSession.recover(trackId.id(), true));
         trackRecordingManager.setP0GpsSession(p0GpsGuard);
 
         // A Bluetooth-only preview may have started before GPS permission was granted.
@@ -364,7 +398,11 @@ public class TrackRecordingService extends Service implements TrackPointCreator.
             trackPointCreator.getSensorManager().getHeartRateHandler().beginRecordingSegment(trackPointCreator.getNow());
         }
         startSensors();
-
+        var activity = trackRecordingManager.recordedType();
+        if (activity != null) {
+            trackPointCreator.getSensorManager().getGpsHandler().useProfile(GpsActivityProfile.forActivity(activity.name()));
+            GpsDiagnostics.recording(activity.name());
+        }
 
         notificationManager.onRecordingStarted(this, recordingStatus.trackId());
 
@@ -410,22 +448,39 @@ public class TrackRecordingService extends Service implements TrackPointCreator.
         stopSelf();
     }
 
-    public void endCurrentTrack() {
+    public void closeWorkout(long expected, boolean pause) {
+        var journal = new SessionStore(this);
+        Long current = journal.recover().trackId();
+        if (current == null || current != expected || (isRecording() && recordingStatus.trackId().id() != expected))
+            throw new IllegalStateException("Stale workout command");
+        if (isRecording()) {
+            endCurrentTrack(pause);
+        } else {
+            if (TrackIdStorage.get(this) != null || pause) throw new IllegalStateException("Pending service recovery");
+            journal.save(RecordingSession.recover(expected, false).finish());
+        }
+    }
+
+    public void endCurrentTrack() { endCurrentTrack(false); }
+
+    private void endCurrentTrack(boolean pause) {
         if (!isRecording()) {
             Log.w(TAG, "Ignore endCurrentTrack. Not recording.");
             return;
         }
 
-        // Set recording status
-        updateRecordingStatus(STATUS_DEFAULT);
-
+        long id = recordingStatus.trackId().id();
+        // Keep the active ID and status until the last point and statistics have been written.
         trackRecordingManager.endCurrentTrack();
+        updateRecordingStatus(STATUS_DEFAULT);
+        stopUpdateRecordingData();
         TrackIdStorage.unset(this);
+        if (p0GpsGuard) {
+            var saved = RecordingSession.recover(id, false);
+            new SessionStore(this).save(pause ? saved : saved.finish());
+        }
         p0GpsGuard = false;
         trackRecordingManager.setP0GpsSession(false);
-
-        stopUpdateRecordingData();
-
 
         if (mapGpsOwners.isEmpty() && !foregroundGpsPreview) stopSensors(); else startSensors();
     }

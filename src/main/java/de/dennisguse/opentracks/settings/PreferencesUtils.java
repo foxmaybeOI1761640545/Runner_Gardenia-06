@@ -261,16 +261,19 @@ public class PreferencesUtils {
     public static boolean isReportSpeed(String activityTypeLocalized) {
         final String STATS_RATE_DEFAULT = resources.getString(R.string.stats_rate_default);
         String currentStatsRate = getString(R.string.stats_rate_key, STATS_RATE_DEFAULT);
-        if (currentStatsRate.equals(getString(R.string.stats_rate_speed_or_pace_default, STATS_RATE_DEFAULT))) {
-            return ActivityType.findByLocalizedString(resources, activityTypeLocalized)
-                    .isShowSpeedPreferred();
+        if (currentStatsRate.equals(STATS_RATE_DEFAULT)) {
+            ActivityType activity = ActivityType.findByLocalizedString(resources, activityTypeLocalized);
+            String override = sharedPreferences.getString("p093_rate_" + activity.name(), STATS_RATE_DEFAULT);
+            if (STATS_RATE_DEFAULT.equals(override))
+                return activity != ActivityType.CYCLING && activity.isShowSpeedPreferred();
+            return resources.getString(R.string.stats_rate_speed).equals(override);
         }
 
         return currentStatsRate.equals(resources.getString(R.string.stats_rate_speed));
     }
 
     public static boolean isReportSpeed(Track track) {
-        return isReportSpeed(track.activityTypeLocalized());
+        return isReportSpeed(resources.getString(track.activityType().getLocalizedStringId()));
     }
 
     public static SensorType getSensorType(String address) {

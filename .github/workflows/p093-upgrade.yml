@@ -1,0 +1,67 @@
+name: P0.9.3 signed in-place upgrade from public P0.9.1
+on:
+  push:
+    branches: [feature/p0-9-3-driving-gps-recording-integrity]
+    paths:
+      - '.github/workflows/p093-upgrade.yml'
+      - '.github/scripts/p093_upgrade.py'
+permissions:
+  contents: read
+  actions: read
+env:
+  TZ: Asia/Singapore
+  JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Singapore
+  ANDROID_HOME: /usr/local/lib/android/sdk
+  ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+jobs:
+  upgrade:
+    if: github.repository == 'foxmaybeOI1761640545/Runner_Gardenia-06'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github
+            src
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407
+        with:
+          cmdline-tools-version: '16111833'
+          packages: platform-tools
+      - name: Verify immutable signed artifact, no rebuild or signing access
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/50467555496" | jq -e '.head_sha=="f48814021c0e208d54c107e57dc984c84b7023bc" and .conclusion=="success"'
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17301262641/zip" > signed.zip
+          echo '7fe9c2ee14a59f1b98597d46939b752834197fba2122e30c8568280cfbdfdeb9  signed.zip' | sha256sum -c -
+          unzip -q signed.zip -d dist
+          echo 'b1f895dbd7070a3fbdda7bc88c7e016b25cb0aef1e2beffac796de74edb9a3bb  dist/RunnerGardenia-P0-Release.apk' | sha256sum -c -
+      - run: |
+          sudo timedatectl set-timezone Asia/Singapore
+          sdkmanager 'platform-tools' 'platforms;android-37.0' 'build-tools;36.0.0' 'emulator' 'system-images;android-35;default;x86_64'
+          test -c /dev/kvm
+          sudo chmod a+rw /dev/kvm
+          python3 .github/scripts/p093_release.py baseline
+      - name: Fetch locked public map
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/p08_map_fixture.py download work/real-map
+      - name: API35 install -r, schema43, maps, selected route, GPS and HR, native history and GPX
+        run: python3 .github/scripts/p093_upgrade.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: P093-upgrade-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/reports/p093-upgrade/
+          if-no-files-found: error
+          retention-days: 90

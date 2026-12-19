@@ -99,6 +99,12 @@ public class TrackStatisticsUpdater {
     }
 
     public void addTrackPoint(TrackPoint trackPoint) {
+        addTrackPoint(trackPoint, false);
+    }
+
+    // Legacy importers also label ordinary segment starts AUTOMATIC.
+    // Only the live P0 recorder knows this is a break in trusted GNSS fixes.
+    public void addTrackPoint(TrackPoint trackPoint, boolean liveGpsSession) {
         if (trackPoint.isSegmentManualStart()) {
             reset(trackPoint);
         }
@@ -147,7 +153,8 @@ public class TrackStatisticsUpdater {
             Distance movingDistance = null;
             if (trackPoint.sensorDistance() != null) {
                 movingDistance = trackPoint.sensorDistance();
-            } else if (lastTrackPoint != null
+            } else if ((!liveGpsSession || trackPoint.type() != TrackPoint.Type.SEGMENT_START_AUTOMATIC)
+                    && lastTrackPoint != null
                     && lastTrackPoint.position().hasLocation()
                     && trackPoint.position().hasLocation()) {
                 // GPS-based distance/speed

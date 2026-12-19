@@ -177,7 +177,14 @@ public final class RoadGraph {
             double x=(point.longitude-a.longitude)*cos,y=point.latitude-a.latitude;
             double fraction=Math.max(0,Math.min(1,(x*dx+y*dy)/(dx*dx+dy*dy)));
             var q=new Geo(a.latitude+(b.latitude-a.latitude)*fraction,a.longitude+(b.longitude-a.longitude)*fraction);double d=point.distance(q);
-            if(d<=budget.limits.snapMeters()){
+            if(d<=Math.min(150, budget.limits.snapMeters())){
+                // Several arms can project onto exactly the same junction. They have
+                // identical directed reachability. Reserve K for distinct snap nodes.
+                int endpoint = fraction < 1e-8 ? e.a : fraction > 1-1e-8 ? e.b : -1;
+                if (endpoint >= 0 && best.stream().anyMatch(old -> {
+                    Segment s = segments.get(old.segment);
+                    return (old.fraction < 1e-8 && s.a == endpoint) || (old.fraction > 1-1e-8 && s.b == endpoint);
+                })) continue;
                 best.add(new Projection(i,fraction,q,d));best.sort(Comparator.comparingDouble(Projection::distance).thenComparingInt(Projection::segment));if(best.size()>k)best.remove(best.size()-1);
             }
         }
@@ -185,6 +192,14 @@ public final class RoadGraph {
     }
     public List<Candidate> candidates(Geo point,int k,Budget budget)throws Failure{
         int[] ids=components();var result=new ArrayList<Candidate>();for(var p:projections(point,k,budget)){var e=segments.get(p.segment);result.add(new Candidate(p.segment,e.wayId,p.point,p.distance,e.layer,e.bridge,e.tunnel,ids[e.a],true,"WITHIN_150M_LEGAL_GEOMETRY"));}return List.copyOf(result);
+    }
+    public Plan planWalking(List<Geo> stops, Budget budget) throws Failure {
+        try { return plan(stops, budget, 3); }
+        catch (Failure failure) {
+            if (failure.reason != Reason.SNAP_CANDIDATES_DISCONNECTED && failure.reason != Reason.NO_LEGAL_PATH)
+                throw failure;
+            return plan(stops, budget, 10);
+        }
     }
     /** Joint candidate selection: an intermediate stop has one identity for both adjacent legs. */
     public Plan plan(List<Geo> stops,Budget budget,int k)throws Failure{
