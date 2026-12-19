@@ -1,0 +1,32 @@
+name: P0.9.3 verify and transfer existing signed files to draft
+on:
+  push:
+    branches: [feature/p0-9-3-driving-gps-recording-integrity]
+    paths: ['.github/workflows/p093-draft.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  draft:
+    if: github.repository == 'foxmaybeOI1761640545/Runner_Gardenia-06' && github.event.before == '0cca13fa12e40bc0b9526bc0548de6183e4e9553'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github
+            docs/p0-9-3
+      - name: Read immutable signed archive and independently compare every uploaded byte
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17301262641/zip" > signed.zip
+          echo '7fe9c2ee14a59f1b98597d46939b752834197fba2122e30c8568280cfbdfdeb9  signed.zip' | sha256sum -c -
+          unzip -q signed.zip -d dist
+          cp docs/p0-9-3/prerelease/{SHA256SUMS,RELEASE_NOTES.md,upgrade-retention.json} dist/
+          cp docs/p0-9-3/{test-summary.json,evidence/raw-JUnit-and-lint.zip} dist/
+          python3 .github/scripts/p093_draft.py
